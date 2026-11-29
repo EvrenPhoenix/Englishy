@@ -107,3 +107,12 @@ test("a cached copy is confirmed with 304, also when the browser sends the ETag 
   const home = (await get("/")).headers.get("etag");
   assert.equal((await get("/grammar/nouns", { "If-None-Match": home })).status, 200, "one page's ETag doesn't confirm another page");
 });
+
+test("404 and 405 answers carry the security headers too, without the asset caching", async () => {
+  for (const [r, status] of [[await get("/nothing-here.png"), 404], [await get("/assets/missing.js"), 404], [await worker.fetch(new Request(SITE + "/", { method: "POST" }), {}), 405]]) {
+    assert.equal(r.status, status);
+    assert.equal(r.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(r.headers.get("strict-transport-security"), "max-age=31536000; includeSubDomains");
+    assert.equal(r.headers.get("cache-control"), "no-cache", "a missing asset is not cached for a year");
+  }
+});

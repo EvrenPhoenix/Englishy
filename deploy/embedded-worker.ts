@@ -73,13 +73,21 @@ function resolve(pathname: string): { path: string; spa: boolean } | null {
   return null;
 }
 
+// Error answers get the security headers every file has (the "/*" rule: CSP, HSTS, nosniff and so on), and nothing
+// from the other rules, such as the year-long caching of /assets/*.
+function errorResponse(status: 404 | 405, text: string, extra: Record<string, string> = {}): Response {
+  const headers = new Headers({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache', ...extra });
+  for (const r of rules) if (r.pattern === '/*') for (const [k, v] of Object.entries(r.headers)) headers.set(k, v);
+  return new Response(text, { status, headers });
+}
+
 function serve(request: Request): Response {
   const url = new URL(request.url);
-  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+  if (request.method !== 'GET' && request.method !== 'HEAD') return errorResponse(405, 'Method not allowed', { Allow: 'GET, HEAD' });
   let hit = resolve(url.pathname);
   // Single-page application fallback: unknown paths without a file extension get the app shell.
   if (!hit && !/\.[a-z0-9]+$/i.test(url.pathname)) hit = { path: '/index.html', spa: true };
-  if (!hit) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  if (!hit) return errorResponse(404, 'Not found');
   const f = files[hit.path];
   const shell = hit.path === SHELL ? shellFor(url.pathname, f) : undefined;
   const etag = shell ? shell.etag : f.e;
