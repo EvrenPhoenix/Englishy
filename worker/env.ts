@@ -6,7 +6,6 @@ export interface AppEnv {
   NVIDIA_MODEL_TUTOR?: string;
   NVIDIA_MODEL_CONVERSATION?: string;
   NVIDIA_MODEL_STRUCTURED?: string;
-  NVIDIA_MODEL_FAST?: string;
   /** "auto" (default): disable reasoning for Nemotron models. "on" / "off" force the behaviour. */
   NVIDIA_DISABLE_THINKING?: string;
   AI_ENABLED?: string;
@@ -14,6 +13,7 @@ export interface AppEnv {
   AI_DAILY_GLOBAL_LIMIT?: string;
   AI_MAX_OUTPUT_TOKENS?: string;
   AI_TIMEOUT_MS?: string;
+  /** Optional: other origins (comma-separated, such as https://example.com) allowed to call the API. Not set. */
   ALLOWED_ORIGINS?: string;
   /** Turnstile bot check for the AI endpoints (worker/services/turnstile.ts). The sitekey is public; the secret is a Worker secret. */
   TURNSTILE_SITE_KEY?: string;
@@ -30,7 +30,7 @@ export type AiConfig = {
   configured: boolean;
   apiKey: string;
   baseUrl: string;
-  models: { default: string; tutor: string; conversation: string; structured: string; fast: string };
+  models: { default: string; tutor: string; conversation: string; structured: string };
   disableThinking: 'auto' | 'on' | 'off';
   dailyPerClient: number;
   dailyGlobal: number;
@@ -62,7 +62,6 @@ export function readConfig(env: AppEnv): AiConfig {
       tutor: pick(env.NVIDIA_MODEL_TUTOR, def),
       conversation: pick(env.NVIDIA_MODEL_CONVERSATION, def),
       structured: pick(env.NVIDIA_MODEL_STRUCTURED, def),
-      fast: pick(env.NVIDIA_MODEL_FAST, def),
     },
     disableThinking: thinking,
     dailyPerClient: int(env.AI_DAILY_LIMIT_PER_CLIENT, 150, 1, 100000),

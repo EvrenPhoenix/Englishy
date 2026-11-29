@@ -36,18 +36,22 @@
     // (Managed mode, allowed only on this hostname). Siteverify results must name one of TURNSTILE_HOSTNAMES.
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGYKLEC0v74e6VNO",
     "TURNSTILE_HOSTNAMES": "englishy.assistant-service.workers.dev",
+    // These six repeat the defaults in worker/env.ts (readConfig). They stay here so the live settings can be read
+    // and changed in one place without a code change. AI_ENABLED "false" switches the AI features off.
     "AI_ENABLED": "true",
     "AI_DAILY_GLOBAL_LIMIT": "3000",
     "AI_DAILY_LIMIT_PER_CLIENT": "150",
     "AI_MAX_OUTPUT_TOKENS": "2400",
     "AI_TIMEOUT_MS": "45000",
-    "ALLOWED_ORIGINS": "",
     "NVIDIA_BASE_URL": "https://integrate.api.nvidia.com/v1",
+    // The model of each task (worker/tasks.ts): the tutor and explanations, role-play conversations, and the JSON
+    // tasks (suggestions, reports, writing feedback, exercises). NVIDIA_MODEL is the fallback for a task whose own
+    // variable is missing or not a valid model ID. All three are set, so today it changes nothing; it stays so that
+    // a typo in one of them falls back to the same model rather than to the code default (nemotron-3-ultra).
     "NVIDIA_MODEL": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "NVIDIA_MODEL_CONVERSATION": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "NVIDIA_MODEL_STRUCTURED": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "NVIDIA_MODEL_TUTOR": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "NVIDIA_MODEL_FAST": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    "NVIDIA_MODEL_TUTOR": "nvidia/nemotron-3.5-super-vl-120b-a12b"
   },
   "ratelimits": [
     {
