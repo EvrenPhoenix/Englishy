@@ -283,13 +283,14 @@ test("Cloudflare's test keys need no special case: their result names example.co
   assert.equal(res.status, 403, "with the live hostname, a test key can't start a session");
 });
 
-test("the session endpoint keeps the origin check and only allows GET and POST", async () => {
+test("the session endpoint keeps the origin check; other methods on it need a session like any route", async () => {
   const env = makeEnv();
   const foreign = await api.handleRequest(req("/api/ai/session", { body: { token: "t" }, origin: "https://evil.example" }), env, makeFetch());
   assert.equal(foreign.status, 403);
   assert.equal(await errorCode(foreign), "forbidden_origin");
   const put = await api.handleRequest(req("/api/ai/session", { method: "PUT", body: {} }), env, makeFetch());
-  assert.equal(put.status, 405);
+  assert.equal(put.status, 403);
+  assert.equal(await errorCode(put), "verification_required");
 });
 
 test("logs never contain the token, the secret or the visitor's IP address", async () => {
@@ -315,9 +316,13 @@ test("/api/health and /api/ai/status are unchanged and need no session", async (
   assert.deepEqual(Object.keys(await status.json()), ["enabled", "configured", "available", "limits", "provider"]);
 });
 
-test("AI switched off or without its key still says so (no check needed to learn that)", async () => {
-  const off = await api.handleRequest(req("/api/ai/assist", { body: ASSIST }), makeEnv({ AI_ENABLED: "false" }), makeFetch());
-  assert.equal(await errorCode(off), "ai_disabled");
-  const noKey = await api.handleRequest(req("/api/ai/assist", { body: ASSIST }), makeEnv({ NVIDIA_API_KEY: undefined }), makeFetch());
-  assert.equal(await errorCode(noKey), "ai_not_configured");
+test("AI switched off or without its key: /api/ai/status says so openly, and the AI routes too once checked", async () => {
+  for (const [extra, code, available] of [[{ AI_ENABLED: "false" }, "ai_disabled", false], [{ NVIDIA_API_KEY: undefined }, "ai_not_configured", false]]) {
+    const env = makeEnv(extra);
+    const status = await (await api.handleRequest(req("/api/ai/status", { method: "GET", origin: null }), env, makeFetch())).json();
+    assert.equal(status.available, available);
+    const cookie = await startSession(env);
+    const res = await api.handleRequest(req("/api/ai/assist", { body: ASSIST, cookie }), env, makeFetch());
+    assert.equal(await errorCode(res), code);
+  }
 });
