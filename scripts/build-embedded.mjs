@@ -63,14 +63,17 @@ if (releaseRoot !== assetRoot) {
   }
 }
 
+// Turnstile (the bot check in front of the AI features) loads its script and its challenge frame from
+// https://challenges.cloudflare.com; nothing else is allowed from outside, and there is still no 'unsafe-inline' script.
+const TURNSTILE = "https://challenges.cloudflare.com";
 const headers = [
   {
     pattern: "/*",
     headers: {
       "Content-Security-Policy": [
-        "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'",
+        "default-src 'self'", `script-src 'self' ${TURNSTILE}`, "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob:", "font-src 'self'", "connect-src 'self'", "media-src 'self' blob:",
-        "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'self'",
+        "worker-src 'self'", "manifest-src 'self'", `frame-src ${TURNSTILE}`, "object-src 'none'", "base-uri 'self'",
         "form-action 'self'", "frame-ancestors 'none'",
       ].join("; "),
       "X-Content-Type-Options": "nosniff",
