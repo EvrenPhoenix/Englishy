@@ -10,7 +10,8 @@ Englishy is an English-learning web app for absolute beginners through A1. It of
   - `frontend/sw-template.js` is the service worker source. `frontend/vite.config.ts` fills in its cache version and precache list and writes the result to `dist/sw.js`.
   - `frontend/public/` (icons, the social preview image `og/og-image.png`, web app manifest, offline page, `robots.txt`, `sitemap.xml`) is copied into the build unchanged.
   - `frontend/scripts/` holds the course-content check (`check:data`), the backup merge tests (`test:merge`), the saved-profile check (`check:profile`) and the parity tools, all described below. `frontend/scripts/check-worker.mjs` checks a running `npx wrangler dev`: deep links, static files and headers, the API, and offline use through the service worker.
-- `worker/` contains the recovered Cloudflare Worker API, NVIDIA client, usage safeguards and tutor prompts.
+- `worker/` contains the recovered Cloudflare Worker API, NVIDIA client, usage safeguards (including the Turnstile bot check in `worker/services/turnstile.ts`) and tutor prompts.
+- `test/worker.test.mjs` holds the Worker API tests (`npm run test:worker`).
 - `shared/` contains the brand, constants, scenarios and validation schemas used by both the Worker and the frontend.
 - `deploy/embedded-worker.ts` is the Worker entry point. It passes `/api/*` requests to `worker/index.ts`. It also serves the embedded browser files with their content types and caching headers, and uses the app shell for routes such as `/learn`.
 - `scripts/build-embedded.mjs` packages `frontend/dist` into the ignored `dist/embedded/assets.js` module. `npm run build` at the root builds the frontend and then runs this script, and Wrangler runs `npm run build` for development and deployment.
@@ -27,7 +28,7 @@ npm install          # also installs frontend/ dependencies
 npx wrangler dev     # builds the frontend and serves the Worker
 ```
 
-Open the localhost URL printed by Wrangler. To enable the AI features locally, copy `.dev.vars.example` to `.dev.vars` and replace the placeholder with your NVIDIA API key. Keep `.dev.vars` out of Git.
+Open the localhost URL printed by Wrangler. To enable the AI features locally, copy `.dev.vars.example` to `.dev.vars` and replace the placeholder with your NVIDIA API key. Keep `.dev.vars` out of Git. The example file also sets Cloudflare's public Turnstile test keys, which always pass on any hostname (including localhost), so the bot check works locally without the live widget.
 
 For frontend work with hot reload, run `npm run dev` in `frontend/` alongside `npx wrangler dev`; Vite proxies `/api` to the Worker on port 8787.
 
@@ -38,10 +39,32 @@ npm run typecheck
 npm --prefix frontend run typecheck
 npm --prefix frontend run check:data      # lesson, grammar, vocabulary and locale content vs the recovered release
 npm --prefix frontend run test:merge      # backup merge unit tests
+npm run test:worker                       # Worker API tests: the Turnstile check (Siteverify and NVIDIA mocked)
 npx wrangler deploy --dry-run
 ```
 
-GitHub Actions runs these checks (and the dry run) on every pull request and push to `main` (`.github/workflows/ci.yml`). The dry run bundles the Worker and frontend locally. For an authorised Cloudflare release, sign in to the account that owns the `englishy` Worker, configure the NVIDIA key as a Worker secret, and run `npm run deploy`. To set or rotate the secret, use `npx wrangler secret put NVIDIA_API_KEY` and enter the value interactively. That command can create and deploy a new Worker version, so run it only when a production change is intended.
+GitHub Actions runs these checks (and the dry run) on every pull request and push to `main` (`.github/workflows/ci.yml`). The dry run bundles the Worker and frontend locally. For an authorised Cloudflare release, sign in to the account that owns the `englishy` Worker, configure the secrets below, and run `npm run deploy`. `wrangler.jsonc` lists the secrets under `secrets.required`, so a deploy stops with an error if one is missing.
+
+| Secret | What it is for |
+| --- | --- |
+| `NVIDIA_API_KEY` | The AI tutor and every other AI feature (NVIDIA API). |
+| `TURNSTILE_SECRET_KEY` | Checks Turnstile tokens with Siteverify and signs the AI session cookie. It belongs to the "Englishy AI features" widget (Cloudflare dashboard → Application security → Turnstile). |
+
+To set or rotate a secret, use `npx wrangler secret put <NAME> --name englishy` and enter the value interactively. That command creates and deploys a new Worker version, so run it only when a production change is intended. Secrets never go in a file, a commit or a log.
+
+## Bot check for the AI features (Turnstile)
+
+The AI routes (`/api/ai/tutor`, `conversation`, `assist`, `report`, `writing`, `explain` and `exercises`) call NVIDIA with the owner's key and are open to anonymous visitors. The origin check only stops browsers on other sites, and the burst limit counts per IP, so Cloudflare Turnstile checks that a real browser is asking:
+
+1. Before its first AI request, the page asks `GET /api/ai/session` whether it already has a session. If not, it loads Turnstile's script from `https://challenges.cloudflare.com` and runs one challenge. The widget is in Managed mode with appearance "interaction-only", so most visitors see nothing; a small panel appears only when Turnstile wants a tick.
+2. The page sends the single-use token to `POST /api/ai/session`. The Worker checks it with Siteverify (the secret, the token and the visitor's `CF-Connecting-IP`; then `success`, the `hostname` against `TURNSTILE_HOSTNAMES` and the action `englishy-ai`) and sets a signed, HttpOnly, `SameSite=Strict` cookie, `__Host-englishy-ai`, that lasts an hour.
+3. Every AI request needs that cookie. It is checked before the burst limit and the daily quota are counted, so a refused request costs nothing and never reaches NVIDIA. Without a valid session the answer is `403` with the code `verification_required`; a rejected token is `403 verification_failed`. The page then runs a new check and retries once.
+
+The cookie is an HMAC (keyed from `TURNSTILE_SECRET_KEY`) over its expiry, the hostname and the visitor's network (the IPv4 address, or the IPv6 /64), so one solved challenge can't be copied to other networks or forged. A visitor who changes network gets a new, usually invisible, check.
+
+**Fail closed.** If Siteverify can't be reached or reports an error on its side, or `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` or `TURNSTILE_HOSTNAMES` is missing, no session is issued and the AI routes answer `503 verification_unavailable`, logged at error level so the "Worker errors (logged)" monitor sees it. Lessons, vocabulary and grammar don't use the API, so they keep working. `/api/health` and `/api/ai/status` need no session.
+
+The sitekey and hostnames are public and live in `wrangler.jsonc` (`TURNSTILE_SITE_KEY`, `TURNSTILE_HOSTNAMES`); the widget allows only `englishy.assistant-service.workers.dev`. The code is in `worker/services/turnstile.ts` (Worker) and `frontend/src/lib/turnstile.ts` and `frontend/src/lib/ai.ts` (page). The page's CSP allows `https://challenges.cloudflare.com` in `script-src` and `frame-src` (`scripts/build-embedded.mjs`), and the service worker never handles cross-origin requests or `/api/`.
 
 ### Parity checks against the recovered release
 
