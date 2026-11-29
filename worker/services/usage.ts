@@ -7,7 +7,9 @@ import { ApiError } from '../lib/http';
  *    in-memory sliding window (per isolate, best effort).
  * 2. Daily caps per client and globally: D1 when bound (durable, parameterised SQL), otherwise
  *    in-memory counters per isolate (best effort; documented as a limitation).
- * Clients are identified by a salted SHA-256 hash of their IP address; raw IPs are never stored.
+ * Clients are identified by a SHA-256 hash of the UTC day and their IP address, so raw IPs are never kept and the
+ * key changes every day. The hash has no secret in it: it keeps IP addresses out of memory and logs, but anyone
+ * with a key could find the IPv4 address behind it by trying them all, so keys are never logged or published.
  */
 
 const BURST_LIMIT = 12;
@@ -21,7 +23,7 @@ export function today(now = new Date()): string {
 
 export async function clientKey(request: Request, day = today()): Promise<string> {
   const ip = request.headers.get('CF-Connecting-IP') ?? request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ?? 'local';
-  const data = new TextEncoder().encode(`linguanest:${day}:${ip}`);
+  const data = new TextEncoder().encode(`englishy:${day}:${ip}`);
   const digest = await crypto.subtle.digest('SHA-256', data);
   return [...new Uint8Array(digest)]
     .slice(0, 12)

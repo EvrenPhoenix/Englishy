@@ -1,7 +1,8 @@
 /**
- * Alternative Worker entry that serves the built site from an embedded module instead of
- * Workers Static Assets. API routes are handled by the normal Worker (worker/index.ts).
- * Wrangler runs scripts/build-embedded.mjs before development or deployment.
+ * The Worker's entry point ("main" in wrangler.jsonc), and its only one. It serves the built site from an embedded
+ * module (dist/embedded/assets.js; the Worker uses no Workers Static Assets) and hands every /api/ request to
+ * handleRequest in worker/index.ts. Wrangler runs `npm run build` (the frontend, then scripts/build-embedded.mjs)
+ * before `wrangler dev` and `wrangler deploy`.
  */
 // @ts-expect-error generated at build time
 import { FILES, HEADER_RULES } from '../dist/embedded/assets.js';

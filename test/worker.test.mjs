@@ -331,7 +331,7 @@ test("/api/health and /api/ai/status are unchanged and need no session", async (
   assert.deepEqual(await health.json(), { ok: true });
   const status = await api.handleRequest(req("/api/ai/status", { method: "GET", origin: null }), env, makeFetch());
   assert.equal(status.status, 200);
-  assert.deepEqual(Object.keys(await status.json()), ["enabled", "configured", "available", "limits", "provider"]);
+  assert.deepEqual(await status.json(), { enabled: true, configured: true, available: true }, "only what the page reads");
 });
 
 test("AI switched off or without its key: /api/ai/status says so openly, and the AI routes too once checked", async () => {

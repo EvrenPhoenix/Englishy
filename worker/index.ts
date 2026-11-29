@@ -1,4 +1,3 @@
-import { LIMITS } from '../shared/constants';
 import { readConfig, type AppEnv } from './env';
 import { ApiError, errorResponse, json, readJsonBody } from './lib/http';
 import { corsHeaders, isAllowedOrigin } from './middleware/origin';
@@ -43,18 +42,9 @@ export async function handleRequest(request: Request, env: AppEnv, fetchImpl: Fe
     return json({ ok: true }, 200, headers);
   }
 
+  // Only what the page reads (frontend/src/lib/use-ai-status.ts): whether to offer the AI features.
   if (route === 'GET /api/ai/status') {
-    return json(
-      {
-        enabled: cfg.enabled,
-        configured: cfg.configured,
-        available: cfg.enabled && cfg.configured,
-        limits: { messageChars: LIMITS.messageChars, writingChars: LIMITS.writingChars, dailyPerClient: cfg.dailyPerClient },
-        provider: 'NVIDIA',
-      },
-      200,
-      headers,
-    );
+    return json({ enabled: cfg.enabled, configured: cfg.configured, available: cfg.enabled && cfg.configured }, 200, headers);
   }
 
   // Turnstile session (worker/services/turnstile.ts). GET: the sitekey and whether this visitor has a session.
