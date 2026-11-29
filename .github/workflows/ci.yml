@@ -38,5 +38,7 @@ jobs:
         run: npm --prefix frontend run check:data
       - name: Backup merge tests
         run: npm --prefix frontend run test:merge
+      - name: Worker API tests (Turnstile check; Siteverify and NVIDIA are mocked)
+        run: npm run test:worker
       - name: Build and bundle the Worker
         run: npx wrangler deploy --dry-run --outdir dist/worker
