@@ -98,10 +98,24 @@ function serve(request: Request): Response {
   return new Response(request.method === 'HEAD' ? null : shell ? shell.html : body(hit.path, f), { status: 200, headers });
 }
 
+// workers.dev has no "Always Use HTTPS" setting and answers plain http:// too, so the Worker sends those requests to
+// the same URL on https:// first of all (HSTS then keeps the browser on https). `wrangler dev` serves plain http on
+// this computer, so localhost and loopback addresses are left alone.
+const LOCAL = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+function httpsRedirect(url: URL): Response | undefined {
+  if (url.protocol !== 'http:' || LOCAL.has(url.hostname)) return undefined;
+  const to = new URL(url);
+  to.protocol = 'https:';
+  return new Response(null, { status: 301, headers: { Location: to.href, 'Cache-Control': 'no-cache' } });
+}
+
 export default {
   fetch(request: Request, env: AppEnv) {
-    const { pathname } = new URL(request.url);
-    if (pathname.startsWith('/api/')) return handleRequest(request, env);
+    const url = new URL(request.url);
+    const redirect = httpsRedirect(url);
+    if (redirect) return redirect;
+    if (url.pathname.startsWith('/api/')) return handleRequest(request, env);
     return serve(request);
   },
 };

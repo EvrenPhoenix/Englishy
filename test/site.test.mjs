@@ -116,3 +116,18 @@ test("404 and 405 answers carry the security headers too, without the asset cach
     assert.equal(r.headers.get("cache-control"), "no-cache", "a missing asset is not cached for a year");
   }
 });
+
+test("plain http:// is sent to the same URL on https:// with 301, pages and API alike", async () => {
+  for (const p of ["/", "/grammar/nouns?x=1", "/api/health", "/api/ai/tutor"]) {
+    const method = p === "/api/ai/tutor" ? "POST" : "GET";
+    const r = await worker.fetch(new Request("http://englishy.assistant-service.workers.dev" + p, { method }), {});
+    assert.equal(r.status, 301, `${method} ${p}`);
+    assert.equal(r.headers.get("location"), SITE + p);
+  }
+  // `wrangler dev` serves plain http on this computer: left alone.
+  for (const host of ["localhost:8787", "127.0.0.1:8787", "[::1]:8787"]) {
+    assert.equal((await worker.fetch(new Request(`http://${host}/`), {})).status, 200, host);
+  }
+  // https keeps its HSTS header.
+  assert.equal((await get("/")).headers.get("strict-transport-security"), "max-age=31536000; includeSubDomains");
+});
