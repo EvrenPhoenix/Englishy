@@ -77,6 +77,8 @@
     "NVIDIA_MODEL_TUTOR": "nvidia/nemotron-3.5-super-vl-120b-a12b"
   },
   "ratelimits": [
+    // 12 AI requests a minute per visitor (worker/services/usage.ts; session starts have their own bucket): more
+    // than a learner typing and reading replies sends, and a short brake on scripts before the daily caps.
     {
       "name": "AI_RATE_LIMITER",
       "namespace_id": "4201",
