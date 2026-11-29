@@ -44,7 +44,7 @@ npm run test:worker                       # Worker API and site tests, Turnstile
 npx wrangler deploy --dry-run
 ```
 
-GitHub Actions runs these checks (and the dry run) on every pull request and push to `main` (`.github/workflows/ci.yml`, job `test`), with `TURNSTILE_LIVE_SITEVERIFY=1`, which adds a check against the real Siteverify with Cloudflare's public test keys. The dry run bundles the Worker and frontend locally. For an authorised Cloudflare release, sign in to the account that owns the `englishy` Worker, configure the secrets below, and run `npm run deploy`. `wrangler.jsonc` lists the secrets under `secrets.required`, so a deploy stops with an error if one is missing.
+GitHub Actions runs these checks (and the dry run) on every pull request and push to `main` (`.github/workflows/ci.yml`, job `test`), with `TURNSTILE_LIVE_SITEVERIFY=1`, which adds a check against the real Siteverify with Cloudflare's public test keys. The dry run bundles the Worker and frontend locally. For an authorised Cloudflare release, sign in to the account that owns the `englishy` Worker, configure the secrets below, and run `npm run deploy` from Windows, as all deploys so far: Wrangler uploads a source map whose file paths depend on the operating system (`upload_source_maps` in `wrangler.jsonc`). `wrangler.jsonc` lists the secrets under `secrets.required`, so a deploy stops with an error if one is missing.
 
 | Secret | What it is for |
 | --- | --- |
