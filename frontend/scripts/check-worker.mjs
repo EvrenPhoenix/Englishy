@@ -107,6 +107,7 @@ await check("service worker precaches files that exist", async () => {
   const sw = await (await fetch(base + "/sw.js")).text();
   const list = JSON.parse(sw.match(/const PRECACHE = (\[[\s\S]*?\]);/)[1]);
   assert.ok(list.includes(entry), "entry is precached");
+  assert.ok(list.includes("/offline.html"), "the offline page is precached");
   for (const path of list)
     assert.equal((await fetch(base + path)).status, 200, path);
 });
