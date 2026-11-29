@@ -114,6 +114,7 @@ await check("service worker precaches files that exist", async () => {
 await check("API health and status", async () => {
   assert.deepEqual(await (await fetch(base + "/api/health")).json(), {
     ok: true,
+    service: "englishy",
   });
   const status = await (await fetch(base + "/api/ai/status")).json();
   assert.equal(typeof status.available, "boolean");

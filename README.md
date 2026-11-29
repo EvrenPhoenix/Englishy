@@ -46,6 +46,8 @@ npx wrangler deploy --dry-run
 
 GitHub Actions runs these checks (and the dry run) on every pull request and push to `main` (`.github/workflows/ci.yml`, job `test`), with `TURNSTILE_LIVE_SITEVERIFY=1`, which adds a check against the real Siteverify with Cloudflare's public test keys. The dry run bundles the Worker and frontend locally. For an authorised Cloudflare release, sign in to the account that owns the `englishy` Worker, configure the secrets below, and run `npm run deploy` from Windows, as all deploys so far: Wrangler uploads a source map whose file paths depend on the operating system (`upload_source_maps` in `wrangler.jsonc`). `wrangler.jsonc` lists the secrets under `secrets.required`, so a deploy stops with an error if one is missing.
 
+After a deploy, `GET /api/health` answers `{"ok":true,"service":"englishy"}`: the uptime check, the same convention as Wind's (whose answer adds the fields its older pages read). Whether AI is available is `GET /api/ai/status`.
+
 | Secret | What it is for |
 | --- | --- |
 | `NVIDIA_API_KEY` | The AI tutor and every other AI feature (NVIDIA API). |

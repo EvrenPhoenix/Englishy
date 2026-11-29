@@ -38,8 +38,10 @@ export async function handleRequest(request: Request, env: AppEnv, fetchImpl: Fe
   // ---- OPEN_API_ROUTES: the only routes served before the Turnstile check ----
   const route = `${request.method} ${url.pathname}`;
 
+  // Uptime check, the same convention in both Workers: { ok: true, service: <the Worker's name> }. Wind's adds the
+  // fields its older pages read; this one has nothing to add (/api/ai/status says whether AI is available).
   if (route === 'GET /api/health') {
-    return json({ ok: true }, 200, headers);
+    return json({ ok: true, service: 'englishy' }, 200, headers);
   }
 
   // Only what the page reads (frontend/src/lib/use-ai-status.ts): whether to offer the AI features.

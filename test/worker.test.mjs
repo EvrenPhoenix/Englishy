@@ -328,7 +328,7 @@ test("/api/health and /api/ai/status are unchanged and need no session", async (
   const env = makeEnv();
   const health = await api.handleRequest(req("/api/health", { method: "GET", origin: null }), env, makeFetch());
   assert.equal(health.status, 200);
-  assert.deepEqual(await health.json(), { ok: true });
+  assert.deepEqual(await health.json(), { ok: true, service: "englishy" });
   const status = await api.handleRequest(req("/api/ai/status", { method: "GET", origin: null }), env, makeFetch());
   assert.equal(status.status, 200);
   assert.deepEqual(await status.json(), { enabled: true, configured: true, available: true }, "only what the page reads");
