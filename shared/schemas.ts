@@ -160,6 +160,10 @@ export const AI_ERROR_CODES = [
   'forbidden_origin',
   'payload_too_large',
   'internal',
+  // Turnstile bot check (worker/services/turnstile.ts)
+  'verification_required',
+  'verification_failed',
+  'verification_unavailable',
 ] as const;
 export type AiErrorCode = (typeof AI_ERROR_CODES)[number];
 export type AiErrorBody = { error: { code: AiErrorCode; message: string; retryAfter?: number } };

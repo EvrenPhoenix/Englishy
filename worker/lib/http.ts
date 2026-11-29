@@ -33,6 +33,10 @@ const MESSAGES: Record<AiErrorCode, string> = {
   forbidden_origin: 'This request is not allowed from this website.',
   payload_too_large: 'That message is too long. Please shorten it and try again.',
   internal: 'Something went wrong on our side. Please try again.',
+  verification_required: 'Please complete the quick security check, then try again.',
+  verification_failed: 'The quick security check did not go through. Please try again.',
+  verification_unavailable:
+    'The security check for AI features is not available right now. Please try again in a minute. Lessons and practice still work.',
 };
 
 const STATUS: Record<AiErrorCode, number> = {
@@ -49,6 +53,9 @@ const STATUS: Record<AiErrorCode, number> = {
   forbidden_origin: 403,
   payload_too_large: 413,
   internal: 500,
+  verification_required: 403,
+  verification_failed: 403,
+  verification_unavailable: 503,
 };
 
 export class ApiError extends Error {

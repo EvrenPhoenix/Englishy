@@ -38,5 +38,12 @@ jobs:
         run: npm --prefix frontend run check:data
       - name: Backup merge tests
         run: npm --prefix frontend run test:merge
+      # test/*.test.mjs: the Worker API tests, the Turnstile guard test (every route that can reach NVIDIA needs a
+      # session; fails closed) and the agent-rules drift check. TURNSTILE_LIVE_SITEVERIFY adds one check against the
+      # real Siteverify with Cloudflare's public test keys. This job (`test`) is the one to require before merging.
+      - name: Worker API tests, Turnstile guard and agent-rules drift check
+        run: npm run test:worker
+        env:
+          TURNSTILE_LIVE_SITEVERIFY: "1"
       - name: Build and bundle the Worker
         run: npx wrangler deploy --dry-run --outdir dist/worker

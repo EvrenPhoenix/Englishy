@@ -15,6 +15,11 @@ export interface AppEnv {
   AI_MAX_OUTPUT_TOKENS?: string;
   AI_TIMEOUT_MS?: string;
   ALLOWED_ORIGINS?: string;
+  /** Turnstile bot check for the AI endpoints (worker/services/turnstile.ts). The sitekey is public; the secret is a Worker secret. */
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  /** Comma-separated hostnames a Siteverify result may name: the site's own hostname. */
+  TURNSTILE_HOSTNAMES?: string;
   AI_RATE_LIMITER?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
   DB?: D1Database;
   ASSETS?: Fetcher;
