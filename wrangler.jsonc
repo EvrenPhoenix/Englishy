@@ -28,6 +28,9 @@
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
+    // Logs and traces record request URLs without their query string, in both Workers. Nothing the logs need is in a
+    // query string, and a link a visitor followed can carry personal data or tracking IDs (?email=, ?fbclid=).
+    "redact_query_string": true,
     "logs": {
       "enabled": true,
       "head_sampling_rate": 1,
