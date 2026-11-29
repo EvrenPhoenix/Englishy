@@ -11,7 +11,7 @@ Englishy is an English-learning web app for absolute beginners through A1. It of
   - `frontend/public/` (icons, the social preview image `og/og-image.png`, web app manifest, offline page, `robots.txt`, `sitemap.xml`) is copied into the build unchanged.
   - `frontend/scripts/` holds the course-content check (`check:data`), the backup merge tests (`test:merge`), the saved-profile check (`check:profile`) and the parity tools, all described below. `frontend/scripts/check-worker.mjs` checks a running `npx wrangler dev`: deep links, static files and headers, the API, and offline use through the service worker.
 - `worker/` contains the recovered Cloudflare Worker API, NVIDIA client, usage safeguards (including the Turnstile bot check in `worker/services/turnstile.ts`) and tutor prompts.
-- `test/` holds the Worker API tests (`worker.test.mjs`), the Turnstile guard test (`turnstile-guard.test.mjs`) and the drift check for the AI agents' instruction files (`agent-rules.test.mjs`); `npm run test:worker` runs them.
+- `test/` holds the Worker API tests (`worker.test.mjs`), the site tests for the embedded files (`site.test.mjs`), the Turnstile guard test (`turnstile-guard.test.mjs`) and the drift check for the AI agents' instruction files (`agent-rules.test.mjs`); `npm run test:worker` runs them.
 - `AGENTS.md` holds the rules every person and AI agent follows here; `CLAUDE.md` imports it, `.github/copilot-instructions.md` copies its shared rule word for word, and `.gemini/settings.json` points Gemini at it.
 - `shared/` contains the brand, constants, scenarios and validation schemas used by both the Worker and the frontend.
 - `deploy/embedded-worker.ts` is the Worker entry point. It passes `/api/*` requests to `worker/index.ts`. It also serves the embedded browser files with their content types and caching headers, and uses the app shell for routes such as `/learn`.
@@ -40,7 +40,7 @@ npm run typecheck
 npm --prefix frontend run typecheck
 npm --prefix frontend run check:data      # lesson, grammar, vocabulary and locale content vs the recovered release
 npm --prefix frontend run test:merge      # backup merge unit tests
-npm run test:worker                       # Worker API tests, Turnstile guard, agent-rules drift check (all mocked)
+npm run test:worker                       # Worker API and site tests, Turnstile guard, agent-rules drift check (all mocked)
 npx wrangler deploy --dry-run
 ```
 

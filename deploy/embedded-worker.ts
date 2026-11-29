@@ -5,6 +5,8 @@
  */
 // @ts-expect-error generated at build time
 import { FILES, HEADER_RULES } from '../dist/embedded/assets.js';
+import { BRAND } from '../shared/brand';
+import { canonicalPath } from '../shared/canonical';
 import { handleRequest } from '../worker/index';
 import type { AppEnv } from '../worker/env';
 
@@ -21,6 +23,33 @@ function body(path: string, f: Entry): BodyInit {
     binary.set(path, b);
   }
   return b;
+}
+
+// The app shell (index.html) names its own address in the canonical link and og:url. Every page is served the same
+// shell, so the Worker writes each page's own address there (crawlers and link previews don't run the app's JavaScript).
+const SHELL = '/index.html';
+const HOME = BRAND.defaultSiteUrl + '/';
+const shells = new Map<string, { html: string; etag: string }>();
+
+function shellFor(pathname: string, f: Entry): { html: string; etag: string } {
+  const path = canonicalPath(pathname);
+  let hit = shells.get(path);
+  if (!hit) {
+    const url = BRAND.defaultSiteUrl + path;
+    const html = (f.s ?? '')
+      .replace(`<link rel="canonical" href="${HOME}"`, `<link rel="canonical" href="${url}"`)
+      .replace(`<meta property="og:url" content="${HOME}"`, `<meta property="og:url" content="${url}"`);
+    // Same file, other bytes: the ETag names the path too.
+    hit = { html, etag: path === '/' ? f.e : f.e.slice(0, -1) + '-' + fnv(path) + '"' };
+    if (shells.size < 500) shells.set(path, hit);
+  }
+  return hit;
+}
+
+function fnv(s: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36);
 }
 
 function matches(pattern: string, path: string): boolean {
@@ -42,10 +71,12 @@ function serve(request: Request): Response {
   if (!hit && !/\.[a-z0-9]+$/i.test(url.pathname)) hit = { path: '/index.html', spa: true };
   if (!hit) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   const f = files[hit.path];
-  const headers = new Headers({ 'Content-Type': f.t, ETag: f.e, 'Cache-Control': 'public, max-age=0, must-revalidate' });
+  const shell = hit.path === SHELL ? shellFor(url.pathname, f) : undefined;
+  const etag = shell ? shell.etag : f.e;
+  const headers = new Headers({ 'Content-Type': f.t, ETag: etag, 'Cache-Control': 'public, max-age=0, must-revalidate' });
   for (const r of rules) if (matches(r.pattern, url.pathname)) for (const [k, v] of Object.entries(r.headers)) headers.set(k, v);
-  if (request.headers.get('If-None-Match') === f.e) return new Response(null, { status: 304, headers });
-  return new Response(request.method === 'HEAD' ? null : body(hit.path, f), { status: 200, headers });
+  if (request.headers.get('If-None-Match') === etag) return new Response(null, { status: 304, headers });
+  return new Response(request.method === 'HEAD' ? null : shell ? shell.html : body(hit.path, f), { status: 200, headers });
 }
 
 export default {
