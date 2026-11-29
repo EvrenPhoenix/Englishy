@@ -4,10 +4,11 @@
   "account_id": "43f672781197cf875864f0ec7e414d98",
   "main": "deploy/embedded-worker.ts",
   "compatibility_date": "2026-11-19",
-  // Live Domains & Routes settings: the workers.dev URL and preview URLs are both on. Stated here so a deploy
-  // from this file keeps them as they are.
+  // Domains & Routes: the site answers only on its workers.dev URL. Preview URLs are off: with them on, every
+  // uploaded version also answered on <version>-englishy.assistant-service.workers.dev, with the NVIDIA key and
+  // without the current safeguards. Don't turn them back on or run `wrangler versions upload` unless the owner asks.
   "workers_dev": true,
-  "preview_urls": true,
+  "preview_urls": false,
   "build": {
     "command": "npm run build"
   },
