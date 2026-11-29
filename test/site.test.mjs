@@ -89,3 +89,21 @@ test("every page names its own address in the canonical link and og:url", async 
   assert.equal(canonical(odd), `${SITE}/`);
   assert.ok(!odd.includes("<script>alert") && !odd.includes("%22%3E"), "the odd path is not in the page");
 });
+
+test("a cached copy is confirmed with 304, also when the browser sends the ETag back weak", async () => {
+  for (const p of ["/", "/grammar/nouns", "/assets/app.js"]) {
+    const first = await get(p);
+    const etag = first.headers.get("etag");
+    assert.match(etag, /^"[^"]+"$/, `${p} has a strong ETag`);
+    // Cloudflare weakens the ETag when it compresses a response, so browsers send W/"..." back.
+    for (const inm of [etag, `W/${etag}`, `"something-else", W/${etag}`, "*"]) {
+      const again = await get(p, { "If-None-Match": inm });
+      assert.equal(again.status, 304, `${p} with If-None-Match: ${inm}`);
+      assert.equal(again.headers.get("etag"), etag);
+      assert.equal(await again.text(), "");
+    }
+    assert.equal((await get(p, { "If-None-Match": 'W/"stale"' })).status, 200, `${p} with an old ETag`);
+  }
+  const home = (await get("/")).headers.get("etag");
+  assert.equal((await get("/grammar/nouns", { "If-None-Match": home })).status, 200, "one page's ETag doesn't confirm another page");
+});

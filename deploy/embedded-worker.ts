@@ -52,6 +52,16 @@ function fnv(s: string): string {
   return (h >>> 0).toString(36);
 }
 
+// If-None-Match uses the weak comparison (RFC 9110): W/"x" matches "x". Cloudflare turns the ETag into a weak one
+// when it compresses a response, so browsers send W/"..." back; a list of tags and "*" are allowed too.
+function notModified(request: Request, etag: string): boolean {
+  const header = request.headers.get('If-None-Match');
+  if (!header) return false;
+  if (header.trim() === '*') return true;
+  const opaque = (tag: string) => tag.trim().replace(/^W\//, '');
+  return header.split(',').some((tag) => opaque(tag) === opaque(etag));
+}
+
 function matches(pattern: string, path: string): boolean {
   if (pattern.endsWith('/*')) return path.startsWith(pattern.slice(0, -1));
   return pattern === path;
@@ -75,7 +85,7 @@ function serve(request: Request): Response {
   const etag = shell ? shell.etag : f.e;
   const headers = new Headers({ 'Content-Type': f.t, ETag: etag, 'Cache-Control': 'public, max-age=0, must-revalidate' });
   for (const r of rules) if (matches(r.pattern, url.pathname)) for (const [k, v] of Object.entries(r.headers)) headers.set(k, v);
-  if (request.headers.get('If-None-Match') === etag) return new Response(null, { status: 304, headers });
+  if (notModified(request, etag)) return new Response(null, { status: 304, headers });
   return new Response(request.method === 'HEAD' ? null : shell ? shell.html : body(hit.path, f), { status: 200, headers });
 }
 
