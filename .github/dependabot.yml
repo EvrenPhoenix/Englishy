@@ -3,8 +3,16 @@ updates:
   - package-ecosystem: npm
     directories: ["/", "/frontend"]
     schedule: { interval: weekly }
+    # A Dependabot update that can't pass CI is skipped here, with the reason, instead of failing every week.
+    # Remove an entry once its reason is gone. (Wind's dependabot.yml does the same.)
     ignore:
       - dependency-name: zod   # pinned to the recovered release (README, Rebuild notes)
+      # The typescript 7 package (the native compiler) lacks the compiler API that
+      # frontend/scripts/compiled-content.mjs (run by check:data in CI) uses, so the 7.0.2 update failed CI (49b8f73,
+      # "Cannot read properties of undefined (reading 'Latest')"). Stay on 5.x until 7 has that API or the script
+      # stops using it.
+      - dependency-name: typescript
+        versions: [">=7"]
     groups:
       cloudflare: { patterns: ["wrangler", "@cloudflare/*"] }
   - package-ecosystem: github-actions
