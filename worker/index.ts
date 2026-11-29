@@ -101,8 +101,8 @@ export async function handleRequest(request: Request, env: AppEnv, fetchImpl: Fe
     if (!cfg.configured) throw new ApiError('ai_not_configured');
     const key = await clientKey(request);
     await checkBurst(env, key);
-    await recordDailyUse(env, cfg, key);
-    const client = new NvidiaClient(cfg, fetchImpl);
+    // The daily quota is counted after the route has checked the request, just before its first NVIDIA call.
+    const client = new NvidiaClient(cfg, fetchImpl, () => recordDailyUse(env, cfg, key));
     return await aiRoute({ request, cfg, client, headers });
   } catch (err) {
     if (err instanceof ApiError) {

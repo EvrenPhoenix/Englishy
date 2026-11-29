@@ -140,6 +140,24 @@ test("refused requests don't use up a visitor's daily quota", async () => {
   assert.equal(third.status, 429, "the quota itself still applies");
 });
 
+test("requests a route rejects as invalid don't use up the daily quota either", async () => {
+  const env = makeEnv({ AI_DAILY_LIMIT_PER_CLIENT: "2", AI_RATE_LIMITER: undefined });
+  const ip = "198.51.100.24";
+  const cookie = await startSession(env, makeFetch(), { ip });
+  for (const body of [{ ...ASSIST, scenarioId: "no-such-scenario" }, { ...ASSIST, kind: "nonsense" }, { nothing: true }]) {
+    const fetchImpl = makeFetch();
+    const res = await api.handleRequest(req("/api/ai/assist", { body, cookie, ip }), env, fetchImpl);
+    assert.equal(res.status, 400, "rejected as invalid");
+    assert.equal(fetchImpl.nvidiaCalls().length, 0, "no NVIDIA call");
+  }
+  for (let i = 0; i < 2; i++) {
+    const res = await api.handleRequest(req("/api/ai/assist", { body: ASSIST, cookie, ip }), env, makeFetch());
+    assert.equal(res.status, 200, `request ${i + 1} within the quota of 2`);
+  }
+  const third = await api.handleRequest(req("/api/ai/assist", { body: ASSIST, cookie, ip }), env, makeFetch());
+  assert.equal(third.status, 429, "the quota counts the requests that reached NVIDIA");
+});
+
 test("a passing token starts a session, and the AI routes then work", async () => {
   const env = makeEnv();
   const fetchImpl = makeFetch();
