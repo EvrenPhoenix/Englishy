@@ -25,8 +25,17 @@
       "enabled": false
     }
   },
-  // Set the production secret separately with `wrangler secret put NVIDIA_API_KEY`.
+  // Secrets stay on Cloudflare and are kept by every deploy; set them with `npx wrangler secret put <NAME> --name englishy`.
+  // A deploy fails if one of these is missing. NVIDIA_API_KEY: the AI features. TURNSTILE_SECRET_KEY: the secret of the
+  // "Englishy AI features" Turnstile widget, for Siteverify and the AI session cookie (worker/services/turnstile.ts).
+  "secrets": {
+    "required": ["NVIDIA_API_KEY", "TURNSTILE_SECRET_KEY"]
+  },
   "vars": {
+    // Turnstile bot check for the AI features. The sitekey is public: it is the "Englishy AI features" widget
+    // (Managed mode, allowed only on this hostname). Siteverify results must name one of TURNSTILE_HOSTNAMES.
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGYKLEC0v74e6VNO",
+    "TURNSTILE_HOSTNAMES": "englishy.assistant-service.workers.dev",
     "AI_ENABLED": "true",
     "AI_DAILY_GLOBAL_LIMIT": "3000",
     "AI_DAILY_LIMIT_PER_CLIENT": "150",
