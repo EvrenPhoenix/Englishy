@@ -2,29 +2,29 @@ import type { AppEnv } from '../env';
 import { ApiError } from '../lib/http';
 
 /**
- * Bot check for the AI endpoints, with Cloudflare Turnstile (Managed mode: most visitors see nothing).
+ * The one shared bot check for every /api/ route that isn't on OPEN_API_ROUTES (worker/index.ts), with Cloudflare
+ * Turnstile (Managed mode: most visitors see nothing).
  *
  * 1. Before its first AI request, the page asks GET /api/ai/session whether it already has a session. If not, it
  *    runs a Turnstile challenge and sends the token to POST /api/ai/session.
- * 2. The Worker checks the token with Siteverify (secret, token and CF-Connecting-IP; then success, hostname and
- *    action) and sets a signed, HttpOnly session cookie that lasts SESSION_SECONDS.
- * 3. Every AI request needs a valid session cookie. It is checked before any rate limit or daily quota is counted,
- *    so requests without one cost nothing and never reach NVIDIA.
+ * 2. The Worker checks the token with Siteverify (secret, token and CF-Connecting-IP; then success and hostname) and
+ *    sets a signed, HttpOnly session cookie that lasts SESSION_SECONDS. There is one widget per hostname, so the
+ *    sitekey and hostname tie a token to this site.
+ * 3. handleRequest calls requireSession for every other /api/ request before any route, rate limit or daily quota,
+ *    so requests without a session cost nothing and never reach NVIDIA.
  *
  * The cookie holds its expiry time and an HMAC over that time, this site's hostname and the visitor's network (the
  * IPv4 address, or the IPv6 /64). The HMAC key is derived from TURNSTILE_SECRET_KEY, so a cookie can't be forged,
  * moved to another site, or shared with other networks: one solved challenge can't be spread across many IPs.
  *
  * Fail closed: if Siteverify can't be reached or reports an error on its side, or the secret, sitekey or hostnames
- * are not configured, no session is issued and the AI endpoints answer 503 (verification_unavailable). Lessons and
- * practice don't use the API, so they keep working.
+ * are not configured, no session is issued and protected routes answer 503 (verification_unavailable). There is no
+ * bypass flag or development skip. Lessons and practice don't use the API, so they keep working.
  */
 
 export const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 export const SESSION_COOKIE = '__Host-englishy-ai';
 export const SESSION_SECONDS = 60 * 60;
-/** Sent with every challenge by the page, and checked in the Siteverify result. */
-export const TURNSTILE_ACTION = 'englishy-ai';
 const SITEVERIFY_TIMEOUT_MS = 10_000;
 const MAX_TOKEN_CHARS = 2048;
 
@@ -42,13 +42,6 @@ export function readTurnstileConfig(env: AppEnv): TurnstileConfig {
 }
 
 const isReady = (t: TurnstileConfig) => t.siteKey !== '' && t.secret !== '' && t.hostnames.length > 0;
-
-/**
- * Cloudflare's dummy secrets for local development and tests (1x…AA passes, 2x…AA fails, 3x…AA reports a spent
- * token). Their Siteverify result carries no action, so the action check is skipped for them only. Real secrets
- * start with 0x.
- */
-const isTestSecret = (secret: string) => /^[123]x0+AA$/.test(secret);
 
 function logEvent(level: 'warn' | 'error', event: string, detail: Record<string, unknown> = {}) {
   // Never log the token, the secret or the visitor's IP address.
@@ -128,10 +121,13 @@ export async function sessionExpiry(request: Request, t: TurnstileConfig, now = 
 export async function sessionStatus(request: Request, env: AppEnv) {
   const t = readTurnstileConfig(env);
   const expires = await sessionExpiry(request, t);
-  return { siteKey: t.siteKey || null, action: TURNSTILE_ACTION, active: expires > 0, expiresAt: expires || null };
+  return { siteKey: t.siteKey || null, active: expires > 0, expiresAt: expires || null };
 }
 
-/** Throws unless the request has a valid session. The AI routes call this before counting any rate limit or quota. */
+/**
+ * The shared check: throws unless the request has a valid session. handleRequest calls it for every /api/ request not
+ * on OPEN_API_ROUTES, before any route, rate limit, quota or provider call.
+ */
 export async function requireSession(request: Request, env: AppEnv): Promise<void> {
   const t = readTurnstileConfig(env);
   if (!isReady(t)) {
@@ -141,7 +137,7 @@ export async function requireSession(request: Request, env: AppEnv): Promise<voi
   if (!(await sessionExpiry(request, t))) throw new ApiError('verification_required');
 }
 
-type SiteverifyResult = { success?: unknown; hostname?: unknown; action?: unknown; 'error-codes'?: unknown };
+type SiteverifyResult = { success?: unknown; hostname?: unknown; 'error-codes'?: unknown };
 
 /**
  * For POST /api/ai/session: checks a Turnstile token with Siteverify and returns the session cookie to set.
@@ -187,9 +183,8 @@ export async function startSession(
   }
   const hostname = typeof result?.hostname === 'string' ? result.hostname.toLowerCase() : '';
   const hostOk = t.hostnames.includes(hostname);
-  const actionOk = isTestSecret(t.secret) || result?.action === TURNSTILE_ACTION;
-  if (result?.success !== true || !hostOk || !actionOk) {
-    logEvent('warn', 'turnstile_rejected', { codes, ...(hostOk ? {} : { hostname: hostname.slice(0, 100) }), ...(actionOk ? {} : { action: String(result?.action ?? '').slice(0, 40) }) });
+  if (result?.success !== true || !hostOk) {
+    logEvent('warn', 'turnstile_rejected', { codes, ...(hostOk ? {} : { hostname: hostname.slice(0, 100) }) });
     throw new ApiError('verification_failed');
   }
 

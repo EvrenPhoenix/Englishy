@@ -73,7 +73,6 @@ let starting: Promise<void> | undefined;
 
 type SessionStatus = {
   siteKey: string | null;
-  action: string;
   active: boolean;
   expiresAt: number | null;
 };
@@ -97,7 +96,7 @@ async function startSession(signal?: AbortSignal) {
     throw new AiError("verification_unavailable", checkMessages.unavailable);
   let token: string;
   try {
-    token = await runChallenge(status.siteKey, status.action, signal);
+    token = await runChallenge(status.siteKey, signal);
   } catch (error) {
     if (error instanceof ChallengeError)
       throw new AiError(`verification_${error.problem}`, checkMessages[error.problem]);

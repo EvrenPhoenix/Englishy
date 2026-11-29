@@ -83,12 +83,11 @@ function createPanel() {
 }
 
 /**
- * Runs a challenge for `siteKey` with `action` and resolves with the token (single use, valid for 300 seconds, so
+ * Runs a challenge for `siteKey` and resolves with the token (single use, valid for 300 seconds, so
  * send it to the Worker straight away). Rejects with a ChallengeError, or an AbortError when `signal` aborts.
  */
 export async function runChallenge(
   siteKey: string,
-  action: string,
   signal?: AbortSignal,
 ): Promise<string> {
   if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
@@ -125,7 +124,6 @@ export async function runChallenge(
       widgetId =
         turnstile.render(ui.slot, {
           sitekey: siteKey,
-          action,
           appearance: "interaction-only",
           theme:
             document.documentElement.dataset.theme === "dark" ? "dark" : "light",

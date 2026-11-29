@@ -70,7 +70,7 @@ function makeEnv(extra = {}) {
 }
 
 /** A fake fetch: Siteverify answers with `verify` (an object, a Response, or a function that throws); NVIDIA replies "Hola". */
-function makeFetch(verify = { success: true, hostname: HOST, action: "englishy-ai" }) {
+function makeFetch(verify = { success: true, hostname: HOST }) {
   const calls = [];
   const fn = async (url, init = {}) => {
     calls.push({ url: String(url), body: init.body === undefined ? "" : String(init.body) });
@@ -109,7 +109,7 @@ async function startSession(env, fetchImpl = makeFetch(), opts = {}) {
 test("GET /api/ai/session gives the public sitekey and says there is no session yet", async () => {
   const res = await api.handleRequest(req("/api/ai/session", { method: "GET", origin: null }), makeEnv(), makeFetch());
   assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { siteKey: SITE_KEY, action: "englishy-ai", active: false, expiresAt: null });
+  assert.deepEqual(await res.json(), { siteKey: SITE_KEY, active: false, expiresAt: null });
 });
 
 test("AI routes refuse requests without a session, before any rate limit, quota or NVIDIA call", async () => {
@@ -175,14 +175,15 @@ test("a passing token starts a session, and the AI routes then work", async () =
   assert.ok(!env.AI_RATE_LIMITER.keys[1].startsWith("session:"));
 });
 
-test("a token Siteverify rejects gets a 403 and no cookie", async () => {
+test("a token Siteverify rejects, or one for another hostname, gets a 403 and no cookie", async () => {
   const env = makeEnv();
   const cases = [
     { success: false, "error-codes": ["invalid-input-response"] },
     { success: false, "error-codes": ["timeout-or-duplicate"] },
-    { success: true, hostname: "evil.example", action: "englishy-ai" },
-    { success: true, hostname: HOST, action: "some-other-form" },
-    { success: true, hostname: HOST },
+    { success: true, hostname: "evil.example" },
+    { success: true, hostname: "example.com" },
+    { success: true },
+    { success: "true", hostname: HOST },
   ];
   for (const verify of cases) {
     const res = await api.handleRequest(req("/api/ai/session", { body: { token: "bad-token" } }), env, makeFetch(verify));
@@ -274,9 +275,12 @@ test("a session follows the visitor's network: one IPv4 address, or one IPv6 /64
   assert.equal(turnstile.networkOf(req("/", { ip: "2001:db8::" })), "2001:db8:0:0::/64");
 });
 
-test("Cloudflare's dummy test secret works for local development (no action in its result)", async () => {
-  const env = makeEnv({ TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA", TURNSTILE_HOSTNAMES: "example.com" });
-  await startSession(env, makeFetch({ success: true, hostname: "example.com" }));
+test("Cloudflare's test keys need no special case: their result names example.com, which only local runs allow", async () => {
+  const local = makeEnv({ TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA", TURNSTILE_HOSTNAMES: "example.com" });
+  await startSession(local, makeFetch({ success: true, hostname: "example.com" }));
+  const live = makeEnv({ TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA" });
+  const res = await api.handleRequest(req("/api/ai/session", { body: { token: "XXXX.DUMMY.TOKEN.XXXX" } }), live, makeFetch({ success: true, hostname: "example.com" }));
+  assert.equal(res.status, 403, "with the live hostname, a test key can't start a session");
 });
 
 test("the session endpoint keeps the origin check and only allows GET and POST", async () => {
