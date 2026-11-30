@@ -21,7 +21,8 @@ export interface AppEnv {
   /** Comma-separated hostnames a Siteverify result may name: the site's own hostname. */
   TURNSTILE_HOSTNAMES?: string;
   AI_RATE_LIMITER?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
-  DB?: D1Database;
+  /** The UsageCap Durable Object that counts the daily caps (worker/services/usage-cap.ts). */
+  USAGE?: { idFromName(name: string): DurableObjectId; get(id: DurableObjectId): { fetch(input: string, init?: RequestInit): Promise<Response> } };
   ASSETS?: Fetcher;
 }
 

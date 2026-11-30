@@ -83,6 +83,14 @@
     "NVIDIA_MODEL_STRUCTURED": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "NVIDIA_MODEL_TUTOR": "nvidia/nemotron-3.5-super-vl-120b-a12b"
   },
+  // The daily AI caps (AI_DAILY_GLOBAL_LIMIT, AI_DAILY_LIMIT_PER_CLIENT) are counted by one Durable Object, UsageCap
+  // (worker/services/usage-cap.ts), so they hold across every Cloudflare location. Its SQLite storage is part of the
+  // Workers Free plan: past the free daily limits a call fails (AI requests then get 503), and nothing is billed.
+  // The migration creates the class once, at the first deploy that has it; never edit or remove an applied migration.
+  "durable_objects": {
+    "bindings": [{ "name": "USAGE", "class_name": "UsageCap" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UsageCap"] }],
   "ratelimits": [
     // 12 AI requests a minute per visitor (worker/services/usage.ts; session starts have their own bucket): more
     // than a learner typing and reading replies sends, and a short brake on scripts before the daily caps.

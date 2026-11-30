@@ -11,6 +11,9 @@ import { canonicalPath } from '../shared/canonical';
 import { handleRequest } from '../worker/index';
 import type { AppEnv } from '../worker/env';
 
+// The Durable Object class that counts the daily AI caps (binding USAGE); Cloudflare finds it among the entry's exports.
+export { UsageCap } from '../worker/services/usage-cap';
+
 type Entry = { t: string; e: string; s?: string; b?: string };
 const files = FILES as Record<string, Entry>;
 const rules = HEADER_RULES as { pattern: string; headers: Record<string, string> }[];
