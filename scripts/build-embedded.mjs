@@ -45,6 +45,24 @@ async function collect(relativeDirectory = "") {
 
 await collect();
 
+// /favicon.ico: browsers, feed readers and crawlers ask for it without reading the page. It is the 192 px app icon
+// in an ICO file (one PNG image, which every current browser reads), so there is a single icon source.
+{
+  const png = await readFile(join(frontend, "icons/icon-192.png"));
+  if (png.readUInt32BE(16) !== 192 || png.readUInt32BE(20) !== 192) throw new Error("icons/icon-192.png is not 192 x 192");
+  const head = Buffer.alloc(22);
+  head.writeUInt16LE(1, 2); // type: icon
+  head.writeUInt16LE(1, 4); // one image
+  head.writeUInt8(192, 6); // width
+  head.writeUInt8(192, 7); // height
+  head.writeUInt16LE(1, 10); // colour planes
+  head.writeUInt16LE(32, 12); // bits per pixel
+  head.writeUInt32LE(png.length, 14);
+  head.writeUInt32LE(head.length, 18); // the PNG starts right after this header
+  const ico = Buffer.concat([head, png]);
+  files["/favicon.ico"] = { t: "image/x-icon", e: '"' + createHash("sha256").update(ico).digest("hex").slice(0, 20) + '"', b: ico.toString("base64") };
+}
+
 const index = files["/index.html"]?.s;
 const entry = index?.match(/<script\b[^>]*\btype="module"[^>]*\bsrc="(\/assets\/[^"]+)"/)?.[1];
 if (!entry || !files[entry]) throw new Error("Missing frontend entry referenced by index.html");

@@ -27,7 +27,7 @@ before(async () => {
   const outfile = path.join(dir, "worker.mjs");
   await build({
     stdin: {
-      contents: 'export * from "./worker/index.ts"; export * as turnstile from "./worker/services/turnstile.ts";',
+      contents: 'export * from "./worker/index.ts"; export * as turnstile from "./worker/services/turnstile.ts"; export { UsageCap } from "./worker/services/usage-cap.ts"; export { resetMemoryUsage } from "./worker/services/usage.ts";',
       resolveDir: ROOT,
       loader: "ts",
     },
@@ -47,6 +47,7 @@ after(() => fs.rmSync(dir, { recursive: true, force: true }));
 let logs = [];
 const realConsole = { warn: console.warn, error: console.error };
 beforeEach(() => {
+  api.resetMemoryUsage();
   logs = [];
   console.warn = (...a) => logs.push(a.join(" "));
   console.error = (...a) => logs.push(a.join(" "));
@@ -58,8 +59,36 @@ function limiter() {
   return { keys, async limit({ key }) { keys.push(key); return { success: true }; } };
 }
 
+// The real UsageCap Durable Object (worker/services/usage-cap.ts) on an in-memory storage, behind a fake USAGE binding.
+function memoryStorage() {
+  const m = new Map();
+  return {
+    data: m,
+    async get(keys) { return new Map(keys.filter((k) => m.has(k)).map((k) => [k, m.get(k)])); },
+    async put(entries) { for (const [k, v] of Object.entries(entries)) m.set(k, v); },
+    async list({ end } = {}) { return new Map([...m].filter(([k]) => end === undefined || k < end).sort()); },
+    async delete(keys) { let n = 0; for (const k of keys) if (m.delete(k)) n++; return n; },
+  };
+}
+function usageBinding() {
+  const objects = new Map();
+  const binding = {
+    names: [],
+    idFromName(name) { binding.names.push(name); return name; },
+    get(id) {
+      if (!objects.has(id)) objects.set(id, { storage: memoryStorage(), object: null });
+      const o = objects.get(id);
+      o.object ??= new api.UsageCap({ storage: o.storage });
+      return { fetch: (url, init) => o.object.fetch(new Request(url, init)) };
+    },
+    storage: (id = "global") => objects.get(id)?.storage.data,
+  };
+  return binding;
+}
+
 function makeEnv(extra = {}) {
   return {
+    USAGE: usageBinding(),
     NVIDIA_API_KEY: "nvapi-test-key-not-real",
     TURNSTILE_SITE_KEY: SITE_KEY,
     TURNSTILE_SECRET_KEY: SECRET,
@@ -138,6 +167,24 @@ test("refused requests don't use up a visitor's daily quota", async () => {
   }
   const third = await api.handleRequest(req("/api/ai/assist", { body: ASSIST, cookie, ip }), env, makeFetch());
   assert.equal(third.status, 429, "the quota itself still applies");
+});
+
+test("requests a route rejects as invalid don't use up the daily quota either", async () => {
+  const env = makeEnv({ AI_DAILY_LIMIT_PER_CLIENT: "2", AI_RATE_LIMITER: undefined });
+  const ip = "198.51.100.24";
+  const cookie = await startSession(env, makeFetch(), { ip });
+  for (const body of [{ ...ASSIST, scenarioId: "no-such-scenario" }, { ...ASSIST, kind: "nonsense" }, { nothing: true }]) {
+    const fetchImpl = makeFetch();
+    const res = await api.handleRequest(req("/api/ai/assist", { body, cookie, ip }), env, fetchImpl);
+    assert.equal(res.status, 400, "rejected as invalid");
+    assert.equal(fetchImpl.nvidiaCalls().length, 0, "no NVIDIA call");
+  }
+  for (let i = 0; i < 2; i++) {
+    const res = await api.handleRequest(req("/api/ai/assist", { body: ASSIST, cookie, ip }), env, makeFetch());
+    assert.equal(res.status, 200, `request ${i + 1} within the quota of 2`);
+  }
+  const third = await api.handleRequest(req("/api/ai/assist", { body: ASSIST, cookie, ip }), env, makeFetch());
+  assert.equal(third.status, 429, "the quota counts the requests that reached NVIDIA");
 });
 
 test("a passing token starts a session, and the AI routes then work", async () => {
@@ -310,10 +357,10 @@ test("/api/health and /api/ai/status are unchanged and need no session", async (
   const env = makeEnv();
   const health = await api.handleRequest(req("/api/health", { method: "GET", origin: null }), env, makeFetch());
   assert.equal(health.status, 200);
-  assert.deepEqual(await health.json(), { ok: true });
+  assert.deepEqual(await health.json(), { ok: true, service: "englishy" });
   const status = await api.handleRequest(req("/api/ai/status", { method: "GET", origin: null }), env, makeFetch());
   assert.equal(status.status, 200);
-  assert.deepEqual(Object.keys(await status.json()), ["enabled", "configured", "available", "limits", "provider"]);
+  assert.deepEqual(await status.json(), { enabled: true, configured: true, available: true }, "only what the page reads");
 });
 
 test("AI switched off or without its key: /api/ai/status says so openly, and the AI routes too once checked", async () => {
@@ -324,5 +371,104 @@ test("AI switched off or without its key: /api/ai/status says so openly, and the
     const cookie = await startSession(env);
     const res = await api.handleRequest(req("/api/ai/assist", { body: ASSIST, cookie }), env, makeFetch());
     assert.equal(await errorCode(res), code);
+  }
+});
+
+// ---- the daily caps (UsageCap) ------------------------------------------------------------------------------
+
+const secondsToUtcMidnight = () => {
+  const n = new Date();
+  return Math.ceil((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime()) / 1000);
+};
+const assist = (env, { cookie, ip }, fetchImpl = makeFetch()) => api.handleRequest(req("/api/ai/assist", { body: ASSIST, cookie, ip }), env, fetchImpl);
+
+test("the per-client cap answers 429 until UTC midnight, and requests over it aren't counted", async () => {
+  const env = makeEnv({ AI_DAILY_LIMIT_PER_CLIENT: "2", AI_RATE_LIMITER: undefined });
+  const ip = "198.51.100.31";
+  const cookie = await startSession(env, makeFetch(), { ip });
+  for (let i = 0; i < 2; i++) assert.equal((await assist(env, { cookie, ip })).status, 200, `request ${i + 1}`);
+  for (let i = 0; i < 3; i++) {
+    const fetchImpl = makeFetch();
+    const res = await assist(env, { cookie, ip }, fetchImpl);
+    assert.equal(res.status, 429);
+    assert.equal(await errorCode(res), "daily_limit");
+    const retry = Number(res.headers.get("retry-after"));
+    assert.ok(Math.abs(retry - secondsToUtcMidnight()) <= 5, `Retry-After ${retry} points to midnight UTC`);
+    assert.equal(fetchImpl.nvidiaCalls().length, 0, "no NVIDIA call");
+  }
+  assert.deepEqual([...env.USAGE.storage().values()], [2, 2], "two requests counted (this client, everyone); the refused ones not");
+  const other = "198.51.100.32";
+  assert.equal((await assist(env, { cookie: await startSession(env, makeFetch(), { ip: other }), ip: other })).status, 200, "another visitor still gets through");
+});
+
+test("the global cap holds across visitors, refusals aren't counted, and the isolate then stops asking", async () => {
+  const env = makeEnv({ AI_DAILY_GLOBAL_LIMIT: "3", AI_RATE_LIMITER: undefined });
+  const visitors = ["198.51.100.41", "198.51.100.42", "198.51.100.43", "198.51.100.44"];
+  const cookies = [];
+  for (const ip of visitors) cookies.push(await startSession(env, makeFetch(), { ip }));
+  for (let i = 0; i < 3; i++) assert.equal((await assist(env, { cookie: cookies[i], ip: visitors[i] })).status, 200, visitors[i]);
+  const res = await assist(env, { cookie: cookies[3], ip: visitors[3] });
+  assert.equal(res.status, 429, "a fourth visitor finds everyone's cap reached");
+  assert.equal(await errorCode(res), "daily_limit");
+  assert.ok(Math.abs(Number(res.headers.get("retry-after")) - secondsToUtcMidnight()) <= 5, "Retry-After points to midnight UTC");
+  const stored = env.USAGE.storage();
+  assert.equal([...stored].find(([k]) => k.endsWith("|global"))[1], 3, "everyone's count stays at the cap");
+  assert.equal(stored.size, 4, "everyone plus the three visitors who got through; the refused one isn't stored");
+  const asked = env.USAGE.names.length;
+  assert.equal((await assist(env, { cookie: cookies[0], ip: visitors[0] })).status, 429);
+  assert.equal(env.USAGE.names.length, asked, "once everyone's cap is reached, this isolate refuses without asking the counter");
+});
+
+test("requests refused by the Turnstile check or the burst limit aren't counted", async () => {
+  // The burst limit refuses AI requests but lets the session start (its own "session:" bucket).
+  const env = makeEnv({ AI_RATE_LIMITER: { async limit({ key }) { return { success: key.startsWith("session:") }; } } });
+  const ip = "198.51.100.51";
+  assert.equal((await assist(env, { ip })).status, 403, "no session");
+  const cookie = await startSession(env, makeFetch(), { ip });
+  const limited = await assist(env, { cookie, ip });
+  assert.equal(limited.status, 429);
+  assert.equal(await errorCode(limited), "rate_limited");
+  assert.equal(env.USAGE.storage(), undefined, "the counter was never asked");
+});
+
+test("visitors are counted by network: addresses in one IPv6 /64 share the per-client cap", async () => {
+  const env = makeEnv({ AI_DAILY_LIMIT_PER_CLIENT: "2", AI_RATE_LIMITER: undefined });
+  const a = "2001:db8:1:2::1", b = "2001:db8:1:2:ffff::9", other = "2001:db8:1:3::1";
+  const cookie = await startSession(env, makeFetch(), { ip: a });
+  assert.equal((await assist(env, { cookie, ip: a })).status, 200);
+  assert.equal((await assist(env, { cookie, ip: b })).status, 200, "same /64, same session");
+  assert.equal((await assist(env, { cookie, ip: b })).status, 429, "a new address in the same /64 doesn't get a new quota");
+  assert.equal((await assist(env, { cookie: await startSession(env, makeFetch(), { ip: other }), ip: other })).status, 200, "another /64 has its own");
+});
+
+test("if the counter can't be reached, AI requests are refused (503) before NVIDIA, and the error is logged", async () => {
+  const throwing = { idFromName: (n) => n, get: () => ({ fetch: async () => { throw new Error("Durable Object reset"); } }) };
+  const failing = { idFromName: (n) => n, get: () => ({ fetch: async () => new Response("error", { status: 500 }) }) };
+  for (const [what, USAGE] of [["not bound", undefined], ["throws", throwing], ["answers 500", failing]]) {
+    const env = makeEnv({ USAGE });
+    const ip = "198.51.100.61";
+    const cookie = await startSession(env, makeFetch(), { ip });
+    const fetchImpl = makeFetch();
+    logs = [];
+    const res = await assist(env, { cookie, ip }, fetchImpl);
+    assert.equal(res.status, 503, what);
+    assert.equal(await errorCode(res), "usage_unavailable", what);
+    assert.equal(fetchImpl.nvidiaCalls().length, 0, `${what}: no NVIDIA call`);
+    assert.ok(logs.some((l) => l.includes('"event":"usage_cap_unavailable"')), `${what}: logged as usage_cap_unavailable`);
+  }
+});
+
+test("UsageCap keeps only today's counts and refuses malformed requests", async () => {
+  const storage = memoryStorage();
+  const cap = new api.UsageCap({ storage });
+  const ask = (body) => cap.fetch(new Request("https://usage-cap/count", { method: "POST", body: JSON.stringify(body) }));
+  const a = "a".repeat(24), b = "b".repeat(24);
+  await ask({ day: "2026-11-28", client: a, perClient: 5, global: 5 });
+  await ask({ day: "2026-11-28", client: b, perClient: 5, global: 5 });
+  assert.equal(storage.data.size, 3);
+  assert.deepEqual(await (await ask({ day: "2026-11-29", client: a, perClient: 5, global: 5 })).json(), { ok: true, global: 1, client: 1 });
+  assert.deepEqual([...storage.data.keys()].sort(), [`2026-11-29|${a}`, "2026-11-29|global"], "the first count of a day deletes the days before");
+  for (const bad of [{}, { day: "today", client: a, perClient: 1, global: 1 }, { day: "2026-11-29", client: "not-hex", perClient: 1, global: 1 }, { day: "2026-11-29", client: a, perClient: 0, global: 1 }]) {
+    assert.equal((await ask(bad)).status, 400, JSON.stringify(bad));
   }
 });

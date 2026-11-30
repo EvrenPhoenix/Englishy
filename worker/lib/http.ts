@@ -37,6 +37,7 @@ const MESSAGES: Record<AiErrorCode, string> = {
   verification_failed: 'The quick security check did not go through. Please try again.',
   verification_unavailable:
     'The security check for AI features is not available right now. Please try again in a minute. Lessons and practice still work.',
+  usage_unavailable: 'AI features are not available right now. Please try again in a minute. Lessons and practice still work.',
 };
 
 const STATUS: Record<AiErrorCode, number> = {
@@ -56,6 +57,7 @@ const STATUS: Record<AiErrorCode, number> = {
   verification_required: 403,
   verification_failed: 403,
   verification_unavailable: 503,
+  usage_unavailable: 503,
 };
 
 export class ApiError extends Error {

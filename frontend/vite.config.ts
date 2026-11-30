@@ -33,8 +33,8 @@ function earlyTheme(): Plugin {
 }
 
 // Emit /sw.js from sw-template.js with this build's cache version and precache list:
-// the app shell, every hashed asset (so lessons work offline), the icons and the
-// early theme script. The version changes whenever any asset name changes.
+// the app shell, every hashed asset (so lessons work offline), the icons, the
+// early theme script and the offline page. The version changes whenever any asset name changes.
 function serviceWorker(): Plugin {
   return {
     name: "englishy-service-worker",
@@ -66,6 +66,7 @@ function serviceWorker(): Plugin {
         ...assets.map((file) => "/" + file),
         ...icons,
         "/theme-init.js",
+        "/offline.html",
       ];
       const source = readFileSync(
         new URL("./sw-template.js", import.meta.url),

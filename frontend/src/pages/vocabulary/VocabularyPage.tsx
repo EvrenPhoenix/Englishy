@@ -1,5 +1,4 @@
 import { useSearchParams } from "react-router";
-import { vocabulary } from "../../data/vocabulary";
 import { useTranslate } from "../../i18n/provider";
 import { PageHeader, classes } from "../../components/ui";
 import { usePageMeta } from "../../lib/use-page-meta";

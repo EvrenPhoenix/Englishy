@@ -13,7 +13,6 @@ import {
   scheduleReview,
   type SavedWord,
 } from "../../lib/vocab";
-import { Browse } from "./Browse";
 
 export function ReviewChooser({
   words,

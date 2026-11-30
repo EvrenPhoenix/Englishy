@@ -1,6 +1,5 @@
 import { type ReactNode } from "react";
 import { type Scenario } from "../../../../shared/scenarios";
-import { Markdown } from "../../components/Markdown";
 
 /** The partner's first name when the role starts with one ("Maria, a waiter…"). */
 export function partnerName(scenario: Scenario) {

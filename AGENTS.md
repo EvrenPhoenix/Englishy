@@ -29,7 +29,10 @@ Turnstile check. If a change can't follow this rule, stop and ask the owner.
 - **The guard test lists every AI route.** `AI_ROUTES` in `test/turnstile-guard.test.mjs` names every route that
   reaches a provider; add new ones there. The guard test runs in `npm test` and in the CI job `test`, and must pass.
 - **Never weaken the guard test or this rule to make CI pass.** Fix the code, or stop and ask the owner.
-- **Pair it with rate limits.** Keep `AI_RATE_LIMITER` and the daily caps in front of the provider as well.
+- **Pair it with rate limits and daily caps.** Keep `AI_RATE_LIMITER` and the daily per-client and global caps
+  (`AI_DAILY_LIMIT_PER_CLIENT`, `AI_DAILY_GLOBAL_LIMIT`, counted by the `UsageCap` Durable Object in
+  `worker/services/usage-cap.ts`) in front of every provider call. The caps fail closed: if the counter can't be
+  reached, the request is refused.
 <!-- END shared-rule:paid-ai-turnstile -->
 
 ## Code Review Rules

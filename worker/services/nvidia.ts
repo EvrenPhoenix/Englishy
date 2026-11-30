@@ -41,9 +41,16 @@ export function shouldDisableThinking(cfg: AiConfig, model: string): boolean {
 }
 
 export class NvidiaClient {
+  private started = false;
+
   constructor(
     private cfg: AiConfig,
     private fetchImpl: Fetch = fetch,
+    /**
+     * Runs once, just before the first call to NVIDIA: handleRequest counts the daily quota here, so a request that
+     * a route rejects while checking it (invalid, too long) never uses up a visitor's quota.
+     */
+    private beforeFirstCall: () => Promise<void> = async () => {},
     private backoffBaseMs = 400,
     private maxRetries = 2,
   ) {}
@@ -63,6 +70,10 @@ export class NvidiaClient {
 
   /** Performs the HTTP call with retries. Returns an OK upstream response or throws ApiError. */
   async request(opts: ChatOptions, stream: boolean): Promise<Response> {
+    if (!this.started) {
+      this.started = true;
+      await this.beforeFirstCall();
+    }
     const timeout = AbortSignal.timeout(this.cfg.timeoutMs);
     const signal = opts.signal ? AbortSignal.any([opts.signal, timeout]) : timeout;
     const body = this.body(opts, stream);

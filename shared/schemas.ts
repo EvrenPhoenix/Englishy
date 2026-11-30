@@ -164,6 +164,8 @@ export const AI_ERROR_CODES = [
   'verification_required',
   'verification_failed',
   'verification_unavailable',
+  // Daily caps (worker/services/usage.ts): the counter can't be reached, so the request is refused
+  'usage_unavailable',
 ] as const;
 export type AiErrorCode = (typeof AI_ERROR_CODES)[number];
 export type AiErrorBody = { error: { code: AiErrorCode; message: string; retryAfter?: number } };

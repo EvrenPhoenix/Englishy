@@ -43,10 +43,11 @@ self.addEventListener("fetch", (event) => {
           const res = await fetch(req);
           return res;
         } catch {
+          // Offline: the app shell when it is cached, otherwise the offline page (both are precached).
           const cache = await caches.open(CACHE);
           return (
             (await cache.match("/", { ignoreVary: true })) ||
-            (await cache.match("/offline", { ignoreVary: true })) ||
+            (await cache.match("/offline.html", { ignoreVary: true })) ||
             Response.error()
           );
         }
