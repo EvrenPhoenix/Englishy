@@ -1,4 +1,3 @@
-import { LIMITS } from '../shared/constants';
 import { readConfig, type AppEnv } from './env';
 import { ApiError, errorResponse, json, readJsonBody } from './lib/http';
 import { corsHeaders, isAllowedOrigin } from './middleware/origin';
@@ -39,22 +38,15 @@ export async function handleRequest(request: Request, env: AppEnv, fetchImpl: Fe
   // ---- OPEN_API_ROUTES: the only routes served before the Turnstile check ----
   const route = `${request.method} ${url.pathname}`;
 
+  // Uptime check, the same convention in both Workers: { ok: true, service: <the Worker's name> }. Wind's adds the
+  // fields its older pages read; this one has nothing to add (/api/ai/status says whether AI is available).
   if (route === 'GET /api/health') {
-    return json({ ok: true }, 200, headers);
+    return json({ ok: true, service: 'englishy' }, 200, headers);
   }
 
+  // Only what the page reads (frontend/src/lib/use-ai-status.ts): whether to offer the AI features.
   if (route === 'GET /api/ai/status') {
-    return json(
-      {
-        enabled: cfg.enabled,
-        configured: cfg.configured,
-        available: cfg.enabled && cfg.configured,
-        limits: { messageChars: LIMITS.messageChars, writingChars: LIMITS.writingChars, dailyPerClient: cfg.dailyPerClient },
-        provider: 'NVIDIA',
-      },
-      200,
-      headers,
-    );
+    return json({ enabled: cfg.enabled, configured: cfg.configured, available: cfg.enabled && cfg.configured }, 200, headers);
   }
 
   // Turnstile session (worker/services/turnstile.ts). GET: the sitekey and whether this visitor has a session.
@@ -101,8 +93,8 @@ export async function handleRequest(request: Request, env: AppEnv, fetchImpl: Fe
     if (!cfg.configured) throw new ApiError('ai_not_configured');
     const key = await clientKey(request);
     await checkBurst(env, key);
-    await recordDailyUse(env, cfg, key);
-    const client = new NvidiaClient(cfg, fetchImpl);
+    // The daily quota is counted after the route has checked the request, just before its first NVIDIA call.
+    const client = new NvidiaClient(cfg, fetchImpl, () => recordDailyUse(env, cfg, key));
     return await aiRoute({ request, cfg, client, headers });
   } catch (err) {
     if (err instanceof ApiError) {

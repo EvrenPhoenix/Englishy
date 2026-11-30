@@ -10,11 +10,11 @@ Englishy is an English-learning web app for absolute beginners through A1. It of
   - `frontend/sw-template.js` is the service worker source. `frontend/vite.config.ts` fills in its cache version and precache list and writes the result to `dist/sw.js`.
   - `frontend/public/` (icons, the social preview image `og/og-image.png`, web app manifest, offline page, `robots.txt`, `sitemap.xml`) is copied into the build unchanged.
   - `frontend/scripts/` holds the course-content check (`check:data`), the backup merge tests (`test:merge`), the saved-profile check (`check:profile`) and the parity tools, all described below. `frontend/scripts/check-worker.mjs` checks a running `npx wrangler dev`: deep links, static files and headers, the API, and offline use through the service worker.
-- `worker/` contains the recovered Cloudflare Worker API, NVIDIA client, usage safeguards (including the Turnstile bot check in `worker/services/turnstile.ts`) and tutor prompts.
-- `test/` holds the Worker API tests (`worker.test.mjs`), the Turnstile guard test (`turnstile-guard.test.mjs`) and the drift check for the AI agents' instruction files (`agent-rules.test.mjs`); `npm run test:worker` runs them.
+- `worker/` contains the recovered Cloudflare Worker API, NVIDIA client, usage safeguards (including the Turnstile bot check in `worker/services/turnstile.ts`, and the daily caps, counted by the `UsageCap` Durable Object in `worker/services/usage-cap.ts`; see SECURITY.md) and tutor prompts.
+- `test/` holds the Worker API tests (`worker.test.mjs`), the site tests for the embedded files (`site.test.mjs`), the Turnstile guard test (`turnstile-guard.test.mjs`) and the drift check for the AI agents' instruction files (`agent-rules.test.mjs`); `npm run test:worker` runs them.
 - `AGENTS.md` holds the rules every person and AI agent follows here; `CLAUDE.md` imports it, `.github/copilot-instructions.md` copies its shared rule word for word, and `.gemini/settings.json` points Gemini at it.
 - `shared/` contains the brand, constants, scenarios and validation schemas used by both the Worker and the frontend.
-- `deploy/embedded-worker.ts` is the Worker entry point. It passes `/api/*` requests to `worker/index.ts`. It also serves the embedded browser files with their content types and caching headers, and uses the app shell for routes such as `/learn`.
+- `deploy/embedded-worker.ts` is the Worker entry point. It first sends plain `http://` requests to the same URL on `https://` (301; workers.dev has no "Always Use HTTPS" setting). It passes `/api/*` requests to `worker/index.ts`. It also serves the embedded browser files with their content types and caching headers, and uses the app shell for routes such as `/learn`.
 - `scripts/build-embedded.mjs` packages `frontend/dist` into the ignored `dist/embedded/assets.js` module. `npm run build` at the root builds the frontend and then runs this script, and Wrangler runs `npm run build` for development and deployment.
 - `frontend-compiled/` is the compiled release recovered from the live site before the rebuild. It is no longer deployed. It is kept as the reference for parity checks and course-content checks: `FRONTEND_DIR=frontend-compiled node scripts/build-embedded.mjs` embeds it instead. The `archive/original-release` branch keeps the repository as it was before the rebuild.
 
@@ -40,11 +40,13 @@ npm run typecheck
 npm --prefix frontend run typecheck
 npm --prefix frontend run check:data      # lesson, grammar, vocabulary and locale content vs the recovered release
 npm --prefix frontend run test:merge      # backup merge unit tests
-npm run test:worker                       # Worker API tests, Turnstile guard, agent-rules drift check (all mocked)
+npm run test:worker                       # Worker API and site tests, Turnstile guard, agent-rules drift check (all mocked)
 npx wrangler deploy --dry-run
 ```
 
-GitHub Actions runs these checks (and the dry run) on every pull request and push to `main` (`.github/workflows/ci.yml`, job `test`), with `TURNSTILE_LIVE_SITEVERIFY=1`, which adds a check against the real Siteverify with Cloudflare's public test keys. The dry run bundles the Worker and frontend locally. For an authorised Cloudflare release, sign in to the account that owns the `englishy` Worker, configure the secrets below, and run `npm run deploy`. `wrangler.jsonc` lists the secrets under `secrets.required`, so a deploy stops with an error if one is missing.
+GitHub Actions runs these checks (and the dry run) on every pull request and push to `main` (`.github/workflows/ci.yml`, job `test`), with `TURNSTILE_LIVE_SITEVERIFY=1`, which adds a check against the real Siteverify with Cloudflare's public test keys. The dry run bundles the Worker and frontend locally. For an authorised Cloudflare release, sign in to the account that owns the `englishy` Worker, configure the secrets below, and run `npm run deploy` from Windows, as all deploys so far: Wrangler uploads a source map whose file paths depend on the operating system (`upload_source_maps` in `wrangler.jsonc`). `wrangler.jsonc` lists the secrets under `secrets.required`, so a deploy stops with an error if one is missing.
+
+After a deploy, `GET /api/health` answers `{"ok":true,"service":"englishy"}`: the uptime check, the same convention as Wind's (whose answer adds the fields its older pages read). Whether AI is available is `GET /api/ai/status`.
 
 | Secret | What it is for |
 | --- | --- |
