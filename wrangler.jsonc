@@ -9,10 +9,9 @@
   "account_id": "43f672781197cf875864f0ec7e414d98",
   // The Worker's only entry: it serves the built site (embedded in the Worker) and hands /api/ to worker/index.ts.
   "main": "deploy/embedded-worker.ts",
-  // englishy has run on 2026-11-19 since it was deployed. From 2026-11-17 on, request.signal reports a visitor who
-  // leaves (the AI routes then stop calling NVIDIA) and the new module registry is used. Wind's assistant-api stays
-  // on 2026-11-06 for now: its tests (Miniflare 4) can't run dates after 2026-07-30, so it moves when they can. Check
-  // the live site after any change of date.
+  // Both Workers run 2026-11-19: englishy since it was deployed, Wind's assistant-api since Wind's pull request #3.
+  // Keep them on the same date. From 2026-11-17 on, request.signal reports a visitor who leaves (the AI routes then
+  // stop calling NVIDIA) and the new module registry is used. Check the live site after any change of date.
   "compatibility_date": "2026-11-19",
   // Domains & Routes: the site answers only on its workers.dev URL. Preview URLs are off: with them on, every
   // uploaded version also answered on <version>-englishy.assistant-service.workers.dev, with the NVIDIA key and

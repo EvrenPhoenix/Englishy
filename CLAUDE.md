@@ -27,8 +27,8 @@ All shared rules for AI agents live in AGENTS.md; open and follow it before chan
 - **`wrangler.jsonc` is the live configuration.** Its bindings, variables, compatibility date and observability
   are the live Worker's; a change there changes the live site. Each setting has a comment saying what it is for:
   keep them true when you change one. Keep Workers Logs on at `logs.head_sampling_rate` 1: the "Worker errors
-  (logged)" and "Worker crashes" Monitors count them. The compatibility date's comment says why it differs from
-  Wind's; check the live site after changing it.
+  (logged)" and "Worker crashes" Monitors count them. The compatibility date matches Wind's: keep the two Workers
+  on the same date, and check the live site after changing it.
 
 ## Undoing a bad deploy
 
