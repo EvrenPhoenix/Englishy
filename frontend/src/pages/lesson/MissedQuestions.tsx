@@ -12,8 +12,7 @@ export function MissedQuestions({
   outcomes: Record<string, LessonOutcome>;
 }) {
   const missed = lesson.exercises.filter(
-    (e) =>
-      outcomes[e.id] && !outcomes[e.id].correct && !outcomes[e.id].deviceSkip,
+    (e) => outcomes[e.id] && !outcomes[e.id].correct,
   );
   if (!missed.length) return null;
   return (

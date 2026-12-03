@@ -12,7 +12,6 @@ import { useTranslate } from "../../i18n/provider";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { Badge, Button } from "../../components/ui";
 import { RichText } from "../../components/RichText";
-import { ListenButton } from "../../components/SpeechControls";
 import { useAiProfile } from "../../lib/use-ai-profile";
 import { aiErrorMessage, streamText } from "../../lib/ai";
 import { LessonWords } from "./LessonWords";
@@ -156,24 +155,13 @@ export function LessonIntro({
         <h2 className="text-lg font-semibold">{t("lesson.examples")}</h2>
         <ul className="mt-3 divide-y divide-border">
           {lesson.examples.map((example) => (
-            <li
-              key={example.en}
-              className="flex flex-wrap items-center justify-between gap-3 py-3"
-            >
-              <div>
-                <p className="text-[1.05rem] font-medium" lang="en">
-                  {example.en}
-                </p>
-                {example.note && (
-                  <p className="text-sm text-muted">{example.note}</p>
-                )}
-              </div>
-              <ListenButton
-                text={example.en}
-                label={t("common.listen")}
-                size="sm"
-                revealFallback={false}
-              />
+            <li key={example.en} className="py-3">
+              <p className="text-[1.05rem] font-medium" lang="en">
+                {example.en}
+              </p>
+              {example.note && (
+                <p className="text-sm text-muted">{example.note}</p>
+              )}
             </li>
           ))}
         </ul>

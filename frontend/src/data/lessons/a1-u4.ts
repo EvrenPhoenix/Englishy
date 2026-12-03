@@ -101,12 +101,6 @@ export const lessons: Lesson[] = [
         explanation: undefined,
         id: "a1-be-positive:8",
       },
-      {
-        type: "speak",
-        text: "I'm a student. I'm from …",
-        prompt: undefined,
-        id: "a1-be-positive:9",
-      },
     ],
     review: [
       "I am · you are · he/she/it is · we/they are",
@@ -197,21 +191,6 @@ export const lessons: Lesson[] = [
           "In questions, the verb goes before the subject: Are you …?",
         caseSensitive: undefined,
         id: "a1-be-negative:7",
-      },
-      {
-        type: "listen",
-        audio: "Is Sara at work? No, she isn't. She's at home.",
-        prompt: "Where is Sara?",
-        options: ["at work", "at home", "at school"],
-        answer: 1,
-        explanation: undefined,
-        id: "a1-be-negative:8",
-      },
-      {
-        type: "speak",
-        text: "Are you ready? Yes, I am.",
-        prompt: undefined,
-        id: "a1-be-negative:9",
       },
     ],
     review: [
@@ -421,12 +400,6 @@ export const lessons: Lesson[] = [
         prompt: undefined,
         id: "a1-plurals:8",
       },
-      {
-        type: "dictation",
-        audio: "These glasses are clean.",
-        answers: ["These glasses are clean."],
-        id: "a1-plurals:9",
-      },
     ],
     review: [
       "+s · +es after s/sh/ch/x · consonant+y → ies",
@@ -530,15 +503,6 @@ export const lessons: Lesson[] = [
         ],
         explanation: undefined,
         id: "a1-have:7",
-      },
-      {
-        type: "listen",
-        audio: "Does Paulo have any children? Yes, he has two daughters.",
-        prompt: "How many children does Paulo have?",
-        options: ["one son", "two daughters", "no children"],
-        answer: 1,
-        explanation: undefined,
-        id: "a1-have:8",
       },
     ],
     review: [

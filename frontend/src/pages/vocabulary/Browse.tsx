@@ -4,7 +4,6 @@ import { vocabulary } from "../../data/vocabulary";
 import { vocabularyTopics } from "../../data/vocabulary-topics";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { classes, Button } from "../../components/ui";
-import { ListenButton } from "../../components/SpeechControls";
 import { contentIcon } from "../../components/content-icons";
 import { saveWord, wordFromBank } from "../../lib/vocab";
 
@@ -80,23 +79,15 @@ export function Browse({ saved }: { saved: Set<string> }) {
             : undefined;
           return (
             <li key={entry.id} className="card flex flex-col p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="text-lg font-semibold" lang="en">
-                    {entry.word}
-                  </p>
-                  <p className="text-xs text-muted">
-                    {entry.pos}
-                    {" · "}
-                    <span title="Broad British IPA">{entry.ipa}</span>
-                  </p>
-                </div>
-                <ListenButton
-                  text={entry.word}
-                  label=""
-                  size="sm"
-                  revealFallback={false}
-                />
+              <div>
+                <p className="text-lg font-semibold" lang="en">
+                  {entry.word}
+                </p>
+                <p className="text-xs text-muted">
+                  {entry.pos}
+                  {" · "}
+                  <span title="Broad British IPA">{entry.ipa}</span>
+                </p>
               </div>
               <p className="mt-2 flex-1 text-sm">{entry.definition}</p>
               {language && translation && (

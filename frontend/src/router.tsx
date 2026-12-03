@@ -31,9 +31,6 @@ const VocabularyPage = lazy(async () => ({
 const WritingPage = lazy(async () => ({
   default: (await import("./pages/WritingPage")).WritingPage,
 }));
-const SpeakingPage = lazy(async () => ({
-  default: (await import("./pages/SpeakingPage")).SpeakingPage,
-}));
 const PractisePage = lazy(async () => ({
   default: (await import("./pages/PractisePage")).PractisePage,
 }));
@@ -64,7 +61,6 @@ const pages: Record<Destination, React.ReactElement> = {
   settings: <Settings />,
   vocabulary: <VocabularyPage />,
   writing: <WritingPage />,
-  speaking: <SpeakingPage />,
   practise: <PractisePage />,
   tutor: <TutorPage />,
 };
@@ -118,6 +114,8 @@ export const router = createBrowserRouter([
       { path: "/grammar/:topicId", element: <GrammarTopicPage /> },
       { path: "/conversation/:scenarioId", element: <ConversationPage /> },
       { path: "/practice", element: <Navigate replace to="/practise" /> },
+      // Speaking & Listening was removed; old links and bookmarks land on Practise.
+      { path: "/speaking", element: <Navigate replace to="/practise" /> },
       { path: "/privacy", element: <Navigate replace to="/help#privacy" /> },
       { path: "*", element: <NotFound /> },
     ],

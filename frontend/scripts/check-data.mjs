@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { compiledContent } from "./compiled-content.mjs";
+import { applyReleaseChanges } from "./release-changes.mjs";
 import { lessons } from "../src/data/lessons/index.ts";
 import { units } from "../src/data/units.ts";
 import { grammar } from "../src/data/grammar.ts";
@@ -16,7 +17,8 @@ import * as metadata from "../src/data/course-metadata.ts";
 import * as catalogues from "../src/data/catalogues.ts";
 import * as constants from "../../shared/constants.ts";
 
-const reference = await compiledContent();
+// The recovered release, with the intended changes listed in release-changes.mjs.
+const reference = applyReleaseChanges(await compiledContent());
 function compare(name, actual, expected) {
   // Normalize cross-realm prototypes. Unlike JSON serialization, structuredClone
   // retains own properties with undefined values and distinguishes array holes.

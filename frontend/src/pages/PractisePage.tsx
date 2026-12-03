@@ -3,8 +3,6 @@ import { Link } from "react-router";
 import {
   ArrowLeft,
   BookMarked,
-  Headphones,
-  Mic,
   RotateCcw,
   Shuffle,
   Sparkles,
@@ -48,7 +46,7 @@ for (const topic of grammar)
       lessonId: `grammar:${topic.id}`,
     });
 
-/** Types that work without audio or free writing. */
+/** Types that suit a quick review: no free writing or reading passages. */
 const reviewable = new Set<Exercise["type"]>([
   "mc",
   "blank",
@@ -244,27 +242,13 @@ export function PractisePage() {
           </p>
         )}
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
-        <Link to="/vocabulary?review=1" className="card p-5 card-hover">
-          <BookMarked className="size-6 text-indigo" aria-hidden />
-          <p className="mt-3 font-semibold">Flashcards</p>
-          <p className="text-sm text-muted">
-            Review saved words with spaced repetition.
-          </p>
-        </Link>
-        <Link to="/speaking" className="card p-5 card-hover">
-          <Headphones className="size-6 text-primary" aria-hidden />
-          <p className="mt-3 font-semibold">Listening</p>
-          <p className="text-sm text-muted">
-            Hear words and sentences, then choose or type.
-          </p>
-        </Link>
-        <Link to="/speaking?tab=speak" className="card p-5 card-hover">
-          <Mic className="size-6 text-accent" aria-hidden />
-          <p className="mt-3 font-semibold">Speaking</p>
-          <p className="text-sm text-muted">Repeat sentences and read aloud.</p>
-        </Link>
-      </div>
+      <Link to="/vocabulary?review=1" className="card block p-5 card-hover">
+        <BookMarked className="size-6 text-indigo" aria-hidden />
+        <p className="mt-3 font-semibold">Flashcards</p>
+        <p className="text-sm text-muted">
+          Review saved words with spaced repetition.
+        </p>
+      </Link>
       <CustomPractice onStart={setSession} />
     </div>
   );

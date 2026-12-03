@@ -104,7 +104,6 @@ export function loadLessonDraft(lesson: Lesson) {
         outcomes[id] = {
           correct: result.correct,
           skipped: result.skipped === true,
-          deviceSkip: result.deviceSkip === true,
           given: typeof result.given === "string" ? result.given : undefined,
           expected:
             typeof result.expected === "string" ? result.expected : undefined,

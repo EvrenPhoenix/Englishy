@@ -96,7 +96,7 @@ const headers = [
       ].join("; "),
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
-      "Permissions-Policy": "microphone=(self), camera=(), geolocation=(), payment=(), usb=()",
+      "Permissions-Policy": "microphone=(), camera=(), geolocation=(), payment=(), usb=()",
       "Cross-Origin-Opener-Policy": "same-origin",
       "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     },

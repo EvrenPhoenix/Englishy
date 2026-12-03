@@ -12,18 +12,15 @@ import type { Exercise } from "../data/types";
 import { useTranslate } from "../i18n/provider";
 import { aiErrorMessage, postJson, streamText } from "../lib/ai";
 import { useAiProfile } from "../lib/use-ai-profile";
-import { speechSupported } from "../lib/speech";
 import {
   checkOrder,
   checkText,
-  matchSpokenWords,
   seedFromId,
   seededShuffle,
   type CheckResult,
 } from "../lib/validate";
 import { Button, classes } from "./ui";
 import { usePreferences } from "./PreferencesProvider";
-import { ListenButton, RecorderControls, useRecorder } from "./SpeechControls";
 
 const instructions: Record<Exercise["type"], string> = {
   mc: "Choose the correct answer.",
@@ -34,24 +31,19 @@ const instructions: Record<Exercise["type"], string> = {
   spot: "Find the word that is wrong.",
   correct: "Correct the sentence.",
   recall: "Write the word.",
-  listen: "Listen and choose.",
-  dictation: "Listen and write what you hear.",
   reading: "Read and answer.",
   write: "Write your answer.",
-  speak: "Listen, then say it aloud.",
 };
 
 /** The model answer shown after a mistake and stored with results. */
 export function expectedAnswer(exercise: Exercise): string {
   switch (exercise.type) {
     case "mc":
-    case "listen":
     case "reading":
       return exercise.options[exercise.answer];
     case "blank":
     case "recall":
     case "translate":
-    case "dictation":
     case "correct":
       return exercise.answers[0];
     case "order":
@@ -62,8 +54,6 @@ export function expectedAnswer(exercise: Exercise): string {
       return exercise.pairs.map((pair) => `${pair[0]} → ${pair[1]}`).join(", ");
     case "write":
       return exercise.sample ?? "";
-    case "speak":
-      return exercise.text;
   }
 }
 
@@ -71,17 +61,13 @@ export interface ExerciseOutcome {
   correct: boolean;
   given?: string;
   expected: string;
-  /** The device could not play or record audio, so the answer is unscored. */
-  deviceSkip: boolean;
 }
 export interface SavedAnswer {
   correct: boolean;
   given?: string;
-  deviceSkip?: boolean;
 }
 
 type Phase = "answering" | "correct" | "incorrect";
-type Extra = { deviceSkip?: boolean };
 
 /**
  * One exercise with checking, hints, feedback and retry. The first answer is reported
@@ -99,7 +85,7 @@ export function ExerciseView({
   savedAnswer?: SavedAnswer;
   onAnswered: (outcome: ExerciseOutcome) => void;
   onContinue: () => void;
-  onSkip: (audioUnavailable: boolean) => void;
+  onSkip: () => void;
   isLast: boolean;
 }) {
   const t = useTranslate();
@@ -111,24 +97,14 @@ export function ExerciseView({
   const [attempt, setAttempt] = useState(0);
   const [retrying, setRetrying] = useState(false);
   const reported = useRef(Boolean(savedAnswer));
-  const audioFallback = useRef(false);
-  const [unscored, setUnscored] = useState(Boolean(savedAnswer?.deviceSkip));
   const continueButton = useRef<HTMLButtonElement>(null);
 
-  const finish = (correct: boolean, given?: string, extra?: Extra) => {
-    const deviceSkip = audioFallback.current || Boolean(extra?.deviceSkip);
-    setUnscored(deviceSkip);
+  const finish = (correct: boolean, given?: string) => {
     setPhase(correct ? "correct" : "incorrect");
     setAlmost(false);
     if (!reported.current) {
       reported.current = true;
-      onAnswered({
-        correct,
-        given,
-        expected: expectedAnswer(exercise),
-        ...extra,
-        deviceSkip,
-      });
+      onAnswered({ correct, given, expected: expectedAnswer(exercise) });
     }
   };
   useEffect(() => {
@@ -164,9 +140,6 @@ export function ExerciseView({
               : finish(result === "correct", given)
           }
           onFinish={finish}
-          onAudioUnavailable={() => {
-            audioFallback.current = true;
-          }}
           savedAnswer={attempt === 0 ? savedAnswer : undefined}
           almost={almost}
           clearAlmost={() => setAlmost(false)}
@@ -203,11 +176,7 @@ export function ExerciseView({
         </p>
       )}
       {answered && (
-        <Feedback
-          correct={phase === "correct"}
-          unscored={unscored}
-          exercise={exercise}
-        >
+        <Feedback correct={phase === "correct"} exercise={exercise}>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button
               ref={continueButton}
@@ -236,7 +205,7 @@ export function ExerciseView({
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => onSkip(audioFallback.current)}
+            onClick={onSkip}
           >
             {t("lesson.skipQuestion")}
           </Button>
@@ -250,20 +219,17 @@ function Feedback({
   correct,
   exercise,
   children,
-  unscored,
 }: {
   correct: boolean;
   exercise: Exercise;
   children: ReactNode;
-  unscored: boolean;
 }) {
   const t = useTranslate();
   const expected = expectedAnswer(exercise);
   const profile = useAiProfile();
   const [explanation, setExplanation] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
-  const showAnswer =
-    !correct && exercise.type !== "write" && exercise.type !== "speak";
+  const showAnswer = !correct && exercise.type !== "write";
   return (
     <div
       className={classes(
@@ -288,11 +254,6 @@ function Feedback({
         )}
         {t(correct ? "lesson.correct" : "lesson.incorrect")}
       </p>
-      {unscored && (
-        <p className="mt-1 text-sm text-muted">
-          Practice only. This question is left out of your score.
-        </p>
-      )}
       {showAnswer && (
         <p className="mt-1">{t("lesson.answer", { answer: expected })}</p>
       )}
@@ -357,8 +318,7 @@ interface AnswerProps {
   prompt: string | null;
   answered: boolean;
   onCheck: (result: CheckResult, given: string) => void;
-  onFinish: (correct: boolean, given?: string, extra?: Extra) => void;
-  onAudioUnavailable: () => void;
+  onFinish: (correct: boolean, given?: string) => void;
   savedAnswer?: SavedAnswer;
   almost: boolean;
   clearAlmost: () => void;
@@ -374,16 +334,6 @@ function Answer(props: AnswerProps) {
           question={exercise.prompt}
           options={exercise.options}
           answer={exercise.answer}
-        />
-      );
-    case "listen":
-      return (
-        <Choice
-          {...props}
-          question={exercise.prompt}
-          options={exercise.options}
-          answer={exercise.answer}
-          audio={exercise.audio}
         />
       );
     case "reading":
@@ -416,15 +366,6 @@ function Answer(props: AnswerProps) {
       );
     case "translate":
       return <Translate {...props} />;
-    case "dictation":
-      return (
-        <TypedAnswer
-          {...props}
-          question=""
-          accepted={exercise.answers}
-          audio={exercise.audio}
-        />
-      );
     case "correct":
       return (
         <TypedAnswer
@@ -443,8 +384,6 @@ function Answer(props: AnswerProps) {
       return <SpotMistake {...props} />;
     case "write":
       return <FreeWriting {...props} />;
-    case "speak":
-      return <SpeakAloud {...props} />;
   }
 }
 
@@ -460,18 +399,15 @@ function Choice({
   question,
   options,
   answer,
-  audio,
   passage,
   title,
   answered,
   onFinish,
-  onAudioUnavailable,
   savedAnswer,
 }: AnswerProps & {
   question: string;
   options: string[];
   answer: number;
-  audio?: string;
   passage?: string;
   title?: string;
 }) {
@@ -511,29 +447,7 @@ function Choice({
               {line}
             </p>
           ))}
-          {speechSupported() && (
-            <div className="mt-3">
-              <ListenButton
-                text={passage}
-                label="Listen to the text"
-                size="sm"
-                showSpeed
-                revealFallback={false}
-              />
-            </div>
-          )}
         </article>
-      )}
-      {audio && (
-        <div className="mb-4">
-          <ListenButton
-            text={audio}
-            label={t("common.listen")}
-            size="lg"
-            showSpeed
-            onUnavailable={onAudioUnavailable}
-          />
-        </div>
       )}
       <Question>{question}</Question>
       <div
@@ -607,12 +521,10 @@ function TypedAnswer({
   strict,
   caseSensitive,
   prefill,
-  audio,
   answered,
   onCheck,
   almost,
   clearAlmost,
-  onAudioUnavailable,
   savedAnswer,
 }: AnswerProps & {
   question: string;
@@ -620,7 +532,6 @@ function TypedAnswer({
   strict?: boolean;
   caseSensitive?: boolean;
   prefill?: string;
-  audio?: string;
 }) {
   const t = useTranslate();
   const [value, setValue] = useState(savedAnswer?.given ?? prefill ?? "");
@@ -640,17 +551,6 @@ function TypedAnswer({
         if (!answered) check();
       }}
     >
-      {audio && (
-        <div className="mb-4">
-          <ListenButton
-            text={audio}
-            label={t("common.listen")}
-            size="lg"
-            showSpeed
-            onUnavailable={onAudioUnavailable}
-          />
-        </div>
-      )}
       {question && (
         <Question>
           {parts.length > 1 ? (
@@ -1070,100 +970,6 @@ function FreeWriting({ exercise, answered, onFinish }: AnswerProps) {
           <span className="font-medium">Example answer: </span>
           {task.sample}
         </p>
-      )}
-    </div>
-  );
-}
-
-function SpeakAloud({ exercise, answered, onFinish }: AnswerProps) {
-  const task = exercise as Extract<Exercise, { type: "speak" }>;
-  const recorder = useRecorder();
-  const words = recorder.transcript
-    ? matchSpokenWords(task.text, recorder.transcript)
-    : [];
-  const heard = words.filter((word) => word.matched).length;
-  const ratio = words.length ? heard / words.length : 0;
-  // Open-ended prompts ("My name is …") cannot be word-checked.
-  const openEnded = /…|\.\.\./.test(task.text);
-  const good = openEnded || ratio >= 0.7;
-  return (
-    <div>
-      {task.prompt && <p className="mb-2 text-lg">{task.prompt}</p>}
-      <p className="text-2xl font-medium">{task.text}</p>
-      <div className="mt-4">
-        <ListenButton
-          text={task.text.replace(/…/g, "")}
-          label="Listen first"
-          showSpeed
-        />
-      </div>
-      {!answered && (
-        <div className="mt-5 space-y-3">
-          {recorder.supported ? (
-            <>
-              <RecorderControls recorder={recorder} />
-              {recorder.transcript && (
-                <div className="rounded-2xl bg-surface-2 p-4">
-                  <p className="text-sm text-muted">We heard:</p>
-                  <p className="mt-1 text-lg">
-                    {"“"}
-                    {recorder.transcript}
-                    {"”"}
-                  </p>
-                  {!openEnded && (
-                    <p
-                      className="mt-2 flex flex-wrap gap-1.5 text-sm"
-                      aria-label="Word check"
-                    >
-                      {words.map((word, i) => (
-                        <span
-                          key={i}
-                          className={classes(
-                            "rounded px-1.5 py-0.5",
-                            word.matched
-                              ? "bg-success-soft text-success"
-                              : "bg-warning-soft text-warning underline",
-                          )}
-                        >
-                          {word.word}
-                          <span className="sr-only">
-                            {word.matched ? " (heard)" : " (not heard)"}
-                          </span>
-                        </span>
-                      ))}
-                    </p>
-                  )}
-                  <p className="mt-2 text-xs text-muted">
-                    This is based on speech-to-text, not a precise pronunciation
-                    score. Background noise and microphone quality affect it.
-                  </p>
-                </div>
-              )}
-              {recorder.error && (
-                <p className="text-sm text-danger">{recorder.error}</p>
-              )}
-              {recorder.state === "done" && (
-                <Button onClick={() => onFinish(good, recorder.transcript)}>
-                  {good ? "Great — continue" : "Continue"}
-                </Button>
-              )}
-            </>
-          ) : (
-            <p className="text-sm text-muted">
-              Speech recognition is not available in this browser.
-            </p>
-          )}
-          <Button
-            variant="secondary"
-            onClick={() =>
-              onFinish(true, "(self-assessed)", {
-                deviceSkip: !recorder.supported,
-              })
-            }
-          >
-            I said it aloud (self-check)
-          </Button>
-        </div>
       )}
     </div>
   );
