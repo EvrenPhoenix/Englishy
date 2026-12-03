@@ -42,7 +42,7 @@ export function PracticeSession({
     setFinished(true);
     if (saved.current) return;
     saved.current = true;
-    const scored = exercises.filter((e) => all[e.id] && !all[e.id].deviceSkip);
+    const scored = exercises.filter((e) => all[e.id]);
     const correct = scored.filter((e) => all[e.id].correct).length;
     await recordResults(
       scored
@@ -75,9 +75,7 @@ export function PracticeSession({
 
   if (!exercises.length) return null;
   if (finished) {
-    const scored = exercises.filter(
-      (e) => outcomes[e.id] && !outcomes[e.id].deviceSkip,
-    );
+    const scored = exercises.filter((e) => outcomes[e.id]);
     const correct = scored.filter((e) => outcomes[e.id].correct).length;
     return (
       <div className="card p-6 text-center">
@@ -125,11 +123,10 @@ export function PracticeSession({
             setOutcomes((all) => ({ ...all, [exercise.id]: outcome }))
           }
           onContinue={() => advance()}
-          onSkip={(deviceSkip) => {
+          onSkip={() => {
             const outcome = outcomes[exercise.id] ?? {
               correct: false,
               skipped: true,
-              deviceSkip,
             };
             setOutcomes((all) => ({ ...all, [exercise.id]: outcome }));
             advance({ [exercise.id]: outcome });

@@ -3,7 +3,6 @@ export const storageKeys = {
   theme: "ln-theme",
   sidebar: "ln-sidebar",
   writingDraft: "ln-writing-draft",
-  microphoneConsent: "ln-mic-consent",
   lessonDraft: (lessonId: string) => `ln-lesson-draft:${lessonId}` as const,
   // React Router owns this sessionStorage entry and its JSON encoding.
   routerTransitions: "remix-router-transitions",
@@ -14,7 +13,6 @@ export type SidebarState = "open" | "collapsed";
 export interface LessonOutcome {
   correct: boolean;
   skipped?: boolean;
-  deviceSkip?: boolean;
   given?: string;
   expected?: string;
 }
@@ -29,7 +27,6 @@ export type LocalStorageValues = {
   [storageKeys.theme]: Theme;
   [storageKeys.sidebar]: SidebarState;
   [storageKeys.writingDraft]: string; // Verbatim editor text, including whitespace.
-  [storageKeys.microphoneConsent]: "yes"; // Revocation removes the entry.
 } & Record<ReturnType<typeof storageKeys.lessonDraft>, LessonDraft>; // JSON encoded, version 1.
 
 export function readString(key: keyof LocalStorageValues) {

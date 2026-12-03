@@ -14,19 +14,11 @@ import { grammar } from "../data/grammar";
 import { Badge, Button, ButtonLink } from "../components/ui";
 import { RichText } from "../components/RichText";
 import { PracticeSession } from "../components/PracticeSession";
-import { ListenButton } from "../components/SpeechControls";
 import { usePageMeta } from "../lib/use-page-meta";
 import { NotFound } from "./NotFound";
 
 export const findGrammarTopic = (id: string) =>
   grammar.find((topic) => topic.id === id);
-
-/** Example text without emphasis markers or bracketed notes, for speech. */
-const speakable = (text: string) =>
-  text
-    .replace(/\*\*/g, "")
-    .replace(/\*/g, "")
-    .replace(/\(.*?\)/g, "");
 
 export function GrammarTopicPage() {
   const { topicId = "" } = useParams();
@@ -92,17 +84,8 @@ export function GrammarTopicPage() {
         <h2 className="text-lg font-semibold">Examples</h2>
         <ul className="mt-2 divide-y divide-border">
           {topic.examples.map((example) => (
-            <li
-              key={example}
-              className="flex flex-wrap items-center justify-between gap-2 py-2.5"
-            >
+            <li key={example} className="py-2.5">
               <RichText text={example} />
-              <ListenButton
-                text={speakable(example)}
-                label=""
-                size="sm"
-                revealFallback={false}
-              />
             </li>
           ))}
         </ul>

@@ -20,6 +20,8 @@ export interface Preferences {
   theme: Theme;
   textSize: "normal" | "large" | "xlarge";
   reducedMotion: boolean;
+  // No longer used (read aloud was removed). Kept so the stored preferences and the
+  // backup format stay the same, and backups from every version still load.
   speechRate: number;
   voiceURI: string | null;
   correctionMode: CorrectionMode;

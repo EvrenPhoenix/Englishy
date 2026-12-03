@@ -79,7 +79,7 @@ export function LearnerBubble({
   );
 }
 
-/** Small icon button under a message (copy, listen, regenerate…). */
+/** Small icon button under a message (copy, regenerate…). */
 export function ChatAction({
   icon: Icon,
   label,

@@ -1,7 +1,6 @@
 import { BookmarkCheck, BookmarkPlus } from "lucide-react";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { Button } from "../../components/ui";
-import { ListenButton } from "../../components/SpeechControls";
 import { useStoredValue } from "../../lib/use-stored-value";
 import { learnerDatabase } from "../../lib/storage-keys";
 import {
@@ -78,12 +77,6 @@ export function LessonWords({ ids }: { ids: string[] }) {
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-1">
-                <ListenButton
-                  text={word.word}
-                  label=""
-                  size="sm"
-                  revealFallback={false}
-                />
                 <Button
                   size="sm"
                   variant={isSaved ? "ghost" : "secondary"}

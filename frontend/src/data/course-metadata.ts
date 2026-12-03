@@ -16,5 +16,4 @@ export const placementSkills = {
   grammar: "Grammar",
   reading: "Reading",
   construction: "Sentence building",
-  listening: "Listening",
 } as const;

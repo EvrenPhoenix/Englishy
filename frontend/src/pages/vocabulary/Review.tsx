@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Brain, Keyboard, Layers } from "lucide-react";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { EmptyState, classes, Button } from "../../components/ui";
-import { ListenButton } from "../../components/SpeechControls";
 import { useActiveTime } from "../../lib/use-active-time";
 import { logActivity } from "../../lib/activity";
 import { checkText, type CheckResult } from "../../lib/validate";
@@ -205,14 +204,6 @@ function ReviewSession({
               {card.word}
             </p>
             {card.ipa && <p className="mt-1 text-muted">{card.ipa}</p>}
-            <div className="mt-3 flex justify-center">
-              <ListenButton
-                text={card.word}
-                label="Listen"
-                size="sm"
-                revealFallback={false}
-              />
-            </div>
           </>
         ) : (
           <>

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { ArrowRight, Compass, Info } from "lucide-react";
 import { BRAND } from "../../../shared/brand";
@@ -15,7 +15,6 @@ import { usePageMeta } from "../lib/use-page-meta";
 import { useActiveTime } from "../lib/use-active-time";
 import { useAiProfile } from "../lib/use-ai-profile";
 import { logActivity } from "../lib/activity";
-import { speechSupported } from "../lib/speech";
 import { aiErrorMessage, postJson } from "../lib/ai";
 
 interface PlacementAnswer {
@@ -30,7 +29,6 @@ const skillNames: Record<string, string> = {
   grammar: "Grammar",
   reading: "Reading",
   construction: "Sentence building",
-  listening: "Listening",
 };
 const PASS_RATE = 0.6;
 
@@ -87,18 +85,7 @@ export function PlacementPage() {
   const navigate = useNavigate();
   const { update } = usePreferences();
   const activeTime = useActiveTime();
-  const canListen = speechSupported();
-  // Listening questions are dropped when this device cannot play audio.
-  const stages = useMemo(
-    () =>
-      placement.map((stage) => ({
-        ...stage,
-        questions: stage.questions.filter(
-          (question) => canListen || question.skill !== "listening",
-        ),
-      })),
-    [canListen],
-  );
+  const stages = placement;
   const [view, setView] = useState<"intro" | "test" | "result">("intro");
   const [stage, setStage] = useState(0);
   const [index, setIndex] = useState(0);
@@ -125,8 +112,8 @@ export function PlacementPage() {
       });
     }
   };
-  const record = (outcome: { correct: boolean; deviceSkip: boolean }) => {
-    if (!question || outcome.deviceSkip) return;
+  const record = (outcome: { correct: boolean }) => {
+    if (!question) return;
     setAnswers((current) => [
       ...current.filter((answer) => answer.questionId !== question.id),
       {
@@ -174,13 +161,10 @@ export function PlacementPage() {
             <Compass className="size-10 text-primary" aria-hidden />
             <h1 className="mt-4 text-2xl font-semibold">Placement check</h1>
             <p className="mt-2 text-muted">
-              {
-                "Short questions that get harder step by step: vocabulary, grammar, reading, sentence building"
-              }
-              {canListen ? " and listening" : ""}
-              {
-                ". It stops automatically when the questions become too difficult, so you never have to struggle for long. It takes 3 to 10 minutes."
-              }
+              Short questions that get harder step by step: vocabulary,
+              grammar, reading and sentence building. It stops automatically
+              when the questions become too difficult, so you never have to
+              struggle for long. It takes 3 to 10 minutes.
             </p>
             <div className="mt-4">
               <Notice tone="info" icon={Info}>

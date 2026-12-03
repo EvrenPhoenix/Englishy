@@ -7,14 +7,6 @@ export function partnerName(scenario: Scenario) {
   return /^[A-Z]/.test(first) && first.length <= 20 ? first : undefined;
 }
 
-/** Reply text for speech: no tips line and no Markdown symbols. */
-export function speakableReply(text: string) {
-  return text
-    .replace(/💡.*$/s, "")
-    .replace(/[*_#`>]/g, "")
-    .trim();
-}
-
 export function ScrollPage({ children }: { children: ReactNode }) {
   return (
     <div className="h-full overflow-y-auto">

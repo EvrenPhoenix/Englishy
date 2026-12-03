@@ -6,11 +6,8 @@ import {
   Languages,
   Lightbulb,
   MessageSquareQuote,
-  Mic,
   RefreshCw,
   Sparkles,
-  Square,
-  Volume2,
   type LucideIcon,
 } from "lucide-react";
 import { LIMITS, type CorrectionMode } from "../../../../shared/constants";
@@ -23,14 +20,12 @@ import { useTranslate } from "../../i18n/provider";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { classes, Button, Notice } from "../../components/ui";
 import {
-  ChatAction,
   LearnerBubble,
   TutorMessage,
   TypingIndicator,
 } from "../../components/ChatMessages";
 import { Composer } from "../../components/Composer";
 import { Markdown } from "../../components/Markdown";
-import { useRecorder } from "../../components/SpeechControls";
 import { useAiProfile } from "../../lib/use-ai-profile";
 import { useOnline } from "../../lib/use-online";
 import { useActiveTime } from "../../lib/use-active-time";
@@ -38,10 +33,8 @@ import { useChat, type ChatMessage } from "../../lib/use-chat";
 import { logActivity, newId } from "../../lib/activity";
 import { saveConversation } from "../../lib/conversations";
 import { aiErrorMessage, postJson } from "../../lib/ai";
-import { speak, speechSupported, stopSpeaking } from "../../lib/speech";
 import { Difficulty } from "./ConversationPage";
 import { partnerName } from "./helpers";
-import { speakableReply } from "./helpers";
 import { ReportView } from "./ReportView";
 
 type Assist =
@@ -76,23 +69,10 @@ export function RolePlay({
   const [report, setReport] = useState<ConversationReport | null>(null);
   const [reporting, setReporting] = useState(false);
   const [reportError, setReportError] = useState<string | null>(null);
-  const [speaking, setSpeaking] = useState<number | null>(null);
   const id = useRef(newId("conv_"));
   const startedAt = useRef(new Date().toISOString());
   const scroller = useRef<HTMLDivElement>(null);
-  const recorder = useRecorder();
   const name = partnerName(scenario);
-
-  // Spoken replies are appended to the draft.
-  useEffect(() => {
-    if (recorder.state === "done" && recorder.transcript) {
-      setDraft((current) =>
-        current ? `${current} ${recorder.transcript}` : recorder.transcript,
-      );
-      recorder.reset();
-    }
-  }, [recorder]);
-  useEffect(() => () => stopSpeaking(), []);
 
   const opening: ChatMessage = {
     role: "assistant",
@@ -197,25 +177,6 @@ export function RolePlay({
       setReporting(false);
     }
   };
-  const listen = async (index: number, text: string) => {
-    if (speaking === index) {
-      stopSpeaking();
-      setSpeaking(null);
-      return;
-    }
-    setSpeaking(index);
-    try {
-      await speak(speakableReply(text), {
-        variety: prefs.variety,
-        rate: prefs.speechRate,
-        voiceURI: prefs.voiceURI,
-      });
-    } catch {
-      // Playback failed; nothing to show.
-    } finally {
-      setSpeaking((current) => (current === index ? null : current));
-    }
-  };
 
   if (report)
     return (
@@ -229,7 +190,6 @@ export function RolePlay({
         ? "settings.correctMajor"
         : "settings.correctNone",
   );
-  const listening = recorder.state === "listening";
 
   return (
     <section className="flex h-full flex-col" aria-labelledby="conv-title">
@@ -277,20 +237,7 @@ export function RolePlay({
             message.role === "user" ? (
               <LearnerBubble key={i}>{message.content}</LearnerBubble>
             ) : (
-              <TutorMessage
-                key={i}
-                name={name}
-                actions={
-                  speechSupported() ? (
-                    <ChatAction
-                      icon={Volume2}
-                      label={t("chat.listen")}
-                      active={speaking === i}
-                      onClick={() => void listen(i, message.content)}
-                    />
-                  ) : undefined
-                }
-              >
+              <TutorMessage key={i} name={name}>
                 <Markdown text={message.content} />
               </TutorMessage>
             ),
@@ -462,37 +409,7 @@ export function RolePlay({
             focusSignal={focusSignal}
             autoFocus
             inputLang="en"
-            leading={
-              recorder.supported && !chat.busy ? (
-                <button
-                  type="button"
-                  onClick={listening ? recorder.stop : recorder.start}
-                  aria-label={listening ? "Stop listening" : "Speak your reply"}
-                  title={listening ? "Stop listening" : "Speak your reply"}
-                  className={classes(
-                    "grid size-10 place-items-center rounded-full transition-colors",
-                    listening
-                      ? "animate-pulse-ring bg-danger text-white dark:text-[#2a0d0a]"
-                      : "text-muted hover:bg-surface-2 hover:text-text",
-                  )}
-                >
-                  {listening ? (
-                    <Square className="size-4 fill-current" aria-hidden />
-                  ) : (
-                    <Mic className="size-5" aria-hidden />
-                  )}
-                </button>
-              ) : undefined
-            }
           />
-          {(listening || recorder.error) && (
-            <p className="mt-2 px-2 text-sm text-danger" role="status">
-              {listening
-                ? `● Listening… ${recorder.transcript}`
-                : recorder.error}
-            </p>
-          )}
-          {recorder.consent}
         </div>
       </div>
     </section>

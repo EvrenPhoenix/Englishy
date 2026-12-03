@@ -5,7 +5,6 @@ export type CourseLevel = "pre-a1" | "a1";
 type Choice = { prompt: string; options: string[]; answer: number };
 export type Exercise = { id: string; explanation?: string; hint?: string } & (
   | ({ type: "mc" } & Choice)
-  | ({ type: "listen"; audio: string } & Choice)
   | ({ type: "reading"; passage: string; title?: string } & Choice)
   | {
       type: "blank";
@@ -35,9 +34,7 @@ export type Exercise = { id: string; explanation?: string; hint?: string } & (
       caseSensitive?: boolean;
     }
   | { type: "recall"; clue: string; answers: string[] }
-  | { type: "dictation"; audio: string; answers: string[] }
   | { type: "write"; prompt: string; minWords: number; sample?: string }
-  | { type: "speak"; text: string; prompt?: string }
 );
 export interface Lesson {
   id: string;

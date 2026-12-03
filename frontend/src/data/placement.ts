@@ -34,20 +34,6 @@ export const placement: PlacementStage[] = [
         id: "place:pre-a1:3",
         skill: "grammar",
       },
-      {
-        type: "listen",
-        audio: "Thank you very much.",
-        prompt: "What do you hear?",
-        options: [
-          "Thank you very much.",
-          "Nice to meet you.",
-          "See you later.",
-        ],
-        answer: 0,
-        explanation: undefined,
-        id: "place:pre-a1:4",
-        skill: "listening",
-      },
     ],
   },
   {

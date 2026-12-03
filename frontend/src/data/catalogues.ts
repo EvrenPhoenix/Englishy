@@ -9,7 +9,7 @@ export const features = [
     icon: "Sparkles",
     tone: "indigo",
     title: "Practice that explains",
-    text: "Thirteen exercise types with instant, kind feedback. Mistakes come with an explanation, never a penalty.",
+    text: "Ten exercise types with instant, kind feedback. Mistakes come with an explanation, never a penalty.",
   },
   {
     icon: "MessageCircle",
@@ -18,7 +18,7 @@ export const features = [
     text: "Ask anything, get corrections and examples at your level, in your language when you need it.",
   },
   {
-    icon: "Mic",
+    icon: "MessagesSquare",
     tone: "primary",
     title: "Real-life conversations",
     text: "16 role-play scenarios, from ordering food to job interviews, with a learning report at the end.",
@@ -107,9 +107,9 @@ export const learningFeatures = [
     d: "Words you find easy appear less often. Words you forget come back sooner.",
   },
   {
-    icon: "Mic",
-    t: "Speaking when you are ready",
-    d: "Optional listening and speaking practice with your browser’s speech features. Every accent is welcome.",
+    icon: "RotateCcw",
+    t: "Mistakes come back",
+    d: "Questions you get wrong wait in your review list until you answer them correctly.",
   },
 ] as const;
 
@@ -249,11 +249,6 @@ export const helpArticles = [
             children:
               "Do not share personal details such as your full name, address, passwords or payment information in chats.",
           },
-          {
-            tag: "li",
-            children:
-              "Speaking practice gives transcription-based feedback. It is not a precise pronunciation score.",
-          },
         ],
       },
     ],
@@ -281,7 +276,7 @@ export const helpArticles = [
           {
             tag: "li",
             children:
-              "Needs internet: the AI tutor, conversation practice, writing feedback, AI explanations and (in most browsers) speech recognition.",
+              "Needs internet: the AI tutor, conversation practice, writing feedback and AI explanations.",
           },
           {
             tag: "li",
@@ -332,18 +327,6 @@ export const helpArticles = [
             children: "Stored on our server",
           },
           ": no learning content. To prevent abuse, the server keeps a daily counter of AI requests linked to a one-way hash of your IP address (not the address itself). Our server does not log the content of your messages.",
-        ],
-      },
-      {
-        tag: "p",
-        children: [
-          {
-            tag: "strong",
-            children: "Microphone",
-          },
-          ": speaking practice only starts after you agree and your browser grants permission. It uses your browser's speech recognition, which in some browsers (such as Chrome) sends audio to the browser maker for transcription. ",
-          "Englishy",
-          " never records or stores audio.",
         ],
       },
       {
@@ -408,8 +391,7 @@ export const helpArticles = [
           },
           {
             tag: "li",
-            children:
-              "No timed exercises. Audio and speaking exercises always have a text alternative or can be skipped without affecting your score.",
+            children: "No timed exercises.",
           },
         ],
       },
@@ -439,44 +421,6 @@ export const helpArticles = [
           "Interface translations are available in English, Hindi, Bengali, Spanish, French, Portuguese, Arabic and Simplified Chinese. Lesson content is in English, with native-language tips for Pre-A1 lessons. Translations have not yet all been reviewed by native-speaking teachers; if you spot a problem, please tell us.",
       },
     ],
-  },
-] as const;
-
-export const speakingActivities = [
-  {
-    id: "words",
-    tab: "listen",
-    title: "Listen and identify words",
-    desc: "Hear a word and choose what you heard.",
-    icon: "Ear",
-  },
-  {
-    id: "complete",
-    tab: "listen",
-    title: "Listen and complete",
-    desc: "Hear a sentence and choose the missing word.",
-    icon: "AudioLines",
-  },
-  {
-    id: "dictation",
-    tab: "listen",
-    title: "Dictation",
-    desc: "Hear a sentence and type it.",
-    icon: "Keyboard",
-  },
-  {
-    id: "repeat",
-    tab: "speak",
-    title: "Repeat sentences",
-    desc: "Listen, then say the sentence aloud.",
-    icon: "Repeat",
-  },
-  {
-    id: "read",
-    tab: "speak",
-    title: "Read aloud",
-    desc: "Read short texts and compare with what was heard.",
-    icon: "BookOpen",
   },
 ] as const;
 

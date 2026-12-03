@@ -225,22 +225,3 @@ export function seedFromId(id: string) {
   for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) | 0;
   return Math.abs(hash) + 1;
 }
-
-/** Which words of the target sentence were heard in a speech transcript. */
-export function matchSpokenWords(target: string, transcript: string) {
-  const words = normalise(target).split(" ").filter(Boolean);
-  const heard = new Set(
-    expandContractions(normalise(transcript))
-      .split(" ")
-      .concat(normalise(transcript).split(" ")),
-  );
-  return words.map((word) => ({
-    word,
-    matched:
-      heard.has(word) ||
-      heard.has(expandContractions(word)) ||
-      expandContractions(word)
-        .split(" ")
-        .every((part) => heard.has(part)),
-  }));
-}

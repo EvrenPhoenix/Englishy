@@ -3,7 +3,6 @@ import { BookMarked, Layers, Plus, Search, Trash } from "lucide-react";
 import { LEVEL_LABELS } from "../../../../shared/constants";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { Badge, EmptyState, Button, Dialog } from "../../components/ui";
-import { ListenButton } from "../../components/SpeechControls";
 import {
   isDue,
   removeWord,
@@ -127,12 +126,6 @@ export function Notebook({
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
-                    <ListenButton
-                      text={word.word}
-                      label=""
-                      size="sm"
-                      revealFallback={false}
-                    />
                     <Button
                       variant="ghost"
                       size="sm"

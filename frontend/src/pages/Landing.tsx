@@ -8,13 +8,14 @@ import {
   Sparkles,
   GraduationCap,
   BookBookmark,
-  Mic,
   PenLine,
   MessageCircle,
+  MessagesSquare,
   Languages,
   Accessibility,
   ShieldCheck,
   WifiOff,
+  RotateCcw,
 } from "lucide-react";
 import { BRAND } from "../../../shared/brand";
 import { LEVELS, LEVEL_LABELS } from "../../../shared/constants";
@@ -42,13 +43,14 @@ const iconMap = {
   GraduationCap,
   Sparkles,
   MessageCircle,
-  Mic,
+  MessagesSquare,
   BookBookmark,
   PenLine,
   Languages,
   Accessibility,
   ShieldCheck,
   WifiOff,
+  RotateCcw,
 };
 const featureCards = features.map((item) => ({
   ...item,

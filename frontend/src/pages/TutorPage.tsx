@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { Check, Copy, RefreshCw, Trash, Volume2 } from "lucide-react";
+import { Check, Copy, RefreshCw, Trash } from "lucide-react";
 import { LIMITS } from "../../../shared/constants";
 import { tutorPrompts } from "../data/catalogues";
 import { useTranslate } from "../i18n/provider";
@@ -33,12 +33,11 @@ import { learnerDb } from "../lib/database";
 import { learnerDatabase } from "../lib/storage-keys";
 import { findLesson } from "../lib/course";
 import { mistakeNotes } from "../lib/progress-stats";
-import { speak, speechSupported, stopSpeaking } from "../lib/speech";
 import { readVocab } from "../lib/vocab";
 
 const { stores } = learnerDatabase;
 
-/** Markdown reduced to plain text, for speech and the screen-reader announcement. */
+/** Markdown reduced to plain text, for the screen-reader announcement. */
 function plainText(markdown: string) {
   return markdown
     .replace(/```[\s\S]*?```/g, " ")
@@ -189,7 +188,6 @@ function TutorChat({
   const [savedId, setSavedId] = useState(conversation?.id ?? null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [copied, setCopied] = useState<number | null>(null);
-  const [speaking, setSpeaking] = useState<number | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const idRef = useRef(conversation?.id ?? null);
   const createdAt = useRef(conversation?.createdAt ?? new Date().toISOString());
@@ -244,7 +242,6 @@ function TutorChat({
   }, []);
   useEffect(
     () => () => {
-      stopSpeaking();
       if (talked.current)
         void logActivity({
           type: "tutor",
@@ -289,25 +286,6 @@ function TutorChat({
       setTimeout(() => setCopied(null), 1500);
     } catch {
       // Clipboard blocked.
-    }
-  };
-  const listen = async (index: number, text: string) => {
-    if (speaking === index) {
-      stopSpeaking();
-      setSpeaking(null);
-      return;
-    }
-    setSpeaking(index);
-    try {
-      await speak(plainText(text), {
-        variety: prefs.variety,
-        rate: prefs.speechRate,
-        voiceURI: prefs.voiceURI,
-      });
-    } catch {
-      // Playback failed; nothing to show.
-    } finally {
-      setSpeaking((current) => (current === index ? null : current));
     }
   };
 
@@ -402,14 +380,6 @@ function TutorChat({
                           active={copied === i}
                           onClick={() => void copy(i, message.content)}
                         />
-                        {speechSupported() && (
-                          <ChatAction
-                            icon={Volume2}
-                            label={t("chat.listen")}
-                            active={speaking === i}
-                            onClick={() => void listen(i, message.content)}
-                          />
-                        )}
                         {i === lastReply && !chat.busy && (
                           <ChatAction
                             icon={RefreshCw}

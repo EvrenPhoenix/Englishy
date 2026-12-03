@@ -20,7 +20,7 @@ export interface LessonRecord {
  * best score, the larger attempt count and the earlier start, and takes the latest
  * attempt's score and timestamp together from whichever record was updated more
  * recently. (The original release copied the backup's latest attempt over a newer
- * local one; see README "Fixes vs original app".)
+ * local one; see README "Changes vs original app".)
  */
 export function mergeLessons(
   incoming: LessonRecord[],

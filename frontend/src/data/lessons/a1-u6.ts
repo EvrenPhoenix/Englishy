@@ -186,19 +186,6 @@ export const lessons: Lesson[] = [
         explanation: "A table is a surface, so we use on.",
         id: "a1-prepositions:7",
       },
-      {
-        type: "listen",
-        audio: "The bus stop is opposite the hospital.",
-        prompt: "Where is the bus stop?",
-        options: [
-          "next to the hospital",
-          "opposite the hospital",
-          "behind the hospital",
-        ],
-        answer: 1,
-        explanation: undefined,
-        id: "a1-prepositions:8",
-      },
     ],
     review: [
       "in · on · under · next to · between · behind · in front of · opposite",
@@ -279,20 +266,6 @@ export const lessons: Lesson[] = [
         id: "a1-directions:5",
       },
       {
-        type: "listen",
-        audio:
-          "Turn left, then take the first right. The bank is next to the café.",
-        prompt: "Where is the bank?",
-        options: [
-          "next to the café",
-          "opposite the café",
-          "behind the station",
-        ],
-        answer: 0,
-        explanation: undefined,
-        id: "a1-directions:6",
-      },
-      {
         type: "correct",
         sentence: "Excuse me, where the station is?",
         answers: ["Excuse me, where is the station?"],
@@ -300,12 +273,6 @@ export const lessons: Lesson[] = [
           "In questions with be, the verb comes before the subject: Where is the station?",
         caseSensitive: undefined,
         id: "a1-directions:7",
-      },
-      {
-        type: "speak",
-        text: "Excuse me, is the station far from here?",
-        prompt: undefined,
-        id: "a1-directions:8",
       },
     ],
     review: [
@@ -399,15 +366,6 @@ export const lessons: Lesson[] = [
         explanation: undefined,
         alternatives: undefined,
         id: "a1-transport:7",
-      },
-      {
-        type: "listen",
-        audio: "I usually drive, but today I came by train.",
-        prompt: "How did the person travel today?",
-        options: ["by car", "by train", "on foot"],
-        answer: 1,
-        explanation: undefined,
-        id: "a1-transport:8",
       },
     ],
     review: [
@@ -506,12 +464,6 @@ export const lessons: Lesson[] = [
         explanation: undefined,
         title: "In a clothes shop",
         id: "a1-shopping:7",
-      },
-      {
-        type: "speak",
-        text: "How much is this, please?",
-        prompt: undefined,
-        id: "a1-shopping:8",
       },
     ],
     review: [
