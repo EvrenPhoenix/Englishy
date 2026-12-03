@@ -89,15 +89,6 @@ export const lessons: Lesson[] = [
         id: "a1-present-continuous:7",
       },
       {
-        type: "listen",
-        audio: "Sorry, I can't talk now. I'm driving.",
-        prompt: "What is the person doing?",
-        options: ["eating", "driving", "sleeping"],
-        answer: 1,
-        explanation: undefined,
-        id: "a1-present-continuous:8",
-      },
-      {
         type: "write",
         prompt:
           "Look around you. Write three sentences about what people are doing now.",
@@ -207,12 +198,6 @@ export const lessons: Lesson[] = [
         caseSensitive: undefined,
         id: "a1-questions:8",
       },
-      {
-        type: "speak",
-        text: "What do you do? Where do you live?",
-        prompt: undefined,
-        id: "a1-questions:9",
-      },
     ],
     review: [
       "What · Where · When · Who · Why · How · Which",
@@ -306,19 +291,6 @@ export const lessons: Lesson[] = [
         alternatives: ["We're not going out tonight ."],
         id: "a1-negatives:7",
       },
-      {
-        type: "listen",
-        audio: "I'm sorry, I can't help you. I don't work here.",
-        prompt: "Why can't the person help?",
-        options: [
-          "they don't work there",
-          "they're busy",
-          "they don't speak English",
-        ],
-        answer: 0,
-        explanation: undefined,
-        id: "a1-negatives:8",
-      },
     ],
     review: [
       "be + not · don't/doesn't + verb · can't + verb",
@@ -407,15 +379,6 @@ export const lessons: Lesson[] = [
         explanation: undefined,
         alternatives: undefined,
         id: "a1-past-be:7",
-      },
-      {
-        type: "listen",
-        audio: "I was in Rome last week. The weather was beautiful.",
-        prompt: "Where was the person last week?",
-        options: ["Rome", "Paris", "London"],
-        answer: 0,
-        explanation: undefined,
-        id: "a1-past-be:8",
       },
     ],
     review: [
@@ -631,19 +594,6 @@ export const lessons: Lesson[] = [
         id: "a1-future:6",
       },
       {
-        type: "listen",
-        audio: "I'm going to study medicine next year.",
-        prompt: "What is the person's plan?",
-        options: [
-          "to study medicine",
-          "to visit a doctor",
-          "to work in a shop",
-        ],
-        answer: 0,
-        explanation: undefined,
-        id: "a1-future:7",
-      },
-      {
         type: "write",
         prompt:
           "Write 2–3 sentences about your plans for next week. Use going to.",
@@ -839,15 +789,6 @@ export const lessons: Lesson[] = [
         id: "a1-everyday-conversation:5",
       },
       {
-        type: "listen",
-        audio: "Do you want to have lunch together tomorrow? Sure, what time?",
-        prompt: "What does the second person say?",
-        options: ["No, thanks.", "Sure, what time?", "I'm sorry."],
-        answer: 1,
-        explanation: undefined,
-        id: "a1-everyday-conversation:6",
-      },
-      {
         type: "write",
         prompt:
           "Write a short message inviting a friend to do something this weekend.",
@@ -855,12 +796,6 @@ export const lessons: Lesson[] = [
         sample:
           "Hi Sam! Do you want to go to the park on Saturday? We could have a picnic. Let me know!",
         id: "a1-everyday-conversation:7",
-      },
-      {
-        type: "speak",
-        text: "Hi! How was your weekend?",
-        prompt: undefined,
-        id: "a1-everyday-conversation:8",
       },
     ],
     review: [

@@ -7,7 +7,6 @@ import {
   House,
   Library,
   MessageCircle,
-  Mic,
   PenLine,
   Settings,
   Sparkles,
@@ -19,7 +18,6 @@ export const navItems = {
   practise: Dumbbell,
   vocabulary: BookBookmark,
   grammar: Library,
-  speaking: Mic,
   tutor: Sparkles,
   conversation: MessageCircle,
   writing: PenLine,
@@ -34,7 +32,6 @@ export const learnLinks: Destination[] = [
   "practise",
   "vocabulary",
   "grammar",
-  "speaking",
 ];
 export const aiLinks: Destination[] = ["tutor", "conversation", "writing"];
 export const accountLinks: Destination[] = ["progress", "settings", "help"];

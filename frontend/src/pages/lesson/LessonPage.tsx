@@ -54,7 +54,6 @@ interface Summary {
   correct: number;
   counted: number;
   xp: number;
-  unscored: number;
 }
 
 function LessonRun({ lesson }: { lesson: Lesson }) {
@@ -89,14 +88,13 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
     if (finished.current) return;
     finished.current = true;
     const answered = lesson.exercises.map((e) => all[e.id]).filter(Boolean);
-    // Questions the device could not play or record are left out of the score.
-    const counted = answered.filter((o) => !o.deviceSkip).length;
-    const correct = answered.filter((o) => o.correct && !o.deviceSkip).length;
+    const counted = answered.length;
+    const correct = answered.filter((o) => o.correct).length;
     const score = counted ? correct / counted : 0;
     await recordLessonAttempt(lesson.id, score);
     await recordResults(
       lesson.exercises
-        .filter((e) => all[e.id] && !all[e.id].deviceSkip && !all[e.id].skipped)
+        .filter((e) => all[e.id] && !all[e.id].skipped)
         .map((e) => ({
           lessonId: lesson.id,
           exerciseId: e.id,
@@ -116,13 +114,7 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
       correct,
       total: counted,
     });
-    setSummary({
-      score,
-      correct,
-      counted,
-      xp,
-      unscored: answered.length - counted,
-    });
+    setSummary({ score, correct, counted, xp });
     setView("summary");
     clearLessonDraft(lesson);
   };
@@ -141,11 +133,10 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
     saveLessonDraft(lesson, index + 1, all);
     setIndex(index + 1);
   };
-  const skip = (deviceSkip: boolean) => {
+  const skip = () => {
     const outcome = outcomes[exercise.id] ?? {
       correct: false,
       skipped: true,
-      deviceSkip,
       expected: expectedAnswer(exercise),
     };
     setOutcomes((all) => ({ ...all, [exercise.id]: outcome }));
@@ -256,11 +247,6 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
                   })
                 : "No questions were scored in this session."}
             </p>
-            {summary.unscored > 0 && (
-              <p className="mt-2 text-sm text-muted">
-                {`${summary.unscored} practice-only ${summary.unscored === 1 ? "question was" : "questions were"} left out of your score.`}
-              </p>
-            )}
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               {summary.counted > 0 && (
                 <Badge

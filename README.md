@@ -2,7 +2,7 @@
 
 **Live site:** https://englishy.assistant-service.workers.dev (Cloudflare Worker `englishy`)
 
-Englishy is an English-learning web app for absolute beginners through A1. It offers structured lessons, grammar, vocabulary review, speaking and listening exercises, writing feedback, conversation practice and an NVIDIA-powered AI tutor. Learners can use the core lessons as guests and keep their progress in their browser.
+Englishy is an English-learning web app for absolute beginners through A1. It offers structured lessons, grammar, vocabulary review, writing feedback, conversation practice and an NVIDIA-powered AI tutor. Learners can use the core lessons as guests and keep their progress in their browser.
 
 ## Project layout
 
@@ -81,7 +81,7 @@ node scripts/check-flow-data.mjs <page>[,...]       # stored IndexedDB and local
 node scripts/check-settings-data.mjs                # backup restore, replace, clear and preferences
 ```
 
-Pages and flows are defined in `frontend/scripts/compare-routes.mjs`. Every capture seeds the same saved learner, freezes time, disables animation and answers `/api/*` from fixtures, so no live AI is called. Set `CHROME_PATH` if Playwright's bundled browser is not installed.
+Pages and flows are defined in `frontend/scripts/compare-routes.mjs`. Pages that changed on purpose (see "Changes vs original app" below), such as lessons that lost their audio questions, differ from the reference by design. Every capture seeds the same saved learner, freezes time, disables animation and answers `/api/*` from fixtures, so no live AI is called. Set `CHROME_PATH` if Playwright's bundled browser is not installed.
 
 `npm --prefix frontend run check:profile` (`frontend/scripts/check-saved-profile.mjs`) opens five pages with the same saved learner on `REFERENCE_URL` and on `FRONTEND_URL` (default `http://127.0.0.1:4173`), and checks that both show the same states and keep the saved data. `REFERENCE_URL` defaults to the live site, which now serves the rebuild, so set it to `http://127.0.0.1:8787` to compare with the recovered release. This script reads `CHROMIUM_PATH` instead of `CHROME_PATH`.
 
@@ -89,13 +89,14 @@ Pages and flows are defined in `frontend/scripts/compare-routes.mjs`. Every capt
 
 The original frontend source was lost; the app was rebuilt from the compiled release and verified screen by screen (desktop and mobile, light and dark, and Arabic right-to-left) and by comparing stored learner data. Existing learners keep their progress: the IndexedDB database (`linguanest` v2), its stores, the `ln-` localStorage keys, the backup format and the service worker cache prefix are unchanged. Zod is pinned to the recovered version, 4.6.7.
 
-## Fixes vs original app
+## Changes vs original app
 
-The rebuilt frontend matches the compiled release except for these intentional fixes. Each one lands in its own commit after a faithful rebuild of the page.
+The rebuilt frontend matches the compiled release except for these intentional changes. Each one lands in its own commit after a faithful rebuild of the page.
 
 | Area | Original behaviour | Rebuilt behaviour | Test |
 | --- | --- | --- | --- |
 | Settings → **Add to my progress (safe)** | When a backup lesson had a higher best score, its latest attempt score and date replaced a newer attempt already on the device. A newly completed backup row with a lower best score could also lower the stored best. | Keeps the higher best score, the larger attempt count and the earlier start date, and takes the latest attempt's score and date together from whichever record was updated more recently. Storage format is unchanged. | `frontend: npm run test:merge`, `frontend/scripts/check-settings-data.mjs --expect-merge-fix` |
+| Read aloud, speaking and dictation | Listen buttons on lessons, words, grammar, vocabulary and AI replies; a Speaking & Listening page; a microphone in role-play; 66 lesson questions and 1 level-check question that needed audio; voice and speed settings. All used the browser's speech features. | Removed. `/speaking` opens Practise, and the page's Permissions-Policy allows no microphone. Saved progress, backups and the `linguanest` database are unchanged: `speechRate` and `voiceURI` stay in the stored preferences unused, and drafts of lessons that lost questions restart. | `frontend: npm run check:data` (the intended content changes are listed in `frontend/scripts/release-changes.mjs`) |
 
 ## Licence
 

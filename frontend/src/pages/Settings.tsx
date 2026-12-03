@@ -26,8 +26,6 @@ import {
   SwitchRow,
 } from "../components/ui";
 import { ThemeToggle } from "../components/ThemeToggle";
-import { ListenButton } from "../components/SpeechControls";
-import { englishVoices, speechSupported } from "../lib/speech";
 import {
   clearAllData,
   clearConversations,
@@ -38,7 +36,6 @@ import {
 } from "../lib/backup";
 
 const dailyGoals = [5, 10, 15, 20, 30];
-const speechRates = [0.75, 0.9, 1.1] as const;
 const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
 
 function Section({
@@ -147,7 +144,6 @@ export function Settings() {
   const t = useTranslate();
   const { prefs, update } = usePreferences();
   usePageMeta({ title: t("settings.title"), noindex: true });
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [pending, setPending] = useState<BackupFile | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
   const [restored, setRestored] = useState<Awaited<
@@ -157,21 +153,12 @@ export function Settings() {
   const [confirmClear, setConfirmClear] = useState(false);
   const [cleared, setCleared] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
-  const canSpeak = speechSupported();
   const location = useLocation();
 
   useEffect(() => {
     if (location.hash)
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, [location.hash]);
-  useEffect(() => {
-    if (!canSpeak) return;
-    const refresh = () => setVoices(englishVoices());
-    refresh();
-    window.speechSynthesis.addEventListener("voiceschanged", refresh);
-    return () =>
-      window.speechSynthesis.removeEventListener("voiceschanged", refresh);
-  }, [canSpeak]);
 
   const download = async () => {
     const backup = await createBackup(prefs.saveConversations);
@@ -215,13 +202,6 @@ export function Settings() {
   const goalChoices = dailyGoals.includes(prefs.dailyGoalMinutes)
     ? dailyGoals
     : [...dailyGoals, prefs.dailyGoalMinutes].sort((a, b) => a - b);
-  const nearestRate = speechRates.reduce<number>(
-    (best, rate) =>
-      Math.abs(rate - prefs.speechRate) < Math.abs(best - prefs.speechRate)
-        ? rate
-        : best,
-    speechRates[1],
-  );
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -332,36 +312,6 @@ export function Settings() {
             checked={prefs.reducedMotion}
             onChange={(reducedMotion) => void update({ reducedMotion })}
           />
-        </Section>
-
-        <Section title={t("settings.sound")} id="s-sound">
-          {canSpeak ? (
-            <>
-              <Row label={t("settings.speed")}>
-                <Segmented
-                  label={t("settings.speed")}
-                  value={nearestRate}
-                  onChange={(speechRate) => void update({ speechRate })}
-                  options={[
-                    { value: speechRates[0], label: t("settings.slower") },
-                    { value: speechRates[1], label: t("settings.normal") },
-                    { value: speechRates[2], label: t("settings.faster") },
-                  ]}
-                />
-              </Row>
-              <div className="py-4">
-                <ListenButton
-                  text="Hello! This is how I sound."
-                  label={t("settings.testVoice")}
-                />
-              </div>
-            </>
-          ) : (
-            <p className="py-4 text-muted">
-              Speech is not available in this browser. All lessons still work
-              with text.
-            </p>
-          )}
         </Section>
 
         <Section title={t("settings.tutor")} id="s-tutor">
@@ -559,22 +509,6 @@ export function Settings() {
                 onChange={(on) =>
                   void update({ showTranslations: on ? "always" : "auto" })
                 }
-              />
-            )}
-            {canSpeak && voices.length > 0 && (
-              <SelectField
-                label={t("settings.voice")}
-                value={prefs.voiceURI ?? ""}
-                onChange={(voiceURI) =>
-                  void update({ voiceURI: voiceURI || null })
-                }
-                options={[
-                  { value: "", label: "Automatic" },
-                  ...voices.map((voice) => ({
-                    value: voice.voiceURI,
-                    label: `${voice.name} (${voice.lang})`,
-                  })),
-                ]}
               />
             )}
             <SwitchRow
