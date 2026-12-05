@@ -196,7 +196,7 @@ export function Segmented<T extends string | number>({
       role="radiogroup"
       aria-label={label}
       className={classes(
-        "inline-flex gap-0.5 rounded-full bg-surface-2 p-1",
+        "inline-flex max-w-full gap-0.5 rounded-full bg-surface-2 p-1",
         className,
       )}
     >
@@ -213,8 +213,11 @@ export function Segmented<T extends string | number>({
             title={option.ariaLabel}
             onClick={() => onChange(option.value)}
             className={classes(
-              "flex flex-1 items-center justify-center gap-1.5 rounded-full font-medium whitespace-nowrap transition-colors",
-              size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm",
+              // On the narrowest phones a long label wraps rather than pushing the page sideways.
+              "flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full text-center leading-tight font-medium transition-colors sm:whitespace-nowrap",
+              size === "sm"
+                ? "min-h-8 px-3 py-1.5 text-xs"
+                : "min-h-10 px-3 py-1.5 text-sm sm:px-4",
               selected
                 ? "bg-raised text-text shadow-[0_1px_3px_#1a1c1b1f]"
                 : "text-muted hover:text-text",

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Link } from "react-router";
 import { usePageMeta } from "../lib/use-page-meta";
+import { sitePages } from "../data/page-meta";
 import { useTranslate } from "../i18n/provider";
 import { LEVELS, LEVEL_LABELS } from "../../../shared/constants";
 import { usePreferences } from "../components/PreferencesProvider";
@@ -15,12 +16,7 @@ import { useStoredValue } from "../lib/use-stored-value";
 export function ConversationList() {
   const translate = useTranslate();
   const { prefs } = usePreferences();
-  usePageMeta({
-    title: "English conversation practice",
-    description:
-      "Practise real English conversations with an AI role-play partner: ordering food, directions, hotels, job interviews and more.",
-    path: "/conversation",
-  });
+  usePageMeta({ ...sitePages["/conversation"], path: "/conversation" });
   const [category, setCategory] = React.useState("all");
   const chats = useStoredValue(
     learnerDatabase.stores.conversations,

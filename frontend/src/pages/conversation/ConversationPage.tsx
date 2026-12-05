@@ -8,15 +8,11 @@ import {
 import { getScenario } from "../../../../shared/scenarios";
 import { useTranslate } from "../../i18n/provider";
 import { usePreferences } from "../../components/PreferencesProvider";
-import {
-  Button,
-  ChoiceCard,
-  Notice,
-  Segmented,
-} from "../../components/ui";
+import { Button, ChoiceCard, Notice, Segmented } from "../../components/ui";
 import { TutorMark } from "../../components/ChatMessages";
 import { contentIcon } from "../../components/content-icons";
 import { usePageMeta } from "../../lib/use-page-meta";
+import { pageMeta } from "../../data/page-meta";
 import { useAiStatus } from "../../lib/use-ai-status";
 import { NotFound } from "../NotFound";
 import { partnerName } from "./helpers";
@@ -30,10 +26,7 @@ export function ConversationPage() {
   const { scenarioId = "" } = useParams();
   const scenario = getScenario(scenarioId);
   usePageMeta({
-    title: scenario
-      ? `${scenario.title} · Conversation practice`
-      : "Conversation",
-    description: scenario?.setting,
+    ...(pageMeta(`/conversation/${scenarioId}`) ?? { title: "Conversation" }),
     path: `/conversation/${scenarioId}`,
     noindex: !scenario,
   });

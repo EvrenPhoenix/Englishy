@@ -14,6 +14,7 @@ import { Button, ButtonLink } from "../components/ui";
 import { RichText } from "../components/RichText";
 import { PracticeSession } from "../components/PracticeSession";
 import { usePageMeta } from "../lib/use-page-meta";
+import { pageMeta } from "../data/page-meta";
 import { NotFound } from "./NotFound";
 
 export const findGrammarTopic = (id: string) =>
@@ -23,8 +24,7 @@ export function GrammarTopicPage() {
   const { topicId = "" } = useParams();
   const topic = findGrammarTopic(topicId);
   usePageMeta({
-    title: topic ? `${topic.title} · English grammar` : "Grammar",
-    description: topic?.summary,
+    ...(pageMeta(`/grammar/${topicId}`) ?? { title: "Grammar" }),
     path: `/grammar/${topicId}`,
     noindex: !topic,
   });

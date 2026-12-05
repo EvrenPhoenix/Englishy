@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Link } from "react-router";
 import { usePageMeta } from "../lib/use-page-meta";
+import { sitePages } from "../data/page-meta";
 import { useTranslate } from "../i18n/provider";
 import { ChevronRight, Search } from "lucide-react";
 import { LEVEL_LABELS } from "../../../shared/constants";
@@ -15,12 +16,7 @@ const categories = [
 ];
 export function GrammarPage() {
   const translate = useTranslate();
-  usePageMeta({
-    title: "English grammar library",
-    description:
-      "Clear, simple explanations of English grammar with examples, common mistakes and practice exercises.",
-    path: "/grammar",
-  });
+  usePageMeta({ ...sitePages["/grammar"], path: "/grammar" });
   const [search, setSearch] = React.useState("");
   const [category, setCategory] = React.useState("All");
   const query = React.useDeferredValue(search.trim().toLowerCase());

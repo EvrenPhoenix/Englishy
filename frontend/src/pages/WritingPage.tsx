@@ -21,6 +21,7 @@ import {
   SwitchRow,
 } from "../components/ui";
 import { usePageMeta } from "../lib/use-page-meta";
+import { sitePages } from "../data/page-meta";
 import { useAiProfile } from "../lib/use-ai-profile";
 import { useAiStatus } from "../lib/use-ai-status";
 import { useOnline } from "../lib/use-online";
@@ -56,12 +57,7 @@ function readDraft() {
 
 export function WritingPage() {
   const t = useTranslate();
-  usePageMeta({
-    title: "English writing practice",
-    description:
-      "Get clear feedback on your English writing that separates real mistakes from optional style improvements.",
-    path: "/writing",
-  });
+  usePageMeta({ ...sitePages["/writing"], path: "/writing" });
   const profile = useAiProfile();
   const online = useOnline();
   const status = useAiStatus();

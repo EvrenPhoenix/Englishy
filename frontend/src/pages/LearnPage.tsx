@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Link, useLocation } from "react-router";
 import { usePageMeta } from "../lib/use-page-meta";
+import { sitePages } from "../data/page-meta";
 import { useTranslate } from "../i18n/provider";
 import { Check, ChevronDown, ChevronRight, Lock } from "lucide-react";
 import { LEVELS, LEVEL_LABELS, type Level } from "../../../shared/constants";
@@ -23,12 +24,7 @@ export function LearnPage() {
   const translate = useTranslate();
   const { prefs } = usePreferences();
   const location = useLocation();
-  usePageMeta({
-    title: "Learn English step by step",
-    description:
-      "A structured English course from absolute beginner (Pre-A1) to A1, aligned with CEFR levels.",
-    path: "/learn",
-  });
+  usePageMeta({ ...sitePages["/learn"], path: "/learn" });
   const savedLessons = useStoredValue(
     learnerDatabase.stores.lessons,
     readLessonProgress,
@@ -69,15 +65,20 @@ export function LearnPage() {
   const openUnit =
     linkedUnit?.id ??
     levelUnits.find((unit) => unit.id === next?.unitId)?.id ??
-    levelUnits.find((unit) => lessonsForUnit(unit.id).some((lesson) => !completedIds.has(lesson.id)))?.id ??
+    levelUnits.find((unit) =>
+      lessonsForUnit(unit.id).some((lesson) => !completedIds.has(lesson.id)),
+    )?.id ??
     levelUnits[0]?.id;
   return (
     <div>
-      <PageHeader title={translate("nav.learn")} subtitle={translate("learn.subtitle")} />
+      <PageHeader
+        title={translate("nav.learn")}
+        subtitle={translate("learn.subtitle")}
+      />
       <div
         role="group"
         aria-label="Levels"
-        className="-mx-1 mb-8 flex gap-1 overflow-x-auto px-1 pb-1"
+        className="relative -mx-1 mb-8 flex gap-1 overflow-x-auto px-1 pb-1"
       >
         {LEVELS.map((option) => {
           const inCourse = availableLevels.some((item) => item === option);
@@ -116,7 +117,9 @@ export function LearnPage() {
         {available && (
           <div className="mt-4 flex max-w-md items-center gap-3">
             <ProgressBar
-              value={levelLessons.length ? completedCount / levelLessons.length : 0}
+              value={
+                levelLessons.length ? completedCount / levelLessons.length : 0
+              }
               label={`${completedCount} of ${levelLessons.length}`}
               className="h-1.5 flex-1"
             />
@@ -130,7 +133,9 @@ export function LearnPage() {
         <div className="space-y-3">
           {levelUnits.map((unit) => {
             const unitLessons = lessonsForUnit(unit.id);
-            const unitCompleted = unitLessons.filter((lesson) => completedIds.has(lesson.id)).length;
+            const unitCompleted = unitLessons.filter((lesson) =>
+              completedIds.has(lesson.id),
+            ).length;
             const unitNumber = units.indexOf(unit) + 1;
             const finished = unitCompleted === unitLessons.length;
             return (
@@ -145,14 +150,24 @@ export function LearnPage() {
                     aria-hidden
                     className={classes(
                       "grid size-10 shrink-0 place-items-center rounded-full text-sm font-semibold tabular-nums",
-                      finished ? "bg-success-soft text-success" : "bg-surface-2 text-muted",
+                      finished
+                        ? "bg-success-soft text-success"
+                        : "bg-surface-2 text-muted",
                     )}
                   >
-                    {finished ? <Check className="size-5" strokeWidth={2.6} /> : unitNumber}
+                    {finished ? (
+                      <Check className="size-5" strokeWidth={2.6} />
+                    ) : (
+                      unitNumber
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm text-muted">{translate("learn.unit", { n: unitNumber })}</span>
-                    <span className="block font-semibold tracking-[-0.01em]">{unit.title}</span>
+                    <span className="block text-sm text-muted">
+                      {translate("learn.unit", { n: unitNumber })}
+                    </span>
+                    <span className="block font-semibold tracking-[-0.01em]">
+                      {unit.title}
+                    </span>
                   </span>
                   <span className="shrink-0 text-sm text-muted tabular-nums">
                     {unitCompleted}/{unitLessons.length}
@@ -162,7 +177,9 @@ export function LearnPage() {
                     className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
                   />
                 </summary>
-                <p className="-mt-1 px-5 pb-3 text-sm text-muted sm:px-6 sm:ps-20">{unit.description}</p>
+                <p className="-mt-1 px-5 pb-3 text-sm text-muted sm:px-6 sm:ps-20">
+                  {unit.description}
+                </p>
                 <ol className="divide-y divide-border border-t border-border">
                   {unitLessons.map((lesson) => {
                     const record = savedById.get(lesson.id);
@@ -189,12 +206,22 @@ export function LearnPage() {
                                   : "bg-surface-2 text-muted",
                             )}
                           >
-                            {completed ? <Check className="size-5" strokeWidth={2.6} /> : <Icon className="size-5" />}
+                            {completed ? (
+                              <Check className="size-5" strokeWidth={2.6} />
+                            ) : (
+                              <Icon className="size-5" />
+                            )}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block leading-snug font-medium">{lesson.title}</span>
+                            <span className="block leading-snug font-medium">
+                              {lesson.title}
+                            </span>
                             <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-muted">
-                              <span>{translate("common.minutes", { n: lesson.minutes })}</span>
+                              <span>
+                                {translate("common.minutes", {
+                                  n: lesson.minutes,
+                                })}
+                              </span>
                               {completed ? (
                                 <span className="text-success">
                                   {"· "}
@@ -238,9 +265,10 @@ export function LearnPage() {
             {translate("learn.planned")}
           </p>
           <p className="mt-2 max-w-2xl text-muted">
-            This release includes a complete Pre-A1 and A1 course. Higher levels are planned. Meanwhile, you can
-            practise at your level with the AI tutor, conversation scenarios (several are written for A2 and B1), the
-            writing assistant and the grammar library.
+            This release includes a complete Pre-A1 and A1 course. Higher levels
+            are planned. Meanwhile, you can practise at your level with the AI
+            tutor, conversation scenarios (several are written for A2 and B1),
+            the writing assistant and the grammar library.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <ButtonLink to="/conversation">Conversation practice</ButtonLink>
