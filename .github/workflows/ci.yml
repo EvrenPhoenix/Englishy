@@ -48,3 +48,9 @@ jobs:
           TURNSTILE_LIVE_SITEVERIFY: "1"
       - name: Build and bundle the Worker
         run: npx wrangler deploy --dry-run --outdir dist/worker
+      # Opens every page of the site the dry run built, in the runner's Chrome: no errors, a main heading, nothing wider
+      # than the screen down to a 320 px phone and no control under 24 px, also in Arabic with dark mode and large text.
+      - name: Browser smoke test
+        run: npm --prefix frontend run test:smoke
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome

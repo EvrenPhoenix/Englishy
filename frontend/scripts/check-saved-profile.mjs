@@ -83,9 +83,10 @@ async function check(browser, base, name) {
         await save();
       }
     } else {
-      await main.locator('svg[aria-label^="Bar chart"]').waitFor();
+      const chart = main.getByRole("group", { name: /^Minutes learned per day/ });
+      await chart.waitFor();
       await save();
-      const bar = main.locator("svg g[tabindex]").last();
+      const bar = chart.locator('[role="img"][tabindex]').last();
       await bar.focus();
       await main.getByRole("status").waitFor();
       await save();

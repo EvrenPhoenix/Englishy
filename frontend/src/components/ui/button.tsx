@@ -20,16 +20,18 @@ const tones = {
 type Variant = keyof typeof tones;
 type Size = "sm" | "md" | "lg";
 
+// A labelled button keeps one line while it fits and wraps a long label (in a long translation or with extra large
+// text) rather than pushing the page sideways.
 function buttonClass(variant: Variant, size: Size, labelled: boolean, className?: string) {
   const sizes = labelled
     ? {
-        sm: "h-9 gap-1.5 px-3.5 text-sm",
-        md: "h-11 gap-2 px-5 text-[0.95rem]",
-        lg: "h-13 gap-2.5 px-7 text-[1.02rem]",
+        sm: "min-h-9 gap-1.5 px-3.5 py-1.5 text-sm",
+        md: "min-h-11 gap-2 px-5 py-2 text-[0.95rem]",
+        lg: "min-h-13 gap-2.5 px-7 py-2.5 text-[1.02rem]",
       }
     : { sm: "size-9", md: "size-11", lg: "size-13" };
   return classes(
-    "inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap select-none transition-[background-color,box-shadow,color,opacity,transform,filter] duration-150 active:scale-[0.98] disabled:pointer-events-none",
+    "inline-flex max-w-full shrink-0 items-center justify-center rounded-full text-center leading-snug font-medium select-none transition-[background-color,box-shadow,color,opacity,transform,filter] duration-150 active:scale-[0.98] disabled:pointer-events-none",
     tones[variant],
     sizes[size],
     className,
