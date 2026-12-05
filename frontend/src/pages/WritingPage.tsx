@@ -171,6 +171,7 @@ export function WritingPage() {
   return (
     <div className="space-y-5">
       <PageHeader
+        className="mb-3"
         title={t("nav.writing")}
         subtitle="Write or paste your text. Feedback separates real mistakes from optional improvements and keeps your meaning."
       />
@@ -207,7 +208,7 @@ export function WritingPage() {
                 ))}
               </ul>
             )}
-            <p className="mt-3 text-xs text-muted">
+            <p className="mt-3 text-sm text-muted">
               AI feedback can be wrong. If a suggestion changes your meaning,
               reject it.
             </p>
@@ -249,7 +250,7 @@ export function WritingPage() {
                   ),
                 )}
               </p>
-              <p className="mt-4 text-xs text-muted">
+              <p className="mt-4 text-sm text-muted">
                 Solid underline = error. Dotted underline = optional
                 improvement. Select a highlight to see the explanation.
               </p>
@@ -361,32 +362,33 @@ export function WritingPage() {
           </div>
         </>
       ) : (
-        <div className="card space-y-4 p-5 sm:p-6">
-          <fieldset>
+        <div className="space-y-6">
+          <fieldset className="min-w-0">
             <legend className="font-medium">Type of writing</legend>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible">
               {WRITING_MODES.map((id) => (
                 <button
                   key={id}
                   type="button"
                   aria-pressed={mode === id}
+                  aria-describedby={
+                    mode === id ? "writing-mode-hint" : undefined
+                  }
                   onClick={() => setMode(id)}
                   className={classes(
-                    "rounded-xl border-2 px-3 py-2 text-start",
+                    "h-10 shrink-0 rounded-full px-4 text-[0.95rem] whitespace-nowrap transition-colors",
                     mode === id
-                      ? "border-primary bg-primary-soft"
-                      : "border-border hover:border-border-strong",
+                      ? "bg-primary-soft font-medium text-primary-text"
+                      : "bg-surface text-text/85 ring-1 ring-border hover:ring-border-strong",
                   )}
                 >
-                  <span className="block text-sm font-semibold">
-                    {writingModes[id].label}
-                  </span>
-                  <span className="block text-xs text-muted">
-                    {writingModes[id].hint}
-                  </span>
+                  {writingModes[id].label}
                 </button>
               ))}
             </div>
+            <p id="writing-mode-hint" className="mt-2 text-sm text-muted">
+              {writingModes[mode].hint}
+            </p>
           </fieldset>
           <label className="block">
             <span className="font-medium">Task or question (optional)</span>
@@ -395,7 +397,7 @@ export function WritingPage() {
               onChange={(event) => setTask(event.target.value)}
               maxLength={300}
               placeholder="e.g. Write an email to your manager asking for a day off."
-              className="mt-1 field h-11 w-full px-3.5"
+              className="field mt-2 h-11 w-full px-3.5"
             />
           </label>
           <label className="block">
@@ -406,10 +408,10 @@ export function WritingPage() {
               rows={10}
               lang="en"
               placeholder="Start writing here…"
-              className="field mt-1 w-full p-4 text-[1.02rem] leading-relaxed"
+              className="field mt-2 min-h-64 w-full p-5 text-[1.0625rem] leading-[1.75]"
             />
           </label>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+          <div className="-mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
             <span>
               {words}
               {" words · "}
@@ -436,6 +438,7 @@ export function WritingPage() {
           {error && <Notice tone="danger">{error}</Notice>}
           <div className="flex flex-wrap gap-2">
             <Button
+              size="lg"
               icon={Sparkles}
               disabled={
                 checking ||

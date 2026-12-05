@@ -1,11 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router";
-import { Check, Copy, RefreshCw, Trash } from "lucide-react";
+import { Link, useLocation, useSearchParams } from "react-router";
+import {
+  Check,
+  Copy,
+  History,
+  RefreshCw,
+  SquarePen,
+  Trash,
+} from "lucide-react";
 import { LIMITS } from "../../../shared/constants";
 import { tutorPrompts } from "../data/catalogues";
 import { useTranslate } from "../i18n/provider";
 import { usePreferences } from "../components/PreferencesProvider";
-import { Badge, Button, Dialog, Notice } from "../components/ui";
+import {
+  Badge,
+  Button,
+  ButtonLink,
+  Dialog,
+  Notice,
+  classes,
+} from "../components/ui";
+import { SectionTabs } from "../components/Navigation";
+import { places } from "../components/navigation";
 import {
   ChatAction,
   LearnerBubble,
@@ -37,6 +53,7 @@ import { mistakeNotes } from "../lib/progress-stats";
 import { readVocab } from "../lib/vocab";
 
 const { stores } = learnerDatabase;
+const tutorPlace = places.find((place) => place.id === "tutor")!;
 
 /** Markdown reduced to plain text, for the screen-reader announcement. */
 function plainText(markdown: string) {
@@ -107,6 +124,7 @@ export function TutorPage() {
   return (
     <TutorChat
       key={current.key}
+      chats={chats ?? []}
       conversation={conversation}
       aiAvailable={status?.available}
       prefill={prefill}
@@ -163,6 +181,7 @@ async function buildTutorContext() {
 const contextStores = [stores.lessons, stores.results, stores.vocab] as const;
 
 function TutorChat({
+  chats,
   conversation,
   aiAvailable,
   prefill,
@@ -171,6 +190,7 @@ function TutorChat({
   onConsumed,
   onDeleted,
 }: {
+  chats: Conversation[];
   conversation: Conversation | null;
   aiAvailable: boolean | undefined;
   prefill: string;
@@ -254,9 +274,11 @@ function TutorChat({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
+  const empty = chat.messages.length === 0 && chat.streaming === null;
   useEffect(() => {
     const box = scroller.current;
-    if (box && followBottom.current)
+    // An empty chat stays at the top, where its suggestions start.
+    if (box && followBottom.current && !empty)
       box.scrollTo({
         top: box.scrollHeight,
         behavior: chat.streaming ? "auto" : "smooth",
@@ -279,7 +301,6 @@ function TutorChat({
   );
   const unavailable = aiAvailable === false || !online;
   const lastReply = chat.messages.map((m) => m.role).lastIndexOf("assistant");
-  const empty = chat.messages.length === 0 && chat.streaming === null;
   const copy = async (index: number, text: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -292,28 +313,35 @@ function TutorChat({
 
   return (
     <section className="flex h-full flex-col" aria-labelledby="tutor-title">
-      <header className="flex h-14 shrink-0 items-center justify-between gap-3 px-4 lg:px-6">
-        <div className="flex min-w-0 items-center gap-2">
-          <h1
-            id="tutor-title"
-            className="truncate text-[1.05rem] font-semibold"
-          >
-            {t("nav.tutor")}
-          </h1>
-          {!prefs.saveConversations && <Badge>Not saved</Badge>}
-          <OwnKeyBadge />
-        </div>
-        {savedId && (
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={Trash}
-            aria-label={t("chat.delete")}
-            title={t("chat.delete")}
-            onClick={() => setConfirmDelete(true)}
+      <h1 id="tutor-title" className="sr-only">
+        {t("nav.tutor")}
+      </h1>
+      <div className="shrink-0 px-4 pt-3 sm:px-6 lg:pt-6">
+        <div className="mx-auto flex max-w-3xl items-stretch gap-2 border-b border-border">
+          <SectionTabs
+            place={tutorPlace}
+            line={false}
+            className="flex min-w-0 flex-1 items-end"
           />
-        )}
-      </header>
+          <div className="flex shrink-0 items-center gap-1 pb-1.5">
+            <span className="hidden sm:contents">
+              <ButtonLink
+                to={`/tutor?new=${Date.now().toString(36)}`}
+                variant="ghost"
+                size="sm"
+                icon={SquarePen}
+              >
+                {t("chat.new")}
+              </ButtonLink>
+            </span>
+            <ChatsMenu
+              chats={prefs.saveConversations ? chats : []}
+              current={savedId}
+              onDelete={() => setConfirmDelete(true)}
+            />
+          </div>
+        </div>
+      </div>
       <div
         ref={scroller}
         onScroll={(event) => {
@@ -340,10 +368,10 @@ function TutorChat({
           {empty ? (
             <div className="animate-fade-up flex flex-1 flex-col items-center justify-center py-8 text-center">
               <TutorMark className="size-14" />
-              <h2 className="mt-5 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-                <span className="text-gradient">{t("chat.emptyTitle")}</span>
+              <h2 className="mt-5 text-[1.7rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2rem]">
+                {t("chat.emptyTitle")}
               </h2>
-              <p className="mt-2 max-w-md text-muted">
+              <p className="mt-2.5 max-w-md text-[1.0625rem] text-muted">
                 {t("chat.emptySubtitle")}
               </p>
               <div className="mt-8 grid w-full max-w-2xl gap-2.5 sm:grid-cols-2">
@@ -354,12 +382,10 @@ function TutorChat({
                     disabled={unavailable}
                     onClick={() => submit(prompt.title)}
                     lang="en"
-                    className="rounded-2xl border border-border bg-surface p-4 text-start transition-colors hover:border-border-strong hover:bg-surface-2 disabled:opacity-50"
+                    className="card card-hover p-4 text-start disabled:pointer-events-none disabled:opacity-50"
                   >
-                    <span className="block text-sm font-medium">
-                      {prompt.title}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-muted">
+                    <span className="block font-medium">{prompt.title}</span>
+                    <span className="mt-0.5 block text-sm text-muted">
                       {prompt.body}
                     </span>
                   </button>
@@ -441,9 +467,17 @@ function TutorChat({
             autoFocus
             inputLang="en"
           />
-          <p className="mt-2 text-center text-xs text-muted">
-            {t("chat.disclaimer")}
-          </p>
+          <div
+            className={classes(
+              "mt-2 flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-muted",
+              // Phones keep the room for the chat once it has started.
+              empty ? "flex" : "hidden sm:flex",
+            )}
+          >
+            <OwnKeyBadge />
+            {!prefs.saveConversations && <Badge>Not saved</Badge>}
+            <span>{t("chat.disclaimer")}</span>
+          </div>
         </div>
       </div>
       <div className="sr-only" aria-live="polite">
@@ -474,5 +508,107 @@ function TutorChat({
         It will be removed from this device.
       </Dialog>
     </section>
+  );
+}
+
+/** Start a new chat, open a recent one or delete this one. On phones it is the only chat button. */
+function ChatsMenu({
+  chats,
+  current,
+  onDelete,
+}: {
+  chats: Conversation[];
+  current: string | null;
+  onDelete: () => void;
+}) {
+  const t = useTranslate();
+  const [open, setOpen] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const { search } = useLocation();
+  useEffect(() => setOpen(false), [search]);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => {
+      if (!panel.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+        e.stopPropagation();
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+  const item =
+    "flex h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-[0.95rem] hover:bg-surface-2";
+  return (
+    <div ref={panel} className="relative">
+      <Button
+        ref={button}
+        variant="ghost"
+        size="sm"
+        icon={History}
+        aria-label={t("nav.recentChats")}
+        title={t("nav.recentChats")}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      />
+      {open && (
+        <div className="animate-pop absolute end-0 top-full z-40 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-edge bg-raised p-2 shadow-raised">
+          <Link
+            to={`/tutor?new=${Date.now().toString(36)}`}
+            className={classes(item, "font-medium")}
+          >
+            <SquarePen className="size-[1.1rem] shrink-0 text-primary-text" aria-hidden />
+            {t("chat.new")}
+          </Link>
+          {chats.length > 0 && (
+            <>
+              <p className="mt-2 border-t border-border px-3 pt-3 pb-1 text-sm text-muted">
+                {t("nav.recentChats")}
+              </p>
+              <ul className="max-h-72 overflow-y-auto">
+                {chats.slice(0, 30).map((chat) => (
+                  <li key={chat.id}>
+                    <Link
+                      to={`/tutor?c=${chat.id}`}
+                      aria-current={chat.id === current ? "page" : undefined}
+                      className={classes(
+                        item,
+                        "aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-text",
+                      )}
+                    >
+                      <span className="truncate">{chat.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {current && (
+            <div className="mt-1 border-t border-border pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  onDelete();
+                }}
+                className={classes(item, "text-danger")}
+              >
+                <Trash className="size-[1.1rem] shrink-0" aria-hidden />
+                {t("chat.delete")}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

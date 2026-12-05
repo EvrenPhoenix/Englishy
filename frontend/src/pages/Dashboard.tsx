@@ -307,7 +307,7 @@ function PracticeCard({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-medium">{title}</span>
-          <span className="line-clamp-2 block text-sm text-muted">{body}</span>
+          <span className="line-clamp-2 text-sm text-muted">{body}</span>
         </span>
         <ArrowRight
           className="size-4.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"

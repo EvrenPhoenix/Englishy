@@ -54,7 +54,8 @@ const moreHelp = {
   zh: ["为菜单和讲解使用不同语言、选择声音等。", "为菜单和讲解使用不同语言等。"],
 };
 // New labels: "Your AI key", where a learner adds their own AI key, and its old sidebar section; "Real life" (its
-// place in the navigation and its card on Home); and the tabs inside Learn (Course) and Practise (Exercises).
+// place in the navigation and its card on Home); the tabs inside Learn (Course) and Practise (Exercises); and the
+// AI tutor's New chat button.
 const addedKeys = {
   ar: {
     "nav.ownkey": "مفتاح الذكاء الاصطناعي الخاص بك",
@@ -63,6 +64,7 @@ const addedKeys = {
     "home.realLifeBody": "افهم رسالة وصلتك، ثم اكتب ردّك.",
     "nav.course": "الدورة",
     "nav.exercises": "التمارين",
+    "chat.new": "محادثة جديدة",
   },
   bn: {
     "nav.ownkey": "আপনার এআই কী",
@@ -71,6 +73,7 @@ const addedKeys = {
     "home.realLifeBody": "পাওয়া কোনো বার্তা বুঝুন, তারপর আপনার উত্তর লিখুন।",
     "nav.course": "কোর্স",
     "nav.exercises": "অনুশীলনী",
+    "chat.new": "নতুন চ্যাট",
   },
   en: {
     "nav.ownkey": "Your AI key",
@@ -79,6 +82,7 @@ const addedKeys = {
     "home.realLifeBody": "Understand a message you got, then write your reply.",
     "nav.course": "Course",
     "nav.exercises": "Exercises",
+    "chat.new": "New chat",
   },
   es: {
     "nav.ownkey": "Tu clave de IA",
@@ -87,6 +91,7 @@ const addedKeys = {
     "home.realLifeBody": "Entiende un mensaje que recibiste y escribe tu respuesta.",
     "nav.course": "Curso",
     "nav.exercises": "Ejercicios",
+    "chat.new": "Nuevo chat",
   },
   fr: {
     "nav.ownkey": "Votre clé d'IA",
@@ -95,6 +100,7 @@ const addedKeys = {
     "home.realLifeBody": "Comprenez un message reçu, puis écrivez votre réponse.",
     "nav.course": "Cours",
     "nav.exercises": "Exercices",
+    "chat.new": "Nouvelle discussion",
   },
   hi: {
     "nav.ownkey": "आपकी एआई कुंजी",
@@ -103,6 +109,7 @@ const addedKeys = {
     "home.realLifeBody": "मिला हुआ संदेश समझें, फिर अपना जवाब लिखें।",
     "nav.course": "कोर्स",
     "nav.exercises": "अभ्यास प्रश्न",
+    "chat.new": "नई चैट",
   },
   pt: {
     "nav.ownkey": "Sua chave de IA",
@@ -111,6 +118,7 @@ const addedKeys = {
     "home.realLifeBody": "Entenda uma mensagem que você recebeu e escreva sua resposta.",
     "nav.course": "Curso",
     "nav.exercises": "Exercícios",
+    "chat.new": "Nova conversa",
   },
   zh: {
     "nav.ownkey": "你的 AI 密钥",
@@ -119,6 +127,7 @@ const addedKeys = {
     "home.realLifeBody": "看懂收到的消息，然后写出你的回复。",
     "nav.course": "课程",
     "nav.exercises": "习题",
+    "chat.new": "新对话",
   },
 };
 // Privacy: with the learner's own key, AI requests go from the browser to OpenRouter first.

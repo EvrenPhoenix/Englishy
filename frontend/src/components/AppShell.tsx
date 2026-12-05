@@ -16,8 +16,9 @@ export function AppShell() {
     { pathname } = useLocation();
   const [online, setOnline] = useState(navigator.onLine);
   const main = useRef<HTMLElement>(null);
-  // Chats fill the screen; a lesson is a focus mode with no navigation at all.
-  const chat = pathname === "/tutor" || /^\/conversation\/[^/]+$/.test(pathname);
+  // Chats fill the screen (the tutor draws its own tabs); a lesson is a focus mode with no navigation at all.
+  const roleplay = /^\/conversation\/[^/]+$/.test(pathname);
+  const chat = pathname === "/tutor" || roleplay;
   const focus = /^\/learn\/[^/]+$/.test(pathname);
   const { place, page } = placeOf(pathname);
   // Tabs belong to a place's own pages, not to a lesson, topic or chat inside it.
@@ -109,7 +110,8 @@ export function AppShell() {
           </Suspense>
         </ErrorBoundary>
       </main>
-      {!chat && !focus && <BottomBar />}
+      {/* A role-play keeps the whole screen; the tutor chat keeps the places under it. */}
+      {!focus && !roleplay && <BottomBar inline={chat} />}
       <OwnKeyFallbackNotice />
     </div>
   );

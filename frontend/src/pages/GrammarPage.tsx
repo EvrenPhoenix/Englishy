@@ -115,7 +115,7 @@ export function GrammarPage() {
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{topic.title}</span>
-                      <span className="line-clamp-1 block text-sm text-muted sm:line-clamp-2">
+                      <span className="line-clamp-1 text-sm text-muted sm:line-clamp-2">
                         {topic.summary}
                       </span>
                     </span>

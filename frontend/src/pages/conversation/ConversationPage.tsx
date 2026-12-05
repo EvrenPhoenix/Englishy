@@ -9,7 +9,6 @@ import { getScenario } from "../../../../shared/scenarios";
 import { useTranslate } from "../../i18n/provider";
 import { usePreferences } from "../../components/PreferencesProvider";
 import {
-  Badge,
   Button,
   ChoiceCard,
   Notice,
@@ -71,34 +70,33 @@ export function ConversationPage() {
     <ScrollPage>
       <Link
         to="/conversation"
-        className="inline-flex items-center gap-1.5 rounded-full py-1 pe-2 text-sm text-muted hover:text-text"
+        className="-ms-2 inline-flex h-11 items-center gap-1.5 rounded-full px-2 text-sm text-muted hover:text-text"
       >
         <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden />
         {" All scenarios"}
       </Link>
-      <header className="mt-5 flex items-start gap-4">
-        <span
-          className="bg-brand-mark grid size-14 shrink-0 place-items-center rounded-2xl text-white"
-          aria-hidden
-        >
-          <Icon className="size-7" />
-        </span>
-        <div className="min-w-0">
-          <h1 className="text-3xl font-semibold tracking-tight">
-            {scenario.title}
-          </h1>
-          <p className="mt-1 text-muted">{scenario.setting}</p>
-          <Badge tone="primary" className="mt-2">
+      <header className="mt-4">
+        <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
+          <span className="inline-flex items-center gap-1.5 font-medium text-primary-text">
+            <Icon className="size-4" aria-hidden />
             {"From "}
             {LEVEL_LABELS[scenario.minLevel].code}
-          </Badge>
-        </div>
+          </span>
+          <span aria-hidden>·</span>
+          <span>{t("nav.conversation")}</span>
+        </p>
+        <h1 className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
+          {scenario.title}
+        </h1>
+        <p className="mt-3 text-[1.0625rem] leading-relaxed text-muted">
+          {scenario.setting}
+        </p>
       </header>
-      <div className="card mt-6 p-5">
+      <div className="card mt-8 p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <TutorMark className="size-9" />
           <p className="min-w-0">
-            <strong>{name ?? "Your partner"}</strong>
+            <strong className="font-semibold">{name ?? "Your partner"}</strong>
             <span className="text-muted">
               {" · "}
               {name
@@ -111,10 +109,10 @@ export function ConversationPage() {
             {"."}
           </p>
         </div>
-        <h2 className="mt-5 text-sm font-semibold">Goals</h2>
-        <ul className="mt-2 space-y-1.5">
+        <h2 className="mt-6 text-sm font-medium text-muted">Goals</h2>
+        <ul className="mt-2.5 space-y-2">
           {scenario.objectives.map((goal) => (
-            <li key={goal} className="flex gap-2">
+            <li key={goal} className="flex gap-2.5">
               <CircleCheck
                 className="mt-1 size-4 shrink-0 text-primary"
                 aria-hidden
@@ -124,9 +122,9 @@ export function ConversationPage() {
           ))}
         </ul>
       </div>
-      <div className="mt-6 space-y-6">
+      <div className="mt-10 space-y-8">
         <div>
-          <p className="mb-2 font-semibold" id="difficulty">
+          <p className="mb-3 font-semibold" id="difficulty">
             Difficulty
           </p>
           <Segmented
@@ -142,7 +140,7 @@ export function ConversationPage() {
           />
         </div>
         <fieldset>
-          <legend className="mb-2 font-semibold">Corrections</legend>
+          <legend className="mb-3 font-semibold">Corrections</legend>
           <div
             className="grid gap-2"
             role="radiogroup"

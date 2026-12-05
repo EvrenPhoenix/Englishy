@@ -327,6 +327,10 @@ body {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
+/* A fieldset grows to its widest child by default; a scrolling row inside one would widen the page on phones. */
+fieldset {
+  min-width: 0;
+}
 :focus-visible:not([data-composer], [tabindex="-1"]) {
   outline: 2.5px solid var(--ring);
   outline-offset: 2px;

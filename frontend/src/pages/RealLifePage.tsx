@@ -184,7 +184,7 @@ export function RealLifePage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title={t("nav.reallife")}
         subtitle="Got an English message, email or letter? Understand it in your language, then write your reply. The useful words go into your review."
@@ -201,7 +201,7 @@ export function RealLifePage() {
       />
 
       {mode === "understand" ? (
-        <div className="card space-y-4 p-5 sm:p-6">
+        <div className="space-y-5">
           <label className="block">
             <span className="font-medium">The English text you received</span>
             <span className="mt-0.5 block text-sm text-muted">
@@ -223,7 +223,7 @@ export function RealLifePage() {
                 key={example.label}
                 type="button"
                 onClick={() => setText(example.text)}
-                className="rounded-full border border-border px-3 py-1 hover:bg-surface-2"
+                className="inline-flex h-9 items-center rounded-full bg-surface px-3.5 ring-1 ring-border hover:ring-border-strong"
               >
                 {example.label}
               </button>
@@ -252,7 +252,7 @@ export function RealLifePage() {
           </div>
         </div>
       ) : (
-        <div className="card space-y-4 p-5 sm:p-6">
+        <div className="space-y-5">
           {showReceived ? (
             <label className="block">
               <span className="flex items-center justify-between gap-2">
@@ -404,7 +404,7 @@ function UnderstandCard({
         <Badge icon={result.warning ? TriangleAlert : MailOpen} tone={result.warning ? "danger" : "primary"}>
           <span {...explained}>{result.kind}</span>
         </Badge>
-        <h2 id="understand-result" className="text-lg font-semibold">
+        <h2 id="understand-result" className="text-[1.3rem] font-semibold tracking-[-0.01em]">
           What it means
         </h2>
         <Explained>{result.meaning}</Explained>
@@ -436,7 +436,7 @@ function UnderstandCard({
           </Button>
         </div>
       )}
-      <p className="text-xs text-muted">
+      <p className="text-sm text-muted">
         AI can make mistakes. For anything important, such as money, health or official letters, check with the sender
         or someone you trust.
       </p>
@@ -472,7 +472,7 @@ function ReplyCard({
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="reply-result" className="text-lg font-semibold">
+          <h2 id="reply-result" className="text-[1.3rem] font-semibold tracking-[-0.01em]">
             Your reply
           </h2>
           <Button size="sm" variant="secondary" icon={copied ? Check : Copy} onClick={() => void copy()}>
@@ -481,7 +481,7 @@ function ReplyCard({
         </div>
         <p
           lang="en"
-          className="mt-3 rounded-2xl border border-border bg-surface p-4 text-[1.02rem] whitespace-pre-wrap leading-relaxed"
+          className="tint mt-3 p-5 text-[1.0625rem] whitespace-pre-wrap leading-relaxed"
         >
           {result.reply}
         </p>
@@ -495,7 +495,7 @@ function ReplyCard({
           <h3 className="font-semibold">Your English, corrected</h3>
           <ul className="mt-2 space-y-2">
             {result.fixes.map((fix) => (
-              <li key={fix.original + fix.better} className="rounded-2xl border border-border p-3 text-sm">
+              <li key={fix.original + fix.better} className="tint p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <p lang="en">
                     <span className="line-through decoration-danger/60">{fix.original}</span>
@@ -511,7 +511,7 @@ function ReplyCard({
         </div>
       )}
       <Words words={result.words} saved={saved} />
-      <p className="text-xs text-muted">
+      <p className="text-sm text-muted">
         AI can make mistakes. Read the reply and "What it says" before you send it, and fill in anything in [brackets].
       </p>
     </section>
@@ -558,7 +558,7 @@ function Words({ words, saved }: { words: RealLifeWord[]; saved: Set<string> }) 
       <h3 className="font-semibold">Words to learn</h3>
       <ul className="mt-2 grid gap-2 sm:grid-cols-2">
         {words.map((word) => (
-          <li key={word.english} className="rounded-2xl border border-border p-3">
+          <li key={word.english} className="tint p-4">
             <div className="flex items-start justify-between gap-2">
               <p lang="en" className="pt-1 font-semibold">
                 {word.english}
@@ -577,7 +577,7 @@ function Words({ words, saved }: { words: RealLifeWord[]; saved: Set<string> }) 
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-xs text-muted">
+      <p className="mt-2 text-sm text-muted">
         Saved words come back in{" "}
         <Link to="/vocabulary?review=1" className="font-medium text-primary-text underline underline-offset-2">
           Vocabulary review
@@ -599,9 +599,9 @@ function Recent({
 }) {
   if (!entries.length && keeping) return null;
   return (
-    <section aria-labelledby="real-life-recent" className="pt-2">
+    <section aria-labelledby="real-life-recent" className="pt-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="real-life-recent" className="flex items-center gap-2 font-semibold">
+        <h2 id="real-life-recent" className="flex items-center gap-2 text-[1.2rem] font-semibold tracking-[-0.01em]">
           <History className="size-4 text-muted" aria-hidden />
           Recent, on this device
         </h2>
@@ -636,7 +636,7 @@ function Recent({
               <span className="min-w-0 flex-1 truncate">
                 {entry.mode === "understand" ? entry.text : entry.result.reply}
               </span>
-              <span className="shrink-0 text-xs text-muted">
+              <span className="shrink-0 text-sm text-muted">
                 {new Date(entry.at).toLocaleDateString([], { day: "numeric", month: "short" })}
               </span>
             </button>

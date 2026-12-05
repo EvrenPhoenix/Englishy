@@ -70,14 +70,18 @@ export function MobileTopBar() {
   );
 }
 
-export function BottomBar() {
+/** Phones and tablets: the five places. `inline` keeps it in the page's flow, under a full-screen chat. */
+export function BottomBar({ inline = false }: { inline?: boolean }) {
   const t = useTranslate();
   const { pathname } = useLocation();
   const current = placeOf(pathname).place?.id;
   return (
     <nav
       aria-label={t("nav.menu")}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border/70 bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+      className={classes(
+        "z-30 border-t border-border/70 bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden",
+        inline ? "shrink-0" : "fixed inset-x-0 bottom-0",
+      )}
     >
       <ul className="mx-auto grid max-w-xl grid-cols-5">
         {places.map((place) => {
@@ -111,11 +115,20 @@ export function BottomBar() {
 }
 
 /** The pages inside a place, as tabs. Shown on the place's own pages, not on a lesson or topic inside them. */
-export function SectionTabs({ place, className }: { place: Place; className?: string }) {
+export function SectionTabs({
+  place,
+  className,
+  line = true,
+}: {
+  place: Place;
+  className?: string;
+  /** Draw the line under the tabs; off when the parent draws it. */
+  line?: boolean;
+}) {
   const t = useTranslate();
   if (!place.tabs) return null;
   return (
-    <nav aria-label={t(`nav.${place.id}`)} className={classes("border-b border-border", className)}>
+    <nav aria-label={t(`nav.${place.id}`)} className={classes(line && "border-b border-border", className)}>
       <ul className="-mb-px flex gap-6 overflow-x-auto">
         {place.tabs.map((tab) => (
           <li key={tab.to} className="shrink-0">
