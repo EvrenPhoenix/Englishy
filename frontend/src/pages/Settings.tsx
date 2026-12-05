@@ -113,8 +113,10 @@ function Chips<T extends string | number>({
             aria-pressed={multi ? on : undefined}
             onClick={() => onToggle(value)}
             className={classes(
-              "h-10 rounded-full px-4 text-sm font-medium transition-colors",
-              on ? "bg-text text-bg" : "bg-surface-2 hover:bg-surface-3",
+              "h-10 rounded-full px-4 text-[0.95rem] transition-colors",
+              on
+                ? "bg-primary-soft font-medium text-primary-text"
+                : "bg-surface text-text/85 ring-1 ring-border hover:ring-border-strong",
             )}
           >
             {render(value)}

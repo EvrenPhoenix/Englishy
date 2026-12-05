@@ -11,15 +11,7 @@ import {
   type WordStage,
 } from "../../lib/vocab";
 import { AddWordDialog } from "./AddWordDialog";
-
-const stages = ["new", "learning", "reviewing", "mastered"] as const;
-/** One quiet colour per stage, from grey (new) to teal (mastered). */
-const stageColours: Record<WordStage, string> = {
-  new: "bg-border-strong",
-  learning: "bg-accent/70",
-  reviewing: "bg-indigo/70",
-  mastered: "bg-primary",
-};
+import { stageColours, WordStageBar } from "../../components/WordStages";
 
 export function Notebook({
   words,
@@ -60,36 +52,7 @@ export function Notebook({
     <div className="space-y-5">
       {words.length > 0 && (
         <div className="card p-5 sm:p-6">
-          <div
-            className="flex h-2.5 overflow-hidden rounded-full bg-surface-3"
-            aria-hidden
-          >
-            {stages.map((stage) =>
-              counts[stage] ? (
-                <span
-                  key={stage}
-                  className={stageColours[stage]}
-                  style={{ width: `${(counts[stage] / words.length) * 100}%` }}
-                />
-              ) : null,
-            )}
-          </div>
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
-            {stages.map((stage) => (
-              <li key={stage} className="flex items-center gap-2.5">
-                <span
-                  className={classes("size-2.5 shrink-0 rounded-full", stageColours[stage])}
-                  aria-hidden
-                />
-                <span>
-                  <span className="text-[1.35rem] leading-none font-semibold">
-                    {counts[stage]}
-                  </span>{" "}
-                  <span className="text-sm text-muted capitalize">{stage}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <WordStageBar counts={counts} />
         </div>
       )}
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -190,7 +153,10 @@ export function Notebook({
                 <p className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-4 text-sm text-muted">
                   <span className="inline-flex items-center gap-1.5 text-text capitalize">
                     <span
-                      className={classes("size-2 rounded-full", stageColours[stage])}
+                      className={classes(
+                        "size-2 rounded-full",
+                        stageColours[stage],
+                      )}
                       aria-hidden
                     />
                     {stage}
@@ -204,7 +170,11 @@ export function Notebook({
                     </>
                   )}
                   <span aria-hidden>·</span>
-                  <span className={isDue(word.srs) ? "font-medium text-primary-text" : ""}>
+                  <span
+                    className={
+                      isDue(word.srs) ? "font-medium text-primary-text" : ""
+                    }
+                  >
                     {isDue(word.srs)
                       ? "Due now"
                       : `Next review ${new Date(word.srs.due).toLocaleDateString()}`}

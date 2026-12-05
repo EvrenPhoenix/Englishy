@@ -226,7 +226,10 @@ export function Segmented<T extends string | number>({
             {Icon && (
               <Icon
                 aria-hidden
-                className={size === "sm" ? "size-3.5" : "size-4"}
+                className={classes(
+                  "shrink-0",
+                  size === "sm" ? "size-3.5" : "size-4",
+                )}
               />
             )}
             {option.label}
