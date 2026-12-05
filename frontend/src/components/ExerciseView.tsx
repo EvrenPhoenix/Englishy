@@ -474,7 +474,7 @@ function Choice({
                     ? "border-danger bg-danger-soft"
                     : selected === i
                       ? "border-primary bg-primary-soft"
-                      : "border-border bg-surface hover:border-border-strong",
+                      : "border-transparent bg-surface shadow-[0_1px_2px_#1a1c1b0d] ring-1 ring-border hover:ring-border-strong",
                 answered && !isAnswer && !isWrongPick && "opacity-60",
               )}
             >
@@ -773,7 +773,7 @@ function MatchPairs({ exercise, answered, onFinish }: AnswerProps) {
                   ? "border-success/40 bg-success-soft"
                   : active === item
                     ? "border-primary bg-primary-soft"
-                    : "border-border bg-surface hover:border-border-strong",
+                    : "border-transparent bg-surface shadow-[0_1px_2px_#1a1c1b0d] ring-1 ring-border hover:ring-border-strong",
               )}
             >
               <span>{item}</span>
@@ -796,7 +796,7 @@ function MatchPairs({ exercise, answered, onFinish }: AnswerProps) {
                   ? "border-success/40 bg-success-soft"
                   : flash === item
                     ? "border-danger bg-danger-soft"
-                    : "border-border bg-surface hover:border-border-strong",
+                    : "border-transparent bg-surface shadow-[0_1px_2px_#1a1c1b0d] ring-1 ring-border hover:ring-border-strong",
               )}
             >
               <span>{item}</span>

@@ -88,7 +88,7 @@ export function AppShell() {
           "outline-none",
           chat
             ? "flex min-h-0 flex-1 flex-col"
-            : "mx-auto w-full max-w-6xl px-5 pt-7 sm:px-8 lg:pt-12",
+            : "mx-auto w-full max-w-4xl px-5 pt-7 sm:px-8 lg:pt-12",
           !chat && (focus ? "pb-12" : "pb-32 lg:pb-20"),
         )}
       >
