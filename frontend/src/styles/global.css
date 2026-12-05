@@ -4,6 +4,10 @@
 @source "../router.tsx";
 @source "../main.tsx";
 @theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.90625rem;
+  --text-sm--line-height: 1.5;
   --font-sans:
     "Lexend Variable", ui-sans-serif, system-ui, "Segoe UI", "Noto Sans",
     "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Arabic",
@@ -41,23 +45,32 @@
   --color-grad-2: var(--grad-2);
   --color-grad-3: var(--grad-3);
   --shadow-card: var(--shadow);
+  --color-edge: var(--edge);
   --shadow-raised: var(--shadow-lg);
 }
 @layer components {
+  /* A panel: white paper on the warm page, with an edge you barely see. Use few; let spacing do the rest. */
   .card {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--edge);
     border-radius: 1.25rem;
+    box-shadow: var(--shadow);
   }
   .card-hover {
     transition:
       background-color 0.15s,
       border-color 0.15s,
+      box-shadow 0.15s,
       transform 0.15s;
   }
   .card-hover:hover {
+    border-color: var(--border);
+    box-shadow: var(--shadow-hover);
+  }
+  /* A soft tinted area, for grouping without a box. */
+  .tint {
     background: var(--surface-2);
-    border-color: var(--border-strong);
+    border-radius: 1.25rem;
   }
   .prose-tutor > :first-child {
     margin-top: 0;
@@ -177,49 +190,52 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
-  --bg: #fff;
-  --sidebar: #f6f7f7;
+  --bg: #f8f7f4;
+  --sidebar: #f8f7f4;
   --surface: #fff;
-  --surface-2: #f3f4f4;
-  --surface-3: #e7e9e9;
+  --surface-2: #f1f0ec;
+  --surface-3: #e6e4de;
   --raised: #fff;
-  --border: #e5e7e7;
-  --border-strong: #cbd0d0;
-  --text: #111414;
-  --muted: #5d6464;
-  --primary: #0f766e;
-  --primary-hover: #0b5f59;
-  --primary-soft: #e2f3f0;
-  --primary-text: #0b5c56;
+  --edge: #1a1c1b0d;
+  --border: #e4e2dc;
+  --border-strong: #c9c6bd;
+  --text: #1a1c1b;
+  --muted: #5d625f;
+  --primary: #0f6e66;
+  --primary-hover: #0b5a53;
+  --primary-soft: #e1f0ec;
+  --primary-text: #0b5a53;
   --on-primary: #fff;
-  --accent: #95400a;
-  --accent-soft: #fcefdf;
-  --indigo: #4338ca;
-  --indigo-soft: #ebeafd;
+  --accent: #8f4514;
+  --accent-soft: #f8ecdf;
+  --indigo: #3f4c8a;
+  --indigo-soft: #eceef6;
   --success: #116232;
-  --success-soft: #e2f4e8;
+  --success-soft: #e3f2e7;
   --danger: #b42318;
-  --danger-soft: #fdebe8;
-  --warning: #855700;
-  --warning-soft: #fcf2d8;
-  --ring: #0f766e;
+  --danger-soft: #fbeae6;
+  --warning: #7d5300;
+  --warning-soft: #f9f0d9;
+  --ring: #0f6e66;
   --chart-1: #0d9488;
   --grad-1: #0f766e;
   --grad-2: #4f46e5;
   --grad-3: #a21caf;
-  --shadow: 0 1px 2px #1114140a, 0 2px 8px #1114140a;
-  --shadow-lg: 0 4px 12px #1114140f, 0 18px 44px #1114141f;
+  --shadow: 0 1px 2px #1a1c1b0a;
+  --shadow-hover: 0 2px 4px #1a1c1b0d, 0 8px 24px #1a1c1b0f;
+  --shadow-lg: 0 4px 12px #1a1c1b0f, 0 18px 44px #1a1c1b1c;
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #131314;
-  --sidebar: #1b1c1e;
-  --surface: #1c1d1f;
-  --surface-2: #27282b;
-  --surface-3: #323337;
-  --raised: #2a2b2f;
-  --border: #2d2e32;
-  --border-strong: #45474c;
+  --bg: #121313;
+  --sidebar: #121313;
+  --surface: #1a1c1b;
+  --surface-2: #232524;
+  --surface-3: #2e312f;
+  --raised: #252827;
+  --edge: #2a2d2b;
+  --border: #2e3130;
+  --border-strong: #474b49;
   --text: #e8eaed;
   --muted: #a1a6ac;
   --primary: #2dd4bf;
@@ -243,6 +259,7 @@
   --grad-2: #a5b4fc;
   --grad-3: #f0abfc;
   --shadow: 0 1px 2px #0000004d;
+  --shadow-hover: 0 4px 16px #00000059;
   --shadow-lg: 0 10px 30px #00000073, 0 2px 6px #0000004d;
   color-scheme: dark;
 }

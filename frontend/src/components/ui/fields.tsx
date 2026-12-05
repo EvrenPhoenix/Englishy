@@ -26,10 +26,10 @@ export function ChoiceCard({
       aria-checked={selected}
       onClick={onClick}
       className={classes(
-        "flex w-full items-start gap-3 rounded-2xl border p-4 text-start transition-colors",
+        "flex w-full items-start gap-3 rounded-2xl p-4 text-start transition-[background-color,box-shadow]",
         selected
-          ? "border-primary bg-primary-soft"
-          : "border-border bg-surface hover:border-border-strong hover:bg-surface-2",
+          ? "bg-primary-soft ring-2 ring-primary"
+          : "bg-surface shadow-[0_1px_2px_#1a1c1b0a] ring-1 ring-border hover:ring-border-strong",
       )}
     >
       {Icon && (
@@ -156,7 +156,7 @@ export function SelectField<T extends string>({
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value as T)}
-        className="mt-2.5 h-11 w-full max-w-sm rounded-xl border border-border bg-surface px-3 text-[0.95rem] hover:border-border-strong"
+        className="mt-2.5 h-11 w-full max-w-sm rounded-xl border border-border bg-surface px-3 text-[0.95rem] shadow-[0_1px_2px_#1a1c1b0a] hover:border-border-strong"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -216,7 +216,7 @@ export function Segmented<T extends string | number>({
               "flex flex-1 items-center justify-center gap-1.5 rounded-full font-medium whitespace-nowrap transition-colors",
               size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm",
               selected
-                ? "bg-raised text-text shadow-sm ring-1 ring-border"
+                ? "bg-raised text-text shadow-[0_1px_3px_#1a1c1b1f]"
                 : "text-muted hover:text-text",
             )}
           >
