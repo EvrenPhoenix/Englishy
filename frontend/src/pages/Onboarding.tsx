@@ -31,9 +31,10 @@ import { ProgressBar } from "../components/ProgressIndicators";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { Brand } from "../components/Brand";
 import { classes, Button, ChoiceCard, SelectField } from "../components/ui";
-// Four short steps. Menus, explanations, British or American English and the daily goal are asked alongside the
-// questions they belong to, with sensible answers already chosen.
-const steps = ["language", "level", "goals", "routine"];
+// Five short steps: the language for menus, the learner's first language, their English, their goals, and a daily
+// routine. Explanations, British or American English and the daily goal are asked alongside the questions they
+// belong to, with sensible answers already chosen.
+const steps = ["interface", "native", "level", "goals", "routine"];
 const skippable = ["goals", "routine"];
 const dailyGoals = [5, 10, 15, 20, 30];
 const goalIcons = {
@@ -102,13 +103,41 @@ export function Onboarding() {
   };
   let content;
   switch (step) {
-    case "language":
+    case "interface":
+      content = (
+        <Step title={translate("onboarding.interfaceLanguage")}>
+          <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
+            {UI_LANGUAGES.map((language) => (
+              <ChoiceCard
+                key={language}
+                selected={prefs.uiLanguage === language}
+                onClick={() =>
+                  void update({
+                    uiLanguage: language,
+                    // Until the next step is answered, the first language follows the menus.
+                    nativeLanguage:
+                      prefs.onboarding.step <= 1
+                        ? language
+                        : prefs.nativeLanguage,
+                    explanationLanguage: language,
+                  })
+                }
+                title={LANGUAGE_NAMES[language].native}
+                description={LANGUAGE_NAMES[language].english}
+                lang={language}
+              />
+            ))}
+          </div>
+        </Step>
+      );
+      break;
+    case "native":
       content = (
         <Step
           title={translate("onboarding.nativeLanguage")}
           help={translate("onboarding.nativeHelp")}
         >
-          <div role="radiogroup" className="grid grid-cols-2 gap-2">
+          <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
             {NATIVE_LANGUAGES.map((language) => (
               <ChoiceCard
                 key={language}
@@ -116,8 +145,6 @@ export function Onboarding() {
                 onClick={() =>
                   void update({
                     nativeLanguage: language,
-                    // Menus follow the first language when the app has it; explanations too.
-                    ...(language !== "other" && { uiLanguage: language }),
                     explanationLanguage: language === "other" ? "en" : language,
                   })
                 }
@@ -131,30 +158,24 @@ export function Onboarding() {
               />
             ))}
           </div>
-          <div className="mt-6 grid gap-x-6 border-t border-border pt-2 sm:grid-cols-2">
-            <SelectField
-              label={translate("onboarding.interfaceLanguage")}
-              value={prefs.uiLanguage}
-              onChange={(language) => void update({ uiLanguage: language })}
-              options={UI_LANGUAGES.map((language) => ({
-                value: language,
-                label: LANGUAGE_NAMES[language].native,
-              }))}
-            />
-            <SelectField
-              label={translate("onboarding.explanationLanguage")}
-              value={prefs.explanationLanguage}
-              onChange={(language) =>
-                void update({ explanationLanguage: language })
-              }
-              options={[...new Set([prefs.nativeLanguage, "en"] as const)]
-                .filter((language) => language !== "other")
-                .map((language) => ({
-                  value: language,
-                  label: LANGUAGE_NAMES[language].native,
-                }))}
-            />
-          </div>
+          {prefs.nativeLanguage !== "en" &&
+            prefs.nativeLanguage !== "other" && (
+              <div className="mt-6 border-t border-border pt-2">
+                <SelectField
+                  label={translate("onboarding.explanationLanguage")}
+                  value={prefs.explanationLanguage}
+                  onChange={(language) =>
+                    void update({ explanationLanguage: language })
+                  }
+                  options={[prefs.nativeLanguage, "en" as const].map(
+                    (language) => ({
+                      value: language,
+                      label: LANGUAGE_NAMES[language].native,
+                    }),
+                  )}
+                />
+              </div>
+            )}
         </Step>
       );
       break;
