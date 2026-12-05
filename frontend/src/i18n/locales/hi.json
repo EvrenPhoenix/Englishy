@@ -147,6 +147,8 @@
   "nav.expand": "साइडबार दिखाएँ",
   "nav.youMenu": "आपकी प्रगति और सेटिंग्स",
   "nav.aiPractice": "AI के साथ अभ्यास",
+  "nav.ownkey": "आपकी एआई कुंजी",
+  "nav.ownKeySection": "अपनी कुंजी इस्तेमाल करें",
   "home.ask": "आज आप क्या सीखना चाहेंगे?",
   "home.placeholder": "अंग्रेज़ी के बारे में {tutor} से कुछ भी पूछें…",
   "home.chip1": "“a” और “an” समझाइए",

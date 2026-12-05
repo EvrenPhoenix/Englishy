@@ -147,6 +147,8 @@
   "nav.expand": "展开侧边栏",
   "nav.youMenu": "你的进度和设置",
   "nav.aiPractice": "与 AI 一起练习",
+  "nav.ownkey": "你的 AI 密钥",
+  "nav.ownKeySection": "使用你自己的密钥",
   "home.ask": "今天你想学点什么？",
   "home.placeholder": "关于英语的任何问题，都可以问 {tutor}…",
   "home.chip1": "讲解 “a” 和 “an”",

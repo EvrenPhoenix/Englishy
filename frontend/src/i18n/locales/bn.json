@@ -147,6 +147,8 @@
   "nav.expand": "সাইডবার দেখান",
   "nav.youMenu": "আপনার অগ্রগতি ও সেটিংস",
   "nav.aiPractice": "AI-এর সঙ্গে অনুশীলন",
+  "nav.ownkey": "আপনার এআই কী",
+  "nav.ownKeySection": "নিজের কী ব্যবহার করুন",
   "home.ask": "আজ আপনি কী শিখতে চান?",
   "home.placeholder": "ইংরেজি নিয়ে {tutor}-কে যেকোনো প্রশ্ন করুন…",
   "home.chip1": "“a” আর “an” বুঝিয়ে দিন",

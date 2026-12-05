@@ -60,7 +60,7 @@ export const faq = [
   },
   {
     q: "What happens to what I type to the AI?",
-    a: "Messages to the AI are sent from our server to NVIDIA’s API to generate a reply. We do not sell your data or use advertising trackers. Your saved chats stay in your browser. See Help & About for full details.",
+    a: "Messages to the AI are sent from our server to NVIDIA’s API to generate a reply. If you add your own OpenRouter key, they go from your browser to OpenRouter first, and through our server only if your key fails. We do not sell your data or use advertising trackers. Your saved chats stay in your browser. See Help & About for full details.",
   },
   {
     q: "Does it work offline?",
@@ -317,6 +317,22 @@ export const helpArticles = [
             children: "Sent to NVIDIA",
           },
           " when you use an AI feature: the message or text you submit, a limited amount of recent conversation context, and a short learner profile (level, first language, explanation language, English variety and goals). Your full history is never sent. Requests go through our server, which adds the API key; your browser never talks to NVIDIA directly. NVIDIA processes the request under its own terms and privacy policy.",
+        ],
+      },
+      {
+        tag: "p",
+        children: [
+          {
+            tag: "strong",
+            children: "Sent to OpenRouter",
+          },
+          " only if you add your own key under ",
+          {
+            tag: "link",
+            to: "/ownkey",
+            children: "Your AI key",
+          },
+          ": the same request then goes from your browser straight to OpenRouter with your key, and through our server only if your key fails. OpenRouter and the company running the model process it under their own terms. Your key stays in this browser and is sent only to OpenRouter; it is never in a backup, and deleting your data removes it.",
         ],
       },
       {

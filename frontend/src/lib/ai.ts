@@ -3,18 +3,19 @@
 // Every AI request needs a Turnstile session (see worker/services/turnstile.ts):
 // before the first one, the page runs a quick bot check and the Worker sets a
 // session cookie that lasts an hour, so later requests need no new check.
+// A learner who added their own OpenRouter key (lib/own-key.ts) is answered with it
+// first; if that fails, the same request comes here at once (withOwnKey below).
 
+import { AiError } from "./ai-error";
+import {
+  ownKeyReady,
+  recordOwnKeyFailure,
+  recordOwnKeySkipped,
+  recordOwnKeySuccess,
+} from "./own-key";
 import { ChallengeError, runChallenge, type ChallengeProblem } from "./turnstile";
 
-export class AiError extends Error {
-  code: string;
-  retryAfter?: number;
-  constructor(code: string, message: string, retryAfter?: number) {
-    super(message);
-    this.code = code;
-    this.retryAfter = retryAfter;
-  }
-}
+export { AiError };
 
 const messages = {
   offline:
@@ -160,6 +161,44 @@ async function needsNewCheck(response: Response) {
   }
 }
 
+// ---- The learner's own key ---------------------------------------------------------
+
+const SKIP = Symbol("ask Englishy's AI");
+
+/**
+ * When the learner has added their own key (lib/own-key.ts), answer with it first, from this browser. If anything
+ * goes wrong (key refused, limit reached, model busy, network, a reply that breaks off or fails the checks), record
+ * why and return SKIP: the caller then sends the same request to Englishy's AI at once. Only the learner stopping
+ * the request ends it here.
+ */
+async function withOwnKey<T>(
+  url: string,
+  body: unknown,
+  signal: AbortSignal | undefined,
+  read: (response: Response) => Promise<T>,
+): Promise<T | typeof SKIP> {
+  const ready = ownKeyReady();
+  if (!ready) {
+    recordOwnKeySkipped(); // only notes something when there is a key and it is paused
+    return SKIP;
+  }
+  try {
+    const { ownKeyRoute, runWithOwnKey } = await import("./own-key-runner");
+    if (!ownKeyRoute(url)) return SKIP;
+    const value = await read(await runWithOwnKey(url, body, ready.key, ready.model, signal));
+    recordOwnKeySuccess(ready.model);
+    return value;
+  } catch (error) {
+    if (signal?.aborted) throw new AiError("aborted", messages.aborted);
+    recordOwnKeyFailure(
+      error instanceof AiError
+        ? error
+        : new AiError("upstream_unavailable", "Your key's request didn't work."),
+    );
+    return SKIP;
+  }
+}
+
 // ---- Requests ------------------------------------------------------------------
 
 export async function postJson<T>(
@@ -168,6 +207,11 @@ export async function postJson<T>(
   signal?: AbortSignal,
 ) {
   if (isOffline()) throw new AiError("offline", messages.offline);
+  const own = await withOwnKey(url, body, signal, async (response) => {
+    if (!response.ok) throw await errorFromResponse(response);
+    return (await response.json()) as T;
+  });
+  if (own !== SKIP) return own;
   const init: RequestInit = {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -198,6 +242,53 @@ const timeoutError = () =>
   new AiError("timeout", "The AI took too long to reply. Please try again.");
 
 /**
+ * Reads Englishy's server-sent events (event: delta / done / error), from the Worker or from the own-key runner,
+ * which sends the same events. `keepAlive` runs whenever data arrives.
+ */
+async function readEvents(
+  body: ReadableStream<Uint8Array>,
+  onDelta: (chunk: string, text: string) => void,
+  keepAlive: () => void = () => {},
+) {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "",
+    text = "",
+    finishReason = "stop";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      keepAlive();
+      buffer += decoder.decode(value, { stream: true });
+      let end: number;
+      while ((end = buffer.indexOf("\n\n")) !== -1) {
+        const block = buffer.slice(0, end);
+        buffer = buffer.slice(end + 2);
+        const event = /^event: (.+)$/m.exec(block)?.[1];
+        const data = /^data: (.+)$/m.exec(block)?.[1];
+        if (!event || !data) continue;
+        const payload = JSON.parse(data);
+        if (event === "delta" && payload.text) {
+          text += payload.text;
+          onDelta(payload.text, text);
+        } else if (event === "done")
+          finishReason = payload.finishReason ?? "stop";
+        else if (event === "error")
+          throw new AiError(
+            payload.code ?? "upstream_unavailable",
+            "The AI reply was interrupted. Please try again.",
+          );
+      }
+    }
+  } catch (error) {
+    void reader.cancel().catch(() => {});
+    throw error;
+  }
+  return { text, finishReason };
+}
+
+/**
  * POST and read a streamed reply. `onDelta` receives each new chunk and the text so
  * far. The request is abandoned after 60 seconds without new data.
  */
@@ -208,6 +299,22 @@ export async function streamText(
   signal?: AbortSignal,
 ) {
   if (isOffline()) throw new AiError("offline", messages.offline);
+  let shown = false;
+  const own = await withOwnKey(url, body, signal, async (response) => {
+    if (!response.ok || !response.body) throw await errorFromResponse(response);
+    const result = await readEvents(response.body, (chunk, sofar) => {
+      shown = true;
+      onDelta(chunk, sofar);
+    });
+    if (result.finishReason === "error")
+      throw new AiError("upstream_unavailable", "Your key's reply broke off.");
+    if (!result.text.trim())
+      throw new AiError("invalid_output", "Your key's model sent an empty reply.");
+    return result;
+  });
+  if (own !== SKIP) return own;
+  // Clear what the key had shown: Englishy's AI writes the reply from the start.
+  if (shown) onDelta("", "");
   // The bot check runs before the idle timer starts, so its time is not counted.
   await humanCheck(signal);
   const idle = new AbortController();
@@ -250,37 +357,8 @@ export async function streamText(
     clearTimeout(timer);
     throw await errorFromResponse(response);
   }
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "",
-    text = "",
-    finishReason = "stop";
   try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      keepAlive();
-      buffer += decoder.decode(value, { stream: true });
-      let end: number;
-      while ((end = buffer.indexOf("\n\n")) !== -1) {
-        const block = buffer.slice(0, end);
-        buffer = buffer.slice(end + 2);
-        const event = /^event: (.+)$/m.exec(block)?.[1];
-        const data = /^data: (.+)$/m.exec(block)?.[1];
-        if (!event || !data) continue;
-        const payload = JSON.parse(data);
-        if (event === "delta" && payload.text) {
-          text += payload.text;
-          onDelta(payload.text, text);
-        } else if (event === "done")
-          finishReason = payload.finishReason ?? "stop";
-        else if (event === "error")
-          throw new AiError(
-            payload.code ?? "upstream_unavailable",
-            "The AI reply was interrupted. Please try again.",
-          );
-      }
-    }
+    return await readEvents(response.body, onDelta, keepAlive);
   } catch (error) {
     throw error instanceof AiError
       ? error
@@ -290,7 +368,6 @@ export async function streamText(
   } finally {
     clearTimeout(timer);
   }
-  return { text, finishReason };
 }
 
 export function aiErrorMessage(error: unknown) {

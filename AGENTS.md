@@ -12,6 +12,12 @@ Turnstile check. If a change can't follow this rule, stop and ask the owner.
 
 - **One shared check.** `requireSession` in `worker/services/turnstile.ts`, called by `handleRequest` in
   `worker/index.ts`. Don't write a second check, and don't call a provider from anywhere that bypasses it.
+- **The learner's own key is the one exception.** A learner may save their own OpenRouter key on the "Your AI key"
+  page (`frontend/src/lib/own-key.ts`). The browser then sends the AI request straight to OpenRouter with that key
+  (`frontend/src/lib/own-key-runner.ts`), without the Worker or Turnstile: the learner's key and free allowance pay for
+  it, not the site's. If that fails, the request goes to the Worker and through every check here. The Worker never
+  receives or forwards a learner's key, no key of the site's ever reaches the browser, and the browser calls no other
+  provider.
 - **Deny by default.** Every `/api/` request needs a valid session unless its route is on `OPEN_API_ROUTES` in
   `worker/index.ts`, the short list of exceptions with a comment on each. Never put a route that reaches a provider
   on that list. Create provider clients only after the check.
@@ -49,6 +55,8 @@ Treat each of these as blocking (request changes):
    (`test/agent-rules.test.mjs`), the CI step that runs them, or the rule above (including its word-for-word copy in
    `.github/copilot-instructions.md`).
 5. A secret (`TURNSTILE_SECRET_KEY`, `NVIDIA_API_KEY`) in code, configuration, logs or tests.
+6. A browser call to any provider other than the learner's own-key call to OpenRouter, a key of the site's sent to
+   the browser, or a learner's key sent to the Worker.
 
 ## About this repository
 

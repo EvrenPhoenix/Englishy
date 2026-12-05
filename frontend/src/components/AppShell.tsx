@@ -11,6 +11,7 @@ import { usePreferences } from "./PreferencesProvider";
 import { Brand } from "./Brand";
 import { NewChat, Sidebar } from "./Sidebar";
 import { bottomLinks, navItems } from "./navigation";
+import { OwnKeyFallbackNotice } from "./OwnKeyNotice";
 
 function MobileNavigation() {
   const t = useTranslate();
@@ -201,6 +202,7 @@ export function AppShell() {
         </main>
       </div>
       {bottom && <MobileNavigation />}
+      <OwnKeyFallbackNotice />
     </div>
   );
 }

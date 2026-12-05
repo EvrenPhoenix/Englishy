@@ -147,6 +147,8 @@
   "nav.expand": "Show sidebar",
   "nav.youMenu": "Your progress and settings",
   "nav.aiPractice": "Practise with AI",
+  "nav.ownkey": "Your AI key",
+  "nav.ownKeySection": "Use your own key",
   "home.ask": "What would you like to learn today?",
   "home.placeholder": "Ask {tutor} anything about English…",
   "home.chip1": "Explain “a” and “an”",

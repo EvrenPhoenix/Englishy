@@ -290,17 +290,22 @@ export async function clearConversations() {
   notifyStore(stores.conversations);
 }
 
-/** Delete every learner record and every `ln-` localStorage entry on this device. */
+/**
+ * Delete every learner record and every `ln-` localStorage and sessionStorage entry on
+ * this device (sessionStorage can hold the learner's own AI key for this tab).
+ */
 export async function clearAllData() {
   const db = await learnerDb();
   for (const store of allStores) {
     await db?.clear(store);
     notifyStore(store);
   }
-  try {
-    for (const key of Object.keys(localStorage))
-      if (key.startsWith("ln-")) localStorage.removeItem(key);
-  } catch {
-    // Storage blocked: nothing to remove.
-  }
+  for (const area of [() => localStorage, () => sessionStorage])
+    try {
+      const store = area();
+      for (const key of Object.keys(store))
+        if (key.startsWith("ln-")) store.removeItem(key);
+    } catch {
+      // Storage blocked: nothing to remove.
+    }
 }
