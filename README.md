@@ -18,7 +18,7 @@ Englishy is an English-learning web app for absolute beginners through A1. It of
 - `scripts/build-embedded.mjs` packages `frontend/dist` into the ignored `dist/embedded/assets.js` module. `npm run build` at the root builds the frontend and then runs this script, and Wrangler runs `npm run build` for development and deployment.
 - `frontend-compiled/` is the compiled release recovered from the live site before the rebuild. It is no longer deployed. It is kept as the reference for parity checks and course-content checks: `FRONTEND_DIR=frontend-compiled node scripts/build-embedded.mjs` embeds it instead. The `archive/original-release` branch keeps the repository as it was before the rebuild.
 
-Inside `frontend/src`: `pages/` holds one file (or folder, for larger pages) per route, `components/ui/` the shared buttons, fields, notices, dialogs and badges, `components/` the app shell, chat, exercise and speech components, `lib/` storage, AI, speech and progress logic, `data/` the course content, `i18n/` the translations, and `styles/` the global CSS and the Lexend fonts with their licence. `main.tsx` starts the app and `router.tsx` defines the routes.
+Inside `frontend/src`: `pages/` holds one file (or folder, for larger pages) per route, `components/ui/` the shared buttons, fields, notices, dialogs and badges, `components/` the app shell, chat and exercise components, `lib/` storage, AI (including a learner's own key, `own-key.ts`) and progress logic, `data/` the course content, `i18n/` the translations, and `styles/` the global CSS and the Lexend fonts with their licence. `main.tsx` starts the app and `router.tsx` defines the routes.
 
 ## Local development
 
@@ -69,7 +69,18 @@ The cookie is an HMAC (keyed from `TURNSTILE_SECRET_KEY`) over its expiry, the h
 
 **Fail closed.** If Siteverify can't be reached or reports an error on its side, or `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` or `TURNSTILE_HOSTNAMES` is missing, no session is issued and protected routes answer `503 verification_unavailable`, logged at error level so the "Worker errors (logged)" monitor sees it. There is no bypass flag or development skip: Cloudflare's test keys work locally only because their result names `example.com`, which only a local `TURNSTILE_HOSTNAMES` allows. Lessons, vocabulary and grammar don't use the API, so they keep working.
 
-The sitekey and hostnames are public and live in `wrangler.jsonc` (`TURNSTILE_SITE_KEY`, `TURNSTILE_HOSTNAMES`); the widget allows only `englishy.assistant-service.workers.dev`. The code is in `worker/services/turnstile.ts` (Worker) and `frontend/src/lib/turnstile.ts` and `frontend/src/lib/ai.ts` (page). The page's CSP allows `https://challenges.cloudflare.com` in `script-src` and `frame-src` (`scripts/build-embedded.mjs`), and the service worker never handles cross-origin requests or `/api/`.
+The sitekey and hostnames are public and live in `wrangler.jsonc` (`TURNSTILE_SITE_KEY`, `TURNSTILE_HOSTNAMES`); the widget allows only `englishy.assistant-service.workers.dev`. The code is in `worker/services/turnstile.ts` (Worker) and `frontend/src/lib/turnstile.ts` and `frontend/src/lib/ai.ts` (page). The page's CSP allows `https://challenges.cloudflare.com` in `script-src` and `frame-src`, and `https://openrouter.ai` in `connect-src` for a learner's own key (below) (`scripts/build-embedded.mjs`). The service worker never handles cross-origin requests or `/api/`.
+
+### A learner's own AI key (OpenRouter)
+
+A learner can add their own free OpenRouter key under **Use your own key → Your AI key** (`/ownkey`). Every AI feature then asks that key first, straight from the browser, with NVIDIA's free Nemotron models on OpenRouter; without a key nothing changes.
+
+- **Same answers.** `frontend/src/lib/own-key-runner.ts` runs the Worker's own route code (`worker/routes/ai.ts`) in the browser with an OpenRouter client, so prompts, history limits, answer checks and JSON repair match Englishy's AI. It is loaded only when a key is saved.
+- **Instant fallback.** If the key's request fails (refused key, daily or per-minute limit, busy models, network, a reply that breaks off or fails the checks), `frontend/src/lib/ai.ts` sends the same request to the Worker at once, through the bot check and every safeguard above, and a short note tells the learner. A failure that will last (a refused key, the daily limit) pauses the key for that long, so later requests go straight to the Worker.
+- **The key stays in the browser.** It is kept in `localStorage` (`ln-own-key`), or in `sessionStorage` when the learner doesn't want it remembered, and sent only to `https://openrouter.ai`. The Worker never sees it, backups never include it, and **Delete all my data** removes it. Requests made with it don't count against the Worker's caps.
+- **Why OpenRouter.** NVIDIA's API refuses requests from web pages, so a `nvapi-` key can't be used from the browser.
+
+`AGENTS.md` allows this one exception to the rule that paid AI calls pass the bot check.
 
 ### Parity checks against the recovered release
 
@@ -96,6 +107,7 @@ The rebuilt frontend matches the compiled release except for these intentional c
 | Area | Original behaviour | Rebuilt behaviour | Test |
 | --- | --- | --- | --- |
 | Settings → **Add to my progress (safe)** | When a backup lesson had a higher best score, its latest attempt score and date replaced a newer attempt already on the device. A newly completed backup row with a lower best score could also lower the stored best. | Keeps the higher best score, the larger attempt count and the earlier start date, and takes the latest attempt's score and date together from whichever record was updated more recently. Storage format is unchanged. | `frontend: npm run test:merge`, `frontend/scripts/check-settings-data.mjs --expect-merge-fix` |
+| Your own AI key | Every AI request went to the Worker and NVIDIA. | A **Use your own key** sidebar section with the **Your AI key** page (`/ownkey`): with a saved OpenRouter key, every AI feature asks it first from the browser, and Englishy's AI answers at once if it fails. Help → Privacy and the FAQ say where requests go. The key uses new `ln-own-key*` storage entries; the backup format and database are unchanged. | `frontend: npm run check:data` (new labels and privacy text in `frontend/scripts/release-changes.mjs`) |
 | Read aloud, speaking and dictation | Listen buttons on lessons, words, grammar, vocabulary and AI replies; a Speaking & Listening page; a microphone in role-play; 66 lesson questions and 1 level-check question that needed audio; voice and speed settings. All used the browser's speech features. | Removed. `/speaking` opens Practise, and the page's Permissions-Policy allows no microphone. Saved progress, backups and the `linguanest` database are unchanged: `speechRate` and `voiceURI` stay in the stored preferences unused, and drafts of lessons that lost questions restart. | `frontend: npm run check:data` (the intended content changes are listed in `frontend/scripts/release-changes.mjs`) |
 
 ## Licence

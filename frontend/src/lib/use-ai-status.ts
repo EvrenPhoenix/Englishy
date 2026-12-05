@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useOwnKey } from "./own-key";
 
 interface AiStatus {
   available: boolean;
@@ -42,5 +43,14 @@ export function useAiStatus() {
       window.removeEventListener("online", online);
     };
   }, []);
-  return status;
+  // A learner's own key that isn't paused makes the AI features available even when Englishy's AI is not.
+  const own = useOwnKey();
+  const ownKeyWorks = !!own.stored && !own.pause;
+  return useMemo(
+    () =>
+      status && ownKeyWorks && !status.available
+        ? { ...status, available: true }
+        : status,
+    [status, ownKeyWorks],
+  );
 }

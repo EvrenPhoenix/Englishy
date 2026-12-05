@@ -14,6 +14,7 @@ import {
   TypingIndicator,
 } from "../components/ChatMessages";
 import { Composer } from "../components/Composer";
+import { OwnKeyBadge } from "../components/OwnKeyNotice";
 import { Markdown } from "../components/Markdown";
 import { usePageMeta } from "../lib/use-page-meta";
 import { useAiStatus } from "../lib/use-ai-status";
@@ -300,6 +301,7 @@ function TutorChat({
             {t("nav.tutor")}
           </h1>
           {!prefs.saveConversations && <Badge>Not saved</Badge>}
+          <OwnKeyBadge />
         </div>
         {savedId && (
           <Button

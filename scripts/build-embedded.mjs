@@ -82,15 +82,18 @@ if (releaseRoot !== assetRoot) {
 }
 
 // Turnstile (the bot check in front of the AI features) loads its script and its challenge frame from
-// https://challenges.cloudflare.com; nothing else is allowed from outside, and there is still no 'unsafe-inline' script.
+// https://challenges.cloudflare.com. A learner who adds their own OpenRouter key (frontend/src/lib/own-key.ts) has the
+// AI features sent from the browser to OpenRouter with it first. Nothing else is allowed from outside, and there is no
+// 'unsafe-inline' script.
 const TURNSTILE = "https://challenges.cloudflare.com";
+const OPENROUTER = "https://openrouter.ai";
 const headers = [
   {
     pattern: "/*",
     headers: {
       "Content-Security-Policy": [
         "default-src 'self'", `script-src 'self' ${TURNSTILE}`, "style-src 'self' 'unsafe-inline'",
-        "img-src 'self' data: blob:", "font-src 'self'", "connect-src 'self'", "media-src 'self' blob:",
+        "img-src 'self' data: blob:", "font-src 'self'", `connect-src 'self' ${OPENROUTER}`, "media-src 'self' blob:",
         "worker-src 'self'", "manifest-src 'self'", `frame-src ${TURNSTILE}`, "object-src 'none'", "base-uri 'self'",
         "form-action 'self'", "frame-ancestors 'none'",
       ].join("; "),
