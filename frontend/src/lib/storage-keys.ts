@@ -10,6 +10,8 @@ export const storageKeys = {
   ownKeyModel: "ln-own-key-model",
   ownKeyPause: "ln-own-key-pause", // JSON: why and until when the key is skipped
   ownKeyLastUse: "ln-own-key-last", // sessionStorage, JSON: what answered the last AI request
+  // "Real life" (lib/real-life.ts): the last few texts explained and replies written, as JSON. Never in backups.
+  realLife: "ln-real-life",
   // React Router owns this sessionStorage entry and its JSON encoding.
   routerTransitions: "remix-router-transitions",
 } as const;

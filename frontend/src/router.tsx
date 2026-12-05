@@ -47,6 +47,9 @@ const LessonPage = lazy(async () => ({
 const Settings = lazy(async () => ({
   default: (await import("./pages/Settings")).Settings,
 }));
+const RealLifePage = lazy(async () => ({
+  default: (await import("./pages/RealLifePage")).RealLifePage,
+}));
 const OwnKeyPage = lazy(async () => ({
   default: (await import("./pages/OwnKeyPage")).OwnKeyPage,
 }));
@@ -67,6 +70,7 @@ const pages: Record<Destination, React.ReactElement> = {
   practise: <PractisePage />,
   tutor: <TutorPage />,
   ownkey: <OwnKeyPage />,
+  reallife: <RealLifePage />,
 };
 
 /** Public pages get the same error boundary and loading state as the app shell. */

@@ -7,6 +7,7 @@ import {
   House,
   KeyRound,
   Library,
+  MailOpen,
   MessageCircle,
   PenLine,
   Settings,
@@ -15,6 +16,7 @@ import {
 
 export const navItems = {
   home: House,
+  reallife: MailOpen,
   learn: GraduationCap,
   practise: Dumbbell,
   vocabulary: BookBookmark,
@@ -30,6 +32,7 @@ export const navItems = {
 export type Destination = keyof typeof navItems;
 export const learnLinks: Destination[] = [
   "home",
+  "reallife",
   "learn",
   "practise",
   "vocabulary",

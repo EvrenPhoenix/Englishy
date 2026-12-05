@@ -149,6 +149,8 @@
   "nav.aiPractice": "تدرّب مع الذكاء الاصطناعي",
   "nav.ownkey": "مفتاح الذكاء الاصطناعي الخاص بك",
   "nav.ownKeySection": "استخدم مفتاحك الخاص",
+  "nav.reallife": "الحياة اليومية",
+  "home.realLifeBody": "افهم رسالة وصلتك، ثم اكتب ردّك.",
   "home.ask": "ماذا تودّ أن تتعلم اليوم؟",
   "home.placeholder": "اسأل {tutor} أي شيء عن الإنجليزية…",
   "home.chip1": "اشرح لي “a” و“an”",

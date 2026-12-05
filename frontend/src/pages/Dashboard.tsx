@@ -8,6 +8,7 @@ import {
   Dumbbell,
   Flame,
   Languages,
+  MailOpen,
   MessageCircle,
   PenLine,
   Sparkles,
@@ -342,7 +343,14 @@ function DashboardOverview({
         </section>
       </div>
       {composer}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <PracticeCard
+          to="/reallife"
+          icon={MailOpen}
+          tone="primary"
+          title={t("nav.reallife")}
+          body={t("home.realLifeBody")}
+        />
         <PracticeCard
           to="/vocabulary?review=1"
           icon={BookBookmark}

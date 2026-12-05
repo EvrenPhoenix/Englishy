@@ -57,7 +57,7 @@ To set or rotate a secret, use `npx wrangler secret put <NAME> --name englishy` 
 
 ## Bot check for the AI features (Turnstile)
 
-The AI routes (`/api/ai/tutor`, `conversation`, `assist`, `report`, `writing`, `explain` and `exercises`) call NVIDIA with the owner's key and are open to anonymous visitors. The origin check only stops browsers on other sites, and the burst limit counts per IP, so Cloudflare Turnstile checks that a real browser is asking:
+The AI routes (`/api/ai/tutor`, `conversation`, `assist`, `report`, `writing`, `explain`, `exercises`, and Real life's `understand` and `reply`) call NVIDIA with the owner's key and are open to anonymous visitors. The origin check only stops browsers on other sites, and the burst limit counts per IP, so Cloudflare Turnstile checks that a real browser is asking:
 
 1. Before its first AI request, the page asks `GET /api/ai/session` whether it already has a session. If not, it loads Turnstile's script from `https://challenges.cloudflare.com` and runs one challenge. The widget is in Managed mode with appearance "interaction-only", so most visitors see nothing; a small panel appears only when Turnstile wants a tick.
 2. The page sends the single-use token to `POST /api/ai/session`. The Worker checks it with Siteverify (the secret, the token and the visitor's `CF-Connecting-IP`; then `success` and the `hostname` against `TURNSTILE_HOSTNAMES`) and sets a signed, HttpOnly, `SameSite=Strict` cookie, `__Host-englishy-ai`, that lasts an hour. There is one widget per hostname, so the sitekey and hostname tie a token to this site.

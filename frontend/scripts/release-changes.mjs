@@ -53,16 +53,57 @@ const moreHelp = {
   ],
   zh: ["为菜单和讲解使用不同语言、选择声音等。", "为菜单和讲解使用不同语言等。"],
 };
-// The sidebar's "Use your own key" section and its page, where a learner adds their own AI key.
+// New labels: the sidebar's "Use your own key" section and its page, where a learner adds their own AI key, and
+// "Real life" (its sidebar link and its card on Home).
 const addedKeys = {
-  ar: { "nav.ownkey": "مفتاح الذكاء الاصطناعي الخاص بك", "nav.ownKeySection": "استخدم مفتاحك الخاص" },
-  bn: { "nav.ownkey": "আপনার এআই কী", "nav.ownKeySection": "নিজের কী ব্যবহার করুন" },
-  en: { "nav.ownkey": "Your AI key", "nav.ownKeySection": "Use your own key" },
-  es: { "nav.ownkey": "Tu clave de IA", "nav.ownKeySection": "Usa tu propia clave" },
-  fr: { "nav.ownkey": "Votre clé d'IA", "nav.ownKeySection": "Utilisez votre propre clé" },
-  hi: { "nav.ownkey": "आपकी एआई कुंजी", "nav.ownKeySection": "अपनी कुंजी इस्तेमाल करें" },
-  pt: { "nav.ownkey": "Sua chave de IA", "nav.ownKeySection": "Use sua própria chave" },
-  zh: { "nav.ownkey": "你的 AI 密钥", "nav.ownKeySection": "使用你自己的密钥" },
+  ar: {
+    "nav.ownkey": "مفتاح الذكاء الاصطناعي الخاص بك",
+    "nav.ownKeySection": "استخدم مفتاحك الخاص",
+    "nav.reallife": "الحياة اليومية",
+    "home.realLifeBody": "افهم رسالة وصلتك، ثم اكتب ردّك.",
+  },
+  bn: {
+    "nav.ownkey": "আপনার এআই কী",
+    "nav.ownKeySection": "নিজের কী ব্যবহার করুন",
+    "nav.reallife": "বাস্তব জীবন",
+    "home.realLifeBody": "পাওয়া কোনো বার্তা বুঝুন, তারপর আপনার উত্তর লিখুন।",
+  },
+  en: {
+    "nav.ownkey": "Your AI key",
+    "nav.ownKeySection": "Use your own key",
+    "nav.reallife": "Real life",
+    "home.realLifeBody": "Understand a message you got, then write your reply.",
+  },
+  es: {
+    "nav.ownkey": "Tu clave de IA",
+    "nav.ownKeySection": "Usa tu propia clave",
+    "nav.reallife": "Vida real",
+    "home.realLifeBody": "Entiende un mensaje que recibiste y escribe tu respuesta.",
+  },
+  fr: {
+    "nav.ownkey": "Votre clé d'IA",
+    "nav.ownKeySection": "Utilisez votre propre clé",
+    "nav.reallife": "Vie quotidienne",
+    "home.realLifeBody": "Comprenez un message reçu, puis écrivez votre réponse.",
+  },
+  hi: {
+    "nav.ownkey": "आपकी एआई कुंजी",
+    "nav.ownKeySection": "अपनी कुंजी इस्तेमाल करें",
+    "nav.reallife": "असल ज़िंदगी",
+    "home.realLifeBody": "मिला हुआ संदेश समझें, फिर अपना जवाब लिखें।",
+  },
+  pt: {
+    "nav.ownkey": "Sua chave de IA",
+    "nav.ownKeySection": "Use sua própria chave",
+    "nav.reallife": "Vida real",
+    "home.realLifeBody": "Entenda uma mensagem que você recebeu e escreva sua resposta.",
+  },
+  zh: {
+    "nav.ownkey": "你的 AI 密钥",
+    "nav.ownKeySection": "使用你自己的密钥",
+    "nav.reallife": "日常生活",
+    "home.realLifeBody": "看懂收到的消息，然后写出你的回复。",
+  },
 };
 // Privacy: with the learner's own key, AI requests go from the browser to OpenRouter first.
 const ownKeyFaq = {
@@ -80,6 +121,10 @@ const ownKeyPrivacy = {
 };
 const li = (children) => ({ tag: "li", children });
 const helpEdits = [
+  [
+    'The AI tutor, conversation practice, writing feedback and "Explain in my language" use large language models provided by NVIDIA. Status on this server:',
+    'The AI tutor, conversation practice, writing feedback, Real life and "Explain in my language" use large language models provided by NVIDIA. Status on this server:',
+  ],
   [
     li(
       "Speaking practice gives transcription-based feedback. It is not a precise pronunciation score.",
@@ -165,7 +210,7 @@ function dropAudio(rows, field) {
 
 export function applyReleaseChanges(release) {
   // Clone into this realm, so the edits compare and change plain objects.
-  for (const name of ["lessons", "grammar", "placement", "placementSkills", "catalogues", "dictionaries"])
+  for (const name of ["lessons", "grammar", "placement", "placementSkills", "catalogues", "dictionaries", "constants"])
     release[name] = structuredClone(release[name]);
 
   // 66 lesson questions and 1 level-check question needed audio; grammar had none.
@@ -174,6 +219,12 @@ export function applyReleaseChanges(release) {
   assert.equal(dropAudio(release.placement, "questions"), 1, "audio level-check questions");
   assert.equal(release.placementSkills.listening, "Listening");
   delete release.placementSkills.listening;
+
+  // "Real life": the tones a reply can take, and the length limit for its texts.
+  const { constants } = release;
+  assert.ok(!("REPLY_TONES" in constants) && !("realLifeChars" in constants.LIMITS), "Real life constants are new");
+  constants.REPLY_TONES = ["friendly", "polite", "formal"];
+  constants.LIMITS.realLifeChars = 2000;
 
   const { catalogues } = release;
   const feature = (title) => catalogues.features.find((item) => item.title === title);
@@ -212,7 +263,7 @@ export function applyReleaseChanges(release) {
     }
     assert.ok(moreHelp[code], `settings.moreHelp change for ${code}`);
     setField(messages, "settings.moreHelp", ...moreHelp[code]);
-    assert.ok(addedKeys[code], `own-key labels for ${code}`);
+    assert.ok(addedKeys[code], `new labels for ${code}`);
     for (const [key, text] of Object.entries(addedKeys[code])) {
       assert.ok(!(key in messages), `${code}.${key} is new`);
       messages[key] = text;
