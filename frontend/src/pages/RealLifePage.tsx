@@ -50,7 +50,7 @@ import {
 type Mode = "understand" | "reply";
 
 const textareaClass =
-  "mt-2 w-full rounded-xl border-2 border-border-strong bg-surface p-4 text-[1.02rem] leading-relaxed focus:border-primary";
+  "field mt-2 w-full p-4 text-[1.02rem] leading-relaxed";
 
 export function RealLifePage() {
   const t = useTranslate();

@@ -67,6 +67,24 @@
     border-color: var(--border);
     box-shadow: var(--shadow-hover);
   }
+  /* A text box: white, a quiet edge, teal when you type in it. */
+  .field {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 0.875rem;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .field:hover:not(:disabled, :focus) {
+    border-color: var(--muted);
+  }
+  .field:focus {
+    border-color: var(--primary);
+  }
+  .field::placeholder {
+    color: var(--muted);
+  }
   /* A soft tinted area, for grouping without a box. */
   .tint {
     background: var(--surface-2);

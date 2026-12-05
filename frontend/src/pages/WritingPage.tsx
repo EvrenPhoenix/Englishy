@@ -395,7 +395,7 @@ export function WritingPage() {
               onChange={(event) => setTask(event.target.value)}
               maxLength={300}
               placeholder="e.g. Write an email to your manager asking for a day off."
-              className="mt-1 h-11 w-full rounded-xl border border-border-strong bg-surface px-3"
+              className="mt-1 field h-11 w-full px-3.5"
             />
           </label>
           <label className="block">
@@ -406,7 +406,7 @@ export function WritingPage() {
               rows={10}
               lang="en"
               placeholder="Start writing here…"
-              className="mt-1 w-full rounded-xl border-2 border-border-strong bg-surface p-4 text-[1.02rem] leading-relaxed focus:border-primary"
+              className="field mt-1 w-full p-4 text-[1.02rem] leading-relaxed"
             />
           </label>
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">

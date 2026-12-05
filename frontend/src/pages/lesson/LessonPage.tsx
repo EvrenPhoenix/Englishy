@@ -157,7 +157,7 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
   return (
     <div className="mx-auto max-w-2xl">
       {/* Focus mode: no navigation, only a way out and how far along you are. */}
-      <div className="sticky top-0 z-20 -mx-5 -mt-7 mb-8 flex h-16 items-center gap-3 bg-bg/90 px-5 backdrop-blur-md sm:-mx-8 sm:px-8 lg:-mt-12">
+      <div className="sticky top-0 z-20 -mx-5 -mt-7 mb-8 flex h-16 items-center gap-3 bg-bg px-5 sm:-mx-8 sm:px-8 lg:-mt-12">
         <button
           type="button"
           onClick={() => navigate("/learn")}

@@ -40,13 +40,13 @@ export function Browse({ saved }: { saved: Set<string> }) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           type="search"
-          placeholder={`Search ${vocabulary.length} words in English or your language`}
-          className="h-11 w-full rounded-xl border border-border-strong bg-surface ps-10 pe-3"
+          placeholder={`Search ${vocabulary.length} words, in any language`}
+          className="field h-11 w-full ps-10 pe-3"
         />
       </label>
       {!search && (
         <div
-          className="-mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1"
+          className="-mx-1 mb-6 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
           role="group"
           aria-label="Topics"
         >
@@ -59,10 +59,10 @@ export function Browse({ saved }: { saved: Set<string> }) {
                 aria-pressed={topic === item.id}
                 onClick={() => setTopic(item.id)}
                 className={classes(
-                  "flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-sm",
+                  "flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[0.95rem] transition-colors",
                   topic === item.id
-                    ? "border-primary bg-primary-soft text-primary-text"
-                    : "border-border bg-surface hover:bg-surface-2",
+                    ? "bg-primary-soft font-medium text-primary-text"
+                    : "bg-surface text-text/85 ring-1 ring-border hover:ring-border-strong",
                 )}
               >
                 <Icon className="size-4" aria-hidden /> {item.title}
@@ -71,52 +71,54 @@ export function Browse({ saved }: { saved: Set<string> }) {
           })}
         </div>
       )}
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2">
         {shown.map((entry) => {
           const isSaved = saved.has(`bank:${entry.id}`);
           const translation = language
             ? entry.translations[language as keyof typeof entry.translations]
             : undefined;
           return (
-            <li key={entry.id} className="card flex flex-col p-4">
-              <div>
-                <p className="text-lg font-semibold" lang="en">
-                  {entry.word}
-                </p>
-                <p className="text-xs text-muted">
-                  {entry.pos}
-                  {" · "}
-                  <span title="Broad British IPA">{entry.ipa}</span>
-                </p>
+            <li key={entry.id} className="card flex flex-col p-5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-lg font-semibold" lang="en">
+                    {entry.word}
+                  </p>
+                  <p className="text-sm text-muted">
+                    {entry.pos}
+                    {" · "}
+                    <span title="Broad British IPA">{entry.ipa}</span>
+                  </p>
+                </div>
+                <Button
+                  className="-me-2 -mt-1.5 shrink-0"
+                  size="sm"
+                  variant="ghost"
+                  icon={isSaved ? BookmarkCheck : BookmarkPlus}
+                  disabled={isSaved}
+                  onClick={() =>
+                    void saveWord(wordFromBank(entry, prefs.nativeLanguage))
+                  }
+                >
+                  {isSaved ? "Saved" : "Save"}
+                </Button>
               </div>
-              <p className="mt-2 flex-1 text-sm">{entry.definition}</p>
+              <p className="mt-2.5">{entry.definition}</p>
               {language && translation && (
-                <p className="mt-1 text-sm text-muted" lang={language}>
+                <p className="mt-1 text-muted" lang={language}>
                   {translation}
                 </p>
               )}
-              <p className="mt-2 text-sm italic text-muted">
+              <p className="mt-auto pt-3 text-sm text-muted italic">
                 {"“"}
                 {entry.examples[0]}
                 {"”"}
               </p>
-              <Button
-                className="mt-3 self-start"
-                size="sm"
-                variant={isSaved ? "ghost" : "secondary"}
-                icon={isSaved ? BookmarkCheck : BookmarkPlus}
-                disabled={isSaved}
-                onClick={() =>
-                  void saveWord(wordFromBank(entry, prefs.nativeLanguage))
-                }
-              >
-                {isSaved ? "Saved" : "Save"}
-              </Button>
             </li>
           );
         })}
       </ul>
-      <p className="mt-6 text-xs text-muted">
+      <p className="mt-8 text-sm text-muted">
         IPA shows a broad British pronunciation for reference. American
         pronunciation can differ. Translations give the most common meaning;
         context can change them.

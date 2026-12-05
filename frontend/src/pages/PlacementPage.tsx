@@ -353,7 +353,7 @@ function WritingSample() {
         onChange={(event) => setText(event.target.value)}
         rows={4}
         lang="en"
-        className="mt-3 w-full rounded-xl border border-border-strong bg-surface p-3"
+        className="field mt-3 w-full p-3"
         aria-label="Writing sample"
       />
       <Button

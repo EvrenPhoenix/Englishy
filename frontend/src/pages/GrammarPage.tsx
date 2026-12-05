@@ -2,10 +2,10 @@ import * as React from "react";
 import { Link } from "react-router";
 import { usePageMeta } from "../lib/use-page-meta";
 import { useTranslate } from "../i18n/provider";
-import { Search } from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
 import { LEVEL_LABELS } from "../../../shared/constants";
 import { grammar } from "../data/grammar";
-import { classes, PageHeader, EmptyState, Badge } from "../components/ui";
+import { classes, PageHeader, EmptyState } from "../components/ui";
 const categories = [
   "All",
   "Words",
@@ -38,72 +38,100 @@ export function GrammarPage() {
         ),
     [query, category],
   );
+  // With no filter, topics are grouped by category; a search or a category shows one plain list.
+  const groups: [string | null, typeof visibleTopics][] =
+    category === "All" && !query
+      ? [...new Set(grammar.map((topic) => topic.category))]
+          .sort((a, b) => categories.indexOf(a) - categories.indexOf(b))
+          .map((name) => [
+            name,
+            visibleTopics.filter((topic) => topic.category === name),
+          ])
+      : [[null, visibleTopics]];
   return (
     <div>
       <PageHeader
         title={translate("nav.grammar")}
         subtitle={`${grammar.length} topics explained simply, with examples, common mistakes and practice. Available offline.`}
       />
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <label className="relative flex-1">
-          <span className="sr-only">{translate("common.search")}</span>
-          <Search
-            className="pointer-events-none absolute start-3 top-1/2 size-4.5 -translate-y-1/2 text-muted"
-            aria-hidden={true}
-          />
-          <input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            type="search"
-            placeholder="Search grammar, e.g. past, articles, questions"
-            className="h-11 w-full rounded-xl border border-border-strong bg-surface ps-10 pe-3"
-          />
-        </label>
-        <div
-          className="flex flex-wrap gap-1.5"
-          role="group"
-          aria-label="Category"
-        >
-          {categories.map((item) => (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={category === item}
-              onClick={() => setCategory(item)}
-              className={classes(
-                "rounded-full border px-3 py-1.5 text-sm",
-                category === item
-                  ? "border-primary bg-primary-soft text-primary-text"
-                  : "border-border hover:bg-surface-2",
-              )}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
+      <label className="relative block">
+        <span className="sr-only">{translate("common.search")}</span>
+        <Search
+          className="pointer-events-none absolute start-3.5 top-1/2 size-4.5 -translate-y-1/2 text-muted"
+          aria-hidden={true}
+        />
+        <input
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          type="search"
+          placeholder="Search, e.g. past, articles, questions"
+          className="field h-12 w-full ps-11 pe-3 text-[1.0625rem]"
+        />
+      </label>
+      <div
+        className="-mx-1 mt-3 mb-8 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
+        role="group"
+        aria-label="Category"
+      >
+        {categories.map((item) => (
+          <button
+            key={item}
+            type="button"
+            aria-pressed={category === item}
+            onClick={() => setCategory(item)}
+            className={classes(
+              "h-10 shrink-0 rounded-full px-4 text-[0.95rem] whitespace-nowrap transition-colors",
+              category === item
+                ? "bg-primary-soft font-medium text-primary-text"
+                : "bg-surface text-text/85 ring-1 ring-border hover:ring-border-strong",
+            )}
+          >
+            {item}
+          </button>
+        ))}
       </div>
       {visibleTopics.length === 0 ? (
         <EmptyState icon={Search} title="No topics found">
           Try another word, or ask the AI tutor.
         </EmptyState>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleTopics.map((topic) => (
-            <li key={topic.id}>
-              <Link
-                to={`/grammar/${topic.id}`}
-                className="card block h-full p-4 card-hover"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <Badge tone="primary">{LEVEL_LABELS[topic.level].code}</Badge>
-                  <span className="text-xs text-muted">{topic.category}</span>
-                </div>
-                <h2 className="mt-2 font-semibold">{topic.title}</h2>
-                <p className="mt-1 text-sm text-muted">{topic.summary}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        groups.map(([name, topics]) => (
+          <section
+            key={name ?? "all"}
+            aria-label={name ?? undefined}
+            className="mt-10 first:mt-0"
+          >
+            {name && (
+              <h2 className="mb-3 text-[1.2rem] font-semibold tracking-[-0.01em]">
+                {name}
+              </h2>
+            )}
+            <ul className="card divide-y divide-border overflow-hidden">
+              {topics.map((topic) => (
+                <li key={topic.id}>
+                  <Link
+                    to={`/grammar/${topic.id}`}
+                    className="group flex items-center gap-4 px-5 py-4 hover:bg-surface-2/60"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium">{topic.title}</span>
+                      <span className="line-clamp-1 block text-sm text-muted sm:line-clamp-2">
+                        {topic.summary}
+                      </span>
+                    </span>
+                    <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-0.5 text-sm text-muted">
+                      {LEVEL_LABELS[topic.level].code}
+                    </span>
+                    <ChevronRight
+                      className="size-4.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                      aria-hidden
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
       )}
     </div>
   );

@@ -69,7 +69,7 @@ export function AddWordDialog({
         onChange={(event) => setDraft({ ...draft, [key]: event.target.value })}
         lang={lang}
         required={required}
-        className="mt-1 h-11 w-full rounded-xl border border-border-strong bg-surface px-3"
+        className="mt-1 field h-11 w-full px-3.5"
       />
     </label>
   );
@@ -98,7 +98,7 @@ export function AddWordDialog({
             onChange={(event) =>
               setDraft({ ...draft, pos: event.target.value })
             }
-            className="mt-1 h-11 w-full rounded-xl border border-border-strong bg-surface px-3"
+            className="mt-1 field h-11 w-full px-3.5"
           >
             {partsOfSpeech.map((pos) => (
               <option key={pos}>{pos}</option>

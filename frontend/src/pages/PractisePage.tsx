@@ -3,10 +3,12 @@ import { Link } from "react-router";
 import {
   ArrowLeft,
   BookMarked,
+  ChevronRight,
   RotateCcw,
   Shuffle,
   Sparkles,
   Target,
+  type LucideIcon,
 } from "lucide-react";
 import { generatedExerciseSchema } from "../../../shared/schemas";
 import { lessons } from "../data/lessons";
@@ -14,11 +16,12 @@ import { grammar } from "../data/grammar";
 import type { Exercise } from "../data/types";
 import { useTranslate } from "../i18n/provider";
 import {
-  Badge,
   PageHeader,
+  Section,
   Button,
   ButtonLink,
   Notice,
+  classes,
 } from "../components/ui";
 import { PracticeSession } from "../components/PracticeSession";
 import { usePageMeta } from "../lib/use-page-meta";
@@ -122,17 +125,17 @@ export function PractisePage() {
 
   if (session)
     return (
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-2xl">
         <button
           type="button"
           onClick={() => setSession(null)}
-          className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-text"
+          className="-ms-2 mb-6 inline-flex h-11 items-center gap-1.5 rounded-full px-2 text-sm text-muted hover:text-text"
         >
-          <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden />{" "}
+          <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden />
           {t("nav.practise")}
         </button>
         {session.ai && (
-          <div className="mb-4">
+          <div className="mb-6">
             <Notice tone="info" title="AI-generated questions">
               These questions were written by AI and checked automatically for
               format. They may occasionally contain mistakes.
@@ -154,103 +157,163 @@ export function PractisePage() {
     );
 
   return (
-    <div className="space-y-6">
+    <div>
       <PageHeader
         title={t("nav.practise")}
         subtitle="Short, focused practice built from what you have actually studied."
       />
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="card p-5">
-          <RotateCcw className="size-6 text-accent" aria-hidden />
-          <h2 className="mt-3 font-semibold">Review your mistakes</h2>
-          <p className="mt-1 text-sm text-muted">
-            {mistakes.length
+      <ul className="card divide-y divide-border overflow-hidden">
+        <ReviewRow
+          icon={RotateCcw}
+          title="Review your mistakes"
+          body={
+            mistakes.length
               ? `${mistakes.length} question${mistakes.length > 1 ? "s" : ""} you answered incorrectly last time.`
-              : "No open mistakes. When you get something wrong, it will appear here."}
-          </p>
-          <Button
-            className="mt-4"
-            disabled={!mistakes.length}
-            onClick={() =>
-              setSession({
-                title: "Mistake review",
-                exercises: mistakes,
-                type: "review",
-              })
-            }
-          >
-            Start review
-          </Button>
-        </div>
-        <div className="card p-5">
-          <Shuffle className="size-6 text-primary" aria-hidden />
-          <h2 className="mt-3 font-semibold">Mixed review</h2>
-          <p className="mt-1 text-sm text-muted">
-            Ten questions from lessons you have started (or the first lessons if
-            you are new).
-          </p>
-          <Button
-            className="mt-4"
-            disabled={!mixed.length}
-            onClick={() =>
-              setSession({
-                title: "Mixed review",
-                exercises: mixed,
-                type: "review",
-              })
-            }
-          >
-            Start mixed review
-          </Button>
-        </div>
-      </div>
-      <div className="card p-5">
-        <h2 className="flex items-center gap-2 font-semibold">
-          <Target className="size-5 text-accent" aria-hidden />
-          {" Topics to revise"}
-        </h2>
+              : "No open mistakes. When you get something wrong, it will appear here."
+          }
+          badge={mistakes.length ? String(mistakes.length) : undefined}
+          onClick={
+            mistakes.length
+              ? () =>
+                  setSession({
+                    title: "Mistake review",
+                    exercises: mistakes,
+                    type: "review",
+                  })
+              : undefined
+          }
+        />
+        <ReviewRow
+          icon={Shuffle}
+          title="Mixed review"
+          body="Ten questions from lessons you have started (or the first lessons if you are new)."
+          onClick={
+            mixed.length
+              ? () =>
+                  setSession({
+                    title: "Mixed review",
+                    exercises: mixed,
+                    type: "review",
+                  })
+              : undefined
+          }
+        />
+        <ReviewRow
+          icon={BookMarked}
+          title="Flashcards"
+          body="Review saved words with spaced repetition."
+          to="/vocabulary?review=1"
+        />
+      </ul>
+      <CustomPractice onStart={setSession} />
+      <Section title="Topics to revise" id="practise-topics">
         {topics.length ? (
-          <ul className="mt-3 divide-y divide-border">
+          <ul className="card divide-y divide-border overflow-hidden">
             {topics.map((topic) => (
-              <li
-                key={topic.lessonId}
-                className="flex items-center justify-between gap-3 py-2.5"
-              >
+              <li key={topic.lessonId}>
                 <Link
                   to={
                     topic.lessonId.startsWith("grammar:")
                       ? `/grammar/${topic.lessonId.slice(8)}`
                       : `/learn/${topic.lessonId}`
                   }
-                  className="font-medium hover:text-primary-text"
+                  className="group flex items-center gap-4 px-5 py-4 hover:bg-surface-2/60"
                 >
-                  {topic.title}
+                  <Target
+                    className="size-5 shrink-0 text-accent"
+                    aria-hidden
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium">{topic.title}</span>
+                    <span className="block text-sm text-muted">
+                      {Math.round(topic.accuracy * 100)}
+                      {"% of "}
+                      {topic.attempts}
+                      {" recent answers"}
+                    </span>
+                  </span>
+                  <ChevronRight
+                    className="size-4.5 shrink-0 text-muted rtl:-scale-x-100"
+                    aria-hidden
+                  />
                 </Link>
-                <Badge tone="accent">
-                  {Math.round(topic.accuracy * 100)}
-                  {"% of "}
-                  {topic.attempts}
-                  {" recent answers"}
-                </Badge>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-sm text-muted">
+          <p className="tint px-5 py-4 text-muted">
             When a topic has several recent mistakes (under 70% correct), we
             will suggest it here.
           </p>
         )}
-      </div>
-      <Link to="/vocabulary?review=1" className="card block p-5 card-hover">
-        <BookMarked className="size-6 text-indigo" aria-hidden />
-        <p className="mt-3 font-semibold">Flashcards</p>
-        <p className="text-sm text-muted">
-          Review saved words with spaced repetition.
-        </p>
-      </Link>
-      <CustomPractice onStart={setSession} />
+      </Section>
     </div>
+  );
+}
+
+/** One quick review in the list: a whole-row button or link, quietly greyed when there is nothing to review. */
+function ReviewRow({
+  icon: Icon,
+  title,
+  body,
+  badge,
+  onClick,
+  to,
+}: {
+  icon: LucideIcon;
+  title: string;
+  body: string;
+  badge?: string;
+  onClick?: () => void;
+  to?: string;
+}) {
+  const inner = (
+    <>
+      <span
+        className={classes(
+          "relative grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2",
+          onClick || to ? "text-primary-text" : "text-muted",
+        )}
+        aria-hidden
+      >
+        <Icon className="size-5" />
+        {badge && (
+          <span className="absolute -end-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-primary px-1 text-[0.68rem] font-semibold text-on-primary">
+            {badge}
+          </span>
+        )}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-medium">{title}</span>
+        <span className="block text-sm text-muted">{body}</span>
+      </span>
+      {(onClick || to) && (
+        <ChevronRight
+          className="size-4.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+          aria-hidden
+        />
+      )}
+    </>
+  );
+  const row = "group flex w-full items-center gap-4 px-5 py-4 text-start";
+  return (
+    <li>
+      {to ? (
+        <Link to={to} className={classes(row, "hover:bg-surface-2/60")}>
+          {inner}
+        </Link>
+      ) : onClick ? (
+        <button
+          type="button"
+          onClick={onClick}
+          className={classes(row, "hover:bg-surface-2/60")}
+        >
+          {inner}
+        </button>
+      ) : (
+        <div className={row}>{inner}</div>
+      )}
+    </li>
   );
 }
 
@@ -302,48 +365,54 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
     }
   };
   return (
-    <div className="card p-5">
-      <h2 className="flex items-center gap-2 font-semibold">
-        <Sparkles className="size-5 text-indigo" aria-hidden />
-        {" Custom practice with AI "}
-        <Badge>{online ? "Needs internet" : "Offline"}</Badge>
-      </h2>
-      <p className="mt-1 text-sm text-muted">
-        Type a topic, for example "past simple irregular verbs" or "words for
-        the kitchen", and get five multiple-choice questions at your level.
-      </p>
-      <form
-        className="mt-3 flex flex-col gap-2 sm:flex-row"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (topic.trim().length >= 2) void create();
-        }}
-      >
-        <label className="flex-1">
-          <span className="sr-only">Practice topic</span>
-          <input
-            value={topic}
-            onChange={(event) => setTopic(event.target.value)}
-            maxLength={120}
-            placeholder="Topic"
-            className="h-11 w-full rounded-xl border border-border-strong bg-surface px-3"
-          />
-        </label>
-        <Button
-          type="submit"
-          disabled={creating || topic.trim().length < 2 || !online}
+    <Section
+      title="Make your own with AI"
+      id="practise-custom"
+      action={
+        !online && (
+          <span className="text-sm text-muted">Needs internet</span>
+        )
+      }
+    >
+      <div className="card p-5 sm:p-6">
+        <p className="text-muted">
+          Type a topic, for example "past simple irregular verbs" or "words for
+          the kitchen", and get five multiple-choice questions at your level.
+        </p>
+        <form
+          className="mt-4 flex flex-col gap-2 sm:flex-row"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (topic.trim().length >= 2) void create();
+          }}
         >
-          {creating ? "Creating questions…" : "Create questions"}
-        </Button>
-      </form>
-      {error && <p className="mt-2 text-sm text-danger">{error}</p>}
-      {!online && (
-        <div className="mt-3">
-          <ButtonLink to="/learn" variant="ghost" size="sm">
-            Continue with lessons instead
-          </ButtonLink>
-        </div>
-      )}
-    </div>
+          <label className="flex-1">
+            <span className="sr-only">Practice topic</span>
+            <input
+              value={topic}
+              onChange={(event) => setTopic(event.target.value)}
+              maxLength={120}
+              placeholder="Topic"
+              className="field h-11 w-full px-3.5"
+            />
+          </label>
+          <Button
+            type="submit"
+            icon={Sparkles}
+            disabled={creating || topic.trim().length < 2 || !online}
+          >
+            {creating ? "Creating questions…" : "Create questions"}
+          </Button>
+        </form>
+        {error && <p className="mt-3 text-sm text-danger">{error}</p>}
+        {!online && (
+          <div className="mt-3">
+            <ButtonLink to="/learn" variant="ghost" size="sm">
+              Continue with lessons instead
+            </ButtonLink>
+          </div>
+        )}
+      </div>
+    </Section>
   );
 }

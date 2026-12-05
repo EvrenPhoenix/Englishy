@@ -887,7 +887,7 @@ function FreeWriting({ exercise, answered, onFinish }: AnswerProps) {
           disabled={answered}
           rows={5}
           lang="en"
-          className="w-full rounded-2xl border-2 border-border-strong bg-surface p-4 text-lg focus:border-primary"
+          className="field w-full p-4 text-lg"
           maxLength={2000}
         />
       </label>
