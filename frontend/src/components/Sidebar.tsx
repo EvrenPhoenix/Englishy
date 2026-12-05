@@ -28,6 +28,7 @@ import {
   aiLinks,
   learnLinks,
   navItems,
+  ownKeyLinks,
   type Destination,
 } from "./navigation";
 
@@ -344,6 +345,20 @@ export function Sidebar({
             </p>
           )}
           <Links items={aiLinks} compact={compact} onNavigate={onClose} />
+          {compact ? (
+            <div
+              aria-hidden="true"
+              className="mx-auto my-3 h-px w-6 bg-border"
+            />
+          ) : (
+            <p
+              aria-hidden="true"
+              className="px-3.5 pt-5 pb-1.5 text-xs font-medium text-muted"
+            >
+              {t("nav.ownKeySection")}
+            </p>
+          )}
+          <Links items={ownKeyLinks} compact={compact} onNavigate={onClose} />
         </nav>
         {!compact && <RecentChats onNavigate={onClose} />}
       </div>

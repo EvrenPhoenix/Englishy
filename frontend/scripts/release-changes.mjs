@@ -53,6 +53,31 @@ const moreHelp = {
   ],
   zh: ["为菜单和讲解使用不同语言、选择声音等。", "为菜单和讲解使用不同语言等。"],
 };
+// The sidebar's "Use your own key" section and its page, where a learner adds their own AI key.
+const addedKeys = {
+  ar: { "nav.ownkey": "مفتاح الذكاء الاصطناعي الخاص بك", "nav.ownKeySection": "استخدم مفتاحك الخاص" },
+  bn: { "nav.ownkey": "আপনার এআই কী", "nav.ownKeySection": "নিজের কী ব্যবহার করুন" },
+  en: { "nav.ownkey": "Your AI key", "nav.ownKeySection": "Use your own key" },
+  es: { "nav.ownkey": "Tu clave de IA", "nav.ownKeySection": "Usa tu propia clave" },
+  fr: { "nav.ownkey": "Votre clé d'IA", "nav.ownKeySection": "Utilisez votre propre clé" },
+  hi: { "nav.ownkey": "आपकी एआई कुंजी", "nav.ownKeySection": "अपनी कुंजी इस्तेमाल करें" },
+  pt: { "nav.ownkey": "Sua chave de IA", "nav.ownKeySection": "Use sua própria chave" },
+  zh: { "nav.ownkey": "你的 AI 密钥", "nav.ownKeySection": "使用你自己的密钥" },
+};
+// Privacy: with the learner's own key, AI requests go from the browser to OpenRouter first.
+const ownKeyFaq = {
+  from: "Messages to the AI are sent from our server to NVIDIA’s API to generate a reply. We do not sell your data or use advertising trackers. Your saved chats stay in your browser. See Help & About for full details.",
+  to: "Messages to the AI are sent from our server to NVIDIA’s API to generate a reply. If you add your own OpenRouter key, they go from your browser to OpenRouter first, and through our server only if your key fails. We do not sell your data or use advertising trackers. Your saved chats stay in your browser. See Help & About for full details.",
+};
+const ownKeyPrivacy = {
+  tag: "p",
+  children: [
+    { tag: "strong", children: "Sent to OpenRouter" },
+    " only if you add your own key under ",
+    { tag: "link", to: "/ownkey", children: "Your AI key" },
+    ": the same request then goes from your browser straight to OpenRouter with your key, and through our server only if your key fails. OpenRouter and the company running the model process it under their own terms. Your key stays in this browser and is sent only to OpenRouter; it is never in a backup, and deleting your data removes it.",
+  ],
+};
 const li = (children) => ({ tag: "li", children });
 const helpEdits = [
   [
@@ -106,6 +131,23 @@ function editItem(tree, from, to) {
   else list.splice(index, 1);
 }
 
+// Insert `item` right after the one array item anywhere in `tree` whose strong heading is `heading`.
+function insertAfterHeading(tree, heading, item) {
+  const found = [];
+  (function visit(node) {
+    if (Array.isArray(node))
+      node.forEach((child, index) => {
+        if (child?.tag === "p" && isDeepStrictEqual(child.children?.[0], { tag: "strong", children: heading }))
+          found.push([node, index]);
+        else visit(child);
+      });
+    else if (node && typeof node === "object") Object.values(node).forEach(visit);
+  })(tree);
+  assert.equal(found.length, 1, `expected one paragraph headed ${heading}`);
+  const [list, index] = found[0];
+  list.splice(index + 1, 0, item);
+}
+
 function setField(record, field, from, to) {
   assert.equal(record[field], from, `${field} in the release`);
   record[field] = to;
@@ -157,6 +199,9 @@ export function applyReleaseChanges(release) {
     },
   );
   for (const [from, to] of helpEdits) editItem(catalogues.helpArticles, from, to);
+  const faq = catalogues.faq.find((item) => item.q === "What happens to what I type to the AI?");
+  setField(faq, "a", ownKeyFaq.from, ownKeyFaq.to);
+  insertAfterHeading(catalogues.helpArticles, "Sent to NVIDIA", ownKeyPrivacy);
   assert.equal(catalogues.speakingActivities.length, 5);
   delete catalogues.speakingActivities;
 
@@ -167,6 +212,11 @@ export function applyReleaseChanges(release) {
     }
     assert.ok(moreHelp[code], `settings.moreHelp change for ${code}`);
     setField(messages, "settings.moreHelp", ...moreHelp[code]);
+    assert.ok(addedKeys[code], `own-key labels for ${code}`);
+    for (const [key, text] of Object.entries(addedKeys[code])) {
+      assert.ok(!(key in messages), `${code}.${key} is new`);
+      messages[key] = text;
+    }
   }
   return release;
 }

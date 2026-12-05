@@ -147,6 +147,8 @@
   "nav.expand": "Afficher la barre latérale",
   "nav.youMenu": "Votre progression et vos paramètres",
   "nav.aiPractice": "S’entraîner avec l’IA",
+  "nav.ownkey": "Votre clé d'IA",
+  "nav.ownKeySection": "Utilisez votre propre clé",
   "home.ask": "Qu’aimeriez-vous apprendre aujourd’hui ?",
   "home.placeholder": "Posez à {tutor} toutes vos questions sur l’anglais…",
   "home.chip1": "Explique-moi « a » et « an »",

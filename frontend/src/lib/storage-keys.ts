@@ -4,6 +4,12 @@ export const storageKeys = {
   sidebar: "ln-sidebar",
   writingDraft: "ln-writing-draft",
   lessonDraft: (lessonId: string) => `ln-lesson-draft:${lessonId}` as const,
+  // The learner's own OpenRouter key (lib/own-key.ts): in localStorage when remembered on
+  // this device, otherwise in sessionStorage. Never in backups.
+  ownKey: "ln-own-key",
+  ownKeyModel: "ln-own-key-model",
+  ownKeyPause: "ln-own-key-pause", // JSON: why and until when the key is skipped
+  ownKeyLastUse: "ln-own-key-last", // sessionStorage, JSON: what answered the last AI request
   // React Router owns this sessionStorage entry and its JSON encoding.
   routerTransitions: "remix-router-transitions",
 } as const;
