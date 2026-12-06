@@ -193,39 +193,48 @@ export function RolePlay({
 
   return (
     <section className="flex h-full flex-col" aria-labelledby="conv-title">
-      <header className="flex min-h-14 shrink-0 items-center justify-between gap-2 px-2 py-2 sm:px-4 lg:px-6">
-        <div className="flex min-w-0 items-center gap-1.5">
-          <button
-            type="button"
-            onClick={onRestart}
-            className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text"
-            aria-label="Back to scenario"
-          >
-            <ArrowLeft className="size-5 rtl:-scale-x-100" aria-hidden />
-          </button>
-          <div className="min-w-0">
-            <h1
-              id="conv-title"
-              className="truncate leading-tight font-semibold"
+      <header className="shrink-0 px-4 pt-2 sm:px-6 lg:pt-5">
+        <div className="mx-auto flex min-h-14 max-w-3xl items-center justify-between gap-2 border-b border-border pb-2">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onRestart}
+              className="-ms-2.5 grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text"
+              aria-label="Back to scenario"
             >
-              {scenario.title}
-            </h1>
-            <p className="truncate text-xs text-muted">
-              <span className="capitalize">{difficulty}</span>
-              {" · "}
-              {correctionLabel}
-            </p>
+              <ArrowLeft className="size-5 rtl:-scale-x-100" aria-hidden />
+            </button>
+            <div className="min-w-0">
+              <h1
+                id="conv-title"
+                className="truncate leading-tight font-semibold"
+              >
+                {scenario.title}
+              </h1>
+              <p className="truncate text-sm text-muted">
+                <span className="capitalize">{difficulty}</span>
+                {" · "}
+                {correctionLabel}
+              </p>
+            </div>
           </div>
+          <Button
+            size="sm"
+            variant="secondary"
+            icon={ClipboardList}
+            disabled={turns < 1 || chat.busy || reporting || !online}
+            onClick={() => void finish()}
+          >
+            {reporting ? (
+              "Writing report…"
+            ) : (
+              <>
+                <span className="sm:hidden">Finish</span>
+                <span className="hidden sm:inline">Finish & get feedback</span>
+              </>
+            )}
+          </Button>
         </div>
-        <Button
-          size="sm"
-          variant="secondary"
-          icon={ClipboardList}
-          disabled={turns < 1 || chat.busy || reporting || !online}
-          onClick={() => void finish()}
-        >
-          {reporting ? "Writing report…" : "Finish & get feedback"}
-        </Button>
       </header>
       <div
         ref={scroller}

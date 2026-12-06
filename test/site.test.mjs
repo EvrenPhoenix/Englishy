@@ -90,6 +90,32 @@ test("every page names its own address in the canonical link and og:url", async 
   assert.ok(!odd.includes("<script>alert") && !odd.includes("%22%3E"), "the odd path is not in the page");
 });
 
+test("a page with its own title and description has them in the HTML, escaped", async () => {
+  const title = (html) => tag(html, /<title>([^<]*)<\/title>/);
+  const meta = (html, attr, name) => tag(html, new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`));
+  const home = await (await get("/")).text();
+  assert.match(title(home), /^Englishy · /, "the home page keeps the shell's title");
+
+  const guide = await (await get("/guides/common-english-mistakes")).text();
+  assert.equal(title(guide), "Common English mistakes and how to fix them · Englishy");
+  assert.equal(meta(guide, "property", "og:title"), "Common English mistakes and how to fix them");
+  assert.equal(meta(guide, "name", "twitter:title"), "Common English mistakes and how to fix them");
+  const description = meta(guide, "name", "description");
+  assert.match(description, /^Ten common English mistakes beginners make — like &quot;I have 20 years&quot;/, "quotes are escaped");
+  assert.equal(meta(guide, "property", "og:description"), description);
+  assert.equal(meta(guide, "name", "twitter:description"), description);
+
+  assert.equal(title(await (await get("/grammar/nouns")).text()), "Nouns: singular, plural, countable and uncountable · English grammar · Englishy");
+  assert.equal(title(await (await get("/learn/")).text()), "Learn English step by step · Englishy");
+  assert.match(title(await (await get("/conversation/ordering-food")).text()), / · Conversation practice · Englishy$/);
+  // An address with no page of its own (or an unknown topic) keeps the shell's title and description.
+  for (const p of ["/grammar/no-such-topic", "/settings", "/guides"]) {
+    const html = await (await get(p)).text();
+    assert.equal(title(html), title(home), p);
+    assert.equal(meta(html, "name", "description"), meta(home, "name", "description"), p);
+  }
+});
+
 test("a cached copy is confirmed with 304, also when the browser sends the ETag back weak", async () => {
   for (const p of ["/", "/grammar/nouns", "/assets/app.js"]) {
     const first = await get(p);

@@ -9,4 +9,4 @@ export {
   type SegmentOption,
 } from "./fields";
 export { Notice, Dialog, Badge, EmptyState } from "./feedback";
-export { PageHeader, Card } from "./page";
+export { PageHeader, Section, Card } from "./page";

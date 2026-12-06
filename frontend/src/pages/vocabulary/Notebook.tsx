@@ -2,7 +2,7 @@ import { useDeferredValue, useState } from "react";
 import { BookMarked, Layers, Plus, Search, Trash } from "lucide-react";
 import { LEVEL_LABELS } from "../../../../shared/constants";
 import { usePreferences } from "../../components/PreferencesProvider";
-import { Badge, EmptyState, Button, Dialog } from "../../components/ui";
+import { EmptyState, Button, Dialog, classes } from "../../components/ui";
 import {
   isDue,
   removeWord,
@@ -11,16 +11,7 @@ import {
   type WordStage,
 } from "../../lib/vocab";
 import { AddWordDialog } from "./AddWordDialog";
-
-const stageTones: Record<
-  WordStage,
-  "neutral" | "accent" | "indigo" | "success"
-> = {
-  new: "neutral",
-  learning: "accent",
-  reviewing: "indigo",
-  mastered: "success",
-};
+import { stageColours, WordStageBar } from "../../components/WordStages";
 
 export function Notebook({
   words,
@@ -58,17 +49,10 @@ export function Notebook({
     >,
   );
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {words.length > 0 && (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {(["new", "learning", "reviewing", "mastered"] as const).map(
-            (stage) => (
-              <div key={stage} className="card p-4">
-                <p className="text-2xl font-semibold">{counts[stage]}</p>
-                <p className="text-sm text-muted capitalize">{stage}</p>
-              </div>
-            ),
-          )}
+        <div className="card p-5 sm:p-6">
+          <WordStageBar counts={counts} />
         </div>
       )}
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -83,7 +67,7 @@ export function Notebook({
             onChange={(event) => setQuery(event.target.value)}
             type="search"
             placeholder="Search your words"
-            className="h-11 w-full rounded-xl border border-border-strong bg-surface ps-10 pe-3"
+            className="field h-11 w-full ps-10 pe-3"
           />
         </label>
         <Button icon={Plus} variant="secondary" onClick={() => setAdding(true)}>
@@ -103,11 +87,11 @@ export function Notebook({
           your own words.
         </EmptyState>
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2">
+        <ul className="grid gap-3 pt-1 md:grid-cols-2">
           {shown.map((word) => {
             const stage = wordStage(word.srs);
             return (
-              <li key={word.id} className="card p-4">
+              <li key={word.id} className="card flex flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-lg font-semibold" lang="en">
@@ -135,7 +119,7 @@ export function Notebook({
                     />
                   </div>
                 </div>
-                <p className="mt-2">{word.definition}</p>
+                <p className="mt-2.5">{word.definition}</p>
                 {word.translation && (
                   <p
                     className="mt-1 text-sm text-muted"
@@ -154,7 +138,7 @@ export function Notebook({
                 {(word.collocations?.length ||
                   word.synonyms?.length ||
                   word.antonyms?.length) && (
-                  <p className="mt-2 text-xs text-muted">
+                  <p className="mt-2 text-sm text-muted">
                     {word.collocations?.length
                       ? `Often with: ${word.collocations.join(", ")}. `
                       : ""}
@@ -166,18 +150,36 @@ export function Notebook({
                       : ""}
                   </p>
                 )}
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <Badge tone={stageTones[stage]} className="capitalize">
+                <p className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-4 text-sm text-muted">
+                  <span className="inline-flex items-center gap-1.5 text-text capitalize">
+                    <span
+                      className={classes(
+                        "size-2 rounded-full",
+                        stageColours[stage],
+                      )}
+                      aria-hidden
+                    />
                     {stage}
-                  </Badge>
-                  <Badge>{LEVEL_LABELS[word.level].code}</Badge>
-                  {word.custom && <Badge tone="indigo">My word</Badge>}
-                  <span className="text-xs text-muted">
+                  </span>
+                  <span aria-hidden>·</span>
+                  <span>{LEVEL_LABELS[word.level].code}</span>
+                  {word.custom && (
+                    <>
+                      <span aria-hidden>·</span>
+                      <span>My word</span>
+                    </>
+                  )}
+                  <span aria-hidden>·</span>
+                  <span
+                    className={
+                      isDue(word.srs) ? "font-medium text-primary-text" : ""
+                    }
+                  >
                     {isDue(word.srs)
                       ? "Due now"
                       : `Next review ${new Date(word.srs.due).toLocaleDateString()}`}
                   </span>
-                </div>
+                </p>
               </li>
             );
           })}

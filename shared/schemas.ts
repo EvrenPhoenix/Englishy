@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CORRECTION_MODES, GOALS, LEVELS, LIMITS, NATIVE_LANGUAGES, VARIETIES, WRITING_MODES } from './constants';
+import { CORRECTION_MODES, GOALS, LEVELS, LIMITS, NATIVE_LANGUAGES, REPLY_TONES, VARIETIES, WRITING_MODES } from './constants';
 
 /** A trimmed learner profile. Only these fields are ever sent to the AI provider. */
 export const learnerProfileSchema = z.object({
@@ -75,6 +75,24 @@ export const explainRequestSchema = z.object({
 });
 export type ExplainRequest = z.infer<typeof explainRequestSchema>;
 
+/** "Real life": explain an English text the learner received (a message, email, notice, letter, form or sign). */
+export const understandRequestSchema = z.object({
+  profile: learnerProfileSchema,
+  text: z.string().trim().min(3).max(LIMITS.realLifeChars),
+});
+export type UnderstandRequest = z.infer<typeof understandRequestSchema>;
+
+/** "Real life": write the learner's message in English, from what they want to say in any language. */
+export const replyRequestSchema = z.object({
+  profile: learnerProfileSchema,
+  /** What the learner wants to say: in their own language, in imperfect English or a mix. */
+  intent: z.string().trim().min(2).max(LIMITS.realLifeChars),
+  /** The message they are answering, if any. */
+  received: z.string().trim().max(LIMITS.realLifeChars).optional(),
+  tone: z.enum(REPLY_TONES),
+});
+export type ReplyRequest = z.infer<typeof replyRequestSchema>;
+
 export const exerciseRequestSchema = z.object({
   profile: learnerProfileSchema,
   topic: shortText(120).min(2),
@@ -125,6 +143,45 @@ export const conversationReportSchema = z.object({
   nextSteps: z.array(z.string().max(300)).max(6),
 });
 export type ConversationReport = z.infer<typeof conversationReportSchema>;
+
+/** A word or phrase worth learning from a real-life text; the learner can save it for review. */
+export const realLifeWordSchema = z.object({
+  english: z.string().trim().min(1).max(80),
+  definition: z.string().trim().min(1).max(300),
+  /** The meaning in the learner's explanation language; null when that is English. */
+  translation: z.string().trim().max(200).nullable().default(null),
+  example: z.string().trim().max(300).nullable().default(null),
+});
+export type RealLifeWord = z.infer<typeof realLifeWordSchema>;
+
+export const understandResultSchema = z.object({
+  /** What the text is and who it is probably from. */
+  kind: z.string().trim().min(1).max(160),
+  /** What it says, in the explanation language. */
+  meaning: z.string().trim().min(1).max(2000),
+  /** What the reader is asked to do, and by when; null when nothing is asked. */
+  action: z.string().trim().max(800).nullable().default(null),
+  /** A caution when the text looks like a scam; otherwise null. */
+  warning: z.string().trim().max(800).nullable().default(null),
+  /** The whole text again, in very simple English. */
+  simple: z.string().trim().min(1).max(LIMITS.realLifeChars * 2),
+  words: z.array(realLifeWordSchema).max(6).default([]),
+});
+export type UnderstandResult = z.infer<typeof understandResultSchema>;
+
+export const replyResultSchema = z.object({
+  /** The message, ready to send. */
+  reply: z.string().trim().min(1).max(LIMITS.realLifeChars * 2),
+  /** What the reply says, in the explanation language, so the learner can check it. */
+  check: z.string().trim().min(1).max(1500),
+  /** Mistakes in the English the learner wrote themselves. */
+  fixes: z
+    .array(z.object({ original: z.string().min(1).max(300), better: z.string().min(1).max(300), why: z.string().min(1).max(400) }))
+    .max(8)
+    .default([]),
+  words: z.array(realLifeWordSchema).max(6).default([]),
+});
+export type ReplyResult = z.infer<typeof replyResultSchema>;
 
 export const suggestionsSchema = z.object({
   suggestions: z.array(z.string().min(1).max(200)).min(1).max(4),

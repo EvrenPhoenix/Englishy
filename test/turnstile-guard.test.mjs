@@ -30,6 +30,8 @@ const AI_ROUTES = [
   "/api/ai/writing",
   "/api/ai/explain",
   "/api/ai/exercises",
+  "/api/ai/understand",
+  "/api/ai/reply",
 ];
 // Modules allowed to make outbound requests or to name a provider's address, and why. Anything else fails the test.
 const OUTBOUND_MODULES = {

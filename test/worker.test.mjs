@@ -144,7 +144,7 @@ test("GET /api/ai/session gives the public sitekey and says there is no session 
 test("AI routes refuse requests without a session, before any rate limit, quota or NVIDIA call", async () => {
   const env = makeEnv();
   const fetchImpl = makeFetch();
-  for (const route of ["tutor", "conversation", "assist", "report", "writing", "explain", "exercises"]) {
+  for (const route of ["tutor", "conversation", "assist", "report", "writing", "explain", "exercises", "understand", "reply"]) {
     const res = await api.handleRequest(req(`/api/ai/${route}`, { body: ASSIST }), env, fetchImpl);
     assert.equal(res.status, 403, route);
     assert.equal(await errorCode(res), "verification_required", route);
@@ -220,6 +220,77 @@ test("a passing token starts a session, and the AI routes then work", async () =
   assert.equal(env.AI_RATE_LIMITER.keys.length, 2, "one burst count for the session, one for the AI request");
   assert.ok(env.AI_RATE_LIMITER.keys[0].startsWith("session:"), "the session uses its own bucket");
   assert.ok(!env.AI_RATE_LIMITER.keys[1].startsWith("session:"));
+});
+
+// ---- Real life ----------------------------------------------------------------------------------------------
+
+/** Like makeFetch, but NVIDIA answers with `answer` as JSON text. */
+function answeringFetch(answer) {
+  const base = makeFetch();
+  const fn = async (url, init = {}) => {
+    if (String(url) === SITEVERIFY) return base(url, init);
+    base.calls.push({ url: String(url), body: init.body === undefined ? "" : String(init.body) });
+    return Response.json({ choices: [{ message: { content: JSON.stringify(answer) } }] });
+  };
+  fn.calls = base.calls;
+  fn.nvidiaCalls = base.nvidiaCalls;
+  return fn;
+}
+
+test("Real life: understand explains a text in the learner's language, as checked JSON", async () => {
+  const env = makeEnv();
+  const cookie = await startSession(env);
+  const text = "Please confirm your availability for Saturday's shift by EOD Thursday.";
+  const fetchImpl = answeringFetch({
+    kind: "Un mensaje de tu jefa",
+    meaning: "Tu jefa pregunta si puedes trabajar el sábado.",
+    action: "",
+    warning: null,
+    simple: "Can you work on Saturday? Tell me before the end of Thursday.",
+    words: [{ english: "availability", definition: "the times when you are free", translation: "disponibilidad", example: "Tell me your availability." }],
+  });
+  const res = await api.handleRequest(req("/api/ai/understand", { body: { profile: PROFILE, text }, cookie }), env, fetchImpl);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.action, null, "an empty action becomes null");
+  assert.equal(body.warning, null);
+  assert.equal(body.words[0].translation, "disponibilidad");
+  const [call] = fetchImpl.nvidiaCalls();
+  const sent = JSON.parse(call.body);
+  assert.match(sent.messages[0].content, /"Real life" helper/);
+  assert.match(sent.messages[0].content, /in Spanish/, "explained in the learner's explanation language");
+  assert.match(sent.messages[1].content, /<<<\n.*Saturday's shift/s, "the text goes in as data");
+  assert.equal(sent.response_format?.type, "json_object");
+});
+
+test("Real life: reply writes the message and keeps only fixes that point at the learner's own English", async () => {
+  const env = makeEnv();
+  const cookie = await startSession(env);
+  const intent = "yes I can work saturday but 2 hour late";
+  const fetchImpl = answeringFetch({
+    reply: "Hi Priya, yes, I can work on Saturday, but I will be about two hours late. Is that OK?",
+    check: "Dices que sí puedes trabajar el sábado, pero llegarás dos horas tarde.",
+    fixes: [
+      { original: "2 hour late", better: "two hours late", why: "Hour necesita plural." },
+      { original: "something they never wrote", better: "x", why: "y" },
+      { original: "saturday", better: "saturday", why: "No change." },
+    ],
+    words: [],
+  });
+  const body = { profile: PROFILE, intent, received: "Could you cover Saturday's shift?", tone: "polite" };
+  const res = await api.handleRequest(req("/api/ai/reply", { body, cookie }), env, fetchImpl);
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.match(data.reply, /two hours late/);
+  assert.deepEqual(data.fixes.map((f) => f.original), ["2 hour late"]);
+  const sent = JSON.parse(fetchImpl.nvidiaCalls()[0].body);
+  assert.match(sent.messages[0].content, /The tone is polite/);
+  assert.match(sent.messages[1].content, /The message the learner is answering[\s\S]*What the learner wants to say/);
+
+  for (const bad of [{ ...body, tone: "rude" }, { ...body, intent: "" }, { ...body, intent: "x".repeat(2001) }]) {
+    const refused = await api.handleRequest(req("/api/ai/reply", { body: bad, cookie }), env, answeringFetch({}));
+    assert.equal(refused.status, 400, "rejected as invalid before NVIDIA");
+  }
 });
 
 test("a token Siteverify rejects, or one for another hostname, gets a 403 and no cookie", async () => {

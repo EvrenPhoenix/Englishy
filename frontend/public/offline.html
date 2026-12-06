@@ -6,19 +6,22 @@
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <title>Offline · Englishy</title>
     <style>
-      :root { color-scheme: light dark; --bg: #ffffff; --text: #111414; --muted: #5d6464; --primary: #0f766e; }
-      @media (prefers-color-scheme: dark) { :root { --bg: #131314; --text: #e8eaed; --muted: #a1a6ac; --primary: #2dd4bf; } }
+      /* The app's colours (frontend/src/styles/global.css), light and dark. */
+      :root { color-scheme: light dark; --bg: #f8f7f4; --text: #1a1c1b; --muted: #5d625f; --primary: #0f6e66; --on-primary: #fff; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #121313; --text: #e8eaed; --muted: #a1a6ac; --primary: #2dd4bf; --on-primary: #04201c; } }
       body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; padding: 1.5rem; }
       main { max-width: 28rem; text-align: center; }
-      a { color: var(--primary); }
-      p { color: var(--muted); line-height: 1.6; }
+      h1 { margin: 0 0 0.75rem; font-size: 1.85rem; line-height: 1.2; letter-spacing: -0.02em; }
+      p { margin: 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.65; }
+      a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 2rem; padding: 0 1.5rem; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none; }
+      a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
     </style>
   </head>
   <body>
     <main>
       <h1>You are offline</h1>
       <p>Englishy has not been saved for offline use on this device yet. Connect to the internet once, then lessons, grammar and vocabulary will work offline.</p>
-      <p><a href="/">Try again</a></p>
+      <a href="/">Try again</a>
     </main>
   </body>
 </html>

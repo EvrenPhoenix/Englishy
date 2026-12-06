@@ -8,9 +8,13 @@ import {
   exerciseRequestSchema,
   explainRequestSchema,
   generatedExerciseSchema,
+  replyRequestSchema,
+  replyResultSchema,
   reportRequestSchema,
   suggestionsSchema,
   tutorRequestSchema,
+  understandRequestSchema,
+  understandResultSchema,
   writingFeedbackSchema,
   writingRequestSchema,
   type ChatMessage,
@@ -20,6 +24,7 @@ import { ApiError, json, readJsonBody, withApiHeaders } from '../lib/http';
 import { asLearnerData } from '../prompts/common';
 import { assistSystemPrompt, conversationSystemPrompt } from '../prompts/conversation';
 import { exerciseSystemPrompt, explainSystemPrompt, explainUserMessage } from '../prompts/explain';
+import { replySystemPrompt, replyUserMessage, understandSystemPrompt, understandUserMessage } from '../prompts/real-life';
 import { reportSystemPrompt } from '../prompts/report';
 import { tutorSystemPrompt } from '../prompts/tutor';
 import { writingSystemPrompt, writingUserMessage } from '../prompts/writing';
@@ -164,5 +169,29 @@ export const aiRoutes: Record<string, (ctx: RouteContext) => Promise<Response>> 
       ),
     );
     return json(data, 200, headers);
+  },
+
+  // "Real life": explain an English text the learner received.
+  async understand({ request, cfg, client, headers }) {
+    const req = await parse(request, understandRequestSchema);
+    const messages: UpstreamMessage[] = [
+      { role: 'system', content: understandSystemPrompt(req) },
+      { role: 'user', content: understandUserMessage(req) },
+    ];
+    const data = await client.completeJson(opts('understand', cfg, messages, request.signal), understandResultSchema);
+    return json({ ...data, action: data.action || null, warning: data.warning || null, words: data.words.slice(0, 5) }, 200, headers);
+  },
+
+  // "Real life": write the learner's message in English.
+  async reply({ request, cfg, client, headers }) {
+    const req = await parse(request, replyRequestSchema);
+    const messages: UpstreamMessage[] = [
+      { role: 'system', content: replySystemPrompt(req) },
+      { role: 'user', content: replyUserMessage(req) },
+    ];
+    const data = await client.completeJson(opts('reply', cfg, messages, request.signal), replyResultSchema);
+    // Keep only fixes that point at English the learner actually wrote.
+    const fixes = data.fixes.filter((f) => req.intent.includes(f.original) && f.original.trim() !== f.better.trim()).slice(0, 5);
+    return json({ ...data, fixes, words: data.words.slice(0, 5) }, 200, headers);
   },
 };

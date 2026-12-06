@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   WifiOff,
   RotateCcw,
+  MailOpen,
 } from "lucide-react";
 import { BRAND } from "../../../shared/brand";
 import { LEVELS, LEVEL_LABELS } from "../../../shared/constants";
@@ -31,7 +32,6 @@ import {
   badges,
   steps,
   features,
-  learningFeatures,
   trustFeatures,
   faq,
 } from "../data/catalogues";
@@ -56,19 +56,10 @@ const featureCards = features.map((item) => ({
   ...item,
   icon: iconMap[item.icon],
 }));
-const learningCards = learningFeatures.map((item) => ({
-  ...item,
-  icon: iconMap[item.icon],
-}));
 const trustCards = trustFeatures.map((item) => ({
   ...item,
   icon: iconMap[item.icon],
 }));
-const toneClasses = {
-  primary: "bg-primary-soft text-primary-text",
-  indigo: "bg-indigo-soft text-indigo",
-  accent: "bg-accent-soft text-accent",
-};
 export function Landing() {
   usePageMeta({ description: BRAND.description, path: "/" });
   return (
@@ -78,9 +69,8 @@ export function Landing() {
         <Hero />
         <FirstSteps />
         <Features />
-        <ConversationPreview />
+        <RealLife />
         <Levels />
-        <LearningFeatures />
         <TrustFeatures />
         <FrequentlyAskedQuestions />
       </main>
@@ -90,14 +80,14 @@ export function Landing() {
 }
 function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 bg-bg/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-border/70 bg-bg/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link to="/" aria-label={`${BRAND.name} home`} className="rounded-lg">
           <Brand />
         </Link>
         <nav
           aria-label="Site"
-          className="hidden items-center gap-1 text-sm font-medium text-muted md:flex"
+          className="hidden items-center gap-1 text-[0.95rem] text-muted md:flex"
         >
           {[
             [`#features`, `Features`],
@@ -108,7 +98,7 @@ function SiteHeader() {
             <a
               key={href}
               href={href}
-              className="rounded-full px-3 py-1.5 hover:bg-surface-2 hover:text-text"
+              className="rounded-full px-3.5 py-2 hover:bg-surface-2 hover:text-text"
             >
               {label}
             </a>
@@ -128,30 +118,22 @@ function SiteHeader() {
 }
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden">
-      <div className="aurora" aria-hidden={true} />
-      <div className="relative z-10 mx-auto max-w-4xl px-4 pt-14 pb-12 text-center sm:px-6 lg:pt-24">
-        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3.5 py-1.5 text-sm text-muted backdrop-blur">
-          <Sparkles className="size-4 text-primary-text" aria-hidden={true} />
-          {" Free · No account needed"}
+    <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pt-9 pb-12 sm:px-8 sm:pt-12 sm:pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-24 lg:pb-24">
+      <div>
+        <p className="text-[0.95rem] font-medium text-primary-text">
+          Free · No account needed
         </p>
-        <h1 className="mt-6 text-[2.6rem] leading-[1.06] font-semibold tracking-tight text-balance sm:text-6xl lg:text-[4.25rem]">
-          {"Learn English "}
-          <span className="text-gradient">from your very first word.</span>
+        <h1 className="mt-3 text-[2.35rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:mt-4 sm:text-[3.4rem] lg:text-[3.75rem]">
+          Learn English from your very first word.
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted sm:text-xl">
+        <p className="mt-5 max-w-xl text-[1.125rem] leading-relaxed text-pretty text-muted sm:text-[1.2rem]">
           {BRAND.tagline}
           {
             " Clear lessons, friendly practice and a patient AI tutor that explains things at your level."
           }
         </p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <ButtonLink
-            to="/start"
-            size="lg"
-            iconEnd={ArrowRight}
-            className="px-7"
-          >
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink to="/start" size="lg" iconEnd={ArrowRight}>
             Start learning
           </ButtonLink>
           <ButtonLink
@@ -163,35 +145,38 @@ function Hero() {
             Try the AI tutor
           </ButtonLink>
         </div>
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted">
+        <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem] text-muted sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-x-6">
           {badges.map((badge) => (
-            <li key={badge} className="flex items-center gap-1.5">
-              <Check className="size-4 text-primary" aria-hidden={true} />{" "}
+            <li key={badge} className="flex items-center gap-2">
+              <Check
+                className="size-4 shrink-0 text-primary"
+                aria-hidden={true}
+              />
               {badge}
             </li>
           ))}
         </ul>
       </div>
-      <div className="relative z-10 mx-auto max-w-3xl px-4 pb-20 sm:px-6">
-        <TutorPreview />
-      </div>
+      <TutorPreview />
     </section>
   );
 }
 function FirstSteps() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
-      <ol className="grid gap-4 md:grid-cols-3">
+    <section className="border-y border-border/70 bg-surface-2/50">
+      <ol className="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:px-8 sm:py-12 md:grid-cols-3 md:gap-10">
         {steps.map((step, index) => (
-          <li key={step.t} className="rounded-3xl bg-surface-2 p-6">
+          <li key={step.t} className="flex gap-4">
             <span
-              className="bg-brand-deep grid size-10 place-items-center rounded-full text-base font-semibold text-white"
+              className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-[0.95rem] font-semibold text-on-primary"
               aria-hidden={true}
             >
               {index + 1}
             </span>
-            <h2 className="mt-4 text-lg font-semibold">{step.t}</h2>
-            <p className="mt-1 text-muted">{step.d}</p>
+            <div>
+              <h2 className="text-[1.0625rem] font-semibold">{step.t}</h2>
+              <p className="mt-1 text-muted">{step.d}</p>
+            </div>
           </li>
         ))}
       </ol>
@@ -202,97 +187,67 @@ function Features() {
   return (
     <section
       id="features"
-      className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6"
+      className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:py-28"
     >
       <div className="max-w-2xl">
-        <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        <h2 className="text-[1.85rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
           Everything you need to start speaking
         </h2>
-        <p className="mt-3 text-lg text-muted">
+        <p className="mt-4 text-[1.125rem] text-muted">
           A real course, not just a chatbot. AI helps where it adds value; the
           core lessons work without it.
         </p>
       </div>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {featureCards.map(({ icon: Icon, tone, title, text }) => (
-          <div key={title} className="card p-6">
+      <ul className="mt-10 grid gap-x-10 gap-y-7 sm:mt-12 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
+        {featureCards.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex gap-4 sm:block">
             <span
-              className={`grid size-12 place-items-center rounded-2xl ${toneClasses[tone]}`}
+              className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary-text"
               aria-hidden={true}
             >
-              <Icon className="size-6" />
+              <Icon className="size-5" />
             </span>
-            <h3 className="mt-5 text-lg font-semibold">{title}</h3>
-            <p className="mt-1.5 text-muted">{text}</p>
-          </div>
+            <div>
+              <h3 className="text-[1.0625rem] font-semibold sm:mt-4">
+                {title}
+              </h3>
+              <p className="mt-1 text-muted sm:mt-1.5">{text}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
-function ConversationPreview() {
+function RealLife() {
   return (
-    <section className="bg-surface-2/60 py-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+    <section className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="card grid items-center gap-7 p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            Practise the conversations you will really have
+          <p className="flex items-center gap-2 text-[0.95rem] font-medium text-primary-text">
+            <MailOpen className="size-4.5" aria-hidden={true} />
+            Real life
+          </p>
+          <h2 className="mt-3 text-[1.6rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.1rem]">
+            Got an English message you don’t fully understand?
           </h2>
-          <p className="mt-4 text-lg text-muted">
-            The AI plays a role, like a café server or a hotel receptionist. You
-            choose how much help you want: suggested replies, vocabulary,
-            sentence starters or a translation. At the end, you get a short
-            report with what went well and what to practise next.
+          <p className="mt-4 max-w-2xl text-[1.0625rem] text-muted">
+            {"Paste a message from work, a school letter or a delivery note. "}
+            {BRAND.name}
+            {
+              " explains it in your language, tells you what to do, warns you about scams, and helps you write a polite reply. The useful words go into your review."
+            }
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {scenarios.slice(0, 8).map((scenario) => (
-              <li
-                key={scenario.id}
-                className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm"
-              >
-                {scenario.title}
-              </li>
-            ))}
-            <li className="rounded-full px-3 py-1.5 text-sm text-muted">
-              {"+ "}
-              {scenarios.length - 8}
-              {" more"}
-            </li>
-          </ul>
         </div>
-        <figure className="card p-5 shadow-raised sm:p-6">
-          <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span className="font-semibold">Ordering food · Example</span>
-            <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs text-muted">
-              Only big mistakes
-            </span>
-          </figcaption>
-          <div className="space-y-5 text-[0.95rem]">
-            <TutorMessage name="Sam">
-              Good afternoon! Here is the menu. Can I get you something to drink
-              first?
-            </TutorMessage>
-            <LearnerBubble>Yes, I want one orange juice please.</LearnerBubble>
-            <TutorMessage name="Sam">
-              Of course, one orange juice. And would you like something to eat?
-            </TutorMessage>
-            <LearnerBubble>Can I have the soup of the day?</LearnerBubble>
-          </div>
-          <div className="mt-5 rounded-2xl bg-primary-soft p-4 text-sm">
-            <p className="font-semibold text-primary-text">
-              From the end-of-conversation report
-            </p>
-            <p className="mt-1">
-              {"More natural: "}
-              <strong>“I’d like an orange juice, please.”</strong>
-              {" “I’d like” sounds more polite than “I want” when ordering."}
-            </p>
-          </div>
-          <p className="mt-3 text-xs text-muted">
-            Illustrative example of the format. Real replies are generated by
-            the AI and vary.
-          </p>
-        </figure>
+        <div className="flex flex-col gap-3 lg:min-w-56">
+          <ButtonLink to="/reallife" size="lg" iconEnd={ArrowRight}>
+            Try Real life
+          </ButtonLink>
+          <ButtonLink to="/conversation" size="lg" variant="secondary">
+            {scenarios.length}
+            {" practice conversations"}
+          </ButtonLink>
+        </div>
       </div>
     </section>
   );
@@ -301,73 +256,73 @@ function Levels() {
   return (
     <section
       id="levels"
-      className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6"
+      className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:py-28"
     >
-      <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-        Levels
-      </h2>
-      <p className="mt-3 max-w-2xl text-lg text-muted">
-        Lessons follow the Common European Framework of Reference (CEFR). This
-        is a learning structure, not an official certificate.
-      </p>
-      <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {LEVELS.map((level) => {
-          const available = availableLevels.some(
-            (availableLevel) => availableLevel === level,
-          );
-          return (
-            <li
-              key={level}
-              className={`rounded-3xl p-5 ${available ? "bg-primary-soft" : "bg-surface-2"}`}
-            >
-              <p className="flex items-center justify-between">
-                <span className="text-xl font-semibold">
-                  {LEVEL_LABELS[level].code}
-                </span>
-                {available ? (
-                  <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-medium text-on-primary">
-                    Available
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-xs text-muted">
-                    <Lock className="size-3" aria-hidden={true} />
-                    {" Planned"}
-                  </span>
-                )}
-              </p>
-              <p className="mt-1 text-sm text-muted">
-                {LEVEL_LABELS[level].name}
-              </p>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  );
-}
-function LearningFeatures() {
-  return (
-    <section className="bg-surface-2/60">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-3">
-        <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          Learning that adapts to you
-        </h2>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
-          {learningCards.map(({ icon: Icon, t: title, d: description }) => (
-            <li key={title} className="flex gap-4">
-              <span
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-surface text-primary-text shadow-card"
-                aria-hidden={true}
-              >
-                <Icon className="size-5" />
-              </span>
-              <div>
-                <h3 className="font-semibold">{title}</h3>
-                <p className="mt-1 text-muted">{description}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div>
+          <h2 className="text-[1.85rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.5rem]">
+            Levels
+          </h2>
+          <p className="mt-4 text-[1.125rem] text-muted">
+            Lessons follow the Common European Framework of Reference (CEFR).
+            This is a learning structure, not an official certificate.
+          </p>
+        </div>
+        <div className="self-start">
+          <ol className="grid grid-cols-4 gap-2 sm:gap-2.5">
+            {LEVELS.map((level) => {
+              const available = availableLevels.some(
+                (availableLevel) => availableLevel === level,
+              );
+              return (
+                <li
+                  key={level}
+                  className={
+                    available
+                      ? "rounded-2xl bg-primary-soft px-3 py-3 sm:px-4 sm:py-3.5"
+                      : "rounded-2xl px-3 py-3 ring-1 ring-border sm:px-4 sm:py-3.5"
+                  }
+                >
+                  <p className="flex items-center justify-between gap-2">
+                    <span className="text-[1rem] font-semibold sm:text-[1.15rem]">
+                      {LEVEL_LABELS[level].code}
+                    </span>
+                    {available ? (
+                      <Check
+                        className="hidden size-4.5 text-primary-text sm:block"
+                        aria-hidden={true}
+                      />
+                    ) : (
+                      <Lock
+                        className="hidden size-3.5 text-muted sm:block"
+                        aria-hidden={true}
+                      />
+                    )}
+                    <span className="sr-only">
+                      {available ? "Available" : "Planned"}
+                    </span>
+                  </p>
+                  <p className="mt-0.5 hidden text-sm text-muted sm:block">
+                    {LEVEL_LABELS[level].name}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+          <p
+            className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted"
+            aria-hidden={true}
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-3 rounded-full bg-primary-soft ring-1 ring-primary/30" />
+              Available now
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-3 rounded-full ring-1 ring-border-strong" />
+              Planned
+            </span>
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -376,17 +331,24 @@ function TrustFeatures() {
   return (
     <section
       id="privacy"
-      className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6"
+      className="scroll-mt-20 border-y border-border/70 bg-surface-2/50"
     >
-      <div className="grid gap-4 md:grid-cols-3">
+      <ul className="mx-auto grid max-w-6xl gap-7 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-3 md:gap-10">
         {trustCards.map(({ icon: Icon, t: title, d: description }) => (
-          <div key={title} className="card p-6">
-            <Icon className="size-6 text-primary" aria-hidden={true} />
-            <h2 className="mt-4 text-lg font-semibold">{title}</h2>
-            <p className="mt-1.5 text-muted">{description}</p>
-          </div>
+          <li key={title} className="flex gap-4 md:block">
+            <Icon
+              className="mt-0.5 size-6 shrink-0 text-primary"
+              aria-hidden={true}
+            />
+            <div>
+              <h2 className="text-[1.0625rem] font-semibold md:mt-4">
+                {title}
+              </h2>
+              <p className="mt-1 text-muted md:mt-1.5">{description}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
@@ -394,42 +356,35 @@ function FrequentlyAskedQuestions() {
   return (
     <section
       id="faq"
-      className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-20 sm:px-6"
+      className="mx-auto max-w-3xl scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:py-28"
     >
-      <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h2 className="text-[1.85rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.5rem]">
         Frequently asked questions
       </h2>
-      <div className="mt-8 divide-y divide-border rounded-3xl border border-border bg-surface">
+      <div className="card mt-8 divide-y divide-border overflow-hidden">
         {faq.map((entry) => (
-          <details key={entry.q} className="group px-6 py-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+          <details key={entry.q} className="group">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 font-medium sm:px-6 sm:py-4 hover:bg-surface-2/60 [&::-webkit-details-marker]:hidden">
               {entry.q}
               <ChevronDown
                 className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
                 aria-hidden={true}
               />
             </summary>
-            <p className="mt-3 text-muted">{entry.a}</p>
+            <p className="px-5 pb-5 text-muted sm:px-6">{entry.a}</p>
           </details>
         ))}
       </div>
-      <div className="bg-brand-deep relative mt-12 overflow-hidden rounded-[2rem] px-6 py-12 text-center text-white">
-        <h2 className="text-3xl font-semibold tracking-tight">
+      <div className="mt-14 text-center sm:mt-20">
+        <h2 className="text-[1.75rem] font-semibold tracking-[-0.02em]">
           Ready for your first lesson?
         </h2>
-        <p className="mt-2 text-white/90">
+        <p className="mt-2 text-[1.0625rem] text-muted">
           It takes about a minute to set up. You can skip every question.
         </p>
-        <Link
-          to="/start"
-          className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 font-medium text-[#0b3b37] transition-transform hover:bg-white/90 active:scale-[0.98]"
-        >
-          {"Start learning "}
-          <ArrowRight
-            className="size-[1.1em] rtl:-scale-x-100"
-            aria-hidden={true}
-          />
-        </Link>
+        <ButtonLink to="/start" size="lg" iconEnd={ArrowRight} className="mt-7">
+          Start learning
+        </ButtonLink>
       </div>
     </section>
   );
@@ -437,42 +392,37 @@ function FrequentlyAskedQuestions() {
 function SiteFooter() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
-        <div>
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-12 sm:px-8 sm:py-14 md:grid-cols-4">
+        <div className="col-span-2 md:col-span-1">
           <Brand />
           <p className="mt-3 text-sm text-muted">{BRAND.tagline}</p>
         </div>
         <nav aria-label="Learn">
           <h2 className="text-sm font-semibold">Learn</h2>
-          <ul className="mt-3 space-y-2 text-sm text-muted">
-            <li>
-              <Link className="hover:text-text" to="/learn">
-                Course
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-text" to="/grammar">
-                Grammar library
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-text" to="/vocabulary">
-                Vocabulary
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-text" to="/conversation">
-                Conversation practice
-              </Link>
-            </li>
+          <ul className="mt-3 space-y-1 text-[0.95rem] text-muted">
+            {(
+              [
+                ["/learn", "Course"],
+                ["/grammar", "Grammar library"],
+                ["/vocabulary", "Vocabulary"],
+                ["/conversation", "Conversation practice"],
+                ["/reallife", "Real life"],
+              ] as const
+            ).map(([to, label]) => (
+              <li key={to}>
+                <Link className={footerLink} to={to}>
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
-        <nav aria-label="Guides">
+        <nav aria-label="Guides" className="row-span-2 md:row-span-1">
           <h2 className="text-sm font-semibold">Guides</h2>
-          <ul className="mt-3 space-y-2 text-sm text-muted">
+          <ul className="mt-3 space-y-1 text-[0.95rem] text-muted">
             {guides.map((guide) => (
               <li key={guide.slug}>
-                <Link className="hover:text-text" to={`/guides/${guide.slug}`}>
+                <Link className={footerLink} to={`/guides/${guide.slug}`}>
                   {guide.short}
                 </Link>
               </li>
@@ -481,31 +431,25 @@ function SiteFooter() {
         </nav>
         <nav aria-label="About">
           <h2 className="text-sm font-semibold">About</h2>
-          <ul className="mt-3 space-y-2 text-sm text-muted">
-            <li>
-              <Link className="hover:text-text" to="/help">
-                {"Help & About"}
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-text" to="/help#privacy">
-                Privacy
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-text" to="/help#accessibility">
-                Accessibility
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-text" to="/settings">
-                Settings
-              </Link>
-            </li>
+          <ul className="mt-3 space-y-1 text-[0.95rem] text-muted">
+            {(
+              [
+                ["/help", "Help & About"],
+                ["/help#privacy", "Privacy"],
+                ["/help#accessibility", "Accessibility"],
+                ["/settings", "Settings"],
+              ] as const
+            ).map(([to, label]) => (
+              <li key={to}>
+                <Link className={footerLink} to={to}>
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>
-      <p className="border-t border-border px-4 py-5 text-center text-xs text-muted">
+      <p className="border-t border-border px-5 py-6 text-center text-sm text-muted">
         {BRAND.name}
         {
           " is a free learning project. AI features are powered by NVIDIA models. Not affiliated with any examination board."
@@ -514,6 +458,7 @@ function SiteFooter() {
     </footer>
   );
 }
+const footerLink = "inline-flex min-h-9 items-center hover:text-text";
 function TutorPreview() {
   return (
     <div
@@ -521,10 +466,6 @@ function TutorPreview() {
       role="img"
       aria-label={`Example: ${BRAND.tutorName} corrects “I am go to market yesterday.” and explains why.`}
     >
-      <div
-        className="absolute -inset-3 -z-10 rounded-[2.5rem] bg-gradient-to-br from-primary-soft via-transparent to-indigo-soft opacity-80"
-        aria-hidden={true}
-      />
       <div className="card overflow-hidden rounded-[1.75rem] text-start shadow-raised">
         <div className="flex items-center gap-3 border-b border-border px-5 py-3.5">
           <TutorMark className="size-8" />
@@ -533,7 +474,7 @@ function TutorPreview() {
               {BRAND.tutorName}
               {" · AI tutor"}
             </p>
-            <p className="text-xs text-muted">Level A1 · explains in Spanish</p>
+            <p className="text-sm text-muted">Level A1 · explains in Spanish</p>
           </div>
         </div>
         <div className="space-y-6 px-5 py-6 text-[0.97rem]">
@@ -558,7 +499,7 @@ function TutorPreview() {
           </TutorMessage>
         </div>
         <div className="px-4 pb-4" aria-hidden={true}>
-          <div className="flex items-center justify-between gap-3 rounded-full border border-border bg-surface py-1.5 ps-5 pe-1.5 text-muted">
+          <div className="flex items-center justify-between gap-3 rounded-full bg-surface-2 py-1.5 ps-5 pe-1.5 text-muted">
             <span className="truncate text-sm">
               {"Ask "}
               {BRAND.tutorName}

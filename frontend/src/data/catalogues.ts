@@ -211,7 +211,7 @@ export const helpArticles = [
       {
         tag: "p",
         children: [
-          'The AI tutor, conversation practice, writing feedback and "Explain in my language" use large language models provided by NVIDIA. Status on this server:',
+          'The AI tutor, conversation practice, writing feedback, Real life and "Explain in my language" use large language models provided by NVIDIA. Status on this server:',
           " ",
           {
             tag: "strong",

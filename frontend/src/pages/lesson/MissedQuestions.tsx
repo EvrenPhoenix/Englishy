@@ -16,8 +16,8 @@ export function MissedQuestions({
   );
   if (!missed.length) return null;
   return (
-    <div className="card p-5 sm:p-6">
-      <h2 className="mb-1 font-semibold">Worth another look</h2>
+    <div>
+      <h2 className="mb-1 text-[1.3rem] font-semibold tracking-[-0.01em]">Worth another look</h2>
       <p className="mb-3 text-sm text-muted">
         Review the questions you missed or skipped.
       </p>
@@ -25,7 +25,7 @@ export function MissedQuestions({
         {missed.map((e) => {
           const outcome = outcomes[e.id];
           return (
-            <li key={e.id} className="rounded-2xl bg-surface-2 px-4 py-2.5">
+            <li key={e.id} className="card px-4 py-3">
               {outcome.skipped ? (
                 <span className="text-muted">
                   {outcome.expected

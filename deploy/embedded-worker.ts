@@ -8,6 +8,7 @@
 import { FILES, HEADER_RULES } from '../dist/embedded/assets.js';
 import { BRAND } from '../shared/brand';
 import { canonicalPath } from '../shared/canonical';
+import { pageMeta, type PageMeta } from '../frontend/src/data/page-meta';
 import { handleRequest } from '../worker/index';
 import type { AppEnv } from '../worker/env';
 
@@ -30,7 +31,8 @@ function body(path: string, f: Entry): BodyInit {
 }
 
 // The app shell (index.html) names its own address in the canonical link and og:url. Every page is served the same
-// shell, so the Worker writes each page's own address there (crawlers and link previews don't run the app's JavaScript).
+// shell, so the Worker writes each page's own address there (crawlers and link previews don't run the app's JavaScript),
+// and, for a page with its own title and description (frontend/src/data/page-meta.ts), those too.
 const SHELL = '/index.html';
 const HOME = BRAND.defaultSiteUrl + '/';
 const shells = new Map<string, { html: string; etag: string }>();
@@ -40,14 +42,32 @@ function shellFor(pathname: string, f: Entry): { html: string; etag: string } {
   let hit = shells.get(path);
   if (!hit) {
     const url = BRAND.defaultSiteUrl + path;
-    const html = (f.s ?? '')
+    const meta = pageMeta(path);
+    let html = (f.s ?? '')
       .replace(`<link rel="canonical" href="${HOME}"`, `<link rel="canonical" href="${url}"`)
       .replace(`<meta property="og:url" content="${HOME}"`, `<meta property="og:url" content="${url}"`);
+    if (meta) html = withMeta(html, meta);
     // Same file, other bytes: the ETag names the path too.
     hit = { html, etag: path === '/' ? f.e : f.e.slice(0, -1) + '-' + fnv(path) + '"' };
     if (shells.size < 500) shells.set(path, hit);
   }
   return hit;
+}
+
+// The same title and description the page sets for itself (usePageMeta), escaped for an attribute or text.
+function withMeta(html: string, { title, description }: PageMeta): string {
+  const escape = (text: string) =>
+    text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const set = (pattern: RegExp, value: string) => (page: string) =>
+    page.replace(pattern, (_, open: string, close: string) => open + escape(value) + close);
+  return [
+    set(/(<title>)[^<]*(<\/title>)/, `${title} · ${BRAND.name}`),
+    set(/(<meta name="description" content=")[^"]*(")/, description),
+    set(/(<meta property="og:title" content=")[^"]*(")/, title),
+    set(/(<meta property="og:description" content=")[^"]*(")/, description),
+    set(/(<meta name="twitter:title" content=")[^"]*(")/, title),
+    set(/(<meta name="twitter:description" content=")[^"]*(")/, description),
+  ].reduce((page, apply) => apply(page), html);
 }
 
 function fnv(s: string): string {

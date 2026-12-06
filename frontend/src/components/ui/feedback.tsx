@@ -9,7 +9,7 @@ import {
 import { classes } from "./classes";
 
 const noticeTones = {
-  info: { box: "bg-indigo-soft", icon: Info, text: "text-indigo" },
+  info: { box: "bg-surface-2", icon: Info, text: "text-primary-text" },
   warning: {
     box: "bg-warning-soft",
     icon: TriangleAlert,
@@ -86,7 +86,7 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className="m-auto w-[min(92vw,30rem)] rounded-3xl border border-border bg-raised p-0 text-text shadow-raised backdrop:bg-black/45 backdrop:backdrop-blur-[2px]"
+      className="m-auto w-[min(92vw,30rem)] rounded-3xl border border-edge bg-raised p-0 text-text shadow-raised backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
     >
       {open && (
         <div className="p-6">
@@ -162,9 +162,9 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-3xl border border-dashed border-border-strong px-6 py-12 text-center">
+    <div className="tint flex flex-col items-center px-6 py-12 text-center">
       <span
-        className="mb-3 grid size-12 place-items-center rounded-full bg-surface-2 text-muted"
+        className="mb-3 grid size-12 place-items-center rounded-full bg-surface text-muted shadow-[0_1px_2px_#1a1c1b0d]"
         aria-hidden
       >
         <Icon className="size-6" />

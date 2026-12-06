@@ -59,7 +59,12 @@ await check(
         path,
       );
       assert.equal(res.headers.get("x-content-type-options"), "nosniff", path);
-      assert.equal(await res.text(), index, path);
+      // The shell names each page's own address, title and description (test/site.test.mjs checks those).
+      const html = await res.text();
+      assert.ok(
+        html.includes(`src="${entry}"`) && html.includes('<div id="root"></div>'),
+        `${path} is the app shell`,
+      );
     }
   },
 );

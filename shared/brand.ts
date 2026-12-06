@@ -18,5 +18,5 @@ export const BRAND = {
   tutorName: 'Englishy',
   /** Used for canonical URLs and the sitemap when VITE_SITE_URL is not set at build time. */
   defaultSiteUrl: 'https://englishy.assistant-service.workers.dev',
-  themeColor: { light: '#ffffff', dark: '#131314', brand: '#0f766e' },
+  themeColor: { light: '#f8f7f4', dark: '#121313', brand: '#0f766e' },
 } as const;

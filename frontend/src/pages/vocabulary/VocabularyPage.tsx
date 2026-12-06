@@ -49,13 +49,13 @@ export function VocabularyPage() {
       <div
         role="tablist"
         aria-label="Vocabulary sections"
-        className="relative mb-6 inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full bg-surface-2 p-1"
+        className="relative mb-8 grid w-full grid-cols-3 gap-0.5 rounded-full bg-surface-2 p-1 sm:inline-flex sm:w-auto"
       >
         {(
           [
             ["notebook", `My words${words ? ` (${words.length})` : ""}`],
             ["review", `Review${due.length ? ` (${due.length})` : ""}`],
-            ["browse", "Browse topics"],
+            ["browse", "Topics"],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -65,9 +65,9 @@ export function VocabularyPage() {
             aria-selected={tab === id}
             onClick={() => go(id)}
             className={classes(
-              "shrink-0 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors",
+              "h-10 min-w-0 truncate rounded-full px-2 text-[0.9rem] font-medium whitespace-nowrap transition-colors sm:px-4 sm:text-[0.95rem]",
               tab === id
-                ? "bg-raised text-text shadow-sm ring-1 ring-border"
+                ? "bg-raised text-text shadow-[0_1px_3px_#1a1c1b1f]"
                 : "text-muted hover:text-text",
             )}
           >

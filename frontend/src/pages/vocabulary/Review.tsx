@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Brain, Keyboard, Layers } from "lucide-react";
+import { Brain, ChevronRight, Keyboard, Layers } from "lucide-react";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { EmptyState, classes, Button } from "../../components/ui";
 import { useActiveTime } from "../../lib/use-active-time";
@@ -42,41 +42,53 @@ export function ReviewChooser({
       />
     );
   return (
-    <div className="space-y-4">
-      <p className="text-muted">
+    <div>
+      <p className="mb-5 text-[1.0625rem]">
         {due.length
           ? `${due.length} word${due.length > 1 ? "s are" : " is"} due for review.`
           : "Nothing is due right now. You can still practise all your words."}
       </p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <button
-          type="button"
-          onClick={() => setMode("cards")}
-          className="card flex items-start gap-3 p-5 text-start card-hover"
-        >
-          <Layers className="mt-0.5 size-6 text-primary" aria-hidden />
-          <span>
-            <span className="block font-semibold">Flashcards</span>
-            <span className="text-sm text-muted">
-              See the word, remember the meaning, then rate how well you knew
-              it.
-            </span>
-          </span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setMode("recall")}
-          className="card flex items-start gap-3 p-5 text-start card-hover"
-        >
-          <Keyboard className="mt-0.5 size-6 text-indigo" aria-hidden />
-          <span>
-            <span className="block font-semibold">Recall test</span>
-            <span className="text-sm text-muted">
-              See the meaning and type the English word. Checked automatically.
-            </span>
-          </span>
-        </button>
-      </div>
+      <ul className="card divide-y divide-border overflow-hidden">
+        {(
+          [
+            [
+              "cards",
+              Layers,
+              "Flashcards",
+              "See the word, remember the meaning, then rate how well you knew it.",
+            ],
+            [
+              "recall",
+              Keyboard,
+              "Recall test",
+              "See the meaning and type the English word. Checked automatically.",
+            ],
+          ] as const
+        ).map(([id, Icon, title, body]) => (
+          <li key={id}>
+            <button
+              type="button"
+              onClick={() => setMode(id)}
+              className="group flex w-full items-center gap-4 px-5 py-4 text-start hover:bg-surface-2/60"
+            >
+              <span
+                className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-primary-text"
+                aria-hidden
+              >
+                <Icon className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium">{title}</span>
+                <span className="block text-sm text-muted">{body}</span>
+              </span>
+              <ChevronRight
+                className="size-4.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                aria-hidden
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -162,17 +174,24 @@ function ReviewSession({
 
   if (finished || !card)
     return (
-      <div className="card p-8 text-center">
-        <Brain className="mx-auto size-10 text-primary" aria-hidden />
-        <p className="mt-3 text-xl font-semibold">Review complete</p>
-        <p className="mt-1 text-muted">
+      <div className="mx-auto max-w-xl py-6 text-center">
+        <span
+          className="mx-auto grid size-16 place-items-center rounded-full bg-primary-soft text-primary-text"
+          aria-hidden
+        >
+          <Brain className="size-8" />
+        </span>
+        <p className="mt-5 text-[1.6rem] font-semibold tracking-[-0.01em]">
+          Review complete
+        </p>
+        <p className="mt-2 text-[1.0625rem] text-muted">
           {"You reviewed "}
           {reviewed}
           {" card"}
           {reviewed === 1 ? "" : "s"}
           {". Each word will come back when it is due."}
         </p>
-        <Button className="mt-5" onClick={onExit}>
+        <Button className="mt-7" size="lg" onClick={onExit}>
           Done
         </Button>
       </div>
@@ -184,7 +203,7 @@ function ReviewSession({
   };
   return (
     <div className="mx-auto max-w-xl">
-      <div className="mb-3 flex items-center justify-between text-sm text-muted">
+      <div className="mb-4 flex items-center justify-between text-sm text-muted">
         <span>
           {queue.length}
           {" left"}
@@ -192,15 +211,15 @@ function ReviewSession({
         <button
           type="button"
           onClick={() => void finish(reviewed).then(onExit)}
-          className="hover:text-text"
+          className="-me-2 h-11 rounded-full px-2 hover:text-text"
         >
           End session
         </button>
       </div>
-      <div className="card p-6 text-center sm:p-8">
+      <div className="card p-7 text-center sm:p-10">
         {mode === "cards" ? (
           <>
-            <p className="text-3xl font-semibold" lang="en">
+            <p className="text-[2.2rem] font-semibold tracking-[-0.02em]" lang="en">
               {card.word}
             </p>
             {card.ipa && <p className="mt-1 text-muted">{card.ipa}</p>}
@@ -236,7 +255,7 @@ function ReviewSession({
                   autoComplete="off"
                   autoCapitalize="off"
                   spellCheck={false}
-                  className="h-12 w-full rounded-xl border-2 border-border-strong bg-surface px-4 text-center text-lg"
+                  className="field h-12 w-full px-4 text-center text-lg"
                 />
                 <div className="mt-3 flex justify-center gap-2">
                   <Button type="submit" disabled={!typed.trim()}>
@@ -261,7 +280,7 @@ function ReviewSession({
             {mode === "recall" && (
               <p
                 className={classes(
-                  "mb-3 rounded-lg px-3 py-2 font-medium",
+                  "mb-4 rounded-xl px-4 py-2.5 font-medium",
                   result === "correct"
                     ? "bg-success-soft"
                     : result === "almost"
@@ -319,17 +338,17 @@ function ReviewSession({
                   type="button"
                   onClick={() => void grade(value)}
                   className={classes(
-                    "rounded-xl border-2 px-2 py-3 text-center",
+                    "rounded-2xl border-2 px-2 py-3 text-center transition-colors",
                     mode === "recall" &&
                       ((result === "correct" && value === 4) ||
                         (result === "almost" && value === 3) ||
                         (result === "incorrect" && value === 0))
                       ? "border-primary bg-primary-soft"
-                      : "border-border bg-surface hover:border-border-strong",
+                      : "border-transparent bg-surface shadow-[0_1px_2px_#1a1c1b0d] ring-1 ring-border hover:ring-border-strong",
                   )}
                 >
                   <span className="block font-semibold">{label}</span>
-                  <span className="block text-xs text-muted">
+                  <span className="block text-sm text-muted">
                     {nextReviewLabel(card.srs, value)}
                   </span>
                   <span className="sr-only">

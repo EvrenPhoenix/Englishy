@@ -30,17 +30,13 @@ import { usePreferences } from "../components/PreferencesProvider";
 import { ProgressBar } from "../components/ProgressIndicators";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { Brand } from "../components/Brand";
-import { classes, Button, ChoiceCard } from "../components/ui";
-const steps = [
-  "interface",
-  "native",
-  "level",
-  "goals",
-  "variety",
-  "daily",
-  "explain",
-];
-const skippable = ["goals", "variety", "daily", "explain"];
+import { classes, Button, ChoiceCard, SelectField } from "../components/ui";
+// Five short steps: the language for menus, the learner's first language, their English, their goals, and a daily
+// routine. Explanations, British or American English and the daily goal are asked alongside the questions they
+// belong to, with sensible answers already chosen.
+const steps = ["interface", "native", "level", "goals", "routine"];
+const skippable = ["goals", "routine"];
+const dailyGoals = [5, 10, 15, 20, 30];
 const goalIcons = {
   everyday: MessagesSquare,
   travel: Plane,
@@ -118,6 +114,7 @@ export function Onboarding() {
                 onClick={() =>
                   void update({
                     uiLanguage: language,
+                    // Until the next step is answered, the first language follows the menus.
                     nativeLanguage:
                       prefs.onboarding.step <= 1
                         ? language
@@ -161,6 +158,24 @@ export function Onboarding() {
               />
             ))}
           </div>
+          {prefs.nativeLanguage !== "en" &&
+            prefs.nativeLanguage !== "other" && (
+              <div className="mt-6 border-t border-border pt-2">
+                <SelectField
+                  label={translate("onboarding.explanationLanguage")}
+                  value={prefs.explanationLanguage}
+                  onChange={(language) =>
+                    void update({ explanationLanguage: language })
+                  }
+                  options={[prefs.nativeLanguage, "en" as const].map(
+                    (language) => ({
+                      value: language,
+                      label: LANGUAGE_NAMES[language].native,
+                    }),
+                  )}
+                />
+              </div>
+            )}
         </Step>
       );
       break;
@@ -230,38 +245,7 @@ export function Onboarding() {
         </Step>
       );
       break;
-    case "variety":
-      content = (
-        <Step
-          title={translate("onboarding.variety")}
-          help={translate("onboarding.varietyHelp")}
-        >
-          <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
-            <ChoiceCard
-              selected={prefs.variety === "british"}
-              onClick={() =>
-                void update({
-                  variety: "british",
-                })
-              }
-              title={translate("onboarding.british")}
-              description="colour · flat · holiday · lift"
-            />
-            <ChoiceCard
-              selected={prefs.variety === "american"}
-              onClick={() =>
-                void update({
-                  variety: "american",
-                })
-              }
-              title={translate("onboarding.american")}
-              description="color · apartment · vacation · elevator"
-            />
-          </div>
-        </Step>
-      );
-      break;
-    case "daily":
+    case "routine":
       content = (
         <Step
           title={translate("onboarding.dailyGoal")}
@@ -269,9 +253,10 @@ export function Onboarding() {
         >
           <div
             role="radiogroup"
+            aria-label={translate("onboarding.dailyGoal")}
             className="grid grid-cols-3 gap-2 sm:grid-cols-6"
           >
-            {[5, 10, 15, 20, 30].map((minutes) => (
+            {dailyGoals.map((minutes) => (
               <button
                 key={minutes}
                 type="button"
@@ -283,27 +268,27 @@ export function Onboarding() {
                   })
                 }
                 className={classes(
-                  "rounded-xl border-2 px-3 py-4 text-center font-semibold",
+                  "rounded-2xl px-3 py-3.5 text-center text-[1.15rem] font-semibold transition-shadow",
                   prefs.dailyGoalMinutes === minutes
-                    ? "border-primary bg-primary-soft text-primary-text"
-                    : "border-border bg-surface hover:border-border-strong",
+                    ? "bg-primary-soft text-primary-text ring-2 ring-primary"
+                    : "bg-surface shadow-[0_1px_2px_#1a1c1b0a] ring-1 ring-border hover:ring-border-strong",
                 )}
               >
                 {minutes}
-                <span className="block text-xs font-normal text-muted">
+                <span className="block text-sm font-normal text-muted">
                   min
                 </span>
               </button>
             ))}
             <label
               className={classes(
-                "rounded-xl border-2 px-2 py-2 text-center",
-                [5, 10, 15, 20, 30].includes(prefs.dailyGoalMinutes)
-                  ? "border-border bg-surface"
-                  : "border-primary bg-primary-soft",
+                "rounded-2xl px-2 py-2 text-center",
+                dailyGoals.includes(prefs.dailyGoalMinutes)
+                  ? "bg-surface ring-1 ring-border"
+                  : "bg-primary-soft ring-2 ring-primary",
               )}
             >
-              <span className="block text-xs text-muted">
+              <span className="block text-sm text-muted">
                 {translate("onboarding.custom")}
               </span>
               <input
@@ -321,65 +306,55 @@ export function Onboarding() {
                     });
                   }
                 }}
-                className="mt-1 w-full rounded-md border border-border bg-surface px-1 py-1 text-center font-semibold"
+                className="field mt-1 h-9 w-full px-1 text-center font-semibold"
                 aria-label="Custom daily goal in minutes"
               />
             </label>
           </div>
-        </Step>
-      );
-      break;
-    case "explain":
-      content = (
-        <Step title={translate("onboarding.explanationLanguage")}>
-          <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
-            {[...new Set([prefs.nativeLanguage, "en"] as const)]
-              .filter((language) => language !== "other")
-              .map((language) => (
-                <ChoiceCard
-                  key={language}
-                  selected={prefs.explanationLanguage === language}
-                  onClick={() =>
-                    void update({
-                      explanationLanguage: language,
-                    })
-                  }
-                  title={LANGUAGE_NAMES[language].native}
-                  description={
-                    language === "en"
-                      ? "Simple English explanations"
-                      : "Recommended for beginners"
-                  }
-                  lang={language}
-                />
-              ))}
+          <div className="mt-8 border-t border-border pt-6">
+            <p className="font-medium" id="variety-label">
+              {translate("onboarding.variety")}
+            </p>
+            <p className="mt-0.5 text-sm text-muted">
+              {translate("onboarding.varietyHelp")}
+            </p>
+            <div
+              role="radiogroup"
+              aria-labelledby="variety-label"
+              className="mt-3 grid gap-2 sm:grid-cols-2"
+            >
+              <ChoiceCard
+                selected={prefs.variety === "british"}
+                onClick={() => void update({ variety: "british" })}
+                title={translate("onboarding.british")}
+                description="colour · flat · holiday · lift"
+              />
+              <ChoiceCard
+                selected={prefs.variety === "american"}
+                onClick={() => void update({ variety: "american" })}
+                title={translate("onboarding.american")}
+                description="color · apartment · vacation · elevator"
+              />
+            </div>
           </div>
-          <p className="mt-3 text-sm text-muted">
-            AI explanations use this language. Lesson tips for absolute
-            beginners are available in eight languages.
-          </p>
         </Step>
       );
   }
   return (
     <div className="min-h-dvh bg-bg">
-      <header className="mx-auto flex max-w-2xl items-center justify-between px-4 py-4">
+      <header className="mx-auto flex h-16 max-w-2xl items-center justify-between px-5 sm:px-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-semibold tracking-tight"
+          className="inline-flex items-center rounded-lg"
           aria-label={`${BRAND.name} home`}
         >
           <Brand small />
         </Link>
         <ThemeToggle />
       </header>
-      <main className="mx-auto max-w-2xl px-4 pb-16">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          {translate("onboarding.title")}
-        </h1>
-        <p className="mt-1 text-muted">{translate("onboarding.subtitle")}</p>
-        <div className="mt-5">
-          <p className="mb-1.5 text-sm text-muted">
+      <main className="mx-auto max-w-2xl px-5 pb-16 sm:px-8">
+        <div className="pt-4 sm:pt-8">
+          <p className="mb-2 text-sm text-muted">
             {translate("onboarding.step", {
               current: stepIndex + 1,
               total: steps.length,
@@ -393,10 +368,23 @@ export function Onboarding() {
             })}
           />
         </div>
+        {stepIndex === 0 && (
+          <div className="mt-8">
+            <h1 className="text-[1.85rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.2rem]">
+              {translate("onboarding.title")}
+            </h1>
+            <p className="mt-2 text-[1.0625rem] text-muted">
+              {translate("onboarding.subtitle")}
+            </p>
+          </div>
+        )}
+        {stepIndex > 0 && (
+          <h1 className="sr-only">{translate("onboarding.title")}</h1>
+        )}
         <div key={step} className="mt-8 animate-fade-up">
           {content}
         </div>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <div className="sticky bottom-0 -mx-5 mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-bg/95 px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:-mx-8 sm:px-8">
           <Button
             variant="ghost"
             icon={ArrowLeft}
@@ -432,10 +420,10 @@ export function Onboarding() {
             )}
           </div>
         </div>
-        <p className="mt-10 text-center text-sm">
+        <p className="mt-6 text-center text-sm">
           <button
             type="button"
-            className="text-muted underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center px-2 text-muted underline-offset-2 hover:underline"
             onClick={() => void finish(false)}
           >
             {translate("onboarding.skipAll")}
@@ -456,9 +444,11 @@ function Step({
 }) {
   return (
     <fieldset>
-      <legend className="text-xl font-semibold">{title}</legend>
-      {help && <p className="mt-1 text-muted">{help}</p>}
-      <div className="mt-5">{children}</div>
+      <legend className="text-[1.35rem] leading-snug font-semibold tracking-[-0.01em]">
+        {title}
+      </legend>
+      {help && <p className="mt-1.5 text-muted">{help}</p>}
+      <div className="mt-6">{children}</div>
     </fieldset>
   );
 }

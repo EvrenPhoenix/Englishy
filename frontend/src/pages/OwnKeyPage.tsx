@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
+  ChevronDown,
   ExternalLink,
   Eye,
   EyeOff,
@@ -453,9 +454,15 @@ function Notes() {
           </span>
         </li>
       </ul>
-      <details className="mt-6 rounded-2xl border border-border p-4 text-sm">
-        <summary className="cursor-pointer font-medium">Why not my NVIDIA key?</summary>
-        <p className="mt-2 text-muted">
+      <details className="group card mt-6 overflow-hidden">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 font-medium hover:bg-surface-2/60 [&::-webkit-details-marker]:hidden">
+          Why not my NVIDIA key?
+          <ChevronDown
+            className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
+            aria-hidden
+          />
+        </summary>
+        <p className="px-5 pb-5 leading-relaxed text-muted">
           Keys from build.nvidia.com (they start with nvapi-) only work from servers: NVIDIA's API
           refuses requests that come from a web page, so a phone browser can't use them. OpenRouter
           serves the same NVIDIA Nemotron models for free and accepts requests from web pages.
