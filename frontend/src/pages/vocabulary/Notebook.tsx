@@ -1,5 +1,5 @@
 import { useDeferredValue, useState } from "react";
-import { BookMarked, Layers, Plus, Search, Trash } from "lucide-react";
+import { BookMarked, Plus, Search, Trash } from "lucide-react";
 import { LEVEL_LABELS } from "../../../../shared/constants";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { EmptyState, Button, Dialog, classes } from "../../components/ui";
@@ -16,11 +16,9 @@ import { stageColours, WordStageBar } from "../../components/WordStages";
 export function Notebook({
   words,
   onBrowse,
-  onReview,
 }: {
   words: SavedWord[] | undefined;
   onBrowse: () => void;
-  onReview: () => void;
 }) {
   const [query, setQuery] = useState("");
   const search = useDeferredValue(query.toLowerCase().trim());
@@ -55,38 +53,51 @@ export function Notebook({
           <WordStageBar counts={counts} />
         </div>
       )}
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <label className="relative flex-1">
-          <span className="sr-only">Search your words</span>
-          <Search
-            className="pointer-events-none absolute start-3 top-1/2 size-4.5 -translate-y-1/2 text-muted"
-            aria-hidden
-          />
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            type="search"
-            placeholder="Search your words"
-            className="field h-11 w-full ps-10 pe-3"
-          />
-        </label>
-        <Button icon={Plus} variant="secondary" onClick={() => setAdding(true)}>
-          Add a word
-        </Button>
-        <Button icon={Layers} onClick={onReview} disabled={!words.length}>
-          Review
-        </Button>
-      </div>
       {words.length === 0 ? (
         <EmptyState
           icon={BookMarked}
           title="Your notebook is empty"
-          action={<Button onClick={onBrowse}>Browse topics</Button>}
+          action={
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button onClick={onBrowse}>Browse topics</Button>
+              <Button
+                icon={Plus}
+                variant="secondary"
+                onClick={() => setAdding(true)}
+              >
+                Add a word
+              </Button>
+            </div>
+          }
         >
-          Save words from lessons or browse beginner topics. You can also add
-          your own words.
+          Save words from lessons, or pick some from beginner topics.
         </EmptyState>
       ) : (
+        <div className="flex gap-2">
+          <label className="relative flex-1">
+            <span className="sr-only">Search your words</span>
+            <Search
+              className="pointer-events-none absolute start-3 top-1/2 size-4.5 -translate-y-1/2 text-muted"
+              aria-hidden
+            />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              type="search"
+              placeholder="Search your words"
+              className="field h-11 w-full ps-10 pe-3"
+            />
+          </label>
+          <Button
+            icon={Plus}
+            variant="secondary"
+            onClick={() => setAdding(true)}
+          >
+            Add a word
+          </Button>
+        </div>
+      )}
+      {words.length > 0 && (
         <ul className="grid gap-3 pt-1 md:grid-cols-2">
           {shown.map((word) => {
             const stage = wordStage(word.srs);
@@ -161,8 +172,13 @@ export function Notebook({
                     />
                     {stage}
                   </span>
-                  <span aria-hidden>·</span>
-                  <span>{LEVEL_LABELS[word.level].code}</span>
+                  {/* A word saved without a level (an older or hand-made record) still shows, without one. */}
+                  {LEVEL_LABELS[word.level] && (
+                    <>
+                      <span aria-hidden>·</span>
+                      <span>{LEVEL_LABELS[word.level].code}</span>
+                    </>
+                  )}
                   {word.custom && (
                     <>
                       <span aria-hidden>·</span>
