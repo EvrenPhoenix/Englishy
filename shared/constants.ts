@@ -55,10 +55,16 @@ export type CorrectionMode = (typeof CORRECTION_MODES)[number];
 export const WRITING_MODES = ['everyday', 'email', 'academic', 'business', 'creative', 'exam', 'grammar'] as const;
 export type WritingMode = (typeof WRITING_MODES)[number];
 
+/** Tones for a reply written with "Real life": friends, people such as a manager or landlord, or an official office. */
+export const REPLY_TONES = ['friendly', 'polite', 'formal'] as const;
+export type ReplyTone = (typeof REPLY_TONES)[number];
+
 /** Hard limits shared by client validation and server validation. */
 export const LIMITS = {
   messageChars: 1200,
   writingChars: 4000,
+  /** "Real life": a text the learner received, or what they want to say in a reply. */
+  realLifeChars: 2000,
   historyMessages: 12,
   historyCharsTotal: 9000,
   recentMistakes: 5,

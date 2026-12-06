@@ -1,15 +1,26 @@
-import { Onboarding } from "./pages/Onboarding";
-import { PlacementPage } from "./pages/PlacementPage";
 import { lazy, Suspense, type ReactNode } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import { Landing } from "./pages/Landing";
-import { Guide } from "./pages/Guide";
-import { Help } from "./pages/Help";
 import { NotFound } from "./pages/NotFound";
 import { createBrowserRouter, Navigate, Outlet } from "react-router";
 import { AppShell } from "./components/AppShell";
 import { navItems, type Destination } from "./components/navigation";
 
+// Every page loads on its own, so a visitor downloads only the page they open (and the app shell).
+const Landing = lazy(async () => ({
+  default: (await import("./pages/Landing")).Landing,
+}));
+const Guide = lazy(async () => ({
+  default: (await import("./pages/Guide")).Guide,
+}));
+const Onboarding = lazy(async () => ({
+  default: (await import("./pages/Onboarding")).Onboarding,
+}));
+const PlacementPage = lazy(async () => ({
+  default: (await import("./pages/PlacementPage")).PlacementPage,
+}));
+const Help = lazy(async () => ({
+  default: (await import("./pages/Help")).Help,
+}));
 const Dashboard = lazy(async () => ({
   default: (await import("./pages/Dashboard")).Dashboard,
 }));
@@ -47,6 +58,9 @@ const LessonPage = lazy(async () => ({
 const Settings = lazy(async () => ({
   default: (await import("./pages/Settings")).Settings,
 }));
+const RealLifePage = lazy(async () => ({
+  default: (await import("./pages/RealLifePage")).RealLifePage,
+}));
 const OwnKeyPage = lazy(async () => ({
   default: (await import("./pages/OwnKeyPage")).OwnKeyPage,
 }));
@@ -67,6 +81,7 @@ const pages: Record<Destination, React.ReactElement> = {
   practise: <PractisePage />,
   tutor: <TutorPage />,
   ownkey: <OwnKeyPage />,
+  reallife: <RealLifePage />,
 };
 
 /** Public pages get the same error boundary and loading state as the app shell. */

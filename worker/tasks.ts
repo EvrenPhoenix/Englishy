@@ -4,7 +4,7 @@ import type { AiConfig } from './env';
  * Per-feature AI task configuration. Models are chosen from configuration (wrangler vars or
  * secrets) so they can be changed without code changes.
  */
-export type TaskName = 'tutor' | 'conversation' | 'assist' | 'report' | 'writing' | 'explain' | 'exercises';
+export type TaskName = 'tutor' | 'conversation' | 'assist' | 'report' | 'writing' | 'explain' | 'exercises' | 'understand' | 'reply';
 
 export type TaskConfig = {
   model: (cfg: AiConfig) => string;
@@ -24,6 +24,9 @@ export const TASKS: Record<TaskName, TaskConfig> = {
   writing: { model: (c) => c.models.structured, maxTokens: 2400, temperature: 0.1, historyMessages: 0, historyChars: 0 },
   explain: { model: (c) => c.models.tutor, maxTokens: 500, temperature: 0.4, historyMessages: 0, historyChars: 0 },
   exercises: { model: (c) => c.models.structured, maxTokens: 1200, temperature: 0.6, historyMessages: 0, historyChars: 0 },
+  // "Real life": a text explained in the learner's language, and a reply written for them.
+  understand: { model: (c) => c.models.structured, maxTokens: 1800, temperature: 0.2, historyMessages: 0, historyChars: 0 },
+  reply: { model: (c) => c.models.structured, maxTokens: 1800, temperature: 0.4, historyMessages: 0, historyChars: 0 },
 };
 
 /** Keeps the most recent messages within the message and character budget. */

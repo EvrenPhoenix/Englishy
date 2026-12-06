@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, ChevronRight } from "lucide-react";
 import { Link, useParams } from "react-router";
 import { BRAND } from "../../../shared/brand";
 import { ButtonLink } from "../components/ui";
@@ -6,51 +6,77 @@ import { Brand } from "../components/Brand";
 import { guides } from "../data/guides";
 import type { Guide as GuideArticle } from "../data/types";
 import { usePageMeta } from "../lib/use-page-meta";
+import { pageMeta } from "../data/page-meta";
 
 function Article({ guide }: { guide: GuideArticle }) {
   return (
-    <article className="mt-4">
-      <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-        {guide.title}
-      </h1>
-      <p className="mt-4 text-lg text-muted">{guide.intro}</p>
+    <article className="mt-8">
+      <header>
+        <p className="text-sm font-medium text-primary-text">Guide</p>
+        <h1 className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
+          {guide.title}
+        </h1>
+        <p className="mt-4 text-[1.125rem] leading-[1.7] text-muted">
+          {guide.intro}
+        </p>
+      </header>
       {guide.sections.map((section) => (
-        <section className="mt-8" key={section.heading}>
-          <h2 className="text-xl font-semibold">{section.heading}</h2>
-          {section.paragraphs?.map((text) => (
-            <p key={text} className="mt-2 leading-relaxed">
-              {text}
-            </p>
-          ))}
-          {section.list && (
-            <ul className="mt-3 list-disc space-y-1.5 ps-6">
-              {section.list.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          )}
+        <section className="mt-12" key={section.heading}>
+          <h2 className="text-[1.3rem] font-semibold tracking-[-0.01em]">
+            {section.heading}
+          </h2>
+          <div className="mt-3 space-y-4 text-[1.0625rem] leading-[1.75]">
+            {section.paragraphs?.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+            {section.list && (
+              <ul className="list-disc space-y-2 ps-6 marker:text-primary">
+                {section.list.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </section>
       ))}
-      <div className="mt-10 rounded-2xl bg-primary-soft p-6">
-        <ButtonLink to={guide.cta.to} iconEnd={ArrowRight}>
+      <div className="tint mt-12 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[1.0625rem]">
+          {BRAND.name}
+          {" is free, with no account. Try it now."}
+        </p>
+        <ButtonLink to={guide.cta.to} iconEnd={ArrowRight} className="shrink-0">
           {guide.cta.label}
         </ButtonLink>
       </div>
-      <nav
-        aria-label="More guides"
-        className="mt-10 border-t border-border pt-6"
-      >
-        <h2 className="font-semibold">More guides</h2>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+      <nav aria-labelledby="more-guides" className="mt-14">
+        <h2
+          id="more-guides"
+          className="text-[1.3rem] font-semibold tracking-[-0.01em]"
+        >
+          More guides
+        </h2>
+        <ul className="card mt-4 divide-y divide-border overflow-hidden">
           {guides
             .filter((item) => item.slug !== guide.slug)
             .map((item) => (
               <li key={item.slug}>
                 <Link
-                  className="text-primary-text hover:underline"
+                  className="group flex items-center gap-4 px-5 py-4 hover:bg-surface-2/60"
                   to={`/guides/${item.slug}`}
                 >
-                  {item.title}
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-primary-text">
+                    <BookOpen className="size-5" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium">{item.title}</span>
+                    <span className="line-clamp-1 text-sm text-muted">
+                      {item.description}
+                    </span>
+                  </span>
+                  <ChevronRight
+                    className="size-5 shrink-0 text-muted group-hover:text-text rtl:-scale-x-100"
+                    aria-hidden
+                  />
                 </Link>
               </li>
             ))}
@@ -64,35 +90,57 @@ export function Guide() {
   const { slug = "" } = useParams(),
     guide = guides.find((item) => item.slug === slug);
   usePageMeta({
-    title: guide?.title ?? "Guide not found",
-    description: guide?.description,
+    ...(pageMeta(`/guides/${slug}`) ?? { title: "Guide not found" }),
     path: `/guides/${slug}`,
     noindex: !guide,
   });
   return (
-    <div className="min-h-dvh bg-bg">
-      <header className="border-b border-border">
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4">
-          <Link to="/" aria-label={`${BRAND.name} home`}>
+    // Guides are written in English only, so they read left to right in every interface language.
+    <div className="min-h-dvh bg-bg" lang="en" dir="ltr">
+      <header className="sticky top-0 z-30 border-b border-border/70 bg-bg/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-2xl items-center justify-between gap-4 px-5 sm:px-8">
+          <Link to="/" aria-label={`${BRAND.name} home`} className="rounded-lg">
             <Brand />
           </Link>
-          <ButtonLink size="sm" to="/start">
+          <ButtonLink to="/start" variant="secondary" size="sm">
             Start learning
           </ButtonLink>
         </div>
       </header>
-      <main id="main" className="mx-auto max-w-3xl px-4 py-10">
+      <main
+        id="main"
+        className="mx-auto max-w-2xl px-5 pt-8 pb-20 sm:px-8 sm:pt-12"
+      >
         <Link
           to="/"
-          className="inline-flex items-center gap-1 text-sm text-muted hover:text-text"
+          className="-ms-1 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-[0.95rem] text-muted hover:text-text"
         >
-          <ArrowLeft aria-hidden="true" className="size-4 rtl:-scale-x-100" />{" "}
-          Home
+          <ArrowLeft aria-hidden className="size-4 rtl:-scale-x-100" />
+          {BRAND.name}
         </Link>
         {guide ? (
           <Article guide={guide} />
         ) : (
-          <p className="mt-6">This guide does not exist.</p>
+          <div className="mt-8">
+            <h1 className="text-[2rem] leading-tight font-semibold tracking-[-0.02em]">
+              This guide does not exist
+            </h1>
+            <p className="mt-3 text-[1.0625rem] text-muted">
+              It may have moved. These are the guides we have:
+            </p>
+            <ul className="mt-6 space-y-1">
+              {guides.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    className="inline-flex min-h-11 items-center text-[1.0625rem] text-primary-text hover:underline"
+                    to={`/guides/${item.slug}`}
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </main>
     </div>

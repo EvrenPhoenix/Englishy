@@ -2,7 +2,6 @@ import type { Lesson } from "../../data/types";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
-  ArrowLeft,
   Check,
   ChevronRight,
   Library,
@@ -156,18 +155,39 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
   const passed = summary ? summary.score >= PASS_SCORE : false;
 
   return (
-    <div className="mx-auto max-w-3xl">
-      {view !== "practice" && (
-        <div className="mb-6">
-          <Link
-            to="/learn"
-            className="inline-flex items-center gap-1.5 rounded-full py-1 pe-2 text-sm text-muted hover:text-text"
-          >
-            <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden />
+    <div className="mx-auto max-w-2xl">
+      {/* Focus mode: no navigation, only a way out and how far along you are. */}
+      <div className="sticky top-0 z-20 -mx-5 -mt-7 mb-8 flex h-16 items-center gap-3 bg-bg px-5 sm:-mx-8 sm:px-8 lg:-mt-12">
+        <button
+          type="button"
+          onClick={() => navigate("/learn")}
+          className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text"
+          aria-label={t("lesson.close")}
+          title={t("lesson.close")}
+        >
+          <X className="size-5" aria-hidden />
+        </button>
+        {view === "practice" ? (
+          <>
+            <ProgressBar
+              value={index / total}
+              label={t("lesson.question", { current: index + 1, total })}
+              className="h-2 flex-1"
+            />
+            <span className="shrink-0 text-sm text-muted tabular-nums">
+              {index + 1}
+              {"/"}
+              {total}
+            </span>
+          </>
+        ) : (
+          <Link to="/learn" className="min-w-0 truncate rounded text-sm text-muted hover:text-text">
             {t("nav.learn")}
+            {" · "}
+            {lesson.title}
           </Link>
-        </div>
-      )}
+        )}
+      </div>
       {view === "intro" && (
         <LessonIntro
           lesson={lesson}
@@ -180,31 +200,7 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
         />
       )}
       {view === "practice" && exercise && (
-        <section
-          aria-label={t("lesson.practice")}
-          className="mx-auto max-w-2xl"
-        >
-          <div className="sticky top-14 z-20 -mx-4 mb-8 flex items-center gap-3 bg-bg/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:top-0">
-            <button
-              type="button"
-              onClick={() => navigate("/learn")}
-              className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text"
-              aria-label={t("lesson.close")}
-              title={t("lesson.close")}
-            >
-              <X className="size-5" aria-hidden />
-            </button>
-            <ProgressBar
-              value={index / total}
-              label={t("lesson.question", { current: index + 1, total })}
-              className="h-2.5 flex-1"
-            />
-            <span className="shrink-0 text-sm text-muted tabular-nums">
-              {index + 1}
-              {"/"}
-              {total}
-            </span>
-          </div>
+        <section aria-label={t("lesson.practice")}>
           <p className="mb-2 text-sm font-medium text-primary-text">
             {lesson.title}
           </p>
@@ -220,22 +216,18 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
         </section>
       )}
       {view === "summary" && summary && (
-        <section aria-labelledby="summary-title" className="space-y-5">
+        <section aria-labelledby="summary-title" className="space-y-12">
           {passed && <Confetti />}
           <div className="animate-fade-up px-2 pt-4 pb-6 text-center">
             <span
-              className={`mx-auto grid size-20 place-items-center rounded-full text-white ${passed ? "bg-brand-mark" : "bg-accent"}`}
+              className={`mx-auto grid size-20 place-items-center rounded-full ${passed ? "bg-success-soft text-success" : "bg-accent-soft text-accent"}`}
               aria-hidden
             >
-              {passed ? (
-                <Trophy className="size-10" />
-              ) : (
-                <RotateCcw className="size-9 dark:text-[#2a1a05]" />
-              )}
+              {passed ? <Trophy className="size-9" /> : <RotateCcw className="size-8" />}
             </span>
             <h1
               id="summary-title"
-              className="mt-5 text-3xl font-semibold tracking-tight"
+              className="mt-6 text-[2rem] font-semibold tracking-[-0.02em]"
             >
               {t(passed ? "lesson.complete" : "lesson.practised")}
             </h1>
@@ -294,8 +286,8 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
               </Button>
             </div>
           </div>
-          <div className="card p-5 sm:p-6">
-            <h2 className="mb-3 font-semibold">{t("lesson.review")}</h2>
+          <div>
+            <h2 className="mb-4 text-[1.3rem] font-semibold tracking-[-0.01em]">{t("lesson.review")}</h2>
             <ul className="space-y-2">
               {lesson.review.map((point) => (
                 <li key={point} className="flex gap-2">

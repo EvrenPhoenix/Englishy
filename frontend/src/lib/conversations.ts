@@ -37,7 +37,7 @@ export async function deleteConversation(id: string) {
 
 /** Scenario chats, newest first. */
 export const scenarioChats = () => listConversations("scenario");
-/** The 30 most recent tutor chats, for the sidebar. */
+/** The 30 most recent tutor chats, for the AI Tutor's chats menu. */
 export async function recentTutorChats() {
   return (await listConversations("tutor")).slice(0, 30);
 }

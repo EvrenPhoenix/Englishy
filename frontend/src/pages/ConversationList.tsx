@@ -1,10 +1,12 @@
 import * as React from "react";
 import { Link } from "react-router";
 import { usePageMeta } from "../lib/use-page-meta";
+import { sitePages } from "../data/page-meta";
 import { useTranslate } from "../i18n/provider";
 import { LEVELS, LEVEL_LABELS } from "../../../shared/constants";
 import { usePreferences } from "../components/PreferencesProvider";
-import { Badge, PageHeader, classes } from "../components/ui";
+import { PageHeader, classes } from "../components/ui";
+import { ChevronRight, CircleCheck } from "lucide-react";
 import { contentIcon } from "../components/content-icons";
 import { scenarioCategories } from "../data/catalogues";
 import { scenarios } from "../data/scenarios";
@@ -14,12 +16,7 @@ import { useStoredValue } from "../lib/use-stored-value";
 export function ConversationList() {
   const translate = useTranslate();
   const { prefs } = usePreferences();
-  usePageMeta({
-    title: "English conversation practice",
-    description:
-      "Practise real English conversations with an AI role-play partner: ordering food, directions, hotels, job interviews and more.",
-    path: "/conversation",
-  });
+  usePageMeta({ ...sitePages["/conversation"], path: "/conversation" });
   const [category, setCategory] = React.useState("all");
   const chats = useStoredValue(
     learnerDatabase.stores.conversations,
@@ -40,7 +37,7 @@ export function ConversationList() {
         subtitle="Role-play everyday situations with an AI partner. Choose how much help and correction you want. Needs internet."
       />
       <div
-        className="mb-5 flex flex-wrap gap-1.5"
+        className="-mx-1 mb-8 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
         role="group"
         aria-label="Category"
       >
@@ -51,57 +48,65 @@ export function ConversationList() {
             aria-pressed={category === option.id}
             onClick={() => setCategory(option.id)}
             className={classes(
-              "h-10 rounded-full px-4 text-sm font-medium transition-colors",
+              "h-10 shrink-0 rounded-full px-4 text-[0.95rem] whitespace-nowrap transition-colors",
               category === option.id
-                ? "bg-text text-bg"
-                : "bg-surface-2 hover:bg-surface-3",
+                ? "bg-primary-soft font-medium text-primary-text"
+                : "bg-surface text-text/85 ring-1 ring-border hover:ring-border-strong",
             )}
           >
             {option.label}
           </button>
         ))}
       </div>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2">
         {visibleScenarios.map((scenario) => {
           const Icon = contentIcon(scenario.icon);
           const challenge =
             LEVELS.indexOf(scenario.minLevel) > Math.max(learnerLevel, 0) + 1;
+          const done = practised.has(scenario.id);
           return (
             <li key={scenario.id}>
               <Link
                 to={`/conversation/${scenario.id}`}
-                className="card card-hover flex h-full flex-col p-5"
+                className="card card-hover group flex h-full items-center gap-4 p-4 sm:p-5"
               >
-                <div className="flex items-start gap-3">
-                  <span
-                    className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary-text"
-                    aria-hidden={true}
-                  >
-                    <Icon className="size-5.5" />
+                <span
+                  className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-primary-text"
+                  aria-hidden={true}
+                >
+                  <Icon className="size-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium">{scenario.title}</span>
+                  <span className="line-clamp-1 text-sm text-muted">
+                    {scenario.setting}
                   </span>
-                  <div className="min-w-0">
-                    <h2 className="font-semibold">{scenario.title}</h2>
-                    <p className="text-sm text-muted">{scenario.setting}</p>
-                  </div>
-                </div>
-                <ul className="mt-3 flex-1 space-y-1 text-sm">
-                  {scenario.objectives.map((objective) => (
-                    <li key={objective}>
-                      {"• "}
-                      {objective}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  <Badge tone="primary">
-                    {"From "}
-                    {LEVEL_LABELS[scenario.minLevel].code}
-                  </Badge>
-                  {challenge && <Badge tone="accent">Challenge</Badge>}
-                  {practised.has(scenario.id) && (
-                    <Badge tone="success">Practised</Badge>
-                  )}
-                </div>
+                  <span className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted">
+                    <span>
+                      {"From "}
+                      {LEVEL_LABELS[scenario.minLevel].code}
+                    </span>
+                    {challenge && (
+                      <>
+                        <span aria-hidden>·</span>
+                        <span className="text-accent">Challenge</span>
+                      </>
+                    )}
+                    {done && (
+                      <>
+                        <span aria-hidden>·</span>
+                        <span className="inline-flex items-center gap-1 text-success">
+                          <CircleCheck className="size-3.5" aria-hidden />
+                          Practised
+                        </span>
+                      </>
+                    )}
+                  </span>
+                </span>
+                <ChevronRight
+                  className="size-4.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                  aria-hidden
+                />
               </Link>
             </li>
           );
