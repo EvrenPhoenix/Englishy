@@ -6,7 +6,7 @@ import { useTranslate } from "../i18n/provider";
 import { ChevronRight, Search } from "lucide-react";
 import { LEVEL_LABELS } from "../../../shared/constants";
 import { grammar } from "../data/grammar";
-import { classes, PageHeader, EmptyState } from "../components/ui";
+import { classes, EmptyState } from "../components/ui";
 const categories = [
   "All",
   "Words",
@@ -46,10 +46,7 @@ export function GrammarPage() {
       : [[null, visibleTopics]];
   return (
     <div>
-      <PageHeader
-        title={translate("nav.grammar")}
-        subtitle={`${grammar.length} topics explained simply, with examples, common mistakes and practice. Available offline.`}
-      />
+      <h1 className="sr-only">{translate("nav.grammar")}</h1>
       <label className="relative block">
         <span className="sr-only">{translate("common.search")}</span>
         <Search

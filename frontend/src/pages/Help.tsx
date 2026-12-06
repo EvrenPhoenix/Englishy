@@ -14,16 +14,6 @@ import { useTranslate } from "../i18n/provider";
 import { useAiStatus } from "../lib/use-ai-status";
 import { usePageMeta } from "../lib/use-page-meta";
 
-const sectionLinks = [
-  ["faq", "Common questions"],
-  ["start", "Getting started"],
-  ["ai", "AI features"],
-  ["offline", "Offline use"],
-  ["privacy", "Privacy"],
-  ["accessibility", "Accessibility"],
-  ["about", "About"],
-] as const;
-
 type Status = "loading" | "online" | "offline";
 type Content =
   | string
@@ -96,18 +86,17 @@ export function Help() {
   const articles = helpArticles.filter((article) =>
     matches(`${article.title} ${plainText(article.children)}`),
   );
-  const heading = "text-[1.3rem] font-semibold tracking-[-0.01em]";
+  // An address like /help#privacy opens that article; a search opens every article and question it finds.
+  const linked = hash.slice(1);
+  const heading = "text-[1.2rem] font-semibold tracking-[-0.01em]";
+  const summary =
+    "flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 font-medium hover:bg-surface-2/60 [&::-webkit-details-marker]:hidden";
   return (
     <div className="mx-auto max-w-2xl">
-      <header>
-        <h1 className="text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
-          {title}
-        </h1>
-        <p className="mt-3 text-[1.0625rem] leading-relaxed text-muted">
-          {`How ${BRAND.name} works, what happens to your data, and what to expect from the AI.`}
-        </p>
-      </header>
-      <label className="relative mt-8 block">
+      <h1 className="text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
+        {title}
+      </h1>
+      <label className="relative mt-6 block">
         <span className="sr-only">Search help</span>
         <Search
           className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-muted"
@@ -121,22 +110,6 @@ export function Help() {
           className="field h-12 w-full ps-12 pe-4 text-[1.0625rem]"
         />
       </label>
-      {!search && (
-        <nav
-          aria-label="On this page"
-          className="relative -mx-1 mt-4 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
-        >
-          {sectionLinks.map(([id, label]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className="inline-flex h-10 shrink-0 items-center rounded-full bg-surface px-4 text-[0.95rem] whitespace-nowrap text-text/85 ring-1 ring-border hover:ring-border-strong"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-      )}
       {search && (
         <p className="mt-4 text-[0.95rem] text-muted" role="status">
           {questions.length + articles.length === 0
@@ -148,7 +121,7 @@ export function Help() {
         <section
           id="faq"
           aria-labelledby="faq-h"
-          className="mt-12 scroll-mt-24"
+          className="mt-10 scroll-mt-24"
         >
           <h2 id="faq-h" className={heading}>
             Common questions
@@ -160,7 +133,7 @@ export function Help() {
                 open={Boolean(search)}
                 className="group"
               >
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 font-medium hover:bg-surface-2/60 [&::-webkit-details-marker]:hidden">
+                <summary className={summary}>
                   {entry.q}
                   <ChevronDown
                     className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
@@ -175,27 +148,43 @@ export function Help() {
           </div>
         </section>
       )}
-      {articles.map(({ id, title, children }) => (
-        <section
-          key={id}
-          id={id}
-          aria-labelledby={`${id}-h`}
-          className="mt-14 scroll-mt-24"
-        >
-          <h2 id={`${id}-h`} className={heading}>
-            {title}
+      {articles.length > 0 && (
+        <section aria-labelledby="articles-h" className="mt-10">
+          <h2 id="articles-h" className={heading}>
+            {`How ${BRAND.name} works`}
           </h2>
-          <div
-            className={classes(
-              "mt-4 space-y-4 text-[1.0625rem] leading-[1.75] [&_li]:ms-5 [&_li]:list-disc [&_li]:marker:text-primary [&_ul]:space-y-2",
-              (id === "privacy" || id === "accessibility") &&
-                "[&>p:last-child]:text-[0.95rem] [&>p:last-child]:leading-relaxed [&>p:last-child]:text-muted",
-            )}
-          >
-            {articleText(children, availability)}
+          <div className="card mt-4 divide-y divide-border overflow-hidden">
+            {articles.map(({ id, title, children }) => {
+              const open = Boolean(search) || linked === id;
+              return (
+                <details
+                  key={id + (open ? ":open" : "")}
+                  id={id}
+                  open={open}
+                  className="group scroll-mt-24"
+                >
+                  <summary className={summary}>
+                    {title}
+                    <ChevronDown
+                      className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
+                      aria-hidden
+                    />
+                  </summary>
+                  <div
+                    className={classes(
+                      "space-y-3.5 px-5 pb-6 leading-[1.7] text-text/90 [&_li]:ms-5 [&_li]:list-disc [&_li]:marker:text-primary [&_ul]:space-y-2",
+                      (id === "privacy" || id === "accessibility") &&
+                        "[&>p:last-child]:text-[0.95rem] [&>p:last-child]:leading-relaxed [&>p:last-child]:text-muted",
+                    )}
+                  >
+                    {articleText(children, availability)}
+                  </div>
+                </details>
+              );
+            })}
           </div>
         </section>
-      ))}
+      )}
     </div>
   );
 }

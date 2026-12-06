@@ -46,14 +46,13 @@ export function OwnKeyPage() {
         <span className="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary-text">
           <KeyRound className="size-6" aria-hidden />
         </span>
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+        <h1 className="mt-4 text-[1.85rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.3rem]">
           {t("nav.ownkey")}
         </h1>
-        <p className="mt-2 text-muted">
-          Englishy's AI works for everyone, with no key. If you add your own free OpenRouter key,
-          Englishy uses it first for the AI Tutor, conversations, writing feedback, explanations
-          and practice questions, straight from your device. If your key fails, Englishy's AI takes
-          over at once, so nothing stops working.
+        <p className="mt-2.5 text-[1.0625rem] leading-relaxed text-muted">
+          Optional. Englishy's AI works without a key. With your own free OpenRouter key, every AI
+          feature uses it first, straight from your device; if it fails, Englishy's AI takes over
+          at once.
         </p>
       </div>
       {own.stored && !changing ? (

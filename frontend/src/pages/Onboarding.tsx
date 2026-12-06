@@ -28,7 +28,6 @@ import { usePageMeta } from "../lib/use-page-meta";
 import { useTranslate } from "../i18n/provider";
 import { usePreferences } from "../components/PreferencesProvider";
 import { ProgressBar } from "../components/ProgressIndicators";
-import { ThemeToggle } from "../components/ThemeToggle";
 import { Brand } from "../components/Brand";
 import { classes, Button, ChoiceCard, SelectField } from "../components/ui";
 // Five short steps: the language for menus, the learner's first language, their English, their goals, and a daily
@@ -342,7 +341,7 @@ export function Onboarding() {
   }
   return (
     <div className="min-h-dvh bg-bg">
-      <header className="mx-auto flex h-16 max-w-2xl items-center justify-between px-5 sm:px-8">
+      <header className="mx-auto flex h-16 max-w-2xl items-center px-5 sm:px-8">
         <Link
           to="/"
           className="inline-flex items-center rounded-lg"
@@ -350,7 +349,6 @@ export function Onboarding() {
         >
           <Brand small />
         </Link>
-        <ThemeToggle />
       </header>
       <main className="mx-auto max-w-2xl px-5 pb-16 sm:px-8">
         <div className="pt-4 sm:pt-8">

@@ -18,7 +18,6 @@ import {
   PageHeader,
   classes,
   Button,
-  ChoiceCard,
   Dialog,
   Notice,
   Segmented,
@@ -260,23 +259,6 @@ export function Settings() {
               onToggle={(dailyGoalMinutes) => void update({ dailyGoalMinutes })}
             />
           </div>
-          <div className="space-y-3 py-4">
-            <p className="font-medium">{t("settings.goals")}</p>
-            <Chips
-              multi
-              label={t("settings.goals")}
-              values={[...GOALS]}
-              selected={prefs.goals}
-              render={(goal) => t(`goal.${goal}` as MessageKey)}
-              onToggle={(goal) =>
-                void update((current) => ({
-                  goals: current.goals.includes(goal)
-                    ? current.goals.filter((g) => g !== goal)
-                    : [...current.goals, goal],
-                }))
-              }
-            />
-          </div>
           <Row
             label={t("settings.accent")}
             description={t("settings.accentHelp")}
@@ -318,11 +300,11 @@ export function Settings() {
 
         <Section title={t("settings.tutor")} id="s-tutor">
           <div className="py-4">
-            <p id="correct-label" className="mb-3 font-medium">
+            <p id="correct-label" className="mb-1.5 font-medium">
               {t("settings.correct")}
             </p>
             <div
-              className="grid gap-2"
+              className="-mx-2 grid"
               role="radiogroup"
               aria-labelledby="correct-label"
             >
@@ -344,15 +326,39 @@ export function Settings() {
                     t("settings.correctNoneHelp"),
                   ],
                 ] as const
-              ).map(([mode, title, description]) => (
-                <ChoiceCard
-                  key={mode}
-                  selected={prefs.correctionMode === mode}
-                  onClick={() => void update({ correctionMode: mode })}
-                  title={title}
-                  description={description}
-                />
-              ))}
+              ).map(([mode, title, description]) => {
+                const selected = prefs.correctionMode === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => void update({ correctionMode: mode })}
+                    className="flex items-start gap-3 rounded-xl px-2 py-2.5 text-start hover:bg-surface-2/60"
+                  >
+                    <span
+                      aria-hidden
+                      className={classes(
+                        "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2",
+                        selected
+                          ? "border-primary bg-primary text-on-primary"
+                          : "border-border-strong",
+                      )}
+                    >
+                      {selected && (
+                        <span className="size-2 rounded-full bg-current" />
+                      )}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-medium">{title}</span>
+                      <span className="block text-sm text-muted">
+                        {description}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
           <SwitchRow
@@ -503,6 +509,23 @@ export function Settings() {
                 NATIVE_LANGUAGES.filter((code) => code !== "other"),
               )}
             />
+            <div className="space-y-3 py-4">
+              <p className="font-medium">{t("settings.goals")}</p>
+              <Chips
+                multi
+                label={t("settings.goals")}
+                values={[...GOALS]}
+                selected={prefs.goals}
+                render={(goal) => t(`goal.${goal}` as MessageKey)}
+                onToggle={(goal) =>
+                  void update((current) => ({
+                    goals: current.goals.includes(goal)
+                      ? current.goals.filter((g) => g !== goal)
+                      : [...current.goals, goal],
+                  }))
+                }
+              />
+            </div>
             {translatesTips && prefs.showTranslations !== "never" && (
               <SwitchRow
                 label={t("settings.tipsAll")}

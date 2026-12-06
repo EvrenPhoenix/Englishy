@@ -216,10 +216,7 @@ export function RealLifePage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title={t("nav.reallife")}
-        subtitle="Got an English message, email or letter? Understand it in your language, then write your reply. The useful words go into your review."
-      />
+      <PageHeader title={t("nav.reallife")} subtitle={t("home.realLifeBody")} />
       <Segmented
         label="What do you need?"
         value={mode}

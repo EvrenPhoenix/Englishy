@@ -94,7 +94,7 @@ export function AppShell() {
           !chat && (focus ? "pb-12" : "pb-32 lg:pb-20"),
         )}
       >
-        {tabs && place && <SectionTabs place={place} className="mb-9" />}
+        {tabs && place && <SectionTabs place={place} className="mb-7" />}
         <ErrorBoundary key={pathname}>
           <Suspense
             fallback={

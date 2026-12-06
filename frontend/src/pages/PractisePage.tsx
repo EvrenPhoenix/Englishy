@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowLeft,
+  ArrowRight,
   BookMarked,
   ChevronRight,
   RotateCcw,
@@ -16,12 +17,10 @@ import { grammar } from "../data/grammar";
 import type { Exercise } from "../data/types";
 import { useTranslate } from "../i18n/provider";
 import {
-  PageHeader,
   Section,
   Button,
   ButtonLink,
   Notice,
-  classes,
 } from "../components/ui";
 import { PracticeSession } from "../components/PracticeSession";
 import { usePageMeta } from "../lib/use-page-meta";
@@ -157,48 +156,65 @@ export function PractisePage() {
       </div>
     );
 
+  // One big thing to do (a mixed review), then mistakes and flashcards; topics to revise only when there are some.
   return (
     <div>
-      <PageHeader
-        title={t("nav.practise")}
-        subtitle="Short, focused practice built from what you have actually studied."
-      />
-      <ul className="card divide-y divide-border overflow-hidden">
-        <ReviewRow
-          icon={RotateCcw}
-          title="Review your mistakes"
-          body={
-            mistakes.length
-              ? `${mistakes.length} question${mistakes.length > 1 ? "s" : ""} you answered incorrectly last time.`
-              : "No open mistakes. When you get something wrong, it will appear here."
+      <h1 className="sr-only">{t("nav.practise")}</h1>
+      <section
+        aria-labelledby="practise-mixed"
+        className="rounded-[1.5rem] bg-primary-soft p-6 sm:p-7"
+      >
+        <div className="flex items-start gap-4">
+          <span
+            className="grid size-13 shrink-0 place-items-center rounded-2xl bg-surface text-primary-text shadow-card"
+            aria-hidden
+          >
+            <Shuffle className="size-6" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2
+              id="practise-mixed"
+              className="text-[1.45rem] leading-snug font-semibold tracking-[-0.01em]"
+            >
+              Mixed review
+            </h2>
+            <p className="mt-0.5 text-muted">
+              Ten quick questions from your lessons.
+            </p>
+          </div>
+        </div>
+        <Button
+          size="lg"
+          iconEnd={ArrowRight}
+          className="mt-6 w-full sm:w-auto"
+          disabled={!mixed.length}
+          onClick={() =>
+            setSession({
+              title: "Mixed review",
+              exercises: mixed,
+              type: "review",
+            })
           }
-          badge={mistakes.length ? String(mistakes.length) : undefined}
-          onClick={
-            mistakes.length
-              ? () =>
-                  setSession({
-                    title: "Mistake review",
-                    exercises: mistakes,
-                    type: "review",
-                  })
-              : undefined
-          }
-        />
-        <ReviewRow
-          icon={Shuffle}
-          title="Mixed review"
-          body="Ten questions from lessons you have started (or the first lessons if you are new)."
-          onClick={
-            mixed.length
-              ? () =>
-                  setSession({
-                    title: "Mixed review",
-                    exercises: mixed,
-                    type: "review",
-                  })
-              : undefined
-          }
-        />
+        >
+          {t("common.start")}
+        </Button>
+      </section>
+      <ul className="card mt-5 divide-y divide-border overflow-hidden">
+        {mistakes.length > 0 && (
+          <ReviewRow
+            icon={RotateCcw}
+            title="Review your mistakes"
+            body={`${mistakes.length} question${mistakes.length > 1 ? "s" : ""} you answered incorrectly last time.`}
+            badge={String(mistakes.length)}
+            onClick={() =>
+              setSession({
+                title: "Mistake review",
+                exercises: mistakes,
+                type: "review",
+              })
+            }
+          />
+        )}
         <ReviewRow
           icon={BookMarked}
           title="Flashcards"
@@ -206,9 +222,8 @@ export function PractisePage() {
           to="/vocabulary?review=1"
         />
       </ul>
-      <CustomPractice onStart={setSession} />
-      <Section title="Topics to revise" id="practise-topics">
-        {topics.length ? (
+      {topics.length > 0 && (
+        <Section title="Topics to revise" id="practise-topics">
           <ul className="card divide-y divide-border overflow-hidden">
             {topics.map((topic) => (
               <li key={topic.lessonId}>
@@ -238,18 +253,14 @@ export function PractisePage() {
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="tint px-5 py-4 text-muted">
-            When a topic has several recent mistakes (under 70% correct), we
-            will suggest it here.
-          </p>
-        )}
-      </Section>
+        </Section>
+      )}
+      <CustomPractice onStart={setSession} />
     </div>
   );
 }
 
-/** One quick review in the list: a whole-row button or link, quietly greyed when there is nothing to review. */
+/** One quick review in the list: a whole-row button or link. */
 function ReviewRow({
   icon: Icon,
   title,
@@ -268,10 +279,7 @@ function ReviewRow({
   const inner = (
     <>
       <span
-        className={classes(
-          "relative grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2",
-          onClick || to ? "text-primary-text" : "text-muted",
-        )}
+        className="relative grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-primary-text"
         aria-hidden
       >
         <Icon className="size-5" />
@@ -285,31 +293,24 @@ function ReviewRow({
         <span className="block font-medium">{title}</span>
         <span className="block text-sm text-muted">{body}</span>
       </span>
-      {(onClick || to) && (
-        <ChevronRight
-          className="size-4.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-          aria-hidden
-        />
-      )}
+      <ChevronRight
+        className="size-4.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+        aria-hidden
+      />
     </>
   );
-  const row = "group flex w-full items-center gap-4 px-5 py-4 text-start";
+  const row =
+    "group flex w-full items-center gap-4 px-5 py-4 text-start hover:bg-surface-2/60";
   return (
     <li>
       {to ? (
-        <Link to={to} className={classes(row, "hover:bg-surface-2/60")}>
+        <Link to={to} className={row}>
           {inner}
         </Link>
-      ) : onClick ? (
-        <button
-          type="button"
-          onClick={onClick}
-          className={classes(row, "hover:bg-surface-2/60")}
-        >
+      ) : (
+        <button type="button" onClick={onClick} className={row}>
           {inner}
         </button>
-      ) : (
-        <div className={row}>{inner}</div>
       )}
     </li>
   );
@@ -372,8 +373,7 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
     >
       <div className="card p-5 sm:p-6">
         <p className="text-muted">
-          Type a topic, for example "past simple irregular verbs" or "words for
-          the kitchen", and get five multiple-choice questions at your level.
+          Five questions at your level, on any topic you choose.
         </p>
         <form
           className="mt-4 flex flex-col gap-2 sm:flex-row"
@@ -388,7 +388,7 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
               value={topic}
               onChange={(event) => setTopic(event.target.value)}
               maxLength={120}
-              placeholder="Topic"
+              placeholder="e.g. past simple, kitchen words"
               className="field h-11 w-full px-3.5"
             />
           </label>

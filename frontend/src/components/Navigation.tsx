@@ -114,7 +114,10 @@ export function BottomBar({ inline = false }: { inline?: boolean }) {
   );
 }
 
-/** The pages inside a place, as tabs. Shown on the place's own pages, not on a lesson or topic inside them. */
+/**
+ * The pages inside a place, as tabs. Shown on the place's own pages, not on a lesson or topic inside them, where they
+ * are the page's visible title: those pages keep their h1 for screen readers only.
+ */
 export function SectionTabs({
   place,
   className,

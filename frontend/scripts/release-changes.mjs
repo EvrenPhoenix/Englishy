@@ -21,6 +21,19 @@ const removedKeys = [
   "settings.testVoice",
   "settings.voice",
 ];
+// The simpler pages no longer show these: Home's four suggested questions (the tutor has its own), the recent activity
+// list on Progress, the locked levels on Learn (a learner above A1 sees one note instead) and Learn's subtitle.
+const simplifiedKeys = [
+  "home.chip1",
+  "home.chip2",
+  "home.chip2Prompt",
+  "home.chip3",
+  "home.chip4",
+  "dashboard.recent",
+  "dashboard.noActivity",
+  "lesson.locked",
+  "learn.subtitle",
+];
 // settings.moreHelp no longer offers to choose a voice.
 const moreHelp = {
   ar: [
@@ -280,9 +293,12 @@ export function applyReleaseChanges(release) {
   insertAfterHeading(catalogues.helpArticles, "Sent to NVIDIA", ownKeyPrivacy);
   assert.equal(catalogues.speakingActivities.length, 5);
   delete catalogues.speakingActivities;
+  // Progress no longer lists recent activity, so the names of activity types went with it.
+  assert.equal(catalogues.activityLabels.lesson, "Lesson", "activity labels in the release");
+  delete catalogues.activityLabels;
 
   for (const [code, messages] of Object.entries(release.dictionaries)) {
-    for (const key of removedKeys) {
+    for (const key of [...removedKeys, ...simplifiedKeys]) {
       assert.ok(key in messages, `${code}.${key} in the release`);
       delete messages[key];
     }

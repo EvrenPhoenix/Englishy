@@ -66,9 +66,7 @@ async function check(browser, base, name) {
     } else if (name === "LearnPage") {
       await main.getByText(/88%/).waitFor();
       await save();
-      await btn("A1").click();
-      await save();
-      await main.getByRole("button", { name: /^B1 / }).click();
+      await main.getByRole("radio", { name: "A1", exact: true }).click();
       await save();
       await page.goto(base + "/learn#a1-u5");
       await save();

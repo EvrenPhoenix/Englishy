@@ -536,16 +536,3 @@ export const scenarioCategories = [
     label: "Health",
   },
 ] as const;
-
-export const activityLabels = {
-  lesson: "Lesson",
-  review: "Review",
-  flashcards: "Flashcards",
-  conversation: "Conversation",
-  tutor: "AI tutor",
-  writing: "Writing",
-  placement: "Level check",
-  speaking: "Speaking",
-  listening: "Listening",
-  grammar: "Grammar practice",
-} as const;
