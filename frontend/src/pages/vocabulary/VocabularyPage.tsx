@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 import { useTranslate } from "../../i18n/provider";
-import { PageHeader, classes } from "../../components/ui";
+import { classes } from "../../components/ui";
 import { usePageMeta } from "../../lib/use-page-meta";
 import { useStoredValue } from "../../lib/use-stored-value";
 import { learnerDatabase } from "../../lib/storage-keys";
@@ -42,10 +42,7 @@ export function VocabularyPage() {
     );
   return (
     <div>
-      <PageHeader
-        title={t("nav.vocabulary")}
-        subtitle="Save words, review them with spaced repetition and track your mastery. Works offline."
-      />
+      <h1 className="sr-only">{t("nav.vocabulary")}</h1>
       <div
         role="tablist"
         aria-label="Vocabulary sections"
@@ -76,11 +73,7 @@ export function VocabularyPage() {
         ))}
       </div>
       {tab === "notebook" && (
-        <Notebook
-          words={words}
-          onBrowse={() => go("browse")}
-          onReview={() => go("review")}
-        />
+        <Notebook words={words} onBrowse={() => go("browse")} />
       )}
       {tab === "browse" && (
         <Browse saved={new Set((words ?? []).map((word) => word.id))} />

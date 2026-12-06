@@ -5,7 +5,7 @@ import { sitePages } from "../data/page-meta";
 import { useTranslate } from "../i18n/provider";
 import { LEVELS, LEVEL_LABELS } from "../../../shared/constants";
 import { usePreferences } from "../components/PreferencesProvider";
-import { PageHeader, classes } from "../components/ui";
+import { classes } from "../components/ui";
 import { ChevronRight, CircleCheck } from "lucide-react";
 import { contentIcon } from "../components/content-icons";
 import { scenarioCategories } from "../data/catalogues";
@@ -32,10 +32,7 @@ export function ConversationList() {
   );
   return (
     <div>
-      <PageHeader
-        title={translate("nav.conversation")}
-        subtitle="Role-play everyday situations with an AI partner. Choose how much help and correction you want. Needs internet."
-      />
+      <h1 className="sr-only">{translate("nav.conversation")}</h1>
       <div
         className="-mx-1 mb-8 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
         role="group"

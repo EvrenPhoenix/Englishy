@@ -4,7 +4,6 @@ import {
   ArrowUp,
   Check,
   ChevronDown,
-  Lock,
   Sparkles,
   GraduationCap,
   BookBookmark,
@@ -19,7 +18,6 @@ import {
   MailOpen,
 } from "lucide-react";
 import { BRAND } from "../../../shared/brand";
-import { LEVELS, LEVEL_LABELS } from "../../../shared/constants";
 import { Brand } from "../components/Brand";
 import { ButtonLink } from "../components/ui";
 import { ThemeToggle } from "../components/ThemeToggle";
@@ -35,7 +33,6 @@ import {
   trustFeatures,
   faq,
 } from "../data/catalogues";
-import { availableLevels } from "../data/course-metadata";
 import { scenarios } from "../data/scenarios";
 import { guides } from "../data/guides";
 import { usePageMeta } from "../lib/use-page-meta";
@@ -70,7 +67,6 @@ export function Landing() {
         <FirstSteps />
         <Features />
         <RealLife />
-        <Levels />
         <TrustFeatures />
         <FrequentlyAskedQuestions />
       </main>
@@ -91,7 +87,6 @@ function SiteHeader() {
         >
           {[
             [`#features`, `Features`],
-            [`#levels`, `Levels`],
             [`#privacy`, `Privacy`],
             [`#faq`, `FAQ`],
           ].map(([href, label]) => (
@@ -221,7 +216,7 @@ function Features() {
 }
 function RealLife() {
   return (
-    <section className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 sm:pb-20 lg:pb-28">
       <div className="card grid items-center gap-7 p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
           <p className="flex items-center gap-2 text-[0.95rem] font-medium text-primary-text">
@@ -247,81 +242,6 @@ function RealLife() {
             {scenarios.length}
             {" practice conversations"}
           </ButtonLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-function Levels() {
-  return (
-    <section
-      id="levels"
-      className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:py-28"
-    >
-      <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <div>
-          <h2 className="text-[1.85rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.5rem]">
-            Levels
-          </h2>
-          <p className="mt-4 text-[1.125rem] text-muted">
-            Lessons follow the Common European Framework of Reference (CEFR).
-            This is a learning structure, not an official certificate.
-          </p>
-        </div>
-        <div className="self-start">
-          <ol className="grid grid-cols-4 gap-2 sm:gap-2.5">
-            {LEVELS.map((level) => {
-              const available = availableLevels.some(
-                (availableLevel) => availableLevel === level,
-              );
-              return (
-                <li
-                  key={level}
-                  className={
-                    available
-                      ? "rounded-2xl bg-primary-soft px-3 py-3 sm:px-4 sm:py-3.5"
-                      : "rounded-2xl px-3 py-3 ring-1 ring-border sm:px-4 sm:py-3.5"
-                  }
-                >
-                  <p className="flex items-center justify-between gap-2">
-                    <span className="text-[1rem] font-semibold sm:text-[1.15rem]">
-                      {LEVEL_LABELS[level].code}
-                    </span>
-                    {available ? (
-                      <Check
-                        className="hidden size-4.5 text-primary-text sm:block"
-                        aria-hidden={true}
-                      />
-                    ) : (
-                      <Lock
-                        className="hidden size-3.5 text-muted sm:block"
-                        aria-hidden={true}
-                      />
-                    )}
-                    <span className="sr-only">
-                      {available ? "Available" : "Planned"}
-                    </span>
-                  </p>
-                  <p className="mt-0.5 hidden text-sm text-muted sm:block">
-                    {LEVEL_LABELS[level].name}
-                  </p>
-                </li>
-              );
-            })}
-          </ol>
-          <p
-            className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted"
-            aria-hidden={true}
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <span className="size-3 rounded-full bg-primary-soft ring-1 ring-primary/30" />
-              Available now
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="size-3 rounded-full ring-1 ring-border-strong" />
-              Planned
-            </span>
-          </p>
         </div>
       </div>
     </section>

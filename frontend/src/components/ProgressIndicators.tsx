@@ -8,6 +8,10 @@ const colors = {
 function fraction(value: number) {
   return Math.max(0, Math.min(value, 1));
 }
+/**
+ * A bar is h-2, full width and grey unless `className` gives its own height, width or track colour: two classes for
+ * the same property would conflict, and which one wins depends on the stylesheet, not on the order here.
+ */
 export function ProgressBar({
   value,
   label,
@@ -20,10 +24,14 @@ export function ProgressBar({
   tone?: keyof typeof colors;
 }) {
   const percent = Math.round(fraction(value) * 100);
+  const own = ` ${className ?? ""}`;
   return (
     <div
       className={classes(
-        "h-2 w-full overflow-hidden rounded-full bg-surface-3",
+        "overflow-hidden rounded-full",
+        !/\sbg-/.test(own) && "bg-surface-3",
+        !/\sh-/.test(own) && "h-2",
+        !/\s(w-|flex-1)/.test(own) && "w-full",
         className,
       )}
       role="progressbar"

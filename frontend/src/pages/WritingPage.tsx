@@ -14,7 +14,6 @@ import { writingModes } from "../data/catalogues";
 import { useTranslate } from "../i18n/provider";
 import {
   Badge,
-  PageHeader,
   classes,
   Button,
   Notice,
@@ -166,11 +165,7 @@ export function WritingPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader
-        className="mb-3"
-        title={t("nav.writing")}
-        subtitle="Write or paste your text. Feedback separates real mistakes from optional improvements and keeps your meaning."
-      />
+      <h1 className="sr-only">{t("nav.writing")}</h1>
       {review ? (
         <>
           <div className="card p-5 sm:p-6">
