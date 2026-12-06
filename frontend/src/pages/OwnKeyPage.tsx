@@ -42,7 +42,7 @@ export function OwnKeyPage() {
   const [changing, setChanging] = useState(false);
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="animate-fade-up">
+      <div>
         <span className="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary-text">
           <KeyRound className="size-6" aria-hidden />
         </span>

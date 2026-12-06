@@ -167,7 +167,7 @@ function DashboardOverview({
   const saved = next ? lessons.find((lesson) => lesson.lessonId === next.id) : undefined;
   const level = LEVEL_LABELS[prefs.level];
   return (
-    <div className="animate-fade-up">
+    <div>
       <header className="mb-8">
         <h1 className="text-[2rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.6rem]">{title}</h1>
         <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.98rem] text-muted">

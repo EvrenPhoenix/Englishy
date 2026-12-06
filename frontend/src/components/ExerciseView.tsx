@@ -120,7 +120,7 @@ export function ExerciseView({
   const answered = phase !== "answering";
 
   return (
-    <div className="animate-fade-up">
+    <div>
       <p className="mb-1 text-sm font-medium text-muted">
         {instructions[exercise.type]}
       </p>

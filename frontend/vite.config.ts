@@ -81,5 +81,8 @@ function serviceWorker(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwind(), earlyTheme(), serviceWorker()],
+  // shared/ (outside this folder) imports zod from the root node_modules and the app from frontend/node_modules:
+  // one copy for both, instead of a second 85 KB copy in the Settings page.
+  resolve: { dedupe: ["zod"] },
   server: { proxy: { "/api": "http://127.0.0.1:8787" } },
 });

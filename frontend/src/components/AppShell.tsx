@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router";
 import { RefreshCw, WifiOff } from "lucide-react";
 import { ErrorBoundary } from "./ErrorBoundary";
@@ -34,7 +34,8 @@ export function AppShell() {
   }, []);
   const [updateReady, setUpdateReady] = useState(false);
   useEffect(() => onUpdateReady(() => setUpdateReady(true)), []);
-  useEffect(() => {
+  // Before the new page is painted, so it never shows for a frame at the old page's scroll position.
+  useLayoutEffect(() => {
     if (!main.current?.contains(document.activeElement)) main.current?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }, [pathname]);

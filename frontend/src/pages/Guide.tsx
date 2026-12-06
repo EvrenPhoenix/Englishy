@@ -97,7 +97,7 @@ export function Guide() {
   return (
     // Guides are written in English only, so they read left to right in every interface language.
     <div className="min-h-dvh bg-bg" lang="en" dir="ltr">
-      <header className="sticky top-0 z-30 border-b border-border/70 bg-bg/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-border/70 bg-bg">
         <div className="mx-auto flex h-16 max-w-2xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link to="/" aria-label={`${BRAND.name} home`} className="rounded-lg">
             <Brand />

@@ -60,7 +60,7 @@ export function LessonIntro({
     [t, lesson.minutes],
   );
   return (
-    <article className="animate-fade-up">
+    <article>
       <header>
         <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
           <span className="inline-flex items-center gap-1.5 font-medium text-primary-text">

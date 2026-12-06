@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 
@@ -50,8 +50,9 @@ export function renderMarkdown(text: string) {
   });
 }
 
-/** Tutor replies: Markdown rendered to sanitised HTML. */
-export function Markdown({ text }: { text: string }) {
+/** Tutor replies: Markdown rendered to sanitised HTML. A reply only renders again when its text changes, not on
+ * every key the learner types or every word a new reply streams in. */
+export const Markdown = memo(function Markdown({ text }: { text: string }) {
   const html = useMemo(() => renderMarkdown(text), [text]);
   return (
     <div
@@ -59,4 +60,4 @@ export function Markdown({ text }: { text: string }) {
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
-}
+});

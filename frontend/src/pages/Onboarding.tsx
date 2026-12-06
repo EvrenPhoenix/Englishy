@@ -381,10 +381,10 @@ export function Onboarding() {
         {stepIndex > 0 && (
           <h1 className="sr-only">{translate("onboarding.title")}</h1>
         )}
-        <div key={step} className="mt-8 animate-fade-up">
+        <div key={step} className="mt-8">
           {content}
         </div>
-        <div className="sticky bottom-0 -mx-5 mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-bg/95 px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:-mx-8 sm:px-8">
+        <div className="sticky bottom-0 -mx-5 mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-bg px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:-mx-8 sm:px-8">
           <Button
             variant="ghost"
             icon={ArrowLeft}
