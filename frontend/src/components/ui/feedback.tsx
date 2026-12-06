@@ -86,7 +86,7 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className="m-auto w-[min(92vw,30rem)] rounded-3xl border border-edge bg-raised p-0 text-text shadow-raised backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
+      className="m-auto w-[min(92vw,30rem)] rounded-3xl border border-edge bg-raised p-0 text-text shadow-raised backdrop:bg-black/45"
     >
       {open && (
         <div className="p-6">

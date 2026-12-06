@@ -6,6 +6,7 @@ import { PreferencesProvider } from "./components/PreferencesProvider";
 import { LanguageProvider } from "./i18n/provider";
 import { router } from "./router";
 import { registerServiceWorker } from "./lib/service-worker";
+import { preloadLinksOnIntent, preloadPagesWhenIdle } from "./page-loaders";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -17,3 +18,5 @@ createRoot(document.getElementById("root")!).render(
   </StrictMode>,
 );
 registerServiceWorker();
+preloadLinksOnIntent();
+preloadPagesWhenIdle();

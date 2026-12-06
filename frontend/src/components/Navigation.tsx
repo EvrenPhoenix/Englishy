@@ -19,7 +19,7 @@ export function TopBar() {
   const { pathname } = useLocation();
   const current = placeOf(pathname).place?.id;
   return (
-    <header className="sticky top-0 z-30 hidden border-b border-border/70 bg-bg/85 backdrop-blur-md lg:block">
+    <header className="sticky top-0 z-30 hidden border-b border-border/70 bg-bg lg:block">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-6">
         <Link to="/home" className="shrink-0 rounded-lg" aria-label={`${BRAND.name}, ${t("nav.home")}`}>
           <Brand />
@@ -61,7 +61,7 @@ export function TopBar() {
 export function MobileTopBar() {
   const t = useTranslate();
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border/70 bg-bg/90 ps-4 pe-2 backdrop-blur-md lg:hidden">
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border/70 bg-bg ps-4 pe-2 lg:hidden">
       <Link to="/home" className="inline-flex items-center rounded-lg" aria-label={`${BRAND.name}, ${t("nav.home")}`}>
         <Brand small />
       </Link>
@@ -79,7 +79,7 @@ export function BottomBar({ inline = false }: { inline?: boolean }) {
     <nav
       aria-label={t("nav.menu")}
       className={classes(
-        "z-30 border-t border-border/70 bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden",
+        "z-30 border-t border-border/70 bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden",
         inline ? "shrink-0" : "fixed inset-x-0 bottom-0",
       )}
     >

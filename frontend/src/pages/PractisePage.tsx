@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowLeft,
@@ -73,13 +73,14 @@ const stores = [
   learnerDatabase.stores.lessons,
 ] as const;
 
+async function read() {
+  const { results, lessons: progress } = await readProgressRecords();
+  return { results, lessons: progress };
+}
+
 export function PractisePage() {
   const t = useTranslate();
   usePageMeta({ title: t("nav.practise"), noindex: true });
-  const read = useCallback(async () => {
-    const { results, lessons: progress } = await readProgressRecords();
-    return { results, lessons: progress };
-  }, []);
   const records = useStoredValue(stores, read, undefined);
   const [session, setSession] = useState<Session | null>(null);
 
@@ -219,10 +220,7 @@ export function PractisePage() {
                   }
                   className="group flex items-center gap-4 px-5 py-4 hover:bg-surface-2/60"
                 >
-                  <Target
-                    className="size-5 shrink-0 text-accent"
-                    aria-hidden
-                  />
+                  <Target className="size-5 shrink-0 text-accent" aria-hidden />
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium">{topic.title}</span>
                     <span className="block text-sm text-muted">
@@ -369,9 +367,7 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
       title="Make your own with AI"
       id="practise-custom"
       action={
-        !online && (
-          <span className="text-sm text-muted">Needs internet</span>
-        )
+        !online && <span className="text-sm text-muted">Needs internet</span>
       }
     >
       <div className="card p-5 sm:p-6">

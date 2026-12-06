@@ -177,7 +177,7 @@ export function PlacementPage() {
         className="mx-auto max-w-2xl px-5 pt-6 pb-20 sm:px-8 sm:pt-10"
       >
         {view === "intro" && (
-          <div className="animate-fade-up">
+          <div>
             <p className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-text">
               <Compass className="size-4" aria-hidden />
               Placement check

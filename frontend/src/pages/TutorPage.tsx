@@ -366,7 +366,7 @@ function TutorChat({
             </div>
           )}
           {empty ? (
-            <div className="animate-fade-up flex flex-1 flex-col items-center justify-center py-8 text-center">
+            <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
               <TutorMark className="size-14" />
               <h2 className="mt-5 text-[1.7rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2rem]">
                 {t("chat.emptyTitle")}
