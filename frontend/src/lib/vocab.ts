@@ -2,13 +2,11 @@
 // shape and the bank:<id> identities are part of the stored data format.
 import type { Level } from "../../../shared/constants";
 import type { VocabularyWord } from "../data/types";
-import { vocabulary } from "../data/vocabulary";
 import { learnerDb, notifyStore } from "./database";
 import { learnerDatabase } from "./storage-keys";
 
 const { stores } = learnerDatabase;
 const DAY_MS = 86_400_000;
-const bankById = new Map(vocabulary.map((entry) => [entry.id, entry]));
 
 export interface Srs {
   ease: number;
@@ -156,5 +154,37 @@ export function wordFromBank(
   };
 }
 
-/** A word bank entry by id. */
-export const findBankWord = (id: string) => bankById.get(id);
+/** The start of the learner's next day: words a lesson adds first come back then. */
+export function tomorrow(now = new Date()) {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+}
+
+/**
+ * Add word bank entries to the learner's review, skipping words already saved. A word is first due at `due`, or
+ * `spread` days later at most when many arrive at once (a unit test passed), so they don't all come back on one day.
+ * Returns the words added.
+ */
+export async function addWordsToReview(
+  entries: VocabularyWord[],
+  nativeLanguage: string,
+  due = tomorrow(),
+  spread = 0,
+) {
+  const db = await learnerDb();
+  if (!db || !entries.length) return [];
+  const tx = db.transaction(stores.vocab, "readwrite");
+  const added: VocabularyWord[] = [];
+  for (const entry of entries) {
+    const id = `bank:${entry.id}`;
+    if (added.some((word) => word.id === entry.id) || (await tx.store.getKey(id)))
+      continue;
+    const day = spread ? added.length % (spread + 1) : 0;
+    const word = wordFromBank(entry, nativeLanguage);
+    word.srs.due = new Date(due.getTime() + day * DAY_MS).toISOString();
+    await tx.store.put(word);
+    added.push(entry);
+  }
+  await tx.done;
+  notifyStore(stores.vocab);
+  return added;
+}

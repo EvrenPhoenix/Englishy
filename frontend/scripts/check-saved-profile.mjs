@@ -64,7 +64,7 @@ async function check(browser, base, name) {
       await btn("All").click();
       await save();
     } else if (name === "LearnPage") {
-      await main.getByText(/88%/).waitFor();
+      await main.getByText(/1 of 24 lessons/).waitFor();
       await save();
       await main.getByRole("radio", { name: "A1", exact: true }).click();
       await save();

@@ -1,8 +1,16 @@
+import { blank, lesson, match, mc, order, recall, story as unitStory, translate } from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 export const lessons: Lesson[] = [
   {
     id: "pa1-alphabet",
+    canDo: "Say the letters of the English alphabet",
+    cards: [
+      { explain: [0], examples: [0], ask: [0, 1, 4] },
+      { explain: [2, 3], examples: [1], ask: [] },
+      { explain: [1], examples: [2], ask: [2, 3] },
+    ],
+    vocab: ["letter", "word", "sentence"],
     level: "pre-a1",
     unitId: "pa1-u1",
     title: "The English alphabet",
@@ -96,6 +104,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-sounds",
+    canDo: "Say short vowels and the sounds sh, ch and th",
+    cards: [
+      { explain: [0], examples: [0], ask: [2] },
+      { explain: [1], examples: [1], ask: [0] },
+      { explain: [2, 3], examples: [2], ask: [1] },
+    ],
+    vocab: ["cat", "bed", "cup", "shop", "chair", "see"],
     level: "pre-a1",
     unitId: "pa1-u1",
     title: "First English sounds",
@@ -166,6 +181,12 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-greetings",
+    canDo: "Say hello and goodbye at any time of day",
+    cards: [
+      { explain: [0, 1], examples: [0], ask: [0, 5] },
+      { explain: [2, 3], examples: [3], ask: [1, 4] },
+      { explain: [4], examples: [1, 2], ask: [2, 3] },
+    ],
     level: "pre-a1",
     unitId: "pa1-u1",
     title: "Hello and goodbye",
@@ -199,7 +220,7 @@ export const lessons: Lesson[] = [
       { en: "I'm fine, thanks. And you?" },
       { en: "Bye! See you tomorrow." },
     ],
-    vocab: ["hello", "goodbye", "morning", "thank-you"],
+    vocab: ["hello", "goodbye", "morning", "thank-you", "hi", "afternoon", "evening", "night", "fine"],
     exercises: [
       {
         type: "mc",
@@ -272,6 +293,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-introductions",
+    canDo: "Say your name and where you are from",
+    cards: [
+      { explain: [0], examples: [0], ask: [0, 5] },
+      { explain: [1], examples: [1], ask: [1, 6] },
+      { explain: [2], examples: [2], ask: [2, 3] },
+      { explain: [3], examples: [3], ask: [4] },
+    ],
     level: "pre-a1",
     unitId: "pa1-u1",
     title: "Introducing yourself",
@@ -304,7 +332,7 @@ export const lessons: Lesson[] = [
       { en: "What's your name?" },
       { en: "Nice to meet you, Kofi. — Nice to meet you too." },
     ],
-    vocab: ["name", "friend"],
+    vocab: ["name", "friend", "city", "country", "meet", "nice"],
     exercises: [
       {
         type: "blank",
@@ -378,8 +406,183 @@ export const lessons: Lesson[] = [
     ],
     grammarTopic: "verb-to-be",
   },
+  lesson({
+    id: "pa1-names",
+    level: "pre-a1",
+    unitId: "pa1-u1",
+    title: "First names and surnames",
+    minutes: 7,
+    skill: "vocabulary",
+    icon: "Contact",
+    objectives: [
+      "Say your first name and surname",
+      "Use Mr, Mrs, Ms and Dr",
+      "Know when to use a first name",
+    ],
+    canDo: "Say your full name and use Mr, Mrs and Ms",
+    nativeTip: {
+      hi: "First name आपका अपना नाम है और surname परिवार का नाम। Mr, Mrs, Ms और Dr हमेशा surname के साथ आते हैं: Mr Khan, न कि Mr Ali।",
+      bn: "First name হলো আপনার নিজের নাম, আর surname হলো পারিবারিক নাম বা পদবি। Mr, Mrs, Ms ও Dr বসে surname-এর সঙ্গে: Mr Khan বলুন, Mr Ali নয়।",
+      es: "El first name es tu nombre y el surname, tu apellido. Mr, Mrs, Ms y Dr van con el apellido: Mr Khan, no Mr Ali.",
+      fr: "Le first name est votre prénom et le surname, votre nom de famille. Mr, Mrs, Ms et Dr s’emploient avec le nom de famille : Mr Khan, pas Mr Ali.",
+      pt: "O first name é o seu nome e o surname, o seu sobrenome. Mr, Mrs, Ms e Dr vão com o sobrenome: Mr Khan, e não Mr Ali.",
+      ar: "الـ first name هو اسمك الأول، والـ surname هو اسم العائلة. تأتي Mr وMrs وMs وDr مع اسم العائلة: Mr Khan وليس Mr Ali.",
+      zh: "first name 是你自己的名字，surname 是姓。Mr、Mrs、Ms 和 Dr 要和姓一起用：说 Mr Khan，不说 Mr Ali。",
+    },
+    cards: [
+      {
+        explain:
+          "Your **first name** is your own name: *Sara*, *Ali*, *Wei*. Your **surname** is your family name: Sara **Lopez**, Ali **Khan**. Together they are your **full name**.",
+        examples: [
+          { en: "My first name is Ali. My surname is Khan." },
+          { en: "What's your surname? — It's Lopez.", note: "American English also says last name." },
+        ],
+        ask: [
+          mc("Sara Lopez: what is her surname?", ["Sara", "Lopez", "Sara Lopez"], 1, "Lopez is her family name, so it is her surname."),
+          blank("My first ___ is Wei.", "name"),
+          recall("Your family name, for example Smith or Khan", ["surname", "last name", "family name"]),
+        ],
+      },
+      {
+        explain: [
+          "To be polite, put a **title** before a surname: **Mr** for a man, **Mrs** for a married woman, **Ms** for any woman, and **Dr** for a doctor.",
+          'A title goes with the **surname**: *Mr Khan* (not "Mr Ali").',
+        ],
+        examples: [{ en: "Good morning, Mr Khan." }, { en: "Dr Ahmed is my doctor." }],
+        ask: [
+          match(
+            [
+              ["Mr", "a man"],
+              ["Mrs", "a married woman"],
+              ["Ms", "any woman"],
+              ["Dr", "a doctor"],
+            ],
+            "Match the title to the person.",
+          ),
+          mc("Your teacher is Ali Khan. What do you say?", ["Good morning, Mr Ali.", "Good morning, Mr Khan.", "Good morning, Khan."], 1, "Mr goes with the surname: Mr Khan."),
+        ],
+      },
+      {
+        explain: [
+          "Friends and family use **first names**: *Hi, Sara!* With a doctor, at work or with people you don't know, a title and surname is more polite. At school, **students** often call their **teacher** *Mr Brown* or *Ms Lee*.",
+          "If someone says **Call me Sara**, use her first name.",
+        ],
+        examples: [{ en: "Hello, I'm Sara Lopez. Please call me Sara." }],
+        ask: [
+          mc('Your new teacher says: "Please call me Sara." What can you say?', ["Hello, Sara!", "Hello, Mrs!", "Hello, Ms Sara!"], 0, "She asks you to use her first name."),
+          mc("You meet a new doctor, Dr Ahmed. What do you say?", ["Hello, Dr Ahmed.", "Hello, Dr.", "Hi, Ahmed!"], 0, "Dr goes with the name: Dr Ahmed."),
+          order("My surname is Lopez ."),
+          translate(
+            {
+              hi: "मेरा उपनाम ख़ान है।",
+              bn: "আমার পদবি খান।",
+              es: "Mi apellido es Khan.",
+              fr: "Mon nom de famille est Khan.",
+              pt: "Meu sobrenome é Khan.",
+              ar: "اسم عائلتي خان.",
+              zh: "我姓 Khan。",
+            },
+            "Say that your surname is Khan.",
+            ["my surname is khan", "my family name is khan", "my last name is khan"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "First name = your own name. Surname = your family name.",
+      "Mr (a man) · Mrs (a married woman) · Ms (any woman) · Dr (a doctor) + surname: Mr Khan.",
+      "Friends use first names. A title and surname is more polite.",
+    ],
+    vocab: ["first-name", "surname", "man", "woman", "doctor", "teacher", "student"],
+  }),
+  lesson({
+    id: "pa1-spelling",
+    level: "pre-a1",
+    unitId: "pa1-u1",
+    title: "Spelling your name",
+    minutes: 8,
+    skill: "pronunciation",
+    icon: "AtSign",
+    objectives: [
+      "Ask how to spell a word",
+      "Spell a name letter by letter",
+      "Say an email address",
+    ],
+    canDo: "Spell your name and say your email address",
+    nativeTip: {
+      hi: "स्पेलिंग में हर अक्षर अलग-अलग बोलें। एक जैसे दो अक्षर साथ हों तो double कहें: A, double N, A (Anna)। ईमेल में @ को at और . को dot कहते हैं।",
+      bn: "বানান বলতে প্রতিটি অক্ষর আলাদা করে বলুন। পরপর একই দুটি অক্ষর থাকলে বলুন double: A, double N, A (Anna)। ইমেইলে @ হলো at আর . হলো dot।",
+      es: "Para deletrear, di las letras una a una. Si hay dos letras iguales juntas, di double: A, double N, A (Anna). En un correo, @ se dice at y . se dice dot.",
+      fr: "Pour épeler, dites les lettres une par une. Pour deux lettres identiques, dites double : A, double N, A (Anna). Dans un e-mail, @ se dit at et . se dit dot.",
+      pt: "Para soletrar, diga as letras uma a uma. Para duas letras iguais juntas, diga double: A, double N, A (Anna). Num e-mail, @ é at e . é dot.",
+      ar: "عند التهجئة قل الحروف حرفًا حرفًا. وإذا تكرر الحرف نفسه فقل double: A, double N, A (Anna). في البريد الإلكتروني نقول at للرمز @ وdot للنقطة.",
+      zh: "拼写时一个字母一个字母地说。两个相同的字母连在一起时说 double：A, double N, A（Anna）。电子邮件地址里，@ 读作 at，. 读作 dot。",
+    },
+    cards: [
+      {
+        explain:
+          "To ask about spelling, say **How do you spell that?** or **Can you spell your name, please?** Answer with the letters, one by one: *Lee* is **L-E-E**.",
+        examples: [{ en: "How do you spell your surname? — K-H-A-N." }],
+        ask: [order("How do you spell your name ?"), blank("How do you ___ that? — T-O-M.", "spell")],
+      },
+      {
+        explain: [
+          "Some letters sound alike, so say them carefully: **A** (*ay*), **E** (*ee*) and **I** (*eye*); **G** (*jee*) and **J** (*jay*).",
+          "For two of the same letter together, say **double**: *Anna* is A, **double N**, A.",
+        ],
+        examples: [{ en: "Anna: A, double N, A." }, { en: "Is that G or J? — J, for Japan." }],
+        ask: [
+          mc('Someone spells "J-A-M-E-S". What is the name?', ["Games", "James", "Jams"], 1),
+          mc('Which letter sounds like the word "eye"?', ["A", "E", "I"], 2, 'The letter I sounds like "eye".'),
+          mc('Spell the name "Ross".', ["R, O, double S", "R, O, S", "R, double O, S"], 0, "Ross has two S letters together: double S."),
+        ],
+      },
+      {
+        explain:
+          'In an **email address**, **@** is **at** and **.** is **dot**: *ana.lee@mail.com* is "ana dot lee at mail dot com".',
+        examples: [{ en: "What's your email address? — It's sam at mail dot com." }],
+        ask: [
+          match(
+            [
+              ["@", "at"],
+              [".", "dot"],
+              ["nn", "double N"],
+            ],
+            "Match the sign to the word we say.",
+          ),
+          blank("sara@mail.com = sara ___ mail dot com", "at"),
+          translate(
+            {
+              hi: "आपके नाम की स्पेलिंग क्या है?",
+              bn: "আপনার নামের বানান কী?",
+              es: "¿Cómo se deletrea tu nombre?",
+              fr: "Comment s’écrit votre nom ?",
+              pt: "Como se escreve o seu nome?",
+              ar: "كيف تتهجّى اسمك؟",
+              zh: "你的名字怎么拼写？",
+            },
+            "Ask someone to spell their name.",
+            ["how do you spell your name", "can you spell your name", "can you spell your name please"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "How do you spell that? → L-E-E.",
+      "Two of the same letter: double N (Anna), double E (Lee).",
+      "In an email address: @ = at, . = dot.",
+    ],
+    vocab: ["spell", "email", "address", "dot", "double"],
+  }),
   {
     id: "pa1-polite",
+    canDo: "Say please, thank you, excuse me and sorry",
+    cards: [
+      { explain: [0], examples: [0], ask: [2, 5] },
+      { explain: [1], examples: [1], ask: [0, 1] },
+      { explain: [2], examples: [2], ask: [3] },
+      { explain: [3], examples: [3], ask: [4, 6] },
+    ],
     level: "pre-a1",
     unitId: "pa1-u1",
     title: "Please, thank you and sorry",
@@ -412,7 +615,7 @@ export const lessons: Lesson[] = [
       { en: "Excuse me, is this seat free?" },
       { en: "Sorry, I don't understand." },
     ],
-    vocab: ["please", "thank-you", "sorry"],
+    vocab: ["please", "thank-you", "sorry", "excuse-me", "late", "seat"],
     exercises: [
       {
         type: "mc",
@@ -494,4 +697,116 @@ export const lessons: Lesson[] = [
       'Excuse me → attention · Sorry → mistakes or "please repeat"',
     ],
   },
+  lesson({
+    id: "pa1-this-is",
+    level: "pre-a1",
+    unitId: "pa1-u1",
+    title: "This is my friend",
+    minutes: 7,
+    skill: "conversation",
+    icon: "Handshake",
+    objectives: ["Introduce another person", "Ask who someone is", "Answer with yes or no"],
+    canDo: "Introduce a friend and ask who someone is",
+    nativeTip: {
+      hi: "किसी का परिचय कराने के लिए This is… कहें: Ana, this is Tom। आदमी के लिए he और औरत के लिए she। किसी के बारे में पूछने के लिए कहें: Who's that?",
+      bn: "কারও সঙ্গে পরিচয় করিয়ে দিতে বলুন This is…: Ana, this is Tom। পুরুষের জন্য he, মহিলার জন্য she। কারও কথা জানতে চাইলে বলুন: Who's that?",
+      es: "Para presentar a alguien, di This is…: Ana, this is Tom. Usa he para un hombre y she para una mujer. Para preguntar quién es alguien, di Who's that?",
+      fr: "Pour présenter quelqu’un, dites This is… : Ana, this is Tom. Employez he pour un homme et she pour une femme. Pour demander qui c’est, dites Who's that?",
+      pt: "Para apresentar alguém, diga This is…: Ana, this is Tom. Use he para um homem e she para uma mulher. Para perguntar quem é alguém, diga Who's that?",
+      ar: "لتقديم شخص قل This is…: Ana, this is Tom. استخدم he للرجل وshe للمرأة. وللسؤال عن شخص قل Who's that?",
+      zh: "介绍别人时说 This is…：Ana, this is Tom。男性用 he，女性用 she。问某人是谁时说 Who's that?",
+    },
+    cards: [
+      {
+        explain:
+          "To introduce a person, say **This is** and the name: *Ana, this is Tom. Tom, this is Ana.* Then they both say **Nice to meet you.**",
+        examples: [{ en: "Sam, this is Lina. Lina, this is Sam." }],
+        ask: [
+          mc("You want Ana to meet Tom. What do you say?", ["Ana, this is Tom.", "Ana, I'm Tom.", "Ana, who is Tom?"], 0),
+          order("This is my friend Lina ."),
+        ],
+      },
+      {
+        explain: [
+          "Say who the person is to you: **This is my husband, Paulo.** / **This is my wife, Mei.** / **This is Mr Ito, my neighbour.**",
+          "Use **he** for a man or a boy and **she** for a woman or a girl: *He's my friend. She's a doctor.* (*he's* = *he is*, *she's* = *she is*)",
+        ],
+        examples: [{ en: "This is my wife, Mei. She's a doctor." }, { en: "This is Mr Ito. He's my neighbour." }],
+        ask: [
+          match(
+            [
+              ["husband", "the man you are married to"],
+              ["wife", "the woman you are married to"],
+              ["neighbour", "a person who lives near you"],
+            ],
+            "Match the word to its meaning.",
+          ),
+          mc('Lina is a woman. "___ is my friend."', ["He", "She", "It"], 1, "Use she for a woman."),
+          blank("This is my husband. ___'s a teacher.", "He", "Use he for a man."),
+        ],
+      },
+      {
+        explain:
+          "To ask about a person, say **Who's that?** (*who's* = *who is*). Answer: **That's my friend Sam.** / **That's Ms Lee, my teacher.**",
+        examples: [{ en: "Who's that? — That's my neighbour, Mrs Ito." }],
+        ask: [blank("___'s that? — That's my teacher.", "Who")],
+      },
+      {
+        explain:
+          "Answer a question with **Yes** or **No**: *Is that your teacher?* — **Yes.** / **No, that's my neighbour.**",
+        examples: [{ en: "Is that Tom? — No, that's Sam." }, { en: "Is this your wife? — Yes. This is Mei." }],
+        ask: [
+          mc('"Is that your husband?" It is your friend Ben. You say:', ["Yes, that's my husband.", "No, that's my friend Ben.", "Yes, that's Ben."], 1),
+          translate(
+            {
+              hi: "यह मेरी दोस्त Ana है।",
+              bn: "এ আমার বন্ধু Ana।",
+              es: "Esta es mi amiga Ana.",
+              fr: "Voici mon amie Ana.",
+              pt: "Esta é a minha amiga Ana.",
+              ar: "هذه صديقتي آنا.",
+              zh: "这是我的朋友 Ana。",
+            },
+            "Introduce your friend Ana.",
+            ["this is my friend ana", "this is ana my friend", "this is ana"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "Introduce people: Ana, this is Tom.",
+      "He's my husband. She's my wife. He's my neighbour.",
+      "Who's that? → That's my friend Sam. Answer with Yes or No.",
+    ],
+    vocab: ["who", "yes", "no", "neighbour", "husband", "wife"],
+  }),
 ];
+
+export const story = unitStory({
+  unitId: "pa1-u1",
+  title: "Nice to meet you",
+  text: [
+    "It's morning. Lina is new in the city. She is from Cairo, in Egypt.",
+    "Man: Good morning! Are you Lina?",
+    "Lina: Yes, I'm Lina. Hello!",
+    "Man: Hi, Lina. I'm Mr Brown, your neighbour. Nice to meet you.",
+    "Lina: Nice to meet you too, Mr Brown.",
+    "Mr Brown: What's your surname, Lina?",
+    "Lina: Hassan. H-A, double S, A-N.",
+    "Then a woman says hello.",
+    "Mr Brown: Lina, this is Ms Lee. She's a doctor.",
+    "Ms Lee: Hello, Lina! Where are you from?",
+    "Lina: I'm from Egypt. And you?",
+    "Ms Lee: I'm from China. Please call me Mei.",
+    "Lina: Thank you, Mei. Goodbye, Mr Brown!",
+    "Mr Brown: Bye, Lina! See you later.",
+  ],
+  questions: [
+    mc("Where is Lina from?", ["Egypt", "China", "England"], 0),
+    mc("Who is Mr Brown?", ["Lina's neighbour", "Lina's teacher", "Lina's husband"], 0),
+    blank("Lina spells her surname: H-A, ___ S, A-N.", "double"),
+    mc("Ms Lee is a …", ["teacher", "doctor", "student"], 1),
+    mc("What is Ms Lee's first name?", ["Lee", "Mei", "Lina"], 1),
+    mc("What does Lina say at the end?", ["Goodbye, Mr Brown!", "Good night!", "Nice to meet you."], 0),
+  ],
+});
