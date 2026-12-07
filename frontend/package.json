@@ -9,7 +9,8 @@
     "check:data": "node scripts/check-data.mjs",
     "check:profile": "node scripts/check-saved-profile.mjs",
     "test:merge": "node --experimental-strip-types --no-warnings scripts/test-merge-lessons.mjs",
-    "test:smoke": "node scripts/smoke.mjs"
+    "test:smoke": "node scripts/smoke.mjs",
+    "course-map": "node scripts/course-map.mjs"
   },
   "dependencies": {
     "dompurify": "3.5.0",

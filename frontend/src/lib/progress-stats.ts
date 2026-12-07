@@ -4,8 +4,7 @@ import type {
   SavedWord,
   ExerciseResult,
 } from "./database";
-import { lessons } from "../data/lessons";
-import { lessonsForLevel } from "./course";
+import { courseLessons, findLesson, lessonsForLevel } from "./course";
 import type { CourseLevel } from "../data/types";
 
 function localDay(date: Date) {
@@ -86,7 +85,7 @@ export function courseProgress(rows: LessonProgress[]) {
   const completed = new Set(
     rows.filter((row) => row.status === "completed").map((row) => row.lessonId),
   );
-  const count = (items: typeof lessons) =>
+  const count = (items: typeof courseLessons) =>
     items.filter((lesson) => completed.has(lesson.id)).length;
   const forLevel = (level: CourseLevel) => {
     const items = lessonsForLevel(level);
@@ -94,8 +93,8 @@ export function courseProgress(rows: LessonProgress[]) {
   };
   return {
     completed,
-    completedCount: count(lessons),
-    total: lessons.length,
+    completedCount: count(courseLessons),
+    total: courseLessons.length,
     preA1: forLevel("pre-a1"),
     a1: forLevel("a1"),
   };
@@ -130,7 +129,7 @@ export function revisionTopics(rows: ExerciseResult[], now = new Date()) {
       accuracy: score.correct / score.attempts,
       attempts: score.attempts,
       title:
-        lessons.find((lesson) => lesson.id === lessonId)?.title ??
+        findLesson(lessonId)?.title ??
         (lessonId.startsWith("grammar:")
           ? "Grammar: " + lessonId.slice(8).replace(/-/g, " ")
           : lessonId),

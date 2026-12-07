@@ -6,6 +6,8 @@ import { AppShell } from "./components/AppShell";
 import { navItems, type Destination } from "./components/navigation";
 import {
   appPages,
+  CertificatePage,
+  CheckpointPage,
   ConversationPage,
   GrammarTopicPage,
   Guide,
@@ -13,6 +15,7 @@ import {
   LessonPage,
   Onboarding,
   PlacementPage,
+  StoryPage,
 } from "./page-loaders";
 
 const pages: Record<Destination, React.ReactElement> = Object.fromEntries(
@@ -65,7 +68,10 @@ export const router = createBrowserRouter([
         element: pages[id],
       })),
       { path: "/learn/:lessonId", element: <LessonPage /> },
+      { path: "/learn/:unitId/story", element: <StoryPage /> },
+      { path: "/learn/:unitId/checkpoint", element: <CheckpointPage /> },
       { path: "/grammar/:topicId", element: <GrammarTopicPage /> },
+      { path: "/progress/certificate/:level", element: <CertificatePage /> },
       { path: "/conversation/:scenarioId", element: <ConversationPage /> },
       { path: "/practice", element: <Navigate replace to="/practise" /> },
       // Speaking & Listening was removed; old links and bookmarks land on Practise.

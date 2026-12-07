@@ -1,8 +1,17 @@
+import { blank, fix, lesson, match, mc, order, spot, story as unitStory, translate } from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 export const lessons: Lesson[] = [
   {
     id: "a1-be-positive",
+    canDo: "Use am, is and are to say who people are",
+    cards: [
+      { explain: [0], ask: [0, 1, 2, 5] },
+      { explain: [1], ask: [3, 6] },
+      { explain: [2], examples: [0, 1, 2], ask: [7] },
+      { explain: [3], ask: [4] },
+    ],
+    vocab: ["hungry", "chef", "engineer", "tired", "happy"],
     level: "a1",
     unitId: "a1-u4",
     title: 'The verb "to be": I am, you are',
@@ -111,6 +120,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "a1-be-negative",
+    canDo: "Say what isn't true and ask yes/no questions with be",
+    cards: [
+      { explain: [0], examples: [2], ask: [0, 1] },
+      { explain: [1], examples: [1], ask: [2, 3, 6] },
+      { explain: [2, 3], examples: [0], ask: [4, 5] },
+    ],
+    vocab: ["ill", "early", "ready"],
     level: "a1",
     unitId: "a1-u4",
     title: '"To be": negatives and questions',
@@ -200,8 +216,87 @@ export const lessons: Lesson[] = [
     ],
     grammarTopic: "verb-to-be",
   },
+  lesson({
+    id: "a1-countries",
+    level: "a1",
+    unitId: "a1-u4",
+    title: "Countries and languages",
+    minutes: 9,
+    skill: "vocabulary",
+    icon: "Globe",
+    objectives: ["Say your country and nationality", "Name languages", "Ask What languages do you speak?"],
+    canDo: "Say your nationality and the languages you speak",
+    cards: [
+      {
+        explain: [
+          "A country has a **nationality** word: *Brazil → Brazilian*, *India → Indian*, *Egypt → Egyptian*, *China → Chinese*, *Spain → Spanish*, *France → French*, *Portugal → Portuguese*, *Bangladesh → Bangladeshi*.",
+          "Nationalities start with a **capital letter**: *She's Brazilian.* (not \"brazilian\").",
+        ],
+        examples: [{ en: "I'm from Brazil. I'm Brazilian." }, { en: "Ravi is from India. He's Indian." }],
+        ask: [
+          match(
+            [
+              ["Brazil", "Brazilian"],
+              ["China", "Chinese"],
+              ["France", "French"],
+              ["Egypt", "Egyptian"],
+            ],
+            "Match the country to the nationality.",
+          ),
+          blank("Ravi is from India. He's ___.", "Indian"),
+          fix("She is from Spain. She is spanish.", ["She is from Spain. She is Spanish.", "She's from Spain. She's Spanish."], "Nationalities start with a capital letter: Spanish.", true),
+        ],
+      },
+      {
+        explain: [
+          "Many nationality words are also **languages**: *Spanish*, *French*, *Portuguese*, *Chinese*. Other languages have their own names: people in India speak **Hindi** and many other languages, people in Bangladesh speak **Bengali**, and people in Egypt speak **Arabic**.",
+          "Ask: **What languages do you speak?** Answer: **I speak Arabic and a little English.**",
+        ],
+        examples: [{ en: "What languages do you speak? — Hindi, Bengali and English." }, { en: "In Brazil, people speak Portuguese." }],
+        ask: [
+          mc("People in Brazil speak …", ["Brazilian", "Portuguese", "Spanish"], 1, "The language of Brazil is Portuguese."),
+          mc("Which one is a language?", ["Arabic", "Egypt", "India"], 0),
+          order("What languages do you speak ?"),
+        ],
+      },
+      {
+        explain:
+          "Use **from** with a country and **be** with a nationality: *I'm from Mexico. I'm Mexican.* (not \"I'm from Mexican\").",
+        examples: [{ en: "Are you French? — No, I'm not. I'm from Canada." }],
+        ask: [
+          spot("I'm from Chinese and I speak English.", "Chinese", "China", "Use from with the country: from China."),
+          translate(
+            {
+              hi: "मैं स्पेनिश और थोड़ी अंग्रेज़ी बोलता हूँ।",
+              bn: "আমি স্প্যানিশ আর একটু ইংরেজি বলি।",
+              es: "Hablo español y un poco de inglés.",
+              fr: "Je parle espagnol et un peu anglais.",
+              pt: "Eu falo espanhol e um pouco de inglês.",
+              ar: "أتكلم الإسبانية وقليلًا من الإنجليزية.",
+              zh: "我说西班牙语，也会说一点英语。",
+            },
+            "Say that you speak Spanish and a little English.",
+            ["i speak spanish and a little english", "i speak spanish and some english"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "Country → nationality: Brazil → Brazilian, China → Chinese, France → French.",
+      "Nationalities and languages start with a capital letter.",
+      "I'm from Egypt. I'm Egyptian. I speak Arabic.",
+    ],
+    vocab: ["nationality", "language", "speak", "spanish", "french", "portuguese", "arabic", "chinese", "hindi", "bengali"],
+  }),
   {
     id: "a1-articles",
+    canDo: "Choose a, an or the",
+    cards: [
+      { explain: [0, 1], examples: [0], ask: [0, 1, 2, 7] },
+      { explain: [2], examples: [1], ask: [3, 4] },
+      { explain: [3], examples: [2], ask: [5, 6] },
+    ],
+    vocab: ["hour", "university", "sun", "moon", "artist"],
     level: "a1",
     unitId: "a1-u4",
     title: "Articles: a, an and the",
@@ -306,6 +401,14 @@ export const lessons: Lesson[] = [
   },
   {
     id: "a1-plurals",
+    canDo: "Make plurals like boxes, cities and children",
+    cards: [
+      { explain: [0, 1], examples: [0], ask: [0] },
+      { explain: [2], ask: [1, 3] },
+      { explain: [3], examples: [1, 2], ask: [2, 4, 6, 7] },
+      { explain: [4], ask: [5] },
+    ],
+    vocab: ["box", "baby", "child"],
     level: "a1",
     unitId: "a1-u4",
     title: "Singular and plural nouns",
@@ -410,6 +513,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "a1-have",
+    canDo: "Say what you have and ask Do you have…?",
+    cards: [
+      { explain: [0], examples: [0], ask: [0, 1] },
+      { explain: [1, 2], examples: [1], ask: [2, 3, 4, 6] },
+      { explain: [3, 4], examples: [2], ask: [5] },
+    ],
+    vocab: ["car", "bike", "laptop", "shower", "breakfast"],
     level: "a1",
     unitId: "a1-u4",
     title: 'The verb "to have"',
@@ -512,8 +622,88 @@ export const lessons: Lesson[] = [
     ],
     grammarTopic: "present-simple",
   },
+  lesson({
+    id: "a1-whose",
+    level: "a1",
+    unitId: "a1-u4",
+    title: "Whose is it? Mine and yours",
+    minutes: 8,
+    skill: "grammar",
+    icon: "KeyRound",
+    objectives: ["Ask Whose is this?", "Use mine, yours, his and hers", "Tell whose from who's"],
+    canDo: "Ask and say who things belong to",
+    grammarTopic: "pronouns",
+    cards: [
+      {
+        explain: [
+          "Ask who has something with **Whose**: **Whose bag is this?** / **Whose keys are these?**",
+          "Answer with a name and **'s**: *It's Tom's.* / *They're Anna's.*",
+        ],
+        examples: [{ en: "Whose phone is this? — It's Maria's." }, { en: "Whose shoes are these? — They're my brother's." }],
+        ask: [
+          order("Whose bag is this ?"),
+          blank("Whose keys ___ these? — They're Ali's.", "are"),
+          mc("Ben has a camera. Whose camera is it?", ["It's Ben's.", "It's Ben.", "It's Bens."], 0),
+        ],
+      },
+      {
+        explain: [
+          "Instead of *my bag*, you can say **mine**: *This bag is **mine**.* The words are **mine**, **yours**, **his**, **hers**, **ours** and **theirs**.",
+          "Use them **without a noun** after them: *It's mine.* Before a noun, use *my*, *your*, *her* …: *It's my bag.*",
+        ],
+        examples: [{ en: "Is this your passport? — Yes, it's mine." }, { en: "That camera isn't mine. It's hers." }],
+        ask: [
+          match(
+            [
+              ["my bag", "mine"],
+              ["your bag", "yours"],
+              ["her bag", "hers"],
+              ["our bag", "ours"],
+            ],
+            "Match the words with the same meaning.",
+          ),
+          mc("This passport is ___.", ["my", "mine", "me"], 1),
+          spot("Is this yours phone?", "yours", "your", "Before a noun, use your: your phone."),
+        ],
+      },
+      {
+        explain:
+          "**Whose** sounds like **who's** (*who is*), but they are different: *Whose is this?* asks about the owner. *Who's that?* asks about a person.",
+        examples: [{ en: "Whose coat is this? — It's mine. Thanks!" }],
+        ask: [
+          mc("___ that man? — He's my teacher.", ["Who's", "Whose"], 0, "Who's = Who is."),
+          translate(
+            {
+              hi: "यह किसका फ़ोन है?",
+              bn: "এটা কার ফোন?",
+              es: "¿De quién es este teléfono?",
+              fr: "À qui est ce téléphone ?",
+              pt: "De quem é este telefone?",
+              ar: "لمن هذا الهاتف؟",
+              zh: "这是谁的手机？",
+            },
+            "Ask who this phone belongs to.",
+            ["whose phone is this", "whose is this phone"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "Whose bag is this? → It's Tom's.",
+      "mine · yours · his · hers · ours · theirs, with no noun after them",
+      "Whose = which person has it. Who's = who is.",
+    ],
+    vocab: ["whose", "mine", "yours", "passport", "camera"],
+  }),
   {
     id: "a1-adjectives",
+    canDo: "Describe people and things with adjectives",
+    cards: [
+      { explain: [0], ask: [0, 4] },
+      { explain: [1, 2], examples: [0], ask: [1, 2] },
+      { explain: [3], examples: [1, 2], ask: [3, 5, 6] },
+    ],
+    vocab: ["big", "small", "new", "cheap", "expensive", "easy", "difficult", "sad", "fast", "slow", "very"],
     level: "a1",
     unitId: "a1-u4",
     title: "Describing with adjectives",
@@ -611,3 +801,28 @@ export const lessons: Lesson[] = [
     grammarTopic: "adjectives",
   },
 ];
+
+export const story = unitStory({
+  unitId: "a1-u4",
+  title: "A new class",
+  text: [
+    "Mina is a student at an English school in London. She's Egyptian, from Alexandria. Her class is small: it has eight students.",
+    "Mr Clarke: Good morning, everyone! Is everyone here?",
+    "Mina: Ravi isn't here. He's ill.",
+    "Mr Clarke: Oh no! OK. Whose bag is this, on my chair?",
+    "Kenji: It's mine. Sorry!",
+    "Kenji is Japanese. He speaks Japanese and a little Spanish. He has a big black camera in his bag.",
+    "Mr Clarke: Today we're talking about our families. Mina, do you have any brothers or sisters?",
+    "Mina: Yes, I have two sisters. They're young: they're nine and eleven. And I have a cat, Lulu. She's very old and very slow.",
+    "Kenji: I don't have a brother or a sister. But I have a very fast bike!",
+    "Mr Clarke: Thank you! Now, open your books at page twenty.",
+  ],
+  questions: [
+    mc("Where is Mina from?", ["Egypt", "Japan", "India"], 0),
+    mc("Ravi isn't at school today. He's …", ["ill", "late", "tired"], 0),
+    mc("Whose bag is on Mr Clarke's chair?", ["Kenji's", "Mina's", "Ravi's"], 0),
+    mc("What languages does Kenji speak?", ["Japanese and a little Spanish", "Arabic and English", "Hindi and Bengali"], 0),
+    mc("How old are Mina's sisters?", ["nine and eleven", "nineteen and twenty", "eight and ten"], 0),
+    mc("What does Kenji have?", ["a very fast bike", "a sister", "an old cat"], 0),
+  ],
+});

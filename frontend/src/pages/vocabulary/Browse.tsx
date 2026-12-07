@@ -1,10 +1,12 @@
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { BookmarkCheck, BookmarkPlus, Search } from "lucide-react";
-import { vocabulary } from "../../data/vocabulary";
+import type { VocabularyWord } from "../../data/types";
+import { loadWordBank } from "../../data/word-bank";
 import { vocabularyTopics } from "../../data/vocabulary-topics";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { classes, Button } from "../../components/ui";
 import { contentIcon } from "../../components/content-icons";
+import { LoadFailed } from "../../components/LoadFailed";
 import { saveWord, wordFromBank } from "../../lib/vocab";
 
 export function Browse({ saved }: { saved: Set<string> }) {
@@ -12,6 +14,20 @@ export function Browse({ saved }: { saved: Set<string> }) {
   const [topic, setTopic] = useState(vocabularyTopics[0].id);
   const [query, setQuery] = useState("");
   const search = useDeferredValue(query.toLowerCase().trim());
+  const [vocabulary, setVocabulary] = useState<VocabularyWord[]>([]);
+  // The word bank downloads with the page; offline before it ever did, it fails until the learner tries again.
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let active = true;
+    loadWordBank().then(
+      (bank) => active && setVocabulary(bank),
+      () => active && setFailed(true),
+    );
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
   const shown = useMemo(
     () =>
       vocabulary.filter((entry) =>
@@ -22,12 +38,21 @@ export function Browse({ saved }: { saved: Set<string> }) {
               .includes(search)
           : entry.topic === topic,
       ),
-    [topic, search],
+    [vocabulary, topic, search],
   );
   const language =
     prefs.nativeLanguage !== "en" && prefs.nativeLanguage !== "other"
       ? prefs.nativeLanguage
       : null;
+  if (failed)
+    return (
+      <LoadFailed
+        retry={() => {
+          setFailed(false);
+          setAttempt((n) => n + 1);
+        }}
+      />
+    );
   return (
     <div>
       <label className="relative mb-4 block">

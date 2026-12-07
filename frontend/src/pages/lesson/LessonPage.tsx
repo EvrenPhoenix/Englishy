@@ -1,322 +1,383 @@
-import type { Lesson } from "../../data/types";
-import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
-import {
-  Check,
-  ChevronRight,
-  Library,
-  RotateCcw,
-  Sparkles,
-  Target,
-  Trophy,
-  X,
-} from "lucide-react";
+import type { Lesson, VocabularyWord } from "../../data/types";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useParams } from "react-router";
+import { CloudOff, Flame, RotateCcw } from "lucide-react";
 import { useTranslate } from "../../i18n/provider";
 import { usePreferences } from "../../components/PreferencesProvider";
-import { Badge, Button, ButtonLink } from "../../components/ui";
+import { Button } from "../../components/ui";
 import { ProgressBar } from "../../components/ProgressIndicators";
-import { RichText } from "../../components/RichText";
 import {
   ExerciseView,
   expectedAnswer,
   type ExerciseOutcome,
 } from "../../components/ExerciseView";
-import { contentIcon } from "../../components/content-icons";
 import { usePageMeta } from "../../lib/use-page-meta";
 import { useActiveTime } from "../../lib/use-active-time";
+import { useUnit } from "../../lib/use-unit";
 import { logActivity, recordResults } from "../../lib/activity";
-import { findLesson } from "../../lib/course";
+import { findLesson, finishesLevel } from "../../lib/course";
+import { addWordsToReview } from "../../lib/vocab";
 import {
   PASS_SCORE,
   clearLessonDraft,
-  lessonAfter,
+  completedIds,
   loadLessonDraft,
   markLessonStarted,
+  moveUpAfter,
   recordLessonAttempt,
   saveLessonDraft,
 } from "../../lib/lesson-progress";
 import { type LessonOutcome } from "../../lib/storage-keys";
 import { NotFound } from "../NotFound";
-import { Confetti } from "./Confetti";
-import { LessonWords } from "./LessonWords";
-import { LessonIntro } from "./LessonIntro";
-import { MissedQuestions } from "./MissedQuestions";
+import { FocusBar } from "./FocusBar";
+import { TeachCard } from "./TeachCard";
+import { LessonComplete, type LessonSummary } from "./LessonComplete";
+import { askingOrder, lessonSteps, type Step } from "./lesson-steps";
 
 export function LessonPage() {
   const { lessonId = "" } = useParams();
-  const lesson = findLesson(lessonId);
-  return lesson ? <LessonRun key={lesson.id} lesson={lesson} /> : <NotFound />;
+  const summary = findLesson(lessonId);
+  const { content, failed, retry } = useUnit(summary?.unitId);
+  const lesson = content?.lessons.find((item) => item.id === lessonId);
+  if (!summary) return <NotFound />;
+  if (lesson && content)
+    return <LessonRun key={lesson.id} lesson={lesson} words={content.words} />;
+  return (
+    <UnitLoading
+      title={summary.title}
+      failed={failed || (!!content && !lesson)}
+      retry={retry}
+    />
+  );
 }
 
-interface Summary {
-  score: number;
-  correct: number;
-  counted: number;
-  xp: number;
-}
-
-function LessonRun({ lesson }: { lesson: Lesson }) {
-  // A saved draft resumes practice at the question the learner left.
-  const [draft] = useState(() => loadLessonDraft(lesson));
+/** While a unit downloads (usually a moment), or when it could not download. */
+export function UnitLoading({
+  title,
+  failed,
+  retry,
+}: {
+  title: string;
+  failed: boolean;
+  retry: () => void;
+}) {
   const t = useTranslate();
-  const navigate = useNavigate();
+  return (
+    <div className="mx-auto max-w-2xl pt-6" role="status">
+      <h1 className="text-[1.8rem] leading-tight font-semibold tracking-[-0.02em]">
+        {title}
+      </h1>
+      {failed ? (
+        <div className="mt-6">
+          <p className="flex items-start gap-2 text-muted">
+            <CloudOff className="mt-0.5 size-5 shrink-0" aria-hidden />
+            {t("lesson.loadFailed")}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button icon={RotateCcw} onClick={retry}>
+              {t("common.retry")}
+            </Button>
+            <Link
+              to="/learn"
+              className="inline-flex min-h-11 items-center rounded-full px-4 text-[0.95rem] font-medium hover:bg-surface-2"
+            >
+              {t("nav.learn")}
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-6 space-y-3" aria-label={t("app.loading")}>
+          <div className="h-5 w-full animate-pulse rounded-full bg-surface-2" />
+          <div className="h-5 w-5/6 animate-pulse rounded-full bg-surface-2" />
+          <div className="h-5 w-2/3 animate-pulse rounded-full bg-surface-2" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Where a lesson opens: at the start, or (with a saved draft) at the card that teaches the first unanswered question. */
+function startingPoint(lesson: Lesson, steps: Step[]) {
+  const draft = loadLessonDraft(lesson);
+  if (!draft) return { position: 0, outcomes: {} };
+  const open = askingOrder(steps).find((exercise) => !draft.outcomes[exercise.id]);
+  let position = open
+    ? steps.findIndex(
+        (step) => step.kind === "question" && step.exercise.id === open.id,
+      )
+    : steps.length - 1;
+  while (position > 0 && steps[position].kind !== "card") position--;
+  return { position: Math.max(0, position), outcomes: draft.outcomes };
+}
+
+/**
+ * A lesson: each card, then its questions straight away, with feedback after every answer. Questions missed or
+ * skipped come back at the end ("one more look") until they are answered right or skipped again. The score is the
+ * share right first time; the lesson completes when at least 70% are right by the end.
+ */
+function LessonRun({
+  lesson,
+  words,
+}: {
+  lesson: Lesson;
+  words: Map<string, VocabularyWord>;
+}) {
+  const t = useTranslate();
   const { prefs } = usePreferences();
   const activeTime = useActiveTime();
-  const [view, setView] = useState<"intro" | "practice" | "summary">(
-    draft ? "practice" : "intro",
-  );
-  const [index, setIndex] = useState(draft?.index ?? 0);
-  const [outcomes, setOutcomes] = useState<Record<string, LessonOutcome>>(
-    draft?.outcomes ?? {},
-  );
-  const [summary, setSummary] = useState<Summary | null>(null);
+  const steps = useMemo(() => lessonSteps(lesson), [lesson]);
+  const order = useMemo(() => askingOrder(steps), [steps]);
+  const [start] = useState(() => startingPoint(lesson, steps));
+  const [position, setPosition] = useState(start.position);
+  const [outcomes, setOutcomes] =
+    useState<Record<string, LessonOutcome>>(start.outcomes);
+  // The "one more look" round: questions still to answer right, in order, and those answered right in it.
+  const [again, setAgain] = useState<string[] | null>(null);
+  const [fixed, setFixed] = useState<string[]>([]);
+  const [round, setRound] = useState(0);
+  const [lastAnswer, setLastAnswer] = useState<{ key: string; correct: boolean }>();
+  const [streak, setStreak] = useState(0);
+  const [summary, setSummary] = useState<LessonSummary | null>(null);
   const finished = useRef(false);
-  const resumeAnswer = useRef(
-    draft?.outcomes[lesson.exercises[draft.index]?.id],
-  );
+  const main = useRef<HTMLDivElement>(null);
   usePageMeta({
     title: lesson.title,
     description: lesson.objectives.join(". "),
     path: `/learn/${lesson.id}`,
   });
   useEffect(() => void markLessonStarted(lesson.id), [lesson.id]);
+  // Each new screen starts at the top, and screen readers start reading it.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    main.current?.focus({ preventScroll: true });
+  }, [position, round, summary]);
 
-  const total = lesson.exercises.length;
-  const exercise = lesson.exercises[index];
-  const finish = async (all: Record<string, LessonOutcome>) => {
+  const step = steps[position];
+  const againId = again?.[0];
+  const exercise = again
+    ? order.find((item) => item.id === againId)
+    : step?.kind === "question"
+      ? step.exercise
+      : undefined;
+  const answerKey = exercise && `${exercise.id}:${again ? round : "first"}`;
+
+  const save = (all: Record<string, LessonOutcome>) => {
+    const open = order.findIndex((item) => !all[item.id]);
+    saveLessonDraft(lesson, open < 0 ? order.length - 1 : open, all);
+  };
+
+  const finish = async (all: Record<string, LessonOutcome>, fixedIds: string[]) => {
     if (finished.current) return;
     finished.current = true;
-    const answered = lesson.exercises.map((e) => all[e.id]).filter(Boolean);
-    const counted = answered.length;
-    const correct = answered.filter((o) => o.correct).length;
-    const score = counted ? correct / counted : 0;
-    await recordLessonAttempt(lesson.id, score);
-    await recordResults(
-      lesson.exercises
-        .filter((e) => all[e.id] && !all[e.id].skipped)
-        .map((e) => ({
-          lessonId: lesson.id,
-          exerciseId: e.id,
-          skill: lesson.skill,
-          correct: all[e.id].correct,
-          given: all[e.id].given?.slice(0, 200),
-          expected: all[e.id].expected?.slice(0, 200),
-        })),
-    );
-    const xp = correct * 2 + (score >= 0.7 ? 10 : 0);
-    await logActivity({
-      type: "lesson",
-      title: lesson.title,
-      refId: lesson.id,
-      durationSec: Math.min(activeTime.take(), 3600),
-      xp,
-      correct,
-      total: counted,
-    });
-    setSummary({ score, correct, counted, xp });
-    setView("summary");
-    clearLessonDraft(lesson);
-  };
-  const answered = (outcome: ExerciseOutcome) => {
-    const next = { ...outcomes, [exercise.id]: outcome };
-    saveLessonDraft(lesson, index, next);
-    setOutcomes(next);
-  };
-  const advance = (extra?: Record<string, LessonOutcome>) => {
-    const all = { ...outcomes, ...extra };
-    resumeAnswer.current = undefined;
-    if (index + 1 >= total) {
-      saveLessonDraft(lesson, index, all);
-      return finish(all);
+    const total = order.length;
+    const firstTry = order.filter((item) => all[item.id]?.correct).length;
+    const score = total ? firstTry / total : 1;
+    const completed = !total || (firstTry + fixedIds.length) / total >= PASS_SCORE;
+    const seconds = Math.min(activeTime.take(), 3600);
+    const lessonWords = (lesson.vocab ?? [])
+      .map((id) => words.get(id))
+      .filter((word) => !!word);
+    let finishedLevel: LessonSummary["finishedLevel"];
+    let movedUp = false;
+    let added = 0;
+    try {
+      const before = await completedIds();
+      await recordLessonAttempt(lesson.id, score, completed);
+      // The lesson that finishes a level earns its certificate, and Pre-A1's moves the learner up to A1.
+      const level = findLesson(lesson.id)?.level;
+      if (completed && level && finishesLevel(level, before, new Set([...before, lesson.id]))) {
+        finishedLevel = level;
+        movedUp = await moveUpAfter(level);
+      }
+      await recordResults(
+        order
+          .filter((item) => all[item.id] && !all[item.id].skipped)
+          .map((item) => ({
+            lessonId: lesson.id,
+            exerciseId: item.id,
+            skill: lesson.skill,
+            correct: all[item.id].correct,
+            given: all[item.id].given?.slice(0, 200),
+            expected: all[item.id].expected?.slice(0, 200),
+          })),
+      );
+      await logActivity({
+        type: "lesson",
+        title: lesson.title,
+        refId: lesson.id,
+        durationSec: seconds,
+        xp: firstTry * 2 + (completed ? 10 : 0),
+        correct: firstTry,
+        total,
+      });
+      // New words join the learner's review by themselves, first due tomorrow.
+      if (completed) added = (await addWordsToReview(lessonWords, prefs.nativeLanguage)).length;
+      clearLessonDraft(lesson);
+    } catch (error) {
+      // Saving can fail (storage full or blocked). The learner still sees how the lesson went instead of a page that
+      // is stuck, and the lesson's draft stays to finish it again.
+      console.error("Saving the lesson failed:", (error as Error)?.name);
     }
-    saveLessonDraft(lesson, index + 1, all);
-    setIndex(index + 1);
+    setSummary({
+      completed,
+      firstTry,
+      total,
+      missed: total - firstTry,
+      fixed: fixedIds.length,
+      minutes: Math.max(1, Math.round(seconds / 60)),
+      added,
+      words: lessonWords,
+      finishedLevel,
+      movedUp,
+    });
   };
+
+  /** The next screen in the first round: the next card, or the next question not answered yet. */
+  const next = (all: Record<string, LessonOutcome>) => {
+    let at = position + 1;
+    while (
+      at < steps.length &&
+      steps[at].kind === "question" &&
+      all[(steps[at] as Extract<Step, { kind: "question" }>).exercise.id]
+    )
+      at++;
+    if (at < steps.length) return setPosition(at);
+    const missed = order.filter((item) => !all[item.id]?.correct).map((item) => item.id);
+    if (!missed.length) return void finish(all, []);
+    setAgain(missed);
+    setRound((n) => n + 1);
+  };
+
+  const answered = (outcome: ExerciseOutcome) => {
+    if (!exercise || !answerKey) return;
+    setLastAnswer({ key: answerKey, correct: outcome.correct });
+    if (again) {
+      if (outcome.correct) setFixed((ids) => [...ids, exercise.id]);
+      return;
+    }
+    setStreak((n) => (outcome.correct ? n + 1 : 0));
+    const all = { ...outcomes, [exercise.id]: outcome };
+    setOutcomes(all);
+    save(all);
+  };
+
+  /** In the "one more look" round, a question answered right leaves; a wrong one goes to the back of the queue. */
+  const nextAgain = (keep: boolean, fixedIds = fixed) => {
+    if (!again) return;
+    const rest = keep ? [...again.slice(1), again[0]] : again.slice(1);
+    if (!rest.length) return void finish(outcomes, fixedIds);
+    setAgain(rest);
+    setRound((n) => n + 1);
+  };
+
+  const proceed = () => {
+    if (again) nextAgain(lastAnswer?.key === answerKey && !lastAnswer?.correct);
+    else next(outcomes);
+  };
+
   const skip = () => {
-    const outcome = outcomes[exercise.id] ?? {
-      correct: false,
-      skipped: true,
-      expected: expectedAnswer(exercise),
+    if (!exercise) return;
+    if (again) return nextAgain(false);
+    setStreak(0);
+    const all = {
+      ...outcomes,
+      [exercise.id]: outcomes[exercise.id] ?? {
+        correct: false,
+        skipped: true,
+        expected: expectedAnswer(exercise),
+      },
     };
-    setOutcomes((all) => ({ ...all, [exercise.id]: outcome }));
-    void advance({ [exercise.id]: outcome });
+    setOutcomes(all);
+    save(all);
+    next(all);
   };
+
   const restart = () => {
-    resumeAnswer.current = undefined;
-    saveLessonDraft(lesson, 0, {});
+    clearLessonDraft(lesson);
     finished.current = false;
     setOutcomes({});
-    setIndex(0);
+    setAgain(null);
+    setFixed([]);
+    setStreak(0);
+    setLastAnswer(undefined);
+    setPosition(0);
     setSummary(null);
-    setView("practice");
   };
-  const Icon = contentIcon(lesson.icon);
-  const next = lessonAfter(lesson.id);
-  const passed = summary ? summary.score >= PASS_SCORE : false;
+
+  const result = lastAnswer?.key === answerKey ? lastAnswer : undefined;
+  const note = !result ? undefined : result.correct ? (
+    streak >= 3 && !again ? (
+      <p className="animate-pop mt-2 inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-accent">
+        <Flame className="size-4" aria-hidden />
+        {t("lesson.inARow", { n: streak })}
+      </p>
+    ) : undefined
+  ) : (
+    <p className="mt-2 text-sm text-text/85">{t("lesson.comesBack")}</p>
+  );
+  const isLast = again
+    ? again.length === 1 && !!result?.correct
+    : position === steps.length - 1 &&
+      order.every((item) => item.id === exercise?.id || outcomes[item.id]?.correct) &&
+      !!result?.correct;
 
   return (
     <div className="mx-auto max-w-2xl">
-      {/* Focus mode: no navigation, only a way out and how far along you are. */}
-      <div className="sticky top-0 z-20 -mx-5 -mt-7 mb-8 flex h-16 items-center gap-3 bg-bg px-5 sm:-mx-8 sm:px-8 lg:-mt-12">
-        <button
-          type="button"
-          onClick={() => navigate("/learn")}
-          className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text"
-          aria-label={t("lesson.close")}
-          title={t("lesson.close")}
-        >
-          <X className="size-5" aria-hidden />
-        </button>
-        {view === "practice" ? (
-          <>
-            <ProgressBar
-              value={index / total}
-              label={t("lesson.question", { current: index + 1, total })}
-              className="h-2 flex-1"
-            />
-            <span className="shrink-0 text-sm text-muted tabular-nums">
-              {index + 1}
-              {"/"}
-              {total}
-            </span>
-          </>
-        ) : (
-          <Link to="/learn" className="min-w-0 truncate rounded text-sm text-muted hover:text-text">
+      <FocusBar>
+        {summary ? (
+          <Link
+            to="/learn"
+            className="min-w-0 truncate rounded text-sm text-muted hover:text-text"
+          >
             {t("nav.learn")}
             {" · "}
             {lesson.title}
           </Link>
+        ) : (
+          <>
+            <ProgressBar
+              value={again ? 1 : position / steps.length}
+              label={t("lesson.progress")}
+              className="h-2 flex-1"
+              tone={again ? "accent" : "primary"}
+            />
+            {again && (
+              <span className="shrink-0 text-sm text-muted tabular-nums">
+                {t("lesson.toGo", { n: again.length })}
+              </span>
+            )}
+          </>
         )}
-      </div>
-      {view === "intro" && (
-        <LessonIntro
-          lesson={lesson}
-          Icon={Icon}
-          onStart={restart}
-          showNative={
-            prefs.showTranslations === "always" ||
-            (prefs.showTranslations === "auto" && lesson.level === "pre-a1")
-          }
-        />
-      )}
-      {view === "practice" && exercise && (
-        <section aria-label={t("lesson.practice")}>
-          <p className="mb-2 text-sm font-medium text-primary-text">
-            {lesson.title}
-          </p>
-          <ExerciseView
-            key={exercise.id}
-            exercise={exercise}
-            savedAnswer={resumeAnswer.current}
-            onAnswered={answered}
-            onContinue={() => void advance()}
-            onSkip={skip}
-            isLast={index + 1 === total}
-          />
-        </section>
-      )}
-      {view === "summary" && summary && (
-        <section aria-labelledby="summary-title" className="space-y-12">
-          {passed && <Confetti />}
-          <div className="animate-fade-up px-2 pt-4 pb-6 text-center">
-            <span
-              className={`mx-auto grid size-20 place-items-center rounded-full ${passed ? "bg-success-soft text-success" : "bg-accent-soft text-accent"}`}
-              aria-hidden
-            >
-              {passed ? <Trophy className="size-9" /> : <RotateCcw className="size-8" />}
-            </span>
-            <h1
-              id="summary-title"
-              className="mt-6 text-[2rem] font-semibold tracking-[-0.02em]"
-            >
-              {t(passed ? "lesson.complete" : "lesson.practised")}
-            </h1>
-            <p className="mt-2 text-lg text-muted">
-              {summary.counted
-                ? t("lesson.score", {
-                    correct: summary.correct,
-                    total: summary.counted,
-                  })
-                : "No questions were scored in this session."}
+      </FocusBar>
+      <div ref={main} tabIndex={-1} className="outline-none">
+        {summary ? (
+          <LessonComplete lesson={lesson} summary={summary} onRestart={restart} />
+        ) : exercise ? (
+          <section aria-label={t("lesson.practice")} key={answerKey}>
+            <p className="mb-2 text-sm font-medium text-primary-text">
+              {again ? t("lesson.oneMoreLook") : lesson.title}
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
-              {summary.counted > 0 && (
-                <Badge
-                  tone="primary"
-                  icon={Target}
-                  className="px-3 py-1 text-sm"
-                >
-                  {Math.round(summary.score * 100)}
-                  {"%"}
-                </Badge>
-              )}
-              {summary.xp > 0 && (
-                <Badge
-                  tone="accent"
-                  icon={Sparkles}
-                  className="px-3 py-1 text-sm"
-                >
-                  {t("lesson.xp", { n: summary.xp })}
-                </Badge>
-              )}
-            </div>
-            {!passed && (
-              <p className="mx-auto mt-4 max-w-md text-sm text-muted">
-                {t("lesson.completeRule")}
-                {" Mistakes are part of learning."}
-              </p>
-            )}
-            <div className="mt-7 flex flex-wrap justify-center gap-2">
-              {next && (
-                <ButtonLink
-                  to={`/learn/${next.id}`}
-                  size="lg"
-                  iconEnd={ChevronRight}
-                >
-                  {t("lesson.nextLesson")}
-                </ButtonLink>
-              )}
-              <Button
-                variant="secondary"
-                size="lg"
-                icon={RotateCcw}
-                onClick={restart}
-              >
-                {t("lesson.retry")}
-              </Button>
-            </div>
-          </div>
-          <div>
-            <h2 className="mb-4 text-[1.3rem] font-semibold tracking-[-0.01em]">{t("lesson.review")}</h2>
-            <ul className="space-y-2">
-              {lesson.review.map((point) => (
-                <li key={point} className="flex gap-2">
-                  <Check
-                    className="mt-1 size-4 shrink-0 text-success"
-                    aria-hidden
-                  />
-                  <RichText text={point} />
-                </li>
-              ))}
-            </ul>
-            {lesson.grammarTopic && (
-              <ButtonLink
-                to={`/grammar/${lesson.grammarTopic}`}
-                variant="soft"
-                size="sm"
-                icon={Library}
-                className="mt-4"
-              >
-                Read more in the grammar library
-              </ButtonLink>
-            )}
-          </div>
-          {lesson.vocab && lesson.vocab.length > 0 && (
-            <LessonWords ids={lesson.vocab} />
-          )}
-          <MissedQuestions lesson={lesson} outcomes={outcomes} />
-        </section>
-      )}
+            <ExerciseView
+              exercise={exercise}
+              onAnswered={answered}
+              onContinue={proceed}
+              onSkip={skip}
+              isLast={isLast}
+              allowRetry={false}
+              note={note}
+            />
+          </section>
+        ) : step?.kind === "card" ? (
+          <TeachCard
+            key={position}
+            lesson={lesson}
+            card={step.card}
+            number={step.number}
+            cards={step.cards}
+            onNext={() => next(outcomes)}
+          />
+        ) : null}
+      </div>
     </div>
   );
 }

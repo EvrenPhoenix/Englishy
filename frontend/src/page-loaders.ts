@@ -59,7 +59,19 @@ export const LessonPage = lazyPage(
   () => import("./pages/lesson/LessonPage"),
   "LessonPage",
 );
+export const StoryPage = lazyPage(
+  () => import("./pages/lesson/StoryPage"),
+  "StoryPage",
+);
+export const CheckpointPage = lazyPage(
+  () => import("./pages/lesson/CheckpointPage"),
+  "CheckpointPage",
+);
 export const Settings = lazyPage(() => import("./pages/Settings"), "Settings");
+export const CertificatePage = lazyPage(
+  () => import("./pages/CertificatePage"),
+  "CertificatePage",
+);
 export const RealLifePage = lazyPage(
   () => import("./pages/RealLifePage"),
   "RealLifePage",
@@ -92,24 +104,32 @@ export const appPages = {
 
 /** The page a same-site path shows, if it is one that downloads on its own. */
 function pageAt(path: string) {
-  const [, section = "", inner] = path.split(/[/?#]/);
+  const [, section = "", inner, part] = path.split(/[/?#]/);
   if (section === "") return Landing;
   if (section === "start") return Onboarding;
   if (section === "placement") return PlacementPage;
   if (section === "guides") return inner ? Guide : undefined;
-  if (inner && section === "learn") return LessonPage;
+  if (inner && section === "learn")
+    return part === "story" ? StoryPage : part === "checkpoint" ? CheckpointPage : LessonPage;
   if (inner && section === "grammar") return GrammarTopicPage;
   if (inner && section === "conversation") return ConversationPage;
+  if (inner && section === "progress") return CertificatePage;
   return Object.hasOwn(appPages, section)
     ? appPages[section as Destination]
     : undefined;
 }
 
-/** Starts downloading the page at `path` (a same-site link the learner is about to follow). */
+/** Starts downloading the page at `path` (a same-site link the learner is about to follow), and for a lesson, story
+ * or checkpoint the unit's content too. */
 export function preloadPath(path: string) {
   void pageAt(path)
     ?.preload()
     .catch(() => {});
+  const [, section, inner] = path.split(/[/?#]/);
+  if (section === "learn" && inner)
+    void import("./lib/unit-content")
+      .then((content) => content.preloadUnitOf(inner))
+      .catch(() => {});
 }
 
 /** Preloads a same-site link's page as soon as a finger or pointer is on it, or it gets keyboard focus. */
@@ -143,6 +163,8 @@ export function preloadPagesWhenIdle() {
     TutorPage,
     Onboarding,
     LessonPage,
+    StoryPage,
+    CheckpointPage,
     GrammarPage,
     VocabularyPage,
     ConversationList,

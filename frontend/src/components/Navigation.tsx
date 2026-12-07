@@ -181,6 +181,9 @@ function ProfileMenu({ compact = false }: { compact?: boolean }) {
   }, [open]);
   const share = Math.max(0, Math.min(1, minutes / prefs.dailyGoalMinutes));
   const circle = 2 * Math.PI * 15.5;
+  const [prefix, code] = LEVEL_LABELS[prefs.level].code.includes("-")
+    ? LEVEL_LABELS[prefs.level].code.split("-")
+    : ["", LEVEL_LABELS[prefs.level].code];
   return (
     <div ref={panel} className="relative shrink-0">
       <button
@@ -206,8 +209,16 @@ function ProfileMenu({ compact = false }: { compact?: boolean }) {
               className="transition-[stroke-dashoffset] duration-700"
             />
           </svg>
-          <span className="absolute inset-0 grid place-items-center text-[0.62rem] font-semibold">
-            {LEVEL_LABELS[prefs.level].code}
+          {/* "Pre-A1" is too wide for the ring, so "Pre" goes on a small line above "A1". */}
+          <span className="absolute inset-0 grid place-content-center text-center text-[0.62rem] leading-none font-semibold">
+            {prefix ? (
+              <>
+                <span className="text-[0.5rem] font-medium">{prefix}</span>
+                {code}
+              </>
+            ) : (
+              code
+            )}
           </span>
         </span>
         {!compact && <ChevronDown aria-hidden className="me-1 size-4 text-muted" />}

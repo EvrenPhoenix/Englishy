@@ -1,8 +1,16 @@
+import { blank, lesson, match, mc, order, recall, spot, story as unitStory, translate } from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 export const lessons: Lesson[] = [
   {
     id: "pa1-numbers-20",
+    canDo: "Count from zero to twenty and say your age",
+    cards: [
+      { explain: [0], examples: [1], ask: [1] },
+      { explain: [1, 2], examples: [2], ask: [0, 2] },
+      { explain: [3], examples: [0], ask: [3, 4] },
+    ],
+    vocab: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
     level: "pre-a1",
     unitId: "pa1-u2",
     title: "Numbers 0 to 20",
@@ -87,6 +95,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-numbers-100",
+    canDo: "Count to a hundred and say prices",
+    cards: [
+      { explain: [0, 1], ask: [0, 1] },
+      { explain: [2, 3], examples: [0, 2], ask: [2] },
+      { explain: [4], examples: [1], ask: [3] },
+    ],
+    vocab: ["twenty", "thirty", "forty", "fifty", "hundred", "price", "pound", "dollar"],
     level: "pre-a1",
     unitId: "pa1-u2",
     title: "Numbers to 100 and prices",
@@ -162,8 +177,87 @@ export const lessons: Lesson[] = [
       "£4.50 = four pounds fifty.",
     ],
   },
+  lesson({
+    id: "pa1-phone",
+    level: "pre-a1",
+    unitId: "pa1-u2",
+    title: "Phone numbers and ages",
+    minutes: 7,
+    skill: "conversation",
+    icon: "Phone",
+    objectives: ["Say a phone number", "Ask for someone's number", "Ask How old are you?"],
+    canDo: "Say your phone number and ask someone's age",
+    nativeTip: {
+      hi: "फ़ोन नंबर एक-एक अंक करके बोलें। 0 को अक्सर oh कहते हैं, और 55 को double five। उम्र पूछने के लिए How old are you? और जवाब I'm 30 (I have 30 years नहीं)।",
+      bn: "ফোন নম্বর একটি একটি করে অঙ্ক বলুন। 0-কে প্রায়ই oh বলা হয়, আর 55 হলো double five। বয়স জানতে বলুন How old are you?, উত্তর I'm 30 (I have 30 years নয়)।",
+      es: "Los números de teléfono se dicen cifra a cifra. El 0 se dice a menudo oh, y 55 es double five. Para la edad: How old are you? — I'm 30 (no I have 30 years).",
+      fr: "On dit un numéro de téléphone chiffre par chiffre. 0 se dit souvent oh, et 55 se dit double five. Pour l’âge : How old are you? — I'm 30 (pas I have 30 years).",
+      pt: "Diga os números de telefone algarismo por algarismo. O 0 costuma ser oh, e 55 é double five. Para a idade: How old are you? — I'm 30 (e não I have 30 years).",
+      ar: "تُقال أرقام الهاتف رقمًا رقمًا. كثيرًا ما يُقال للصفر oh، و55 هي double five. للسؤال عن العمر: How old are you? والجواب I'm 30 (وليس I have 30 years).",
+      zh: "电话号码要一个数字一个数字地说。0 常读作 oh，55 读作 double five。问年龄说 How old are you?，回答 I'm 30（不说 I have 30 years）。",
+    },
+    cards: [
+      {
+        explain: [
+          'Say a **phone number** one number at a time. For **0**, people often say **oh**; you can also say **zero**.',
+          'When the same number comes twice, say **double**: *55* is "double five".',
+        ],
+        examples: [{ en: "My number is 07944 621: oh seven nine double four, six two one." }],
+        ask: [
+          mc("In a phone number, people often say 0 as …", ['"oh"', '"of"', '"one"'], 0, 'Say "oh" or "zero".'),
+          mc("How do you say 33 in a phone number?", ["double three", "thirty-three", "three three three"], 0, "Two of the same number: double three."),
+          blank("0123 = ___ one two three", ["oh", "zero"]),
+        ],
+      },
+      {
+        explain:
+          "Ask for a number: **What's your phone number?** or **What's your mobile number?** A **mobile** is a phone you carry with you (US English: *cell phone*).",
+        examples: [{ en: "Can I have your mobile number, please?" }],
+        ask: [
+          order("What's your phone number ?"),
+          translate(
+            {
+              hi: "आपका फ़ोन नंबर क्या है?",
+              bn: "আপনার ফোন নম্বর কত?",
+              es: "¿Cuál es tu número de teléfono?",
+              fr: "Quel est votre numéro de téléphone ?",
+              pt: "Qual é o seu número de telefone?",
+              ar: "ما رقم هاتفك؟",
+              zh: "你的电话号码是多少？",
+            },
+            "Ask someone for their phone number.",
+            ["what's your phone number", "what's your mobile number", "what's your number", "can i have your phone number"],
+          ),
+        ],
+      },
+      {
+        explain: [
+          "Ask about age: **How old are you?** Answer: **I'm 30.** or **I'm 30 years old.** For another person: **How old is he?** — **He's 12.**",
+          "**Old** is the opposite of **young** for people and animals: *a young woman, an old man*. For things, the opposite of **old** is **new**: *an old phone, a new phone*.",
+        ],
+        examples: [{ en: "How old are you? — I'm nineteen." }, { en: "My cat is old. She's fifteen." }],
+        ask: [
+          mc("How do you ask about age?", ["How old are you?", "How many are you?", "What years are you?"], 0),
+          blank("How ___ is your cat? — She's five.", "old"),
+          mc('The opposite of "young" is …', ["old", "new", "big"], 0),
+        ],
+      },
+    ],
+    review: [
+      "Phone numbers: one number at a time. 0 = oh or zero. 55 = double five.",
+      "What's your phone number? What's your mobile number?",
+      "How old are you? → I'm 30. old ↔ young (people), old ↔ new (things).",
+    ],
+    vocab: ["zero", "number", "mobile", "old", "young"],
+  }),
   {
     id: "pa1-colours",
+    canDo: "Name colours and say what colour something is",
+    cards: [
+      { explain: [0], examples: [1], ask: [0, 1, 4] },
+      { explain: [1, 2], examples: [0], ask: [2, 3] },
+      { explain: [3], examples: [2], ask: [5] },
+    ],
     level: "pre-a1",
     unitId: "pa1-u2",
     title: "Colours",
@@ -195,7 +289,7 @@ export const lessons: Lesson[] = [
       { en: "The sky is grey today.", note: "US: gray" },
       { en: "What colour is your phone? — It's black." },
     ],
-    vocab: ["red", "blue", "green"],
+    vocab: ["red", "blue", "green", "yellow", "orange", "purple", "pink", "brown", "black", "white", "grey", "colour"],
     exercises: [
       {
         type: "recall",
@@ -255,6 +349,12 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-objects",
+    canDo: "Name everyday things and ask what something is",
+    cards: [
+      { explain: [0], ask: [0, 1, 4] },
+      { explain: [1, 2], examples: [0, 1, 2], ask: [2, 5] },
+      { explain: [3], ask: [3, 6] },
+    ],
     level: "pre-a1",
     unitId: "pa1-u2",
     title: "Everyday objects",
@@ -286,7 +386,7 @@ export const lessons: Lesson[] = [
       { en: "What's that? — It's an umbrella." },
       { en: "This phone is new." },
     ],
-    vocab: ["phone", "key", "bag", "book"],
+    vocab: ["phone", "key", "bag", "book", "table", "umbrella", "pen", "bottle"],
     exercises: [
       {
         type: "recall",
@@ -359,4 +459,273 @@ export const lessons: Lesson[] = [
     ],
     grammarTopic: "articles",
   },
+  lesson({
+    id: "pa1-classroom",
+    level: "pre-a1",
+    unitId: "pa1-u2",
+    title: "In the classroom",
+    minutes: 8,
+    skill: "vocabulary",
+    icon: "School",
+    objectives: ["Name things in a classroom", "Understand instructions like Open your book", "Find a page by its number"],
+    canDo: "Name classroom things and follow simple instructions",
+    nativeTip: {
+      hi: "कक्षा के निर्देश क्रिया (verb) से शुरू होते हैं: Open your book. Write your name. Listen. पेज नंबर के लिए: Open your book at page 12।",
+      bn: "ক্লাসের নির্দেশ শুরু হয় ক্রিয়াপদ দিয়ে: Open your book. Write your name. Listen. পৃষ্ঠার জন্য বলা হয়: Open your book at page 12।",
+      es: "Las instrucciones de clase empiezan con el verbo: Open your book. Write your name. Listen. Para las páginas: Open your book at page 12.",
+      fr: "Les consignes en classe commencent par le verbe : Open your book. Write your name. Listen. Pour les pages : Open your book at page 12.",
+      pt: "As instruções na aula começam com o verbo: Open your book. Write your name. Listen. Para as páginas: Open your book at page 12.",
+      ar: "تبدأ تعليمات الصف بالفعل: Open your book. Write your name. Listen. وللصفحات نقول: Open your book at page 12.",
+      zh: "课堂指令以动词开头：Open your book. Write your name. Listen. 说页码时：Open your book at page 12。",
+    },
+    cards: [
+      {
+        explain:
+          "A **school** has classrooms. In a classroom there is **a board**, **a desk** and **a chair** for every student. You write with **a pen** or **a pencil** in **a notebook**.",
+        examples: [{ en: "The teacher writes on the board." }, { en: "My notebook is on the desk." }],
+        ask: [
+          match(
+            [
+              ["✏️", "pencil"],
+              ["📓", "notebook"],
+              ["🪑", "chair"],
+              ["📖", "book"],
+            ],
+            "Match the picture to the word.",
+          ),
+          recall("The big flat thing on the wall. The teacher writes on it.", ["board", "a board", "the board", "whiteboard"]),
+        ],
+      },
+      {
+        explain: [
+          "Teachers and books use short instructions: **Open** your book. **Close** your book. **Read** the text. **Write** your name. **Listen**. **Look** at the board.",
+          "An instruction starts with the verb. We don't say *you*: **Write** your name.",
+        ],
+        examples: [{ en: "Open your book, please." }, { en: "Listen and write the words." }],
+        ask: [
+          match(
+            [
+              ["📖", "Read"],
+              ["✍️", "Write"],
+              ["👂", "Listen"],
+              ["👀", "Look"],
+            ],
+            "Match the picture to the instruction.",
+          ),
+          blank("Please ___ your name here. ✍️", "write"),
+          mc('The opposite of "open" is …', ["close", "read", "listen"], 0),
+        ],
+      },
+      {
+        explain: "A book has **pages** with numbers. Say: **Open your book at page 12.** / **Look at page 30.**",
+        examples: [{ en: "Open your book at page twelve." }, { en: "What page is it? — Page fifty." }],
+        ask: [
+          order("Open your book at page ten ."),
+          translate(
+            {
+              hi: "कृपया अपनी किताब खोलिए।",
+              bn: "দয়া করে আপনার বই খুলুন।",
+              es: "Abre tu libro, por favor.",
+              fr: "Ouvrez votre livre, s’il vous plaît.",
+              pt: "Abra o seu livro, por favor.",
+              ar: "افتح كتابك من فضلك.",
+              zh: "请打开你的书。",
+            },
+            "Ask a student to open their book.",
+            ["open your book please", "please open your book", "open your book"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "Classroom things: a board, a desk, a pencil, a notebook, a page.",
+      "Instructions start with a verb: Open, Close, Read, Write, Listen, Look.",
+      "Open your book at page 12.",
+    ],
+    vocab: ["school", "pencil", "desk", "board", "notebook", "page", "open", "close", "read", "write", "listen", "look"],
+  }),
+  lesson({
+    id: "pa1-bag",
+    level: "pre-a1",
+    unitId: "pa1-u2",
+    title: "What's in your bag?",
+    minutes: 7,
+    skill: "vocabulary",
+    icon: "Wallet",
+    objectives: ["Name things you carry", "Say two keys, three pens", "Ask How many?"],
+    canDo: "Say what is in your bag and count things",
+    nativeTip: {
+      hi: "एक से ज़्यादा चीज़ों के लिए -s जोड़ें: one key, two keys। glasses और headphones हमेशा बहुवचन होते हैं। गिनती पूछने के लिए: How many keys? — Three keys।",
+      bn: "একের বেশি জিনিসের জন্য -s যোগ করুন: one key, two keys। glasses আর headphones সবসময় বহুবচন। গুনতে বলুন: How many keys? — Three keys।",
+      es: "Para más de una cosa, añade -s: one key, two keys. Glasses y headphones siempre van en plural. Para contar: How many keys? — Three keys.",
+      fr: "Pour plusieurs choses, ajoutez -s : one key, two keys. Glasses et headphones sont toujours au pluriel. Pour compter : How many keys? — Three keys.",
+      pt: "Para mais de uma coisa, acrescente -s: one key, two keys. Glasses e headphones estão sempre no plural. Para contar: How many keys? — Three keys.",
+      ar: "للجمع أضف -s: one key, two keys. الكلمتان glasses وheadphones دائمًا بصيغة الجمع. وللعدّ اسأل: How many keys? — Three keys.",
+      zh: "表示多个东西时加 -s：one key, two keys。glasses 和 headphones 总是用复数。数数时问：How many keys? — Three keys。",
+    },
+    cards: [
+      {
+        explain: [
+          "Things in a bag: **a wallet** (for money and cards), **a watch**, **glasses**, **headphones**, **a charger** for your phone, **keys** and **a bottle** of water.",
+          "**Glasses** and **headphones** are always plural: *my glasses*, *my headphones*.",
+        ],
+        examples: [{ en: "What's in your bag? — My phone, my wallet and my keys." }],
+        ask: [
+          match(
+            [
+              ["⌚", "watch"],
+              ["👓", "glasses"],
+              ["🎧", "headphones"],
+              ["🔑", "keys"],
+            ],
+            "Match the picture to the word.",
+          ),
+          recall("You keep your money and cards in it.", ["wallet", "a wallet"]),
+        ],
+      },
+      {
+        explain: [
+          "For more than one, add **-s**: *one key, two key**s***; *one pen, three pen**s***.",
+          "To count, ask **How many?**: *How many keys?* — *Three keys.*",
+        ],
+        examples: [{ en: "I have two pens and three keys." }, { en: "How many bags? — One bag." }],
+        ask: [
+          blank("one pen, two ___", "pens"),
+          spot("I have three key in my bag.", "key", "keys", "More than one: three keys."),
+          mc("🔑🔑🔑 How many keys?", ["one key", "two keys", "three keys"], 2),
+        ],
+      },
+      {
+        explain: "Ask a friend: **What's in your bag?** Answer with a list. Put **and** before the last thing: *My phone, my keys **and** my wallet.*",
+        examples: [{ en: "What's in your bag? — A notebook, two pens and my glasses." }],
+        ask: [
+          order("What's in your bag ?"),
+          translate(
+            {
+              hi: "मेरे पास दो पेन हैं।",
+              bn: "আমার কাছে দুটো কলম আছে।",
+              es: "Tengo dos bolígrafos.",
+              fr: "J’ai deux stylos.",
+              pt: "Eu tenho duas canetas.",
+              ar: "عندي قلمان.",
+              zh: "我有两支笔。",
+            },
+            "Say that you have two pens.",
+            ["i have two pens", "i've got two pens", "i have 2 pens"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "Things you carry: a wallet, a watch, glasses, headphones, a charger.",
+      "More than one: add -s. one key → two keys.",
+      "How many keys? → Three keys. What's in your bag?",
+    ],
+    vocab: ["wallet", "watch", "glasses", "headphones", "charger"],
+  }),
+  lesson({
+    id: "pa1-animals",
+    level: "pre-a1",
+    unitId: "pa1-u2",
+    title: "Animals",
+    minutes: 7,
+    skill: "vocabulary",
+    icon: "PawPrint",
+    objectives: ["Name common animals", "Say what pet you have", "Know plurals like mice"],
+    canDo: "Name animals and talk about pets",
+    nativeTip: {
+      hi: "ज़्यादातर जानवरों के बहुवचन में -s लगता है: two dogs। कुछ अलग हैं: one mouse, two mice; one fish, two fish। पालतू जानवर के बारे में पूछें: Do you have a pet?",
+      bn: "বেশির ভাগ প্রাণীর বহুবচনে -s হয়: two dogs। কিছু আলাদা: one mouse, two mice; one fish, two fish। পোষা প্রাণীর কথা জানতে বলুন: Do you have a pet?",
+      es: "La mayoría de los animales añaden -s en plural: two dogs. Algunos cambian: one mouse, two mice; one fish, two fish. Para preguntar por mascotas: Do you have a pet?",
+      fr: "La plupart des animaux prennent -s au pluriel : two dogs. Certains changent : one mouse, two mice ; one fish, two fish. Pour parler d’animaux : Do you have a pet?",
+      pt: "A maioria dos animais recebe -s no plural: two dogs. Alguns mudam: one mouse, two mice; one fish, two fish. Para perguntar sobre animais de estimação: Do you have a pet?",
+      ar: "معظم الحيوانات تأخذ -s في الجمع: two dogs. وبعضها مختلف: one mouse, two mice؛ one fish, two fish. وللسؤال عن الحيوانات الأليفة: Do you have a pet?",
+      zh: "大多数动物的复数加 -s：two dogs。有些不一样：one mouse, two mice；one fish, two fish。问别人养不养宠物：Do you have a pet?",
+    },
+    cards: [
+      {
+        explain: "Animals: **a dog**, **a cat**, **a bird**, **a fish**, **a rabbit**, **a mouse**, **a horse**, **a cow**.",
+        examples: [{ en: "🐶 a dog · 🐱 a cat · 🐦 a bird · 🐴 a horse · 🐄 a cow" }],
+        ask: [
+          match(
+            [
+              ["🐶", "dog"],
+              ["🐦", "bird"],
+              ["🐴", "horse"],
+              ["🐄", "cow"],
+            ],
+            "Match the picture to the word.",
+          ),
+          recall("🐰 What is this animal?", ["rabbit", "a rabbit"]),
+        ],
+      },
+      {
+        explain: [
+          "A **pet** is an animal that lives with you at home. Ask: **Do you have a pet?** Answer: **Yes, I have a cat.** / **No, I don't.**",
+          "Describe animals with colours: *a black cat*, *a white rabbit*.",
+        ],
+        examples: [{ en: "Do you have a pet? — Yes, I have a dog. His name is Max." }, { en: "My cat is black and white." }],
+        ask: [
+          mc('"Do you have a pet?" You have a cat. You say:', ["Yes, I have a cat.", "Yes, I am a cat.", "No, I have a cat."], 0),
+          order("I have a white rabbit ."),
+        ],
+      },
+      {
+        explain:
+          "Most animals add **-s** for more than one: *two dogs, three birds*. Some are different: **one mouse → two mice**, **one fish → two fish**.",
+        examples: [{ en: "One mouse, two mice." }, { en: "I have two fish: a red fish and a yellow fish." }],
+        ask: [
+          blank("one mouse, two ___", "mice"),
+          spot("I have three fishes at home.", "fishes", "fish", "Fish is the same for one and for more than one."),
+          translate(
+            {
+              hi: "क्या आपके पास कोई पालतू जानवर है?",
+              bn: "আপনার কি কোনো পোষা প্রাণী আছে?",
+              es: "¿Tienes una mascota?",
+              fr: "Vous avez un animal de compagnie ?",
+              pt: "Você tem um animal de estimação?",
+              ar: "هل عندك حيوان أليف؟",
+              zh: "你养宠物吗？",
+            },
+            "Ask someone if they have a pet.",
+            ["do you have a pet", "have you got a pet", "do you have any pets"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "Animals: a dog, a cat, a bird, a fish, a rabbit, a mouse, a horse, a cow.",
+      "A pet lives with you: Do you have a pet? → Yes, I have a cat.",
+      "one mouse → two mice · one fish → two fish",
+    ],
+    vocab: ["animal", "pet", "dog", "bird", "rabbit", "mouse", "horse", "cow"],
+  }),
 ];
+
+export const story = unitStory({
+  unitId: "pa1-u2",
+  title: "At the pet shop",
+  text: [
+    "Sara is twenty. Today she is at a pet shop with her friend Leo.",
+    "Sara: Look, Leo! A white rabbit!",
+    "Leo: It's very small. How old is it?",
+    "Woman: It's young. It's one year old.",
+    "Sara: How much is it?",
+    "Woman: It's forty pounds. The yellow bird is twenty-five pounds.",
+    "Sara: The rabbit, please!",
+    "Sara looks in her bag: her phone, two keys, a pen and her glasses. Where is her wallet?",
+    "Leo: Look! Your wallet is on the chair.",
+    "Sara: Thank you, Leo!",
+    "Woman: Can I have your name and phone number, please?",
+    "Sara: Sara Moreno. My number is oh seven seven double oh, three one four, double five two.",
+    "Now Sara has a pet: a white rabbit. Her name is Coco.",
+  ],
+  questions: [
+    mc("How old is Sara?", ["twenty", "twelve", "forty"], 0),
+    mc("What colour is the rabbit?", ["white", "yellow", "brown"], 0),
+    mc("How much is the rabbit?", ["£40", "£25", "£14"], 0),
+    mc("What is in Sara's bag?", ["a phone, two keys, a pen and glasses", "a rabbit and a bird", "a watch and a charger"], 0),
+    mc("Where is Sara's wallet?", ["on the chair", "in her bag", "on the desk"], 0),
+    mc("What is the rabbit's name?", ["Coco", "Leo", "Sara"], 0),
+  ],
+});

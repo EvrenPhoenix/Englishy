@@ -18,14 +18,14 @@ export const achievements = [
     title: "Foundations",
     description: "Complete every Pre-A1 lesson.",
     icon: "GraduationCap",
-    target: 17,
+    target: 24,
   },
   {
     id: "a1",
     title: "A1 explorer",
     description: "Complete every A1 lesson.",
     icon: "Trophy",
-    target: 26,
+    target: 80,
   },
   {
     id: "perfect",

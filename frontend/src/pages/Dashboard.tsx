@@ -1,35 +1,18 @@
 import * as React from "react";
 import { useNavigate, Link } from "react-router";
-import {
-  ArrowRight,
-  ArrowUp,
-  BookBookmark,
-  Check,
-  ChevronRight,
-  Dumbbell,
-  Flame,
-  MailOpen,
-  MessageCircle,
-  Trophy,
-  type LucideIcon,
-} from "lucide-react";
-import { LEVELS, LIMITS } from "../../../shared/constants";
-import { scenarios } from "../data/scenarios";
+import { ArrowRight, ArrowUp, Check, ChevronRight, Flame } from "lucide-react";
+import { LIMITS } from "../../../shared/constants";
 import { useTranslate } from "../i18n/provider";
 import { usePageMeta } from "../lib/use-page-meta";
-import { nextLesson } from "../lib/course";
-import {
-  courseProgress,
-  currentStreak,
-  dailyTotals,
-  revisionTopics,
-} from "../lib/progress-stats";
-import { progressStores, readProgressRecords } from "../lib/database";
-import { useStoredValue } from "../lib/use-stored-value";
+import { currentStreak, dailyTotals } from "../lib/progress-stats";
+import { lessonsForUnit, stopPath, unitNumber, unitStatus } from "../lib/course";
+import { useTodayPlan } from "../lib/use-today-plan";
+import { usePlanLabels } from "../lib/plan-labels";
+import type { TodayPlan } from "../lib/today-plan";
+import type { readProgressRecords } from "../lib/database";
 import { usePreferences } from "../components/PreferencesProvider";
 import { classes, ButtonLink } from "../components/ui";
-import { contentIcon } from "../components/content-icons";
-import { ProgressBar } from "../components/ProgressIndicators";
+import { ProgressBar, ProgressRing } from "../components/ProgressIndicators";
 function Skeleton({ className }: { className: string }) {
   return (
     <div
@@ -42,8 +25,9 @@ function tutorLink(message: string) {
   return `/tutor?new=${Date.now().toString(36)}&q=${encodeURIComponent(message.slice(0, LIMITS.messageChars))}&send=1`;
 }
 /**
- * Home answers one question: what next? One lesson to start, a short list of other things worth doing today (words
- * to review only when some are due), and a box to ask the tutor anything.
+ * Home is "Today": one plan for the day with up to three steps in order (review the words that are due, the next
+ * stop on the road, then a short task that uses it) and one button that always leads to the next step. Under it,
+ * where the learner is on the road, and a box to ask the tutor anything.
  */
 export function Dashboard() {
   const translate = useTranslate();
@@ -51,11 +35,7 @@ export function Dashboard() {
     title: translate("nav.home"),
     noindex: true,
   });
-  const records = useStoredValue(
-    progressStores,
-    readProgressRecords,
-    undefined,
-  );
+  const today = useTodayPlan();
   const hour = new Date().getHours();
   const greeting = translate(
     hour < 12
@@ -64,47 +44,49 @@ export function Dashboard() {
         ? "dashboard.afternoon"
         : "dashboard.evening",
   );
-  const isNewLearner = records ? records.activities.length === 0 : false;
+  const isNewLearner = today ? today.records.activities.length === 0 : false;
   return (
     <div className="mx-auto max-w-2xl">
-      {records ? (
+      {today ? (
         <DashboardOverview
-          data={records}
+          records={today.records}
+          plan={today.plan}
           title={isNewLearner ? translate("dashboard.welcome") : greeting}
         />
       ) : (
         <div className="space-y-4">
           <Skeleton className="h-12 w-2/3" />
-          <Skeleton className="h-56" />
+          <Skeleton className="h-72" />
         </div>
       )}
     </div>
   );
 }
 function DashboardOverview({
-  data,
+  records,
+  plan,
   title,
 }: {
-  data: Awaited<ReturnType<typeof readProgressRecords>>;
+  records: Awaited<ReturnType<typeof readProgressRecords>>;
+  plan: TodayPlan;
   title: string;
 }) {
   const t = useTranslate();
+  const labels = usePlanLabels();
   const { prefs } = usePreferences();
-  const { activities, lessons, vocab, results } = data;
-  const course = courseProgress(lessons);
-  const next = nextLesson(prefs.level, course.completed);
-  const minutes = dailyTotals(activities, 1)[0].minutes;
+  const minutes = dailyTotals(records.activities, 1)[0].minutes;
   const goal = prefs.dailyGoalMinutes;
-  const due = vocab.filter((word) => new Date(word.srs.due) <= new Date()).length;
-  const revision = revisionTopics(results);
-  const streak = currentStreak(activities);
-  const levelIndex = LEVELS.indexOf(prefs.level);
-  const scenario =
-    scenarios.filter((scenario) => LEVELS.indexOf(scenario.minLevel) <= Math.max(levelIndex, 1))[
-      new Date().getDate() % 3
-    ] ?? scenarios[0];
-  const NextIcon = next ? contentIcon(next.icon) : Trophy;
-  const saved = next ? lessons.find((lesson) => lesson.lessonId === next.id) : undefined;
+  const streak = currentStreak(records.activities);
+  // The time today's plan still needs: steps already done don't count.
+  const total = plan.steps.filter((step) => !step.done).reduce((sum, step) => sum + step.minutes, 0);
+  const { road } = plan;
+  const done = new Set(
+    records.lessons
+      .filter((row) => row.status === "completed")
+      .map((row) => row.lessonId),
+  );
+  const unit = road?.unit;
+  const status = unit && unitStatus(unit.id, done);
   return (
     <div>
       <header className="mb-7">
@@ -135,84 +117,105 @@ function DashboardOverview({
           <ChevronRight aria-hidden className="size-4.5 shrink-0 text-primary-text rtl:-scale-x-100" />
         </Link>
       )}
-      <section className="rounded-[1.5rem] bg-primary-soft p-6 sm:p-7" aria-labelledby="up-next">
-        {next ? (
-          <>
-            <div className="flex items-start gap-4">
-              <span
-                className="grid size-13 shrink-0 place-items-center rounded-2xl bg-surface text-primary-text shadow-card"
-                aria-hidden
-              >
-                <NextIcon className="size-6.5" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p id="up-next" className="text-sm font-medium text-primary-text">
-                  {saved ? t("lesson.inProgress") : t("learn.upNext")}
-                  {" · "}
-                  {t("common.minutes", { n: next.minutes })}
-                </p>
-                <h2 className="mt-0.5 text-[1.45rem] leading-snug font-semibold tracking-[-0.01em] text-balance">
-                  {next.title}
-                </h2>
-              </div>
-            </div>
-            <ButtonLink to={`/learn/${next.id}`} size="lg" iconEnd={ArrowRight} className="mt-6 w-full sm:w-auto">
-              {t(saved ? "dashboard.continue" : "common.start")}
-            </ButtonLink>
-          </>
-        ) : (
-          <div className="flex items-center gap-4">
-            <span
-              className="grid size-13 shrink-0 place-items-center rounded-2xl bg-surface text-primary-text shadow-card"
-              aria-hidden
-            >
-              <NextIcon className="size-6.5" />
-            </span>
-            <p id="up-next" className="font-medium">
-              {t("home.allDone")}
+      <section className="rounded-[1.5rem] bg-primary-soft p-5 sm:p-7" aria-labelledby="today-plan">
+        <div className="flex items-center gap-4">
+          <ProgressRing
+            value={plan.steps.length ? plan.done / plan.steps.length : 1}
+            size={60}
+            stroke={6}
+            label={t("today.stepsDone", { done: plan.done, total: plan.steps.length })}
+          >
+            {plan.done}
+            {"/"}
+            {plan.steps.length}
+          </ProgressRing>
+          <div className="min-w-0">
+            <h2 id="today-plan" className="text-[1.35rem] leading-snug font-semibold tracking-[-0.01em]">
+              {t("today.plan")}
+            </h2>
+            <p className="text-sm text-primary-text/80">
+              {plan.next ? t("today.about", { n: total }) : t("today.allDone")}
             </p>
           </div>
-        )}
-        <div className="mt-6 flex items-center gap-4">
-          <ProgressBar
-            value={course.completedCount / course.total}
-            label={t("home.lessonsDone", { done: course.completedCount, total: course.total })}
-            className="h-1.5 flex-1 bg-surface/80"
-          />
-          <Link to="/learn" className="shrink-0 rounded text-sm text-primary-text/80 hover:text-primary-text">
-            {t("home.lessonsDone", { done: course.completedCount, total: course.total })}
-          </Link>
         </div>
+        <ol className="mt-5 space-y-2">
+          {plan.steps.map((step, index) => {
+            const isNext = step === plan.next;
+            return (
+              <li key={step.kind}>
+                <Link
+                  to={step.to}
+                  className={classes(
+                    "group flex items-center gap-3.5 rounded-2xl bg-surface px-4 py-3.5 transition-shadow hover:shadow-card",
+                    isNext && "ring-2 ring-primary/35",
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className={classes(
+                      "grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold tabular-nums",
+                      step.done
+                        ? "bg-success-soft text-success"
+                        : isNext
+                          ? "bg-primary text-on-primary"
+                          : "bg-surface-2 text-muted",
+                    )}
+                  >
+                    {step.done ? <Check className="size-4.5" strokeWidth={2.6} /> : index + 1}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className={classes("block leading-snug font-medium", step.done && "text-muted")}>
+                      {labels.title(step)}
+                    </span>
+                    <span className="block text-sm text-muted">{labels.detail(step)}</span>
+                  </span>
+                  <ChevronRight
+                    aria-hidden
+                    className="size-4.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                  />
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+        {plan.next ? (
+          <ButtonLink to={plan.next.to} size="lg" iconEnd={ArrowRight} className="mt-6 w-full sm:w-auto">
+            {t("common.continue")}
+          </ButtonLink>
+        ) : (
+          road && (
+            <ButtonLink to={stopPath(road)} size="lg" variant="secondary" iconEnd={ArrowRight} className="mt-6 w-full sm:w-auto">
+              {t("today.keepGoing")}
+            </ButtonLink>
+          )
+        )}
       </section>
-      <section aria-labelledby="keep-going" className="mt-9">
-        <h2 id="keep-going" className="mb-3 text-[1.1rem] font-semibold tracking-[-0.01em]">
-          {t("dashboard.suggested")}
-        </h2>
-        <ul className="card divide-y divide-border overflow-hidden">
-          {due > 0 && (
-            <PracticeRow
-              to="/vocabulary?review=1"
-              icon={BookBookmark}
-              title={t("home.review")}
-              body={t("home.reviewDue", { n: due })}
-              badge={String(due)}
+      {unit && status && road && (
+        <Link
+          to={`/learn#${unit.id}`}
+          className="group mt-4 flex items-center gap-4 rounded-[1.25rem] px-5 py-4 ring-1 ring-border hover:bg-surface-2/60"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium">
+              {t("learn.unit", { n: unitNumber(unit) })}
+              {" · "}
+              {unit.title}
+            </span>
+            <span className="block text-sm text-muted">
+              {road.kind === "lesson"
+                ? t("learn.lessonOf", { n: road.lesson.number, total: lessonsForUnit(unit.id).length })
+                : t(road.kind === "story" ? "learn.storyNext" : "learn.checkpointNext")}
+            </span>
+            <ProgressBar
+              value={status.completed / status.lessons}
+              label={`${status.completed} / ${status.lessons}`}
+              className="mt-2.5 h-1.5 w-full max-w-60"
             />
-          )}
-          <PracticeRow
-            to="/practise"
-            icon={Dumbbell}
-            title={t("nav.practise")}
-            body={revision.length ? `${revision.length} × ${revision[0].title}` : t("home.practiseBody")}
-          />
-          <PracticeRow to="/reallife" icon={MailOpen} title={t("nav.reallife")} body={t("home.realLifeBody")} />
-          <PracticeRow
-            to={`/conversation/${scenario.id}`}
-            icon={MessageCircle}
-            title={t("home.talk")}
-            body={t("home.talkBody", { scenario: scenario.title })}
-          />
-        </ul>
-      </section>
+          </span>
+          <ChevronRight aria-hidden className="size-4.5 shrink-0 text-muted rtl:-scale-x-100" />
+        </Link>
+      )}
+      {!road && <p className="mt-4 px-1 text-muted">{t("home.allDone")}</p>}
       <AskBar />
     </div>
   );
@@ -264,44 +267,5 @@ function AskBar() {
         </button>
       </form>
     </section>
-  );
-}
-function PracticeRow({
-  to,
-  icon: Icon,
-  title,
-  body,
-  badge,
-}: {
-  to: string;
-  icon: LucideIcon;
-  title: string;
-  body: string;
-  badge?: string;
-}) {
-  return (
-    <li>
-      <Link to={to} className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface-2/60">
-        <span
-          className="relative grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-primary-text"
-          aria-hidden
-        >
-          <Icon className="size-5" />
-          {badge && (
-            <span className="absolute -end-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-primary px-1 text-[0.68rem] font-semibold text-on-primary">
-              {badge}
-            </span>
-          )}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-medium">{title}</span>
-          <span className="line-clamp-2 text-sm text-muted">{body}</span>
-        </span>
-        <ChevronRight
-          className="size-4.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-          aria-hidden
-        />
-      </Link>
-    </li>
   );
 }

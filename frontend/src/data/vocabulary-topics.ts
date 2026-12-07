@@ -12,4 +12,10 @@ export const vocabularyTopics: VocabularyTopic[] = [
   { id: "verbs", title: "Common verbs", icon: "Footprints" },
   { id: "describe", title: "Describing things", icon: "Sparkles" },
   { id: "work", title: "Work and study", icon: "BriefcaseBusiness" },
+  { id: "numbers", title: "Numbers and money", icon: "Hash" },
+  { id: "animals", title: "Animals", icon: "PawPrint" },
+  { id: "home", title: "Home", icon: "Sofa" },
+  { id: "countries", title: "Countries and languages", icon: "Globe" },
+  { id: "free-time", title: "Free time", icon: "Bike" },
+  { id: "health", title: "Health and feelings", icon: "HeartPulse" },
 ];

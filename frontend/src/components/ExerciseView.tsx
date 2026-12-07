@@ -71,7 +71,8 @@ type Phase = "answering" | "correct" | "incorrect";
 
 /**
  * One exercise with checking, hints, feedback and retry. The first answer is reported
- * through `onAnswered`; retries are practice only.
+ * through `onAnswered`; retries are practice only. Lessons turn retry off (`allowRetry`), since a missed question
+ * comes back before the lesson ends, and can add a line to the feedback (`note`).
  */
 export function ExerciseView({
   exercise,
@@ -80,6 +81,8 @@ export function ExerciseView({
   onContinue,
   onSkip,
   isLast,
+  allowRetry = true,
+  note,
 }: {
   exercise: Exercise;
   savedAnswer?: SavedAnswer;
@@ -87,6 +90,8 @@ export function ExerciseView({
   onContinue: () => void;
   onSkip: () => void;
   isLast: boolean;
+  allowRetry?: boolean;
+  note?: ReactNode;
 }) {
   const t = useTranslate();
   const [phase, setPhase] = useState<Phase>(
@@ -177,6 +182,7 @@ export function ExerciseView({
       )}
       {answered && (
         <Feedback correct={phase === "correct"} exercise={exercise}>
+          {note}
           <div className="mt-4 flex flex-wrap gap-2">
             <Button
               ref={continueButton}
@@ -187,7 +193,7 @@ export function ExerciseView({
             >
               {t(isLast ? "common.done" : "common.continue")}
             </Button>
-            {phase === "incorrect" && (
+            {phase === "incorrect" && allowRetry && (
               <Button
                 variant="secondary"
                 size="lg"
@@ -538,10 +544,17 @@ function TypedAnswer({
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => input.current?.focus(), []);
   const parts = question.split("___");
+  // A sentence to correct that comes back unchanged is wrong, however close it is to the answer.
+  const unchanged =
+    prefill !== undefined &&
+    checkText(value, [prefill], { strictSpelling: true, caseSensitive }) ===
+      "correct";
   const check = () =>
     value.trim() &&
     onCheck(
-      checkText(value, accepted, { strictSpelling: strict, caseSensitive }),
+      unchanged
+        ? "incorrect"
+        : checkText(value, accepted, { strictSpelling: strict, caseSensitive }),
       value.trim(),
     );
   return (

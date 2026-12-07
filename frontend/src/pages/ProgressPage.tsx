@@ -2,9 +2,12 @@ import { Link } from "react-router";
 import { usePageMeta } from "../lib/use-page-meta";
 import { useTranslate } from "../i18n/provider";
 import { LEVEL_LABELS } from "../../../shared/constants";
-import { Check, Flame } from "lucide-react";
+import { Award, Check, ChevronRight, Flame } from "lucide-react";
 import { usePreferences } from "../components/PreferencesProvider";
 import { PageHeader, Section, classes } from "../components/ui";
+import { levelComplete, unitStatus, unitsForLevel } from "../lib/course";
+import { tomorrow } from "../lib/vocab";
+import { availableLevels } from "../data/course-metadata";
 import { WordStageBar } from "../components/WordStages";
 import { ActivityChart } from "../components/ActivityChart";
 import { ProgressBar } from "../components/ProgressIndicators";
@@ -68,17 +71,13 @@ export function ProgressPage() {
   ];
   if (prefs.streaksEnabled)
     thisWeek.push(["Day streak", currentStreak(activities)]);
-  const levels = [
-    ["pre-a1", course.preA1],
-    ["a1", course.a1],
-  ] as const;
   const row = "flex items-center gap-4 px-5 py-4";
-  // What you have done, in four parts: this week, the course, your words and achievements. What to do next is on
-  // Home and Practise.
+  // What you can do, then what you have done: this week, your words and achievements. What to do next is on Home.
   return (
     <div>
       <PageHeader title={translate("nav.progress")} />
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
+      <CanDo lessons={lessons} vocab={vocab} />
+      <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col-reverse gap-2">
             <dt className="text-[0.95rem] text-muted">{stat.label}</dt>
@@ -118,41 +117,6 @@ export function ProgressPage() {
               </div>
             </div>
           </div>
-        </Section>
-        <Section
-          title="Course"
-          id="progress-course"
-          action={
-            <Link
-              to="/learn"
-              className="-me-2 inline-flex min-h-11 items-center rounded-lg px-2 text-sm text-primary-text hover:underline"
-            >
-              {translate("nav.learn")}
-            </Link>
-          }
-        >
-          <ul className="card divide-y divide-border overflow-hidden">
-            {levels.map(([level, progress]) => (
-              <li key={level} className={row}>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-medium">
-                    {LEVEL_LABELS[level].code}
-                    {" · "}
-                    {translate(`level.${level}`)}
-                  </span>
-                  <ProgressBar
-                    value={progress.completed / progress.total}
-                    label={`${LEVEL_LABELS[level].code}: ${progress.completed} of ${progress.total}`}
-                    tone="success"
-                    className="mt-2.5 h-1.5"
-                  />
-                </span>
-                <span className="w-12 shrink-0 self-end text-end text-sm text-muted tabular-nums">
-                  {progress.completed}/{progress.total}
-                </span>
-              </li>
-            ))}
-          </ul>
         </Section>
         <Section
           title="Words"
@@ -242,5 +206,123 @@ export function ProgressPage() {
         </Section>
       </div>
     </div>
+  );
+}
+
+/** Progress as things the learner can do: each unit's goal, done, in progress or still ahead. */
+function CanDo({
+  lessons,
+  vocab,
+}: {
+  lessons: { lessonId: string; status: string }[];
+  vocab: { srs: { due: string } }[];
+}) {
+  const translate = useTranslate();
+  const done = new Set(
+    lessons.filter((row) => row.status === "completed").map((row) => row.lessonId),
+  );
+  // Words to review now, counted as Today counts them; when there are none, those due by the end of tomorrow.
+  const now = Date.now();
+  const dueNow = vocab.filter((word) => new Date(word.srs.due).getTime() <= now).length;
+  const dayAfterTomorrow = tomorrow(tomorrow()).getTime();
+  const dueSoon = vocab.filter((word) => new Date(word.srs.due).getTime() < dayAfterTomorrow).length;
+  const levelLine = availableLevels
+    .map((level) => {
+      const units = unitsForLevel(level);
+      const started = units.some((unit) => unitStatus(unit.id, done).completed > 0);
+      const code = LEVEL_LABELS[level].code;
+      return levelComplete(level, done)
+        ? translate("progress.levelComplete", { level: code })
+        : started
+          ? translate("progress.levelInProgress", { level: code })
+          : null;
+    })
+    .filter(Boolean)
+    .join(" · ");
+  // The certificate to show: the highest level finished, else the level being worked on.
+  const finished = availableLevels.filter((level) => levelComplete(level, done));
+  const working = availableLevels.find((level) => !levelComplete(level, done));
+  return (
+    <section aria-labelledby="progress-can-do">
+      <h2 id="progress-can-do" className="text-[1.35rem] font-semibold tracking-[-0.01em]">
+        {translate("progress.canDo")}
+      </h2>
+      {levelLine && <p className="mt-1 text-muted">{levelLine}</p>}
+      <ul className="card mt-4 divide-y divide-border overflow-hidden">
+        {availableLevels.flatMap((level) =>
+          unitsForLevel(level).map((unit) => {
+            const status = unitStatus(unit.id, done);
+            return (
+              <li key={unit.id}>
+                <Link
+                  to={`/learn#${unit.id}`}
+                  className="flex items-center gap-3.5 px-5 py-3.5 hover:bg-surface-2/60"
+                >
+                  <span
+                    aria-hidden
+                    className={classes(
+                      "grid size-8 shrink-0 place-items-center rounded-full",
+                      status.finished
+                        ? "bg-success-soft text-success"
+                        : status.completed
+                          ? "bg-primary-soft text-primary-text"
+                          : "bg-surface-2 text-muted",
+                    )}
+                  >
+                    {status.finished ? (
+                      <Check className="size-4.5" strokeWidth={2.6} />
+                    ) : (
+                      <span className="size-2 rounded-full bg-current" />
+                    )}
+                  </span>
+                  <span
+                    className={classes(
+                      "min-w-0 flex-1 leading-snug",
+                      status.finished ? "font-medium" : !status.completed && "text-muted",
+                    )}
+                    lang="en"
+                  >
+                    {unit.canDo}
+                  </span>
+                  {!status.finished && status.completed > 0 && (
+                    <span className="shrink-0 text-sm text-muted tabular-nums">
+                      {status.completed}/{status.lessons}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            );
+          }),
+        )}
+      </ul>
+      <p className="mt-3 px-1 text-sm text-muted">
+        {translate("progress.wordsLearned", { n: vocab.length })}
+        {" · "}
+        {dueNow
+          ? translate("progress.reviewToday", { n: dueNow })
+          : translate("progress.reviewTomorrow", { n: dueSoon })}
+      </p>
+      <div className="mt-4 space-y-2">
+        {finished.map((level) => (
+          <Link
+            key={level}
+            to={`/progress/certificate/${level}`}
+            className="group flex items-center gap-4 rounded-[1.25rem] bg-accent-soft px-5 py-4"
+          >
+            <Award className="size-6 shrink-0 text-accent" aria-hidden />
+            <span className="min-w-0 flex-1 font-medium">
+              {translate("progress.certificateReady", { level: LEVEL_LABELS[level].code })}
+            </span>
+            <ChevronRight className="size-4.5 shrink-0 text-muted rtl:-scale-x-100" aria-hidden />
+          </Link>
+        ))}
+        {working && (
+          <p className="flex items-center gap-4 rounded-[1.25rem] px-5 py-4 text-sm text-muted ring-1 ring-border">
+            <Award className="size-6 shrink-0" aria-hidden />
+            {translate("progress.certificateHint", { level: LEVEL_LABELS[working].code })}
+          </p>
+        )}
+      </div>
+    </section>
   );
 }

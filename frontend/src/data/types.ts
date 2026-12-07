@@ -36,6 +36,15 @@ export type Exercise = { id: string; explanation?: string; hint?: string } & (
   | { type: "recall"; clue: string; answers: string[] }
   | { type: "write"; prompt: string; minWords: number; sample?: string }
 );
+/**
+ * One teaching card of a lesson: explanation paragraphs and examples to read, then the questions that practise them.
+ * The numbers are positions in the lesson's explanation, examples and exercises.
+ */
+export interface LessonCard {
+  explain: number[];
+  examples?: number[];
+  ask: number[];
+}
 export interface Lesson {
   id: string;
   level: CourseLevel;
@@ -52,12 +61,35 @@ export interface Lesson {
   review: string[];
   vocab?: string[];
   grammarTopic?: string;
+  /** What the learner can do after the lesson, shown when it ends: "You can now …". */
+  canDo?: string;
+  /** The order the lesson teaches in. Every explanation paragraph, example and exercise is on exactly one card. */
+  cards?: LessonCard[];
+}
+/** A lesson as the course map lists it, without its content. */
+export interface LessonSummary {
+  id: string;
+  title: string;
+  minutes: number;
+  icon: string;
 }
 export interface Unit {
   id: string;
   level: CourseLevel;
   title: string;
   description: string;
+  /** The unit's goal, said as something the learner will be able to do. */
+  canDo: string;
+  /** The role-play that puts the unit to use (a scenario id). */
+  scenario: string;
+}
+/** A short story at the end of a unit, written with the words the course has taught so far. */
+export interface Story {
+  unitId: string;
+  title: string;
+  /** Paragraphs; a line that starts with a name and a colon is a line of dialogue. */
+  text: string[];
+  questions: Exercise[];
 }
 export interface GrammarTopic {
   id: string;

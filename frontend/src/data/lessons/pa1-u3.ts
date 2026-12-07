@@ -1,8 +1,16 @@
+import { mc, story as unitStory } from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 export const lessons: Lesson[] = [
   {
     id: "pa1-pronouns",
+    canDo: "Use I, you, he, she, it, we and they",
+    cards: [
+      { explain: [0, 1], examples: [0, 1], ask: [0, 1, 2, 5] },
+      { explain: [2], examples: [2], ask: [3, 4] },
+      { explain: [3], ask: [6] },
+    ],
+    vocab: ["people", "boy", "girl", "person"],
     level: "pre-a1",
     unitId: "pa1-u3",
     title: "I, you, he, she, it, we, they",
@@ -107,6 +115,12 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-family",
+    canDo: "Talk about your family with my, his and her",
+    cards: [
+      { explain: [0], examples: [1], ask: [0, 1, 6] },
+      { explain: [1], examples: [0], ask: [3, 4, 5] },
+      { explain: [2, 3], examples: [2], ask: [2] },
+    ],
     level: "pre-a1",
     unitId: "pa1-u3",
     title: "My family",
@@ -138,7 +152,7 @@ export const lessons: Lesson[] = [
       { en: "I have two brothers and one sister." },
       { en: "Leo is my aunt's son. He is my cousin." },
     ],
-    vocab: ["mother", "father", "sister", "brother"],
+    vocab: ["mother", "father", "sister", "brother", "family", "parents", "son", "daughter", "grandmother", "grandfather"],
     exercises: [
       {
         type: "match",
@@ -209,6 +223,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-days",
+    canDo: "Say the days of the week and use on Monday",
+    cards: [
+      { explain: [0, 1, 3], examples: [2], ask: [0, 1, 3] },
+      { explain: [2], examples: [0], ask: [2] },
+      { explain: [4], examples: [1], ask: [4] },
+    ],
+    vocab: ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "weekend", "day", "week", "today", "tomorrow", "yesterday"],
     level: "pre-a1",
     unitId: "pa1-u3",
     title: "Days of the week",
@@ -297,6 +318,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-months",
+    canDo: "Say the months and when your birthday is",
+    cards: [
+      { explain: [0], ask: [0, 1] },
+      { explain: [1], examples: [1], ask: [3] },
+      { explain: [2, 3], examples: [0, 2], ask: [2, 4, 5] },
+    ],
+    vocab: ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "month", "birthday", "spring", "summer", "autumn", "winter"],
     level: "pre-a1",
     unitId: "pa1-u3",
     title: "Months and seasons",
@@ -390,6 +418,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-food",
+    canDo: "Name food and drinks and say what you like",
+    cards: [
+      { explain: [0], ask: [1, 2] },
+      { explain: [1], ask: [0, 3] },
+      { explain: [2], examples: [0, 1], ask: [4, 6] },
+      { explain: [3], examples: [2], ask: [5] },
+    ],
     level: "pre-a1",
     unitId: "pa1-u3",
     title: "Food and drinks",
@@ -421,7 +456,7 @@ export const lessons: Lesson[] = [
       { en: "I don't like coffee. I like tea." },
       { en: "Can I have some water, please?" },
     ],
-    vocab: ["water", "bread", "apple", "rice"],
+    vocab: ["water", "bread", "apple", "rice", "milk", "tea", "coffee", "egg", "chicken", "fish", "fruit", "juice", "like"],
     exercises: [
       {
         type: "recall",
@@ -497,6 +532,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-clothes",
+    canDo: "Name clothes and say what you are wearing",
+    cards: [
+      { explain: [0], ask: [0, 1] },
+      { explain: [1], examples: [1], ask: [2] },
+      { explain: [2, 3], examples: [0, 2], ask: [3, 4, 5] },
+    ],
+    vocab: ["shirt", "shoes", "jacket", "t-shirt", "dress", "skirt", "coat", "jumper", "socks", "hat", "trousers", "jeans", "wear"],
     level: "pre-a1",
     unitId: "pa1-u3",
     title: "Clothes",
@@ -593,6 +635,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-body",
+    canDo: "Name parts of the body and say what hurts",
+    cards: [
+      { explain: [0], examples: [0], ask: [0, 4] },
+      { explain: [1], examples: [1], ask: [1, 2, 5] },
+      { explain: [2], examples: [2], ask: [3] },
+    ],
+    vocab: ["head", "hand", "eye", "foot", "hair", "ear", "nose", "mouth", "arm", "leg", "back", "tooth", "hurt"],
     level: "pre-a1",
     unitId: "pa1-u3",
     title: "The body",
@@ -686,6 +735,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "pa1-help",
+    canDo: "Ask someone to repeat, explain or help",
+    cards: [
+      { explain: [0, 1], examples: [0], ask: [0, 1, 4] },
+      { explain: [2], examples: [1, 2], ask: [2, 3, 5] },
+      { explain: [3], ask: [6] },
+    ],
+    vocab: ["help", "understand", "repeat", "slowly", "mean", "say", "english"],
     level: "pre-a1",
     unitId: "pa1-u3",
     title: "Asking for help",
@@ -803,3 +859,28 @@ export const lessons: Lesson[] = [
     ],
   },
 ];
+
+export const story = unitStory({
+  unitId: "pa1-u3",
+  title: "Omar's birthday",
+  text: [
+    "It's May. Today is Sunday, and it's Omar's birthday. He is eight. His family is at home: his mother, his father, his sister Lina and his grandmother.",
+    "Omar is wearing a new blue T-shirt and black jeans. Lina is wearing a yellow dress.",
+    "Grandmother: Happy birthday, Omar! This is for you.",
+    "Omar opens it. It's a red hat!",
+    "Omar: Thank you! I love it!",
+    "They eat chicken, rice and vegetables. Omar and Lina drink orange juice.",
+    "Lina: Grandma, what does \"delicious\" mean?",
+    "Grandmother: It means very, very good. This chicken is delicious!",
+    "Lina: My birthday is in December. In winter!",
+    "In the evening, Omar is tired. He says: \"Good night, everyone!\"",
+  ],
+  questions: [
+    mc("What day is it?", ["Sunday", "Saturday", "Monday"], 0),
+    mc("How old is Omar today?", ["eight", "eighteen", "eleven"], 0),
+    mc("What is Lina wearing?", ["a yellow dress", "a blue T-shirt", "black jeans"], 0),
+    mc("Grandmother says: \"This is for you.\" What is it?", ["a red hat", "a pen", "a cat"], 0),
+    mc("What does \"delicious\" mean?", ["very, very good", "very cold", "very small"], 0),
+    mc("When is Lina's birthday?", ["in December", "in May", "in July"], 0),
+  ],
+});
