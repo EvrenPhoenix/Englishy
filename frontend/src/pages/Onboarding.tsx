@@ -23,7 +23,6 @@ import {
   UI_LANGUAGES,
   NATIVE_LANGUAGES,
 } from "../../../shared/constants";
-import { BRAND } from "../../../shared/brand";
 import { usePageMeta } from "../lib/use-page-meta";
 import { useTranslate } from "../i18n/provider";
 import { usePreferences } from "../components/PreferencesProvider";
@@ -124,6 +123,7 @@ export function Onboarding() {
                 title={LANGUAGE_NAMES[language].native}
                 description={LANGUAGE_NAMES[language].english}
                 lang={language}
+                descriptionLang="en"
               />
             ))}
           </div>
@@ -150,10 +150,11 @@ export function Onboarding() {
                 title={LANGUAGE_NAMES[language].native}
                 description={
                   language === "other"
-                    ? "Explanations will use simple English"
+                    ? translate("onboarding.otherHelp")
                     : LANGUAGE_NAMES[language].english
                 }
                 lang={language === "other" ? undefined : language}
+                descriptionLang={language === "other" ? undefined : "en"}
               />
             ))}
           </div>
@@ -275,7 +276,7 @@ export function Onboarding() {
               >
                 {minutes}
                 <span className="block text-sm font-normal text-muted">
-                  min
+                  {translate("onboarding.min")}
                 </span>
               </button>
             ))}
@@ -306,7 +307,7 @@ export function Onboarding() {
                   }
                 }}
                 className="field mt-1 h-9 w-full px-1 text-center font-semibold"
-                aria-label="Custom daily goal in minutes"
+                aria-label={translate("onboarding.customAria")}
               />
             </label>
           </div>
@@ -327,12 +328,14 @@ export function Onboarding() {
                 onClick={() => void update({ variety: "british" })}
                 title={translate("onboarding.british")}
                 description="colour · flat · holiday · lift"
+                descriptionLang="en"
               />
               <ChoiceCard
                 selected={prefs.variety === "american"}
                 onClick={() => void update({ variety: "american" })}
                 title={translate("onboarding.american")}
                 description="color · apartment · vacation · elevator"
+                descriptionLang="en"
               />
             </div>
           </div>
@@ -345,7 +348,7 @@ export function Onboarding() {
         <Link
           to="/"
           className="inline-flex items-center rounded-lg"
-          aria-label={`${BRAND.name} home`}
+          aria-label={translate("app.brandHome")}
         >
           <Brand small />
         </Link>

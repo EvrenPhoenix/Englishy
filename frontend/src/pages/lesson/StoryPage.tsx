@@ -33,11 +33,12 @@ const DIALOGUE = /^([A-Z][\w'.-]*(?: [A-Z][\w'.-]*)?):\s+(.*)$/;
 
 /**
  * Story text. On a phone each line of dialogue reads "Name: words" across the full width, like a textbook; where
- * there is more room, speakers' names sit in a column as wide as the longest one, so every line lines up.
+ * there is more room, speakers' names sit in a column as wide as the longest one, so every line lines up. It is
+ * English text, so it reads left to right, name first, in every interface language.
  */
 export function StoryText({ story }: { story: Story }) {
   return (
-    <div className="@container" lang="en">
+    <div className="@container" lang="en" dir="ltr">
       <div className="flex flex-col gap-4 text-[1.0625rem] leading-[1.8] @min-[28rem]:grid @min-[28rem]:grid-cols-[max-content_minmax(0,1fr)] @min-[28rem]:gap-x-3">
         {story.text.map((paragraph, i) => {
           const line = DIALOGUE.exec(paragraph);
@@ -93,6 +94,7 @@ function StoryRun({ story, unitNumber }: { story: Story; unitNumber: number }) {
         <QuestionRun
           exercises={story.questions}
           label={story.title}
+          labelLang="en"
           before={
             <details className="mb-6 rounded-2xl bg-surface-2 px-4 py-3">
               <summary className="cursor-pointer text-sm font-medium text-primary-text">
@@ -122,7 +124,10 @@ function StoryRun({ story, unitNumber }: { story: Story; unitNumber: number }) {
             <BookOpen className="size-4" aria-hidden />
             {t("story.label")}
           </p>
-          <h1 className="mt-2 text-[1.9rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.3rem]">
+          <h1
+            className="mt-2 text-[1.9rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.3rem]"
+            lang="en"
+          >
             {story.title}
           </h1>
           <p className="mt-2 text-muted">{t("story.intro")}</p>
@@ -148,9 +153,7 @@ function StoryRun({ story, unitNumber }: { story: Story; unitNumber: number }) {
           </p>
           <div className="mt-8 flex flex-col items-stretch gap-2 sm:flex-row sm:justify-center">
             <ButtonLink to={`/learn/${story.unitId}/checkpoint`} size="lg" iconEnd={ArrowRight}>
-              {t("today.next")}
-              {": "}
-              {t("learn.checkpoint")}
+              {t("today.nextLine", { title: t("learn.checkpoint") })}
             </ButtonLink>
             <ButtonLink to={`/learn#${story.unitId}`} variant="secondary" size="lg">
               {t("nav.learn")}

@@ -2,7 +2,7 @@ import * as React from "react";
 import { Link } from "react-router";
 import { usePageMeta } from "../lib/use-page-meta";
 import { sitePages } from "../data/page-meta";
-import { useTranslate } from "../i18n/provider";
+import { useTranslate, type MessageKey } from "../i18n/provider";
 import { LEVELS, LEVEL_LABELS } from "../../../shared/constants";
 import { usePreferences } from "../components/PreferencesProvider";
 import { classes } from "../components/ui";
@@ -13,6 +13,16 @@ import { scenarios } from "../data/scenarios";
 import { scenarioChats } from "../lib/conversations";
 import { learnerDatabase } from "../lib/storage-keys";
 import { useStoredValue } from "../lib/use-stored-value";
+// The scenario categories' names, in the learner's language.
+const categoryNames: Record<(typeof scenarioCategories)[number]["id"], MessageKey> = {
+  all: "conversation.cat.all",
+  social: "conversation.cat.social",
+  daily: "conversation.cat.daily",
+  travel: "conversation.cat.travel",
+  work: "conversation.cat.work",
+  health: "conversation.cat.health",
+};
+
 export function ConversationList() {
   const translate = useTranslate();
   const { prefs } = usePreferences();
@@ -36,7 +46,7 @@ export function ConversationList() {
       <div
         className="-mx-1 mb-8 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
         role="group"
-        aria-label="Category"
+        aria-label={translate("common.category")}
       >
         {scenarioCategories.map((option) => (
           <button
@@ -51,7 +61,7 @@ export function ConversationList() {
                 : "bg-surface text-text/85 ring-1 ring-border hover:ring-border-strong",
             )}
           >
-            {option.label}
+            {translate(categoryNames[option.id])}
           </button>
         ))}
       </div>
@@ -74,19 +84,24 @@ export function ConversationList() {
                   <Icon className="size-5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-medium">{scenario.title}</span>
-                  <span className="line-clamp-1 text-sm text-muted">
+                  <span className="block font-medium" lang="en">
+                    {scenario.title}
+                  </span>
+                  <span className="line-clamp-1 text-sm text-muted" lang="en">
                     {scenario.setting}
                   </span>
                   <span className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted">
                     <span>
-                      {"From "}
-                      {LEVEL_LABELS[scenario.minLevel].code}
+                      {translate("conversation.from", {
+                        level: LEVEL_LABELS[scenario.minLevel].code,
+                      })}
                     </span>
                     {challenge && (
                       <>
                         <span aria-hidden>·</span>
-                        <span className="text-accent">Challenge</span>
+                        <span className="text-accent">
+                          {translate("conversation.challenge")}
+                        </span>
                       </>
                     )}
                     {done && (
@@ -94,7 +109,7 @@ export function ConversationList() {
                         <span aria-hidden>·</span>
                         <span className="inline-flex items-center gap-1 text-success">
                           <CircleCheck className="size-3.5" aria-hidden />
-                          Practised
+                          {translate("conversation.practised")}
                         </span>
                       </>
                     )}

@@ -4,6 +4,7 @@ import type { VocabularyWord } from "../../data/types";
 import { loadWordBank } from "../../data/word-bank";
 import { vocabularyTopics } from "../../data/vocabulary-topics";
 import { usePreferences } from "../../components/PreferencesProvider";
+import { useTranslate } from "../../i18n/provider";
 import { classes, Button } from "../../components/ui";
 import { contentIcon } from "../../components/content-icons";
 import { LoadFailed } from "../../components/LoadFailed";
@@ -11,6 +12,7 @@ import { saveWord, wordFromBank } from "../../lib/vocab";
 
 export function Browse({ saved }: { saved: Set<string> }) {
   const { prefs } = usePreferences();
+  const t = useTranslate();
   const [topic, setTopic] = useState(vocabularyTopics[0].id);
   const [query, setQuery] = useState("");
   const search = useDeferredValue(query.toLowerCase().trim());
@@ -56,7 +58,7 @@ export function Browse({ saved }: { saved: Set<string> }) {
   return (
     <div>
       <label className="relative mb-4 block">
-        <span className="sr-only">Search all words</span>
+        <span className="sr-only">{t("vocab.searchAll")}</span>
         <Search
           className="pointer-events-none absolute start-3 top-1/2 size-4.5 -translate-y-1/2 text-muted"
           aria-hidden
@@ -65,7 +67,7 @@ export function Browse({ saved }: { saved: Set<string> }) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           type="search"
-          placeholder={`Search ${vocabulary.length} words, in any language`}
+          placeholder={t("vocab.searchPlaceholder", { n: vocabulary.length })}
           className="field h-11 w-full ps-10 pe-3"
         />
       </label>
@@ -73,7 +75,7 @@ export function Browse({ saved }: { saved: Set<string> }) {
         <div
           className="-mx-1 mb-6 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
           role="group"
-          aria-label="Topics"
+          aria-label={t("vocab.topics")}
         >
           {vocabularyTopics.map((item) => {
             const Icon = contentIcon(item.icon);
@@ -90,7 +92,8 @@ export function Browse({ saved }: { saved: Set<string> }) {
                     : "bg-surface text-text/85 ring-1 ring-border hover:ring-border-strong",
                 )}
               >
-                <Icon className="size-4" aria-hidden /> {item.title}
+                <Icon className="size-4" aria-hidden />{" "}
+                <span lang="en">{item.title}</span>
               </button>
             );
           })}
@@ -110,9 +113,9 @@ export function Browse({ saved }: { saved: Set<string> }) {
                     {entry.word}
                   </p>
                   <p className="text-sm text-muted">
-                    {entry.pos}
+                    <span lang="en">{entry.pos}</span>
                     {" · "}
-                    <span title="Broad British IPA">{entry.ipa}</span>
+                    <span title={t("vocab.ipa")}>{entry.ipa}</span>
                   </p>
                 </div>
                 <Button
@@ -125,16 +128,18 @@ export function Browse({ saved }: { saved: Set<string> }) {
                     void saveWord(wordFromBank(entry, prefs.nativeLanguage))
                   }
                 >
-                  {isSaved ? "Saved" : "Save"}
+                  {isSaved ? t("settings.saved") : t("common.save")}
                 </Button>
               </div>
-              <p className="mt-2.5">{entry.definition}</p>
+              <p className="mt-2.5" lang="en">
+                {entry.definition}
+              </p>
               {language && translation && (
                 <p className="mt-1 text-muted" lang={language}>
                   {translation}
                 </p>
               )}
-              <p className="mt-auto pt-3 text-sm text-muted italic">
+              <p className="mt-auto pt-3 text-sm text-muted italic" lang="en">
                 {"“"}
                 {entry.examples[0]}
                 {"”"}
@@ -143,11 +148,7 @@ export function Browse({ saved }: { saved: Set<string> }) {
           );
         })}
       </ul>
-      <p className="mt-8 text-sm text-muted">
-        IPA shows a broad British pronunciation for reference. American
-        pronunciation can differ. Translations give the most common meaning;
-        context can change them.
-      </p>
+      <p className="mt-8 text-sm text-muted">{t("vocab.ipaNote")}</p>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from "react";
 import { useParams } from "react-router";
 import { ArrowRight, Flag, RotateCcw, Trophy } from "lucide-react";
 import { useTranslate } from "../../i18n/provider";
+import { Interpolate } from "../../components/Interpolate";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { Button, ButtonLink } from "../../components/ui";
 import { usePageMeta } from "../../lib/use-page-meta";
@@ -204,12 +205,15 @@ function CheckpointRun({
           <h1
             id="checkpoint-title"
             className="mt-2 text-[1.9rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.3rem]"
+            lang="en"
           >
             {unit.title}
           </h1>
-          <p className="mt-3 text-[1.0625rem]">
-            <span className="text-muted">{t("learn.goal")}: </span>
-            <span lang="en">{unit.canDo}</span>
+          <p className="mt-3 text-[1.0625rem] text-muted">
+            <Interpolate
+              text={t("learn.goalLine")}
+              values={{ goal: <span className="text-text" lang="en">{unit.canDo}</span> }}
+            />
           </p>
           <p className="mt-6 text-muted">
             {t("checkpoint.intro", {
@@ -263,9 +267,12 @@ function CheckpointRun({
           <div className="mt-8 flex flex-col items-stretch gap-2 sm:flex-row sm:justify-center">
             {result.passed && following ? (
               <ButtonLink to={`/learn/${following.id}`} size="lg" iconEnd={ArrowRight}>
-                {t("today.next")}
-                {": "}
-                {following.title}
+                <span>
+                  <Interpolate
+                    text={t("today.nextLine")}
+                    values={{ title: <span lang="en">{following.title}</span> }}
+                  />
+                </span>
               </ButtonLink>
             ) : !result.passed ? (
               <Button

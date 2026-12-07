@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { useTranslate } from "./i18n/provider";
 import { NotFound } from "./pages/NotFound";
 import { createBrowserRouter, Navigate, Outlet } from "react-router";
 import { AppShell } from "./components/AppShell";
@@ -22,31 +23,32 @@ const pages: Record<Destination, React.ReactElement> = Object.fromEntries(
   Object.entries(appPages).map(([id, Page]) => [id, <Page />]),
 ) as Record<Destination, React.ReactElement>;
 
+function PublicLoading() {
+  const t = useTranslate();
+  return (
+    <div className="mx-auto max-w-4xl p-6">
+      <div className="space-y-3" role="status" aria-label={t("app.loading")}>
+        <div
+          className="animate-pulse rounded-2xl bg-surface-2 h-9 w-1/2"
+          aria-hidden
+        />
+        <div
+          className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full"
+          aria-hidden
+        />
+        <div
+          className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full"
+          aria-hidden
+        />
+      </div>
+    </div>
+  );
+}
+
 /** Public pages get the same error boundary and loading state as the app shell. */
 const publicPage = (page: ReactNode) => (
   <ErrorBoundary>
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-4xl p-6">
-          <div className="space-y-3" role="status" aria-label="Loading…">
-            <div
-              className="animate-pulse rounded-2xl bg-surface-2 h-9 w-1/2"
-              aria-hidden
-            />
-            <div
-              className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full"
-              aria-hidden
-            />
-            <div
-              className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full"
-              aria-hidden
-            />
-          </div>
-        </div>
-      }
-    >
-      {page}
-    </Suspense>
+    <Suspense fallback={<PublicLoading />}>{page}</Suspense>
   </ErrorBoundary>
 );
 

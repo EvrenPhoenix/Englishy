@@ -11,7 +11,7 @@ import {
   type WritingFeedback,
 } from "../../../shared/schemas";
 import { writingModes } from "../data/catalogues";
-import { useTranslate } from "../i18n/provider";
+import { useTranslate, type MessageKey } from "../i18n/provider";
 import {
   Badge,
   classes,
@@ -44,6 +44,17 @@ const highlight: Record<FeedbackCategory, string> = {
   clarity: "bg-accent-soft decoration-accent",
   structure: "bg-accent-soft decoration-accent",
   style: "bg-surface-3 decoration-border-strong",
+};
+
+// The writing modes' names and hints, in the learner's language.
+const modeText: Record<WritingMode, [MessageKey, MessageKey]> = {
+  everyday: ["writing.mode.everyday", "writing.mode.everyday.hint"],
+  email: ["writing.mode.email", "writing.mode.email.hint"],
+  academic: ["writing.mode.academic", "writing.mode.academic.hint"],
+  business: ["writing.mode.business", "writing.mode.business.hint"],
+  creative: ["writing.mode.creative", "writing.mode.creative.hint"],
+  exam: ["writing.mode.exam", "writing.mode.exam.hint"],
+  grammar: ["writing.mode.grammar", "writing.mode.grammar.hint"],
 };
 
 function readDraft() {
@@ -126,7 +137,7 @@ export function WritingPage() {
     } catch (err) {
       setError(
         err instanceof Error && err.message === "invalid"
-          ? "The feedback could not be checked. Please try again."
+          ? t("writing.invalid")
           : aiErrorMessage(err),
       );
     } finally {
@@ -171,18 +182,19 @@ export function WritingPage() {
           <div className="card p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-lg font-semibold">Feedback</h2>
+                <h2 className="text-lg font-semibold">
+                  {t("writing.feedback")}
+                </h2>
                 <p className="mt-1">{review.data.summary}</p>
               </div>
               <div className="flex gap-2">
                 <Badge tone={errorCount ? "danger" : "success"}>
-                  {errorCount}
-                  {" error"}
-                  {errorCount === 1 ? "" : "s"}
+                  {t(errorCount === 1 ? "writing.errorsOne" : "writing.errorsMany", {
+                    n: errorCount,
+                  })}
                 </Badge>
                 <Badge tone="indigo">
-                  {issues.length - errorCount}
-                  {" optional"}
+                  {t("writing.optionalCount", { n: issues.length - errorCount })}
                 </Badge>
               </div>
             </div>
@@ -199,15 +211,12 @@ export function WritingPage() {
                 ))}
               </ul>
             )}
-            <p className="mt-3 text-sm text-muted">
-              AI feedback can be wrong. If a suggestion changes your meaning,
-              reject it.
-            </p>
+            <p className="mt-3 text-sm text-muted">{t("writing.aiCaution")}</p>
           </div>
           <div className="grid gap-5 lg:grid-cols-5">
             <div className="card p-5 lg:col-span-3">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-semibold">Your text</h2>
+                <h2 className="font-semibold">{t("writing.yourText")}</h2>
                 <label className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"
@@ -215,7 +224,7 @@ export function WritingPage() {
                     onChange={(event) => setShowOptional(event.target.checked)}
                     className="size-4 accent-[var(--primary)]"
                   />
-                  Show optional suggestions
+                  {t("writing.showOptional")}
                 </label>
               </div>
               <p className="whitespace-pre-wrap leading-loose" lang="en">
@@ -227,7 +236,12 @@ export function WritingPage() {
                       key={i}
                       type="button"
                       onClick={() => setFocused(segment.issue!)}
-                      aria-label={`${issues[segment.issue].optional ? "Suggestion" : "Error"}: ${segment.text}`}
+                      aria-label={t(
+                        issues[segment.issue].optional
+                          ? "writing.suggestionAt"
+                          : "writing.errorAt",
+                        { text: segment.text },
+                      )}
                       className={classes(
                         "rounded px-0.5 underline decoration-2 underline-offset-4",
                         highlight[issues[segment.issue].category],
@@ -241,14 +255,11 @@ export function WritingPage() {
                   ),
                 )}
               </p>
-              <p className="mt-4 text-sm text-muted">
-                Solid underline = error. Dotted underline = optional
-                improvement. Select a highlight to see the explanation.
-              </p>
+              <p className="mt-4 text-sm text-muted">{t("writing.legend")}</p>
             </div>
             <div className="space-y-3 lg:col-span-2">
               {issues.length === 0 && (
-                <Notice tone="success">No mistakes found. Great work!</Notice>
+                <Notice tone="success">{t("writing.noMistakes")}</Notice>
               )}
               <ul className="space-y-2">
                 {issues.map((issue, i) =>
@@ -262,16 +273,27 @@ export function WritingPage() {
                     >
                       <div className="flex flex-wrap items-center gap-1.5">
                         <Badge tone={issue.optional ? "indigo" : "danger"}>
-                          {issue.optional ? "Optional" : "Error"}
+                          {issue.optional
+                            ? t("common.optional")
+                            : t("writing.error")}
                         </Badge>
-                        <Badge className="capitalize">{issue.category}</Badge>
+                        <Badge className="capitalize">
+                          {t(`feedback.${issue.category}`)}
+                        </Badge>
                       </div>
                       <p className="mt-2">
-                        <span className="line-through decoration-danger/60">
+                        <span
+                          className="line-through decoration-danger/60"
+                          lang="en"
+                        >
                           {issue.original}
                         </span>
                         {" → "}
-                        <strong>{issue.suggestion || "(remove)"}</strong>
+                        {issue.suggestion ? (
+                          <strong lang="en">{issue.suggestion}</strong>
+                        ) : (
+                          <strong>{t("writing.removeIt")}</strong>
+                        )}
                       </p>
                       <p className="mt-1 text-muted">{issue.explanation}</p>
                       <div className="mt-2 flex gap-2">
@@ -282,7 +304,9 @@ export function WritingPage() {
                           onClick={() => toggle(i)}
                           aria-pressed={accepted.has(i)}
                         >
-                          {accepted.has(i) ? "Accepted" : "Accept"}
+                          {accepted.has(i)
+                            ? t("writing.accepted")
+                            : t("writing.accept")}
                         </Button>
                         {accepted.has(i) && (
                           <Button
@@ -291,7 +315,7 @@ export function WritingPage() {
                             icon={X}
                             onClick={() => toggle(i)}
                           >
-                            Reject
+                            {t("writing.reject")}
                           </Button>
                         )}
                       </div>
@@ -303,16 +327,14 @@ export function WritingPage() {
           </div>
           <div className="card p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-semibold">
-                Corrected text (with accepted suggestions)
-              </h2>
+              <h2 className="font-semibold">{t("writing.correctedText")}</h2>
               <Button
                 size="sm"
                 variant="secondary"
                 icon={copied === "corrected" ? Check : Copy}
                 onClick={() => void copy("corrected", corrected)}
               >
-                {copied === "corrected" ? "Copied" : "Copy"}
+                {copied === "corrected" ? t("chat.copied") : t("chat.copy")}
               </Button>
             </div>
             <p className="mt-3 whitespace-pre-wrap leading-relaxed" lang="en">
@@ -322,14 +344,14 @@ export function WritingPage() {
           {review.data.improved && (
             <div className="card p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-semibold">Improved version</h2>
+                <h2 className="font-semibold">{t("writing.improved")}</h2>
                 <Button
                   size="sm"
                   variant="secondary"
                   icon={copied === "improved" ? Check : Copy}
                   onClick={() => void copy("improved", review.data.improved!)}
                 >
-                  {copied === "improved" ? "Copied" : "Copy"}
+                  {copied === "improved" ? t("chat.copied") : t("chat.copy")}
                 </Button>
               </div>
               <p className="mt-3 whitespace-pre-wrap leading-relaxed" lang="en">
@@ -345,17 +367,17 @@ export function WritingPage() {
                 setReview(null);
               }}
             >
-              Edit and check again
+              {t("writing.editAgain")}
             </Button>
             <Button variant="secondary" onClick={() => setReview(null)}>
-              Back to my original
+              {t("writing.backToOriginal")}
             </Button>
           </div>
         </>
       ) : (
         <div className="space-y-6">
           <fieldset className="min-w-0">
-            <legend className="font-medium">Type of writing</legend>
+            <legend className="font-medium">{t("writing.type")}</legend>
             <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible">
               {WRITING_MODES.map((id) => (
                 <button
@@ -373,51 +395,53 @@ export function WritingPage() {
                       : "bg-surface text-text/85 ring-1 ring-border hover:ring-border-strong",
                   )}
                 >
-                  {writingModes[id].label}
+                  {t(modeText[id][0])}
                 </button>
               ))}
             </div>
             <p id="writing-mode-hint" className="mt-2 text-sm text-muted">
-              {writingModes[mode].hint}
+              {t(modeText[mode][1])}
             </p>
           </fieldset>
           <label className="block">
-            <span className="font-medium">Task or question (optional)</span>
+            <span className="font-medium">{t("writing.task")}</span>
             <input
               value={task}
               onChange={(event) => setTask(event.target.value)}
               maxLength={300}
-              placeholder="e.g. Write an email to your manager asking for a day off."
+              placeholder={t("writing.taskPlaceholder")}
               className="field mt-2 h-11 w-full px-3.5"
             />
           </label>
           <label className="block">
-            <span className="font-medium">Your text</span>
+            <span className="font-medium">{t("writing.yourText")}</span>
             <textarea
               value={text}
               onChange={(event) => setText(event.target.value)}
               rows={10}
               lang="en"
-              placeholder="Start writing here…"
+              placeholder={t("writing.placeholder")}
               className="field mt-2 min-h-64 w-full p-5 text-[1.0625rem] leading-[1.75]"
             />
           </label>
           <div className="-mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
             <span>
-              {words}
-              {" words · "}
+              {t(words === 1 ? "writing.wordsOne" : "writing.wordsMany", {
+                n: words,
+              })}
+              {" · "}
               <span className={tooLong ? "font-semibold text-danger" : ""}>
-                {text.length}
-                {"/"}
-                {LIMITS.writingChars}
-                {" characters"}
+                {t("writing.chars", {
+                  n: text.length,
+                  max: LIMITS.writingChars,
+                })}
               </span>
             </span>
-            <span>Your draft is kept on this device until you clear it.</span>
+            <span>{t("writing.draftKept")}</span>
           </div>
           <SwitchRow
-            label="Also suggest an improved version"
-            description="A more natural rewrite that keeps your meaning."
+            label={t("writing.improvedLabel")}
+            description={t("writing.improvedHelp")}
             checked={wantImproved}
             onChange={setWantImproved}
           />
@@ -440,7 +464,7 @@ export function WritingPage() {
               }
               onClick={() => void check()}
             >
-              {checking ? "Checking your writing…" : "Get feedback"}
+              {checking ? t("writing.checking") : t("writing.getFeedback")}
             </Button>
             {checking && (
               <Button variant="ghost" onClick={() => request.current?.abort()}>
@@ -449,7 +473,7 @@ export function WritingPage() {
             )}
             {text && !checking && (
               <Button variant="ghost" onClick={() => setText("")}>
-                Clear
+                {t("common.clear")}
               </Button>
             )}
           </div>

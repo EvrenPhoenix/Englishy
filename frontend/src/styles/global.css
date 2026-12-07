@@ -64,11 +64,13 @@
     border-color: var(--border);
     box-shadow: var(--shadow-hover);
   }
-  /* A text box: white, a quiet edge, teal when you type in it. */
+  /* A text box: white, a quiet edge, teal when you type in it. A hint or text too long for a narrow box ends in
+     "…" instead of stopping mid-word. */
   .field {
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-radius: 0.875rem;
+    text-overflow: ellipsis;
     transition:
       border-color 0.15s,
       box-shadow 0.15s;
@@ -81,6 +83,7 @@
   }
   .field::placeholder {
     color: var(--muted);
+    text-overflow: ellipsis;
   }
   /* A soft tinted area, for grouping without a box. */
   .tint {
@@ -288,6 +291,10 @@ html[lang="bn"] body,
 html[lang="ar"] body {
   line-height: 1.75;
 }
+/* In a right-to-left language, a paragraph takes its direction from its own text, so English in one reads left to
+   right. English course content always does: an English phrase inside a translated line is isolated, so its
+   punctuation stays at its end ("How do you feel?", not "?How do you feel"), and an English block reads left to
+   right. */
 [dir="rtl"]
   :where(
     p,
@@ -301,7 +308,8 @@ html[lang="ar"] body {
     label,
     summary,
     figcaption,
-    blockquote
+    blockquote,
+    :lang(en)
   ) {
   unicode-bidi: plaintext;
 }

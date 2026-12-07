@@ -1,5 +1,5 @@
 import type { Exercise } from "../../data/types";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslate } from "../../i18n/provider";
 import { ProgressBar } from "../../components/ProgressIndicators";
 import {
@@ -10,15 +10,18 @@ import {
 import type { LessonOutcome } from "../../lib/storage-keys";
 import { FocusBar } from "./FocusBar";
 
-/** Questions one after another, each answered once, for a story or a checkpoint. `before` shows above each one. */
+/** Questions one after another, each answered once, for a story or a checkpoint. `before` shows above each one;
+ * `labelLang` marks a label that is English course content, such as a story's title. */
 export function QuestionRun({
   exercises,
   label,
+  labelLang,
   before,
   onDone,
 }: {
   exercises: Exercise[];
   label: string;
+  labelLang?: string;
   before?: ReactNode;
   onDone: (outcomes: Record<string, LessonOutcome>) => void;
 }) {
@@ -26,6 +29,7 @@ export function QuestionRun({
   const [index, setIndex] = useState(0);
   const [outcomes, setOutcomes] = useState<Record<string, LessonOutcome>>({});
   const main = useRef<HTMLDivElement>(null);
+  const labelId = useId();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
     main.current?.focus({ preventScroll: true });
@@ -52,8 +56,10 @@ export function QuestionRun({
       </FocusBar>
       <div ref={main} tabIndex={-1} className="outline-none">
         {before}
-        <section aria-label={label} key={exercise.id}>
-          <p className="mb-2 text-sm font-medium text-primary-text">{label}</p>
+        <section aria-labelledby={labelId} key={exercise.id}>
+          <p id={labelId} className="mb-2 text-sm font-medium text-primary-text" lang={labelLang}>
+            {label}
+          </p>
           <ExerciseView
             exercise={exercise}
             onAnswered={(outcome: ExerciseOutcome) =>

@@ -17,6 +17,7 @@ import {
   type ReplyResult,
   type UnderstandResult,
 } from "../../../shared/schemas";
+import { translate, type MessageKey } from "../i18n/provider";
 import { newId } from "./activity";
 import { storageKeys } from "./storage-keys";
 import { newSrs, saveWord } from "./vocab";
@@ -33,30 +34,30 @@ export type RealLifeEntry =
       result: ReplyResult;
     };
 
-/** Texts to try Understand with. */
-export const realLifeExamples = [
+/** Texts to try Understand with: their names are translated, the texts stay English. */
+export const realLifeExamples: readonly { label: MessageKey; text: string }[] = [
   {
-    label: "Message from work",
+    label: "realLife.example.work",
     text: "Hi, we're short-staffed this weekend. Could you cover Saturday's 7am–3pm shift? Please confirm your availability by EOD Thursday. Thanks, Priya",
   },
   {
-    label: "School letter",
+    label: "realLife.example.school",
     text: "Dear Parents, Year 4 will visit the Science Museum on Friday 14 March. Please return the signed consent form and £8 by Monday. Children need a packed lunch and must arrive by 8:30am.",
   },
   {
-    label: "Missed delivery",
+    label: "realLife.example.delivery",
     text: "Sorry we missed you. Your parcel could not be delivered as no one was available to sign for it. We will try again tomorrow between 9am and 1pm, or you can collect it from your local depot after 4pm today. Bring photo ID and this card.",
   },
   {
-    label: "Bank text",
+    label: "realLife.example.bank",
     text: "ALERT: Your bank account has been suspended due to unusual activity. Verify your details within 24 hours at bit.ly/secure-bank-verify to avoid permanent closure.",
   },
-] as const;
+];
 
-export const toneOptions: { value: ReplyTone; label: string; hint: string }[] = [
-  { value: "friendly", label: "Friendly", hint: "For friends, family and colleagues you know well." },
-  { value: "polite", label: "Polite", hint: "For a manager, teacher, landlord, doctor's office or shop." },
-  { value: "formal", label: "Formal", hint: "For an official office, a company you don't know, or a job application." },
+export const toneOptions: { value: ReplyTone; label: MessageKey; hint: MessageKey }[] = [
+  { value: "friendly", label: "realLife.tone.friendly", hint: "realLife.tone.friendly.hint" },
+  { value: "polite", label: "realLife.tone.polite", hint: "realLife.tone.polite.hint" },
+  { value: "formal", label: "realLife.tone.formal", hint: "realLife.tone.formal.hint" },
 ];
 
 /** `lang` and `dir` for text written in the learner's explanation language. */
@@ -166,14 +167,19 @@ export async function saveRealLifeWord(word: RealLifeWord, level: Level) {
   });
 }
 
-/** A correction as a review card: the better English on the front, what to avoid and why on the back. */
+/**
+ * A correction as a review card: the better English on the front, what to avoid and why on the back. The "Not:" is in
+ * the language of the explanation beside it: English with an English one, else the language the app shows.
+ */
 export function fixAsWord(
   fix: { original: string; better: string; why: string },
   explainsInEnglish: boolean,
 ): RealLifeWord {
   return {
     english: fix.better,
-    definition: explainsInEnglish ? `${fix.why} (Not: "${fix.original}")` : `Not: "${fix.original}"`,
+    definition: explainsInEnglish
+      ? `${fix.why} (Not: "${fix.original}")`
+      : translate("realLife.not", { original: fix.original }),
     translation: explainsInEnglish ? null : fix.why,
     example: null,
   };

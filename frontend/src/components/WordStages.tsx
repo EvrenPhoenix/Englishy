@@ -1,3 +1,4 @@
+import { useTranslate } from "../i18n/provider";
 import type { WordStage } from "../lib/vocab";
 import { classes } from "./ui";
 
@@ -16,6 +17,7 @@ export function WordStageBar({
 }: {
   counts: Record<WordStage, number>;
 }) {
+  const t = useTranslate();
   const total = wordStages.reduce((sum, stage) => sum + counts[stage], 0);
   return (
     <div>
@@ -47,7 +49,9 @@ export function WordStageBar({
               <span className="text-[1.35rem] leading-none font-semibold">
                 {counts[stage]}
               </span>{" "}
-              <span className="text-sm text-muted capitalize">{stage}</span>
+              <span className="text-sm text-muted">
+                {t(`wordStages.${stage}` as const)}
+              </span>
             </span>
           </li>
         ))}

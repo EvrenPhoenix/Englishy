@@ -8,6 +8,7 @@
 // other `ln-` entry.
 
 import { useSyncExternalStore } from "react";
+import { translate } from "../i18n/provider";
 import { AiError } from "./ai-error";
 import { storageKeys } from "./storage-keys";
 
@@ -19,17 +20,17 @@ export const ownKeyModels = [
   {
     id: "nvidia/nemotron-3.5-super-vl:free",
     name: "Nemotron 3.5 Super",
-    note: "The same model as Englishy's own AI.",
+    note: "ownKey.noteSame",
   },
   {
     id: "nvidia/nemotron-3-ultra-550b-a55b:free",
     name: "Nemotron 3 Ultra",
-    note: "NVIDIA's largest model. Slower.",
+    note: "ownKey.noteLargest",
   },
   {
     id: "nvidia/nemotron-3.5-lightning:free",
     name: "Nemotron 3.5 Lightning",
-    note: "The fastest. Shorter answers.",
+    note: "ownKey.noteFastest",
   },
 ] as const;
 export type OwnKeyModel = (typeof ownKeyModels)[number]["id"];
@@ -93,13 +94,10 @@ export const keyHint = (key: string) => "…" + key.slice(-4);
 /** A quick look at what was pasted, before asking OpenRouter. */
 export function keyProblem(raw: string): string | null {
   const key = raw.trim();
-  if (!key) return "Paste your OpenRouter key first.";
-  if (/^nvapi-/i.test(key))
-    return "That's an NVIDIA key (nvapi-…). NVIDIA only accepts calls from servers, not from web pages, so it can't work here. Create a free OpenRouter key instead: it reaches the same NVIDIA models.";
-  if (!/^sk-or-/.test(key))
-    return "That doesn't look like an OpenRouter key. OpenRouter keys start with sk-or-.";
-  if (!/^[\x21-\x7e]{20,300}$/.test(key))
-    return "The key looks incomplete or has extra characters. Copy it again from OpenRouter.";
+  if (!key) return translate("ownKey.pasteFirst");
+  if (/^nvapi-/i.test(key)) return translate("ownKey.nvidiaKey");
+  if (!/^sk-or-/.test(key)) return translate("ownKey.notOpenRouter");
+  if (!/^[\x21-\x7e]{20,300}$/.test(key)) return translate("ownKey.incomplete");
   return null;
 }
 
@@ -259,54 +257,27 @@ export function openRouterError(status: number, message = "", retryAfter?: numbe
   const text = message.toLowerCase();
   switch (status) {
     case 401:
-      return new AiError(
-        "invalid_key",
-        "OpenRouter did not accept your key. It may be mistyped, disabled or deleted.",
-      );
+      return new AiError("invalid_key", translate("ownKey.invalidKey"));
     case 402:
-      return new AiError(
-        "no_credits",
-        "OpenRouter paused your key because the account balance is below zero.",
-      );
+      return new AiError("no_credits", translate("ownKey.noCredits"));
     case 403:
-      return new AiError("refused", "OpenRouter's safety check refused this message.");
+      return new AiError("refused", translate("ownKey.refused"));
     case 404:
       if (text.includes("data policy") || text.includes("privacy"))
-        return new AiError(
-          "privacy_settings",
-          "Your OpenRouter privacy settings don't allow the providers that run these free models.",
-        );
-      return new AiError(
-        "model_unavailable",
-        "These free models aren't available on OpenRouter right now.",
-      );
+        return new AiError("privacy_settings", translate("ownKey.privacy"));
+      return new AiError("model_unavailable", translate("ownKey.modelUnavailable"));
     case 408:
-      return new AiError("timeout", "Your key's model took too long to reply.");
+      return new AiError("timeout", translate("ownKey.slow"));
     case 429:
       if (text.includes("per-day") || text.includes("per day"))
-        return new AiError(
-          "daily_limit",
-          "Your key has used today's free messages. They come back at midnight UTC.",
-        );
+        return new AiError("daily_limit", translate("ownKey.dailyLimit"));
       if (text.includes("per-min") || text.includes("per min"))
-        return new AiError(
-          "rate_limited",
-          "Your key reached the free limit of 20 messages a minute.",
-          retryAfter,
-        );
-      return new AiError(
-        "upstream_unavailable",
-        "The free NVIDIA models are busy right now.",
-        retryAfter,
-      );
+        return new AiError("rate_limited", translate("ownKey.minuteLimit"), retryAfter);
+      return new AiError("upstream_unavailable", translate("ownKey.modelsBusy"), retryAfter);
     case 400:
-      return new AiError("invalid_request", "OpenRouter could not use this request.");
+      return new AiError("invalid_request", translate("ownKey.badRequest"));
     default:
-      return new AiError(
-        "upstream_unavailable",
-        "The free NVIDIA models are busy or unavailable right now.",
-        retryAfter,
-      );
+      return new AiError("upstream_unavailable", translate("ownKey.modelsDown"), retryAfter);
   }
 }
 
@@ -336,7 +307,7 @@ export interface KeyInfo {
 /** Asks OpenRouter about the key. Doesn't use up a free message. */
 export async function checkKey(key: string, signal?: AbortSignal): Promise<KeyInfo> {
   if (typeof navigator !== "undefined" && !navigator.onLine)
-    throw new AiError("offline", "You are offline. Checking a key needs an internet connection.");
+    throw new AiError("offline", translate("ownKey.offline"));
   let response: Response;
   try {
     response = await fetch(`${OPENROUTER}/key`, {
@@ -346,10 +317,7 @@ export async function checkKey(key: string, signal?: AbortSignal): Promise<KeyIn
       signal,
     });
   } catch {
-    throw new AiError(
-      "network",
-      "Could not reach OpenRouter. Check your connection (or any ad or content blocker for openrouter.ai) and try again.",
-    );
+    throw new AiError("network", translate("ownKey.unreachable"));
   }
   if (!response.ok) throw await errorFromOpenRouter(response);
   const data = (await response.json())?.data ?? {};
