@@ -1,8 +1,16 @@
+import { blank, fix, lesson, match, mc, order, reading, recall, story as unitStory, translate } from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 export const lessons: Lesson[] = [
   {
     id: "a1-places",
+    canDo: "Name places in town and say what there is",
+    cards: [
+      { explain: [0], ask: [0, 5] },
+      { explain: [1], examples: [0, 1], ask: [1, 2, 4] },
+      { explain: [2], examples: [2], ask: [3, 6, 7] },
+    ],
+    vocab: ["bank", "supermarket", "pharmacy", "hospital", "library", "park", "station", "post-office", "restaurant", "museum", "cinema"],
     level: "a1",
     unitId: "a1-u6",
     title: "Places in town",
@@ -99,8 +107,77 @@ export const lessons: Lesson[] = [
       "Is there…? / Are there any…?",
     ],
   },
+  lesson({
+    id: "a1-city",
+    level: "a1",
+    unitId: "a1-u6",
+    title: "Streets, squares and bridges",
+    minutes: 8,
+    skill: "vocabulary",
+    icon: "Landmark",
+    objectives: ["Name things in a city", "Say where a place is: on a street, in a square, on the corner", "Use along, over, through and past"],
+    canDo: "Describe where places are in a city centre",
+    grammarTopic: "prepositions",
+    cards: [
+      {
+        explain: [
+          "In a city there are **streets** and **roads**, **squares**, tall **buildings**, and **bridges** over a **river**. The **centre** (US: *center*) is the middle of the city: *in the city centre*.",
+          "Use **on** with a street: *The bank is **on** King Street.* Use **in** with a square: *The café is **in** Market Square.* The place where two streets meet is a **corner**: *on the corner of King Street and Park Road*.",
+        ],
+        examples: [{ en: "The museum is in the city centre, on the corner of Bridge Street." }, { en: "There's a nice café in the main square." }],
+        ask: [
+          mc("The bank is ___ King Street.", ["on", "at", "of"], 0),
+          recall("The place where two streets meet", ["corner", "a corner", "the corner"]),
+          match(
+            [
+              ["bridge", "it goes over a river"],
+              ["square", "an open place with buildings around it"],
+              ["centre", "the middle of a city"],
+            ],
+            "Match the word to its meaning.",
+          ),
+        ],
+      },
+      {
+        explain:
+          "Say which way to go: **along** the river (next to it, all the way), **over** the bridge (from one side to the other), **through** the park (in one side and out of the other), **past** the station (you go by it and don't stop).",
+        examples: [{ en: "Walk along the river and go over the bridge." }, { en: "Go through the park and past the museum." }],
+        ask: [
+          mc("You walk next to the river for ten minutes. You walk ___ the river.", ["along", "over", "through"], 0),
+          blank("Go ___ the bridge. The station is on the other side of the river.", ["over", "across"]),
+          order("Go through the park and turn left .", undefined, ["Turn left and go through the park ."]),
+          translate(
+            {
+              hi: "संग्रहालय शहर के केंद्र में है।",
+              bn: "জাদুঘরটি শহরের কেন্দ্রে।",
+              es: "El museo está en el centro de la ciudad.",
+              fr: "Le musée est dans le centre-ville.",
+              pt: "O museu fica no centro da cidade.",
+              ar: "المتحف في وسط المدينة.",
+              zh: "博物馆在市中心。",
+            },
+            "Say that the museum is in the city centre.",
+            ["the museum is in the city centre", "the museum is in the centre of the city", "the museum's in the city centre"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "street · road · square · bridge · river · building · corner · the city centre",
+      "on King Street · in the square · on the corner of …",
+      "along the river · over the bridge · through the park · past the station",
+    ],
+    vocab: ["street", "road", "corner", "bridge", "river", "square", "building", "centre"],
+  }),
   {
     id: "a1-prepositions",
+    canDo: "Say where things are with in, on, under and next to",
+    cards: [
+      { explain: [0], examples: [0], ask: [0, 1, 2, 6] },
+      { explain: [1, 2], examples: [1], ask: [3, 5] },
+      { explain: [3], examples: [2], ask: [4] },
+    ],
+    vocab: ["under", "next-to", "between", "behind", "in-front-of", "opposite"],
     level: "a1",
     unitId: "a1-u6",
     title: "Prepositions of place",
@@ -195,6 +272,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "a1-directions",
+    canDo: "Ask the way and understand directions",
+    cards: [
+      { explain: [0], examples: [0], ask: [0, 5] },
+      { explain: [1], examples: [1], ask: [1, 2, 3] },
+      { explain: [2, 3], examples: [2], ask: [4] },
+    ],
+    vocab: ["left", "right", "turn", "straight-on", "cross", "far", "near", "traffic-lights", "walk"],
     level: "a1",
     unitId: "a1-u6",
     title: "Asking for and giving directions",
@@ -283,6 +367,14 @@ export const lessons: Lesson[] = [
   },
   {
     id: "a1-transport",
+    canDo: "Say how you travel, by bus or on foot",
+    cards: [
+      { explain: [0], ask: [0, 5] },
+      { explain: [1], examples: [0], ask: [1, 2, 3] },
+      { explain: [2], examples: [1, 2], ask: [4] },
+      { explain: [3], ask: [6] },
+    ],
+    vocab: ["bus", "train", "airport", "taxi", "plane", "boat", "underground", "take", "get-off", "ride", "stop"],
     level: "a1",
     unitId: "a1-u6",
     title: "Transport",
@@ -374,102 +466,246 @@ export const lessons: Lesson[] = [
       "UK underground = US subway",
     ],
   },
-  {
-    id: "a1-shopping",
+  lesson({
+    id: "a1-tickets",
     level: "a1",
     unitId: "a1-u6",
-    title: "Shopping",
+    title: "Buying a train ticket",
     minutes: 9,
     skill: "conversation",
-    icon: "ShoppingBag",
-    objectives: [
-      "Ask for things in a shop",
-      "Ask about prices and sizes",
-      "Use how much and how many",
-    ],
-    explanation: [
-      "Shop assistant: **Can I help you?** You: **Yes, I'm looking for a jacket.** / **No thanks, I'm just looking.**",
-      "Prices: **How much is this shirt?** (one) · **How much are these shoes?** (more than one). Answer: **It's £20.** / **They're $45.**",
-      "**How much** for uncountable things (*How much water?*). **How many** for countable things (*How many apples?*).",
-      "Other phrases: **Can I try it on?** · **Do you have this in a medium / in blue?** · **I'll take it.** · **Can I pay by card?**",
-    ],
-    examples: [
-      { en: "I'm looking for a present for my mother." },
-      { en: "How much are these sunglasses?" },
-      { en: "Do you have this in a smaller size?" },
-    ],
-    exercises: [
+    icon: "Ticket",
+    objectives: ["Ask for a single or a return ticket", "Ask about the platform and the next train", "Understand ticket prices"],
+    canDo: "Buy a ticket and find your train",
+    cards: [
       {
-        type: "mc",
-        prompt:
-          'Shop assistant: "Can I help you?" You only want to look. You say:',
-        options: [
-          "No thanks, I'm just looking.",
-          "Yes, I take it.",
-          "How many?",
+        explain: [
+          "A **single** ticket is for one way. A **return** ticket is to go there and come back (US: *one-way* and *round-trip*).",
+          "Ask: **A return ticket to Leeds, please.** / **Two singles to York, please.**",
         ],
-        answer: 0,
-        explanation: undefined,
-        hint: undefined,
-        id: "a1-shopping:1",
+        examples: [{ en: "A single to Manchester, please. — That's £24.50." }],
+        ask: [
+          mc("You go to Leeds and come back today. You need …", ["a return ticket", "a single ticket", "a platform"], 0),
+          order("A return ticket to Leeds , please ."),
+          blank("Two ___ to York, please. (one way)", ["singles", "single tickets"]),
+        ],
       },
       {
-        type: "blank",
-        prompt: "How much ___ these jeans?",
-        answers: ["are"],
-        explanation: '"jeans" is plural: How much are they?',
-        hint: undefined,
-        id: "a1-shopping:2",
+        explain: [
+          "Ask about the train: **When's the next train to York?** / **Which platform is it?** — **Platform 4.** A **platform** is where you get on the train.",
+          "Ask how long: **How long is the journey?** — **About two hours.** A **journey** is when you travel from one place to another.",
+        ],
+        examples: [{ en: "When's the next train to Oxford? — At 10:20, from platform 2." }, { en: "How long is the journey? — About forty minutes." }],
+        ask: [
+          match(
+            [
+              ["platform", "where you get on the train"],
+              ["journey", "travelling from one place to another"],
+              ["return", "there and back"],
+              ["single", "one way"],
+            ],
+            "Match the word to its meaning.",
+          ),
+          mc("Which ___ is the train to York? — Platform 4.", ["platform", "ticket", "journey"], 0),
+        ],
       },
       {
-        type: "blank",
-        prompt: "How much ___ this bag?",
-        answers: ["is"],
-        explanation: undefined,
-        hint: undefined,
-        id: "a1-shopping:3",
-      },
-      {
-        type: "mc",
-        prompt: "How ___ eggs do you need?",
-        options: ["much", "many"],
-        answer: 1,
-        explanation: "Eggs are countable: how many.",
-        hint: undefined,
-        id: "a1-shopping:4",
-      },
-      {
-        type: "mc",
-        prompt: "How ___ milk do we have?",
-        options: ["much", "many"],
-        answer: 0,
-        explanation: "Milk is uncountable: how much.",
-        hint: undefined,
-        id: "a1-shopping:5",
-      },
-      {
-        type: "order",
-        words: ["Can", "I", "try", "it", "on", ",", "please", "?"],
-        explanation: undefined,
-        alternatives: ["Can I try it on please ?"],
-        id: "a1-shopping:6",
-      },
-      {
-        type: "reading",
-        passage:
-          "Assistant: Hello, can I help you?\nKarim: Yes, please. Do you have this T-shirt in large?\nAssistant: Yes, here you are. It's £12.\nKarim: Great, I'll take it. Can I pay by card?\nAssistant: Of course.",
-        prompt: "How does Karim want to pay?",
-        options: ["in cash", "by card", "by phone"],
-        answer: 1,
-        explanation: undefined,
-        title: "In a clothes shop",
-        id: "a1-shopping:7",
+        explain:
+          "Prices are often different for an **adult** and a **child**: *One adult and one child, please.* On the train, every **passenger** needs a ticket.",
+        examples: [{ en: "How much is a return for a child? — Half price: £12." }],
+        ask: [
+          reading(
+            "Oxford → London\nSingle: adult £28, child £14\nReturn: adult £45, child £22.50\nNext train: 11:05, platform 3",
+            "How much is a return ticket for one adult?",
+            ["£45", "£28", "£22.50"],
+            0,
+            undefined,
+            "Tickets",
+          ),
+          reading(
+            "Oxford → London\nSingle: adult £28, child £14\nReturn: adult £45, child £22.50\nNext train: 11:05, platform 3",
+            "Where does the next train leave from?",
+            ["platform 3", "platform 11", "platform 5"],
+            0,
+            undefined,
+            "Tickets",
+          ),
+          translate(
+            {
+              hi: "लंदन का आने-जाने का एक टिकट, कृपया।",
+              bn: "লন্ডনের একটা যাওয়া-আসার টিকিট, প্লিজ।",
+              es: "Un billete de ida y vuelta a Londres, por favor.",
+              fr: "Un aller-retour pour Londres, s’il vous plaît.",
+              pt: "Uma passagem de ida e volta para Londres, por favor.",
+              ar: "تذكرة ذهاب وعودة إلى لندن من فضلك.",
+              zh: "请给我一张去伦敦的往返票。",
+            },
+            "Ask for a return ticket to London.",
+            ["a return ticket to london please", "a return to london please", "one return ticket to london please", "one return to london please"],
+          ),
+        ],
       },
     ],
     review: [
-      "Can I help you? — I'm looking for… / I'm just looking.",
-      "How much is it? / How much are they?",
-      "how much + uncountable · how many + countable",
+      "single = one way · return = there and back",
+      "A return ticket to Leeds, please. When's the next train? Which platform is it?",
+      "adult and child prices · How long is the journey?",
     ],
-  },
+    vocab: ["ticket", "single", "return", "platform", "journey", "passenger", "adult", "next"],
+  }),
+  lesson({
+    id: "a1-signs",
+    level: "a1",
+    unitId: "a1-u6",
+    title: "Signs in public places",
+    minutes: 7,
+    skill: "reading",
+    icon: "TriangleAlert",
+    objectives: ["Understand common signs", "Find the entrance, the exit, the toilets and the lift", "Understand No … signs"],
+    canDo: "Understand common signs in stations and buildings",
+    cards: [
+      {
+        explain:
+          "Signs on doors: **Entrance** is the way in and **Exit** is the way out (UK also: *Way out*). **Push** and **Pull** tell you how to open the door.",
+        examples: [{ en: "Excuse me, where's the exit? — It's over there, on the right." }, { en: "The sign says PULL, not PUSH!" }],
+        ask: [
+          match(
+            [
+              ["Entrance", "the way in"],
+              ["Exit", "the way out"],
+              ["Push", "move the door away from you"],
+              ["Pull", "move the door towards you"],
+            ],
+            "Match the sign to its meaning.",
+          ),
+          mc("You want to go out of the station. Look for …", ["EXIT", "ENTRANCE", "PULL"], 0),
+        ],
+      },
+      {
+        explain:
+          "In buildings: **Toilets** (US: *Restrooms*), **Lift** (US: *Elevator*) and **Stairs**. The **ground floor** is at street level, and the **first floor** is one floor up. (In the US, the ground floor is the *first floor*.)",
+        examples: [{ en: "The toilets are on the first floor. Take the lift or the stairs." }],
+        ask: [
+          recall("🛗 It takes you up and down in a building.", ["lift", "a lift", "elevator", "an elevator"]),
+          mc("The café is on the second floor. How do you get there?", ["Take the lift or the stairs.", "Go out of the exit.", "Pull the door."], 0),
+          blank("Excuse me, where are the ___? 🚻", ["toilets", "toilet", "restrooms"]),
+        ],
+      },
+      {
+        explain:
+          "**No** + a noun or an *-ing* word means you must not do it: **No smoking**, **No parking**, **No entry**. **Out of order** means it doesn't work: *The lift is out of order.*",
+        examples: [{ en: "NO SMOKING: you can't smoke here." }, { en: "The lift is out of order. Please use the stairs." }],
+        ask: [
+          mc('A sign says "No parking". What does it mean?', ["You can't leave your car here.", "You can leave your car here.", "There are no cars here."], 0),
+          reading(
+            "Notice\nThe lift is out of order today.\nPlease use the stairs.\nToilets: ground floor, next to the café.",
+            "What can't you use today?",
+            ["the lift", "the stairs", "the toilets"],
+            0,
+            undefined,
+            "Notice",
+          ),
+        ],
+      },
+    ],
+    review: [
+      "Entrance = the way in · Exit = the way out · Push / Pull",
+      "Toilets · Lift (US: elevator) · Stairs · the ground floor, the first floor",
+      "No smoking · No parking · Out of order = it doesn't work",
+    ],
+    vocab: ["entrance", "exit", "push", "pull", "toilet", "lift", "stairs", "floor"],
+  }),
+  lesson({
+    id: "a1-can-requests",
+    level: "a1",
+    unitId: "a1-u6",
+    title: "Can I have a map, please?",
+    minutes: 8,
+    skill: "conversation",
+    icon: "Map",
+    objectives: ["Ask for things with Can I have …?", "Ask if you can do something with Can I …?", "Ask for help politely with Could you …?"],
+    canDo: "Ask for things and for help politely",
+    cards: [
+      {
+        explain:
+          "Ask for something with **Can I have …, please?**: *Can I have a map, please?* At a **tourist information** office, people help **tourists**: people who visit a place on holiday.",
+        examples: [{ en: "Hello. Can I have a map of the city, please? — Of course. Here you are." }],
+        ask: [
+          order("Can I have a map , please ?", undefined, ["Please can I have a map ?"]),
+          mc("Where can tourists get a map of the city?", ["at the tourist information office", "at the post office", "at the pharmacy"], 0),
+        ],
+      },
+      {
+        explain: [
+          "Ask if you can do something with **Can I …?**: *Can I sit here?* / *Can I take a photo?* Answers: **Sure.** / **Yes, of course.** / **Sorry, you can't.**",
+          "After **can**, use the base verb: *Can I **take** a photo?* (not \"Can I to take\").",
+        ],
+        examples: [{ en: "Excuse me, can I sit here? — Sure." }, { en: "Can I take a photo of the bridge? — Yes, of course." }],
+        ask: [
+          fix("Can I to take a photo?", "Can I take a photo?", "After can, use the base verb: Can I take …?"),
+          mc('"Can I sit here?" It\'s OK. You say:', ["Sure.", "Sorry, you can't.", "No, thank you."], 0),
+        ],
+      },
+      {
+        explain:
+          "Ask someone to do something with **Can you …?** or the more polite **Could you …?**: *Could you **show** me on the map?* / *Could you help me, please?*",
+        examples: [{ en: "Could you show me the museum on the map, please? — Sure. It's here." }],
+        ask: [
+          blank("___ you show me on the map, please?", ["Could", "Can"]),
+          match(
+            [
+              ["Can I have a map?", "you want a thing"],
+              ["Can I sit here?", "you want to do something"],
+              ["Could you help me?", "you want someone to do something"],
+            ],
+            "Match the question to what you want.",
+          ),
+          translate(
+            {
+              hi: "क्या आप मेरी मदद कर सकते हैं, कृपया?",
+              bn: "আপনি কি দয়া করে আমাকে সাহায্য করতে পারবেন?",
+              es: "¿Podría ayudarme, por favor?",
+              fr: "Pourriez-vous m’aider, s’il vous plaît ?",
+              pt: "Você poderia me ajudar, por favor?",
+              ar: "هل يمكنك مساعدتي من فضلك؟",
+              zh: "您能帮帮我吗？",
+            },
+            "Ask someone politely to help you.",
+            ["could you help me please", "can you help me please", "could you help me", "can you help me"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "Can I have a map, please? → Of course. Here you are.",
+      "Can I + verb …? → Sure. / Sorry, you can't.",
+      "Could you show me on the map? (more polite than Can you …?)",
+    ],
+    vocab: ["map", "tourist", "information", "photo", "show", "sure", "of-course"],
+  }),
 ];
+
+export const story = unitStory({
+  unitId: "a1-u6",
+  title: "A day in Lisbon",
+  text: [
+    "Ana is from Mexico. This week she's on holiday in Lisbon, in Portugal. Today she wants to go to the City Museum.",
+    "First she goes to the tourist information office in the main square.",
+    "Ana: Hello. Can I have a map of the city, please?",
+    "Man: Of course. Here you are.",
+    "Ana: Thank you. How do I get to the City Museum? Is it far?",
+    "Man: Yes, it's quite far. Take the underground to Santa Apolónia. Then walk along the river for ten minutes. The museum is on the corner, opposite a park.",
+    "At the underground station, Ana buys a single ticket. It's one euro eighty.",
+    "She gets off at Santa Apolónia. She walks along the river, past a café and over a small bridge. And there's the museum!",
+    "But the door says CLOSED. A sign says: Open Tuesday to Sunday, 10:00–18:00.",
+    "Ana: Oh no! Today is Monday!",
+    "Ana sits in the café by the river and looks at the boats. The museum is open tomorrow!",
+  ],
+  questions: [
+    mc("Where does Ana get a map?", ["at the tourist information office", "at the museum", "at the station"], 0),
+    mc("How does Ana get to Santa Apolónia?", ["by underground", "by bus", "on foot"], 0),
+    mc("What ticket does Ana buy?", ["a single", "a return", "two singles"], 0),
+    mc("Where is the museum?", ["on the corner, opposite a park", "next to the station", "in the main square"], 0),
+    mc("The museum is closed today because …", ["it's Monday", "it's late", "it's raining"], 0),
+    mc("What does Ana do at the end?", ["She sits in a café by the river.", "She goes home by taxi.", "She buys a return ticket."], 0),
+  ],
+});

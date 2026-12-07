@@ -96,3 +96,22 @@ test("newly completed with lower best keeps the higher local best", () => {
   assert.equal(out.status, "completed");
   assert.equal(out.bestScore, 0.8);
 });
+
+test("a lesson completed on this device stays completed when the backup only started it", () => {
+  const out = merge(
+    row({ status: "started", completedAt: null, bestScore: 0.5, lastScore: 0.5 }),
+    row({ attempts: 0, bestScore: 0, lastScore: 0, completedAt: "2026-11-22T09:00:00.000Z" }),
+  );
+  assert.equal(out.status, "completed");
+  assert.equal(out.completedAt, "2026-11-22T09:00:00.000Z");
+  assert.equal(out.bestScore, 0.5);
+});
+
+test("completed on both sides: keep the earlier completion date", () => {
+  const out = merge(
+    row({ completedAt: "2026-11-23T09:00:00.000Z", updatedAt: "2026-11-23T09:00:00.000Z" }),
+    row({ bestScore: 0.75, completedAt: "2026-11-21T09:00:00.000Z" }),
+  );
+  assert.equal(out.status, "completed");
+  assert.equal(out.completedAt, "2026-11-21T09:00:00.000Z");
+});

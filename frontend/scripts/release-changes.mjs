@@ -246,9 +246,189 @@ function dropAudio(rows, field) {
   return removed;
 }
 
-export function applyReleaseChanges(release) {
+
+// The full Pre-A1 and A1 course: 13 units of 8 lessons (104 lessons, from 43 in 7 units). Every lesson of the release
+// keeps its id and content. What may differ is listed here:
+// - nine lessons moved to the unit that now teaches their topic (moves below), and old unit 7 ("Moving forward")
+//   became "Food and shopping";
+// - lessons gained a can-do line (`canDo`) and the order they teach in, card by card (`cards`);
+// - lessons' word lists only grow: words a lesson teaches join the learner's review when it is done;
+// - units gained a goal (`canDo`) and a role-play to use it (`scenario`); four titles or descriptions changed;
+// - new lessons, units and vocabulary topics, taken from the source as they are new content.
+const moves = {
+  "a1-shopping": ["a1-u6", "a1-u7"],
+  "a1-present-continuous": ["a1-u7", "a1-u9"],
+  "a1-questions": ["a1-u7", "a1-u9"],
+  "a1-negatives": ["a1-u7", "a1-u10"],
+  "a1-reading": ["a1-u7", "a1-u10"],
+  "a1-past-be": ["a1-u7", "a1-u12"],
+  "a1-past-simple": ["a1-u7", "a1-u12"],
+  "a1-future": ["a1-u7", "a1-u13"],
+  "a1-everyday-conversation": ["a1-u7", "a1-u13"],
+};
+const unitEdits = {
+  "pa1-u2": {
+    title: ["Numbers and colours", "Numbers, colours and things"],
+    description: [
+      "Count, say prices and describe everyday things.",
+      "Count, say prices, ages and phone numbers, and name colours, things and animals.",
+    ],
+  },
+  "a1-u4": {
+    description: [
+      "The verbs be and have, articles, plurals and adjectives.",
+      "The verbs be and have, countries, articles, plurals and adjectives.",
+    ],
+  },
+  "a1-u6": {
+    description: [
+      "Places, prepositions, directions, transport and shopping.",
+      "Places, directions, transport, tickets and signs.",
+    ],
+  },
+  "a1-u7": {
+    title: ["Moving forward", "Food and shopping"],
+    description: [
+      "Present continuous, questions, the past, the future and real conversations.",
+      "Meals, ordering at a café, quantities, shops and paying.",
+    ],
+  },
+};
+
+function addFields(record, source, fields) {
+  for (const field of fields) {
+    assert.ok(!(field in record), `${record.id}.${field} is new`);
+    if (field in source) record[field] = source[field];
+  }
+}
+
+// Part 1's new labels: Today's plan, card lessons, the road, stories, checkpoints, "What you can do" and the level
+// certificate. They are new in every locale; their text is the locale files' own.
+const courseKeys = [
+  "lesson.new",
+  "lesson.cardOf",
+  "lesson.gotIt",
+  "lesson.progress",
+  "lesson.comesBack",
+  "lesson.inARow",
+  "lesson.oneMoreLook",
+  "lesson.toGo",
+  "lesson.youCanNow",
+  "lesson.rightFirstTime",
+  "lesson.wordsAdded",
+  "lesson.allFixed",
+  "lesson.loadFailed",
+  "lesson.words",
+  "lesson.grammarMore",
+  "lesson.levelUp",
+  "today.plan",
+  "today.about",
+  "today.reviewWords",
+  "today.reviewed",
+  "today.lesson",
+  "today.story",
+  "today.checkpoint",
+  "today.useIt",
+  "today.mixedReview",
+  "today.done",
+  "today.where",
+  "today.whereUnit",
+  "today.rolePlay",
+  "today.quickQuestions",
+  "today.allDone",
+  "today.keepGoing",
+  "today.next",
+  "today.stepsDone",
+  "learn.yourRoad",
+  "learn.roadProgress",
+  "learn.goal",
+  "learn.story",
+  "learn.checkpoint",
+  "learn.checkpointPassed",
+  "learn.unitShape",
+  "learn.testOut",
+  "learn.lessonOf",
+  "learn.storyNext",
+  "learn.checkpointNext",
+  "learn.nextLevel",
+  "story.label",
+  "story.intro",
+  "story.done",
+  "story.start",
+  "story.readAgain",
+  "checkpoint.intro",
+  "checkpoint.testOut",
+  "checkpoint.passed",
+  "checkpoint.notYet",
+  "checkpoint.notYetBody",
+  "progress.canDo",
+  "progress.levelComplete",
+  "progress.levelInProgress",
+  "progress.wordsLearned",
+  "progress.reviewTomorrow",
+  "progress.reviewToday",
+  "progress.certificateHint",
+  "progress.certificateReady",
+  "certificate.title",
+  "certificate.name",
+  "certificate.nameHelp",
+  "certificate.save",
+  "certificate.share",
+  "certificate.locked",
+];
+
+function applyCourseChanges(release, source) {
+  assert.equal(release.lessons.length, 43, "lessons in the release");
+  assert.equal(release.units.length, 7, "units in the release");
+  const releaseLessons = new Map(release.lessons.map((lesson) => [lesson.id, lesson]));
+  for (const id of releaseLessons.keys())
+    assert.ok(source.lessons.some((lesson) => lesson.id === id), `${id} is still in the course`);
+  release.lessons = source.lessons.map((lesson) => {
+    const old = releaseLessons.get(lesson.id);
+    if (!old) return lesson;
+    const row = { ...old };
+    if (moves[row.id]) setField(row, "unitId", ...moves[row.id]);
+    addFields(row, lesson, ["canDo", "cards"]);
+    if (lesson.vocab) {
+      for (const word of old.vocab ?? []) assert.ok(lesson.vocab.includes(word), `${row.id} still teaches ${word}`);
+      row.vocab = lesson.vocab;
+    }
+    return row;
+  });
+  for (const [id, [from]] of Object.entries(moves))
+    assert.equal(releaseLessons.get(id)?.unitId, from, `${id} was in ${from}`);
+
+  const releaseUnits = new Map(release.units.map((unit) => [unit.id, unit]));
+  release.units = source.units.map((unit) => {
+    const old = releaseUnits.get(unit.id);
+    if (!old) return unit;
+    const row = { ...old };
+    for (const [field, [from, to]] of Object.entries(unitEdits[row.id] ?? {})) setField(row, field, from, to);
+    addFields(row, unit, ["canDo", "scenario"]);
+    return row;
+  });
+  assert.ok([...releaseUnits.keys()].every((id) => release.units.some((unit) => unit.id === id)), "every unit stays");
+
+  const topics = new Set(release.vocabularyTopics.map((topic) => topic.id));
+  assert.equal(topics.size, 11, "vocabulary topics in the release");
+  release.vocabularyTopics = [
+    ...release.vocabularyTopics,
+    ...source.vocabularyTopics.filter((topic) => !topics.has(topic.id)),
+  ];
+
+  for (const [code, messages] of Object.entries(release.dictionaries)) {
+    const own = source.dictionaries[code];
+    for (const key of courseKeys) {
+      assert.ok(!(key in messages), `${code}.${key} is new`);
+      assert.equal(typeof own?.[key], "string", `${code}.${key} is translated`);
+      messages[key] = own[key];
+    }
+  }
+}
+
+export function applyReleaseChanges(release, source) {
   // Clone into this realm, so the edits compare and change plain objects.
-  for (const name of ["lessons", "grammar", "placement", "placementSkills", "catalogues", "dictionaries", "constants"])
+  for (const name of ["lessons", "units", "vocabularyTopics", "grammar", "placement", "placementSkills", "catalogues", "dictionaries", "constants"])
     release[name] = structuredClone(release[name]);
 
   // 66 lesson questions and 1 level-check question needed audio; grammar had none.
@@ -310,5 +490,6 @@ export function applyReleaseChanges(release) {
       messages[key] = text;
     }
   }
+  applyCourseChanges(release, source);
   return release;
 }

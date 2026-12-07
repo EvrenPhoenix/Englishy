@@ -127,6 +127,25 @@ async function helpArticles(brand) {
     .map(({ id, title, children }) => ({ id, title, children }));
 }
 
+/** The achievements an evaluator describes, as listed in achievements.ts. */
+export function achievementList(evaluateAchievements) {
+  const empty = {
+    activities: [],
+    lessons: [],
+    vocab: [],
+    streaksEnabled: true,
+  };
+  return evaluateAchievements(empty).map(
+    ({ id, title, description, icon, progress }) => ({
+      id,
+      title,
+      description,
+      icon,
+      target: progress.target,
+    }),
+  );
+}
+
 export async function compiledContent() {
   const course = await bindings(
     entry,
@@ -150,32 +169,16 @@ export async function compiledContent() {
     ],
     "({ lessons: Rn, units: Fn, availableLevels: In, levelDescriptions: Ln, progress: or, vocabCounts: sr, minutes: rr, streak: er })",
   );
-  const evaluateAchievements = await bindings(
-    "achievements-DIIZM8R4.js",
-    ["i"],
-    "i",
-    {
-      e: course.progress,
+  // The release's achievement evaluator, with its own course progress function counting over `lessons`.
+  const achievementsFor = async (lessons) =>
+    bindings("achievements-DIIZM8R4.js", ["i"], "i", {
+      e: await bindings(entry, ["or"], "or", { Rn: lessons }),
       t: course.minutes,
       n: course.streak,
       r: course.vocabCounts,
-    },
-  );
-  const empty = {
-    activities: [],
-    lessons: [],
-    vocab: [],
-    streaksEnabled: true,
-  };
-  const achievements = evaluateAchievements(empty).map(
-    ({ id, title, description, icon, progress }) => ({
-      id,
-      title,
-      description,
-      icon,
-      target: progress.target,
-    }),
-  );
+    });
+  const evaluateAchievements = await achievementsFor(course.lessons);
+  const achievements = achievementList(evaluateAchievements);
   const i18n = await import(chunk("i18n-DBb69MOl.js"));
   const english = await bindings("i18n-DBb69MOl.js", ["h"], "h");
   const localeChunks = await bindings("i18n-DBb69MOl.js", ["w"], "w");
@@ -251,6 +254,7 @@ export async function compiledContent() {
     scenarios,
     achievements,
     evaluateAchievements,
+    achievementsFor,
     placement: await bindings("PlacementPage-CtwonDDd.js", ["M", "N"], "N"),
     placementSkills: await bindings("PlacementPage-CtwonDDd.js", ["B"], "B"),
     catalogues,

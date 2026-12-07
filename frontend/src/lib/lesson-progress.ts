@@ -1,8 +1,7 @@
 // Lesson progress rows ("lessons" store) and the in-progress lesson draft
 // (ln-lesson-draft:<lessonId>). Both formats are read by existing installs.
-import type { Exercise, Lesson } from "../data/types";
-import { lessons } from "../data/lessons";
-import { learnerDb, notifyStore } from "./database";
+import type { CourseLevel, Exercise, Lesson } from "../data/types";
+import { learnerDb, notifyStore, readLessonProgress, updatePreferences } from "./database";
 import {
   learnerDatabase,
   storageKeys,
@@ -43,8 +42,16 @@ export async function markLessonStarted(lessonId: string) {
   notifyStore(stores.lessons);
 }
 
-/** Record a finished attempt. Completion is permanent once reached. */
-export async function recordLessonAttempt(lessonId: string, score: number) {
+/**
+ * Record a finished attempt. `score` is the share answered right first time. The attempt completes the lesson when
+ * `completed` says so, or else with a score of at least PASS_SCORE. Completion is permanent once reached. Units'
+ * stories and checkpoints are recorded the same way, under storyKey and checkpointKey (lib/course.ts).
+ */
+export async function recordLessonAttempt(
+  lessonId: string,
+  score: number,
+  completed = score >= PASS_SCORE,
+) {
   const db = await learnerDb();
   const now = new Date().toISOString();
   const previous: LessonRecord | undefined = await db?.get(
@@ -54,14 +61,12 @@ export async function recordLessonAttempt(lessonId: string, score: number) {
   const row: LessonRecord = {
     lessonId,
     status:
-      score >= PASS_SCORE || previous?.status === "completed"
-        ? "completed"
-        : "started",
+      completed || previous?.status === "completed" ? "completed" : "started",
     attempts: (previous?.attempts ?? 0) + 1,
     bestScore: Math.max(previous?.bestScore ?? 0, score),
     lastScore: score,
     startedAt: previous?.startedAt ?? now,
-    completedAt: previous?.completedAt ?? (score >= PASS_SCORE ? now : null),
+    completedAt: previous?.completedAt ?? (completed ? now : null),
     updatedAt: now,
   };
   await db?.put(stores.lessons, row);
@@ -69,10 +74,48 @@ export async function recordLessonAttempt(lessonId: string, score: number) {
   return row;
 }
 
-/** The lesson after this one in course order. */
-export function lessonAfter(lessonId: string) {
-  const index = lessons.findIndex((lesson) => lesson.id === lessonId);
-  return index >= 0 ? lessons[index + 1] : undefined;
+/**
+ * Complete a lesson without an attempt of its own, as a passed checkpoint does for the unit's lessons not done yet.
+ * Its attempts and scores stay as they were, since none of its own questions were answered.
+ */
+export async function completeLesson(lessonId: string) {
+  const db = await learnerDb();
+  const previous: LessonRecord | undefined = await db?.get(stores.lessons, lessonId);
+  if (!db || previous?.status === "completed") return;
+  const now = new Date().toISOString();
+  await db.put(stores.lessons, {
+    lessonId,
+    status: "completed",
+    attempts: previous?.attempts ?? 0,
+    bestScore: previous?.bestScore ?? 0,
+    lastScore: previous?.lastScore ?? 0,
+    startedAt: previous?.startedAt ?? now,
+    completedAt: now,
+    updatedAt: now,
+  } satisfies LessonRecord);
+  notifyStore(stores.lessons);
+}
+
+/** The ids of the completed lessons, stories and checkpoints. */
+export async function completedIds() {
+  return new Set(
+    (await readLessonProgress()).filter((row) => row.status === "completed").map((row) => row.lessonId),
+  );
+}
+
+/**
+ * After a level is finished: a learner still set to Pre-A1 moves up to A1, so the road, the AI tutor's language and
+ * the level in the header move on with them. A1 is the course's last level, so finishing it only earns the
+ * certificate. Returns whether the learner moved up.
+ */
+export async function moveUpAfter(level: CourseLevel): Promise<boolean> {
+  let moved = false;
+  if (level === "pre-a1")
+    await updatePreferences((prefs) => {
+      moved = prefs.level === "pre-a1";
+      return moved ? { level: "a1" } : {};
+    });
+  return moved;
 }
 
 const exerciseKey = (lesson: Lesson) =>
@@ -81,6 +124,8 @@ const exerciseKey = (lesson: Lesson) =>
 /**
  * Read a saved draft. It is used only if it belongs to this exact version of the
  * lesson (same exercise ids in the same order) and points at a valid question.
+ * `index` counts questions in the order the lesson asks them; the answers kept are
+ * those of this lesson's questions, whatever their order.
  */
 export function loadLessonDraft(lesson: Lesson) {
   try {
@@ -98,7 +143,7 @@ export function loadLessonDraft(lesson: Lesson) {
     )
       return null;
     const outcomes: Record<string, LessonOutcome> = {};
-    for (const { id } of lesson.exercises.slice(0, draft.index + 1)) {
+    for (const { id } of lesson.exercises) {
       const result = draft.outcomes[id];
       if (result && typeof result.correct === "boolean")
         outcomes[id] = {

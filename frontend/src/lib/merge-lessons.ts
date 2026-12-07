@@ -17,7 +17,8 @@ export interface LessonRecord {
  *
  * A backup row is used when the lesson is new here, has a higher best score, or is
  * completed while the local row is not. When both exist the result keeps the higher
- * best score, the larger attempt count and the earlier start, and takes the latest
+ * best score, the larger attempt count, the earlier start and any completion (a lesson
+ * completed on either side stays completed, from the earlier date), and takes the latest
  * attempt's score and timestamp together from whichever record was updated more
  * recently. (The original release copied the backup's latest attempt over a newer
  * local one; see README "Changes vs original app".)
@@ -43,8 +44,14 @@ export function mergeLessons(
         current.updatedAt !== undefined &&
         current.lastScore !== undefined &&
         current.updatedAt > row.updatedAt;
+      // Completion is permanent: a lesson completed on either side stays completed, from the earlier completion.
+      const completed = row.status === "completed" || current.status === "completed";
+      const completedAt =
+        [row.completedAt, current.completedAt].filter((at): at is string => !!at).sort()[0] ?? null;
       return {
         ...row,
+        status: completed ? "completed" : "started",
+        completedAt,
         bestScore: Math.max(row.bestScore, current.bestScore ?? 0),
         attempts: Math.max(row.attempts, current.attempts ?? 0),
         startedAt:

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowLeft,
@@ -12,9 +12,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { generatedExerciseSchema } from "../../../shared/schemas";
-import { lessons } from "../data/lessons";
 import { grammar } from "../data/grammar";
-import type { Exercise } from "../data/types";
+import type { Exercise, Lesson } from "../data/types";
 import { useTranslate } from "../i18n/provider";
 import {
   Section,
@@ -23,6 +22,7 @@ import {
   Notice,
 } from "../components/ui";
 import { PracticeSession } from "../components/PracticeSession";
+import { LoadFailed } from "../components/LoadFailed";
 import { usePageMeta } from "../lib/use-page-meta";
 import { useAiProfile } from "../lib/use-ai-profile";
 import { useOnline } from "../lib/use-online";
@@ -30,20 +30,19 @@ import { useStoredValue } from "../lib/use-stored-value";
 import { readProgressRecords } from "../lib/database";
 import { learnerDatabase } from "../lib/storage-keys";
 import { revisionTopics } from "../lib/progress-stats";
+import { courseLessons } from "../lib/course";
+import { loadLessons } from "../lib/unit-content";
 import { seedFromId, seededShuffle } from "../lib/validate";
 import { aiErrorMessage, postJson } from "../lib/ai";
 
-/** Every course and grammar exercise by id, with the lesson its results belong to. */
-const exerciseIndex = new Map<
+/** Every grammar exercise by id, with the "lesson" its results belong to. */
+const grammarExercises = new Map<
   string,
   { exercise: Exercise; lessonId: string }
 >();
-for (const lesson of lessons)
-  for (const exercise of lesson.exercises)
-    exerciseIndex.set(exercise.id, { exercise, lessonId: lesson.id });
 for (const topic of grammar)
   for (const exercise of topic.exercises)
-    exerciseIndex.set(exercise.id, {
+    grammarExercises.set(exercise.id, {
       exercise,
       lessonId: `grammar:${topic.id}`,
     });
@@ -82,6 +81,39 @@ export function PractisePage() {
   usePageMeta({ title: t("nav.practise"), noindex: true });
   const records = useStoredValue(stores, read, undefined);
   const [session, setSession] = useState<Session | null>(null);
+  // The lessons practice draws on: those started or answered, and the course's first ones. Only their units load.
+  const [lessons, setLessons] = useState<Lesson[]>([]);
+  // Offline before those units ever downloaded, loading fails until the learner tries again.
+  const [lessonsFailed, setLessonsFailed] = useState(false);
+  const [lessonsAttempt, setLessonsAttempt] = useState(0);
+  useEffect(() => {
+    if (!records) return;
+    const ids = new Set([
+      ...records.lessons.map((row) => row.lessonId),
+      ...records.results.map((row) => row.lessonId),
+      ...courseLessons.slice(0, 4).map((lesson) => lesson.id),
+    ]);
+    let active = true;
+    loadLessons(ids).then(
+      (loaded) => {
+        if (!active) return;
+        setLessons(loaded);
+        setLessonsFailed(false);
+      },
+      () => active && setLessonsFailed(true),
+    );
+    return () => {
+      active = false;
+    };
+  }, [records, lessonsAttempt]);
+  /** Every exercise practice can show, by id, with the lesson its results belong to. */
+  const exerciseIndex = useMemo(() => {
+    const index = new Map(grammarExercises);
+    for (const lesson of lessons)
+      for (const exercise of lesson.exercises)
+        index.set(exercise.id, { exercise, lessonId: lesson.id });
+    return index;
+  }, [lessons]);
 
   // Questions whose most recent answer was wrong.
   const mistakes = useMemo(() => {
@@ -98,7 +130,7 @@ export function PractisePage() {
           !!exercise && reviewable.has(exercise.type),
       )
       .slice(0, 10);
-  }, [records]);
+  }, [records, exerciseIndex]);
   // Ten questions from started lessons (or the first lessons), reshuffled daily.
   const mixed = useMemo(() => {
     if (!records) return [];
@@ -108,11 +140,12 @@ export function PractisePage() {
       .flatMap((lesson) =>
         lesson.exercises.filter((e) => reviewable.has(e.type)),
       );
+    const first = new Set(courseLessons.slice(0, 4).map((lesson) => lesson.id));
     const pool =
       fromStarted.length >= 5
         ? fromStarted
         : lessons
-            .slice(0, 4)
+            .filter((lesson) => first.has(lesson.id))
             .flatMap((lesson) =>
               lesson.exercises.filter((e) => reviewable.has(e.type)),
             );
@@ -120,7 +153,7 @@ export function PractisePage() {
       0,
       10,
     );
-  }, [records]);
+  }, [records, lessons]);
   const topics = records ? revisionTopics(records.results) : [];
 
   if (session)
@@ -183,21 +216,25 @@ export function PractisePage() {
             </p>
           </div>
         </div>
-        <Button
-          size="lg"
-          iconEnd={ArrowRight}
-          className="mt-6 w-full sm:w-auto"
-          disabled={!mixed.length}
-          onClick={() =>
-            setSession({
-              title: "Mixed review",
-              exercises: mixed,
-              type: "review",
-            })
-          }
-        >
-          {t("common.start")}
-        </Button>
+        {lessonsFailed && !mixed.length ? (
+          <LoadFailed className="mt-6" retry={() => setLessonsAttempt((n) => n + 1)} />
+        ) : (
+          <Button
+            size="lg"
+            iconEnd={ArrowRight}
+            className="mt-6 w-full sm:w-auto"
+            disabled={!mixed.length}
+            onClick={() =>
+              setSession({
+                title: "Mixed review",
+                exercises: mixed,
+                type: "review",
+              })
+            }
+          >
+            {t("common.start")}
+          </Button>
+        )}
       </section>
       <ul className="card mt-5 divide-y divide-border overflow-hidden">
         {mistakes.length > 0 && (

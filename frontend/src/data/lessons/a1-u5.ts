@@ -1,8 +1,16 @@
+import { blank, lesson, mc, order, reading, spot, story as unitStory, translate } from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 export const lessons: Lesson[] = [
   {
     id: "a1-time",
+    canDo: "Ask and tell the time",
+    cards: [
+      { explain: [0, 1], examples: [0], ask: [0, 1, 2, 5] },
+      { explain: [2, 3], ask: [3] },
+      { explain: [4], examples: [1, 2], ask: [4] },
+    ],
+    vocab: ["time", "oclock", "quarter", "half", "past"],
     level: "a1",
     unitId: "a1-u5",
     title: "Telling the time",
@@ -93,6 +101,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "a1-dates",
+    canDo: "Say dates like the 21st of June",
+    cards: [
+      { explain: [0], ask: [0, 1] },
+      { explain: [1, 2], examples: [0], ask: [4] },
+      { explain: [3], examples: [1, 2], ask: [2, 3, 5] },
+    ],
+    vocab: ["date", "year", "first", "second", "third", "born"],
     level: "a1",
     unitId: "a1-u5",
     title: "Dates and ordinal numbers",
@@ -186,6 +201,12 @@ export const lessons: Lesson[] = [
   },
   {
     id: "a1-present-simple",
+    canDo: "Talk about habits and facts with the present simple",
+    cards: [
+      { explain: [0, 1, 2], examples: [0, 2], ask: [0, 1, 2, 3, 5] },
+      { explain: [3, 4], examples: [1], ask: [4, 6, 7] },
+    ],
+    vocab: ["work", "live", "always", "usually", "often", "sometimes", "never"],
     level: "a1",
     unitId: "a1-u5",
     title: "Present simple: habits and facts",
@@ -291,6 +312,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "a1-present-simple-questions",
+    canDo: "Make negatives and questions with do and does",
+    cards: [
+      { explain: [0], examples: [0], ask: [0, 1, 4] },
+      { explain: [1, 3], examples: [1], ask: [2, 3, 6] },
+      { explain: [2], examples: [2], ask: [5] },
+    ],
+    vocab: ["drive", "finish", "start"],
     level: "a1",
     unitId: "a1-u5",
     title: "Present simple: negatives and questions",
@@ -382,6 +410,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "a1-routines",
+    canDo: "Describe your daily routine",
+    cards: [
+      { explain: [0], examples: [0], ask: [0, 1] },
+      { explain: [1], ask: [2] },
+      { explain: [2], examples: [1, 2], ask: [3, 4, 5, 6] },
+    ],
+    vocab: ["home", "wake-up", "get-up", "get-dressed", "lunch", "dinner", "cook", "then", "finally"],
     level: "a1",
     unitId: "a1-u5",
     title: "Daily routines",
@@ -485,8 +520,98 @@ export const lessons: Lesson[] = [
       "first · then · after that · finally",
     ],
   },
+  lesson({
+    id: "a1-timetables",
+    level: "a1",
+    unitId: "a1-u5",
+    title: "Opening hours and timetables",
+    minutes: 9,
+    skill: "reading",
+    icon: "CalendarClock",
+    objectives: ["Ask when places open and close", "Read a train or bus timetable", "Use from … to, until and every"],
+    canDo: "Ask when a place opens and when a train leaves",
+    grammarTopic: "present-simple",
+    cards: [
+      {
+        explain: [
+          "Ask about opening hours: **What time does the bank open?** — **It opens at nine.** / **When does the shop close?** — **It closes at six.**",
+          "Say how long with **from … to** or **until**: *The museum is open **from** 10 a.m. **to** 5 p.m.* / *The café is open **until** midnight.* A sign that says **Closed** means it is not open.",
+        ],
+        examples: [{ en: "What time does the pharmacy open on Sunday? — At ten." }, { en: "The supermarket is open from 8 a.m. until 10 p.m." }],
+        ask: [
+          blank("What time ___ the shop open? — At nine.", "does"),
+          mc("The café is open ___ midnight.", ["until", "at", "on"], 0),
+          reading(
+            "City Library\nMonday to Friday: 9:00–18:00\nSaturday: 10:00–14:00\nSunday: closed",
+            "When is the library closed?",
+            ["on Sunday", "on Saturday", "on Monday"],
+            0,
+            undefined,
+            "Opening hours",
+          ),
+        ],
+      },
+      {
+        explain: [
+          "Timetables use the present simple: *The train **leaves** at 6:45 and **arrives** in Oxford at 7:50.*",
+          "Ask: **What time does the next train leave?** / **When does it arrive?**",
+        ],
+        examples: [{ en: "The next bus leaves at 8:15. It arrives at the station at 8:40." }],
+        ask: [
+          mc("The train ___ London at 9:00 and arrives in Leeds at 11:15.", ["leaves", "arrives", "opens"], 0),
+          order("What time does the next train leave ?"),
+          spot("The train arrive at half past seven.", "arrive", "arrives", "The train (it) arrives: add -s."),
+        ],
+      },
+      {
+        explain: [
+          "**Every** means again and again: *The bus comes **every** 20 minutes.* / *The shop is open **every** day.*",
+          "Timetables often use the **24-hour clock**: *18:30* is half past six in the evening (6:30 p.m.).",
+        ],
+        examples: [{ en: "Trains to the airport leave every fifteen minutes." }, { en: "The last train is at 23:10: ten past eleven at night." }],
+        ask: [
+          mc("18:30 is …", ["half past six in the evening", "half past eight in the evening", "half past six in the morning"], 0),
+          reading(
+            "Bus 42: Central Station → Airport\nFirst bus: 05:30\nThen every 20 minutes\nLast bus: 23:50",
+            "How often does bus 42 go to the airport?",
+            ["every 20 minutes", "every hour", "once a day"],
+            0,
+            undefined,
+            "Bus timetable",
+          ),
+          translate(
+            {
+              hi: "ट्रेन कितने बजे निकलती है?",
+              bn: "ট্রেন কটায় ছাড়ে?",
+              es: "¿A qué hora sale el tren?",
+              fr: "À quelle heure part le train ?",
+              pt: "A que horas sai o trem?",
+              ar: "متى يغادر القطار؟",
+              zh: "火车几点出发？",
+            },
+            "Ask what time the train leaves.",
+            ["what time does the train leave", "when does the train leave"],
+          ),
+        ],
+      },
+    ],
+    review: [
+      "What time does it open / close? → It opens at nine.",
+      "from 9 to 5 · until midnight · every 20 minutes",
+      "The train leaves at 6:45 and arrives at 7:50.",
+    ],
+    vocab: ["timetable", "leave", "arrive", "until", "every", "minute", "midnight", "closed"],
+  }),
   {
     id: "a1-common-verbs",
+    canDo: "Use everyday verbs like make, do, watch and listen",
+    cards: [
+      { explain: [0], ask: [5] },
+      { explain: [1], examples: [1], ask: [0, 1] },
+      { explain: [2], examples: [0], ask: [2, 3] },
+      { explain: [3], examples: [2], ask: [4, 6] },
+    ],
+    vocab: ["go", "eat", "drink", "make", "come", "sleep", "watch-verb", "play", "do", "hear", "love", "hate"],
     level: "a1",
     unitId: "a1-u5",
     title: "Common everyday verbs",
@@ -594,6 +719,13 @@ export const lessons: Lesson[] = [
   },
   {
     id: "a1-weather",
+    canDo: "Ask and talk about the weather",
+    cards: [
+      { explain: [0, 1], examples: [0], ask: [0, 1, 3] },
+      { explain: [2], examples: [1], ask: [2, 4] },
+      { explain: [3], examples: [2], ask: [5] },
+    ],
+    vocab: ["weather", "sunny", "cloudy", "windy", "rain", "snow", "hot", "warm", "cool", "cold", "degree"],
     level: "a1",
     unitId: "a1-u5",
     title: "The weather",
@@ -676,3 +808,27 @@ export const lessons: Lesson[] = [
     ],
   },
 ];
+
+export const story = unitStory({
+  unitId: "a1-u5",
+  title: "The 7:15 train",
+  text: [
+    "Leila lives in Reading and works in a bank in London. Every day she goes to work by train.",
+    "She usually wakes up at six o'clock. She has a shower, gets dressed and has breakfast. Then she goes to the station. Her train leaves at quarter past seven and arrives in London at eight o'clock.",
+    "But today Leila wakes up late. It's half past seven!",
+    "Leila: Oh no! My train!",
+    "It's raining and very windy. Leila gets dressed fast, and she doesn't have breakfast.",
+    "At the station, she looks at the timetable. The next train leaves at ten to eight.",
+    "She calls her office.",
+    "Leila: Hello, it's Leila. I'm sorry, I'm late today. My train arrives at twenty to nine.",
+    "In the evening, Leila goes to bed early. Tomorrow she wants to be on the 7:15 train!",
+  ],
+  questions: [
+    mc("Where does Leila work?", ["in a bank in London", "at a station in Reading", "in a shop in London"], 0),
+    mc("What time does Leila usually wake up?", ["at six o'clock", "at half past seven", "at seven o'clock"], 0),
+    mc("What time does her train usually leave?", ["at quarter past seven", "at ten to eight", "at eight o'clock"], 0),
+    mc("What's the weather like today?", ["rainy and windy", "sunny and warm", "cold and snowy"], 0),
+    mc("When does the next train leave?", ["at ten to eight", "at quarter past seven", "at twenty to nine"], 0),
+    mc("What does Leila want tomorrow?", ["to be on the 7:15 train", "to stay at home", "to go to work by car"], 0),
+  ],
+});
