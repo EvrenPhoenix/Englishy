@@ -294,10 +294,12 @@ function Feedback({
                     {
                       profile,
                       topic: "answer",
-                      subject:
+                      // At most 200 characters, as the Worker accepts: AI-made questions can be longer.
+                      subject: (
                         ("prompt" in exercise && exercise.prompt) ||
                         ("sentence" in exercise && exercise.sentence) ||
-                        expected,
+                        expected
+                      ).slice(0, 200),
                       detail: `Expected answer: ${expected}`,
                     },
                     (_chunk, sofar) => {

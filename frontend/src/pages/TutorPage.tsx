@@ -39,6 +39,7 @@ import { useOnline } from "../lib/use-online";
 import { useActiveTime } from "../lib/use-active-time";
 import { useStoredValue } from "../lib/use-stored-value";
 import { useChat } from "../lib/use-chat";
+import { recentMessages } from "../lib/chat-history";
 import { logActivity, newId } from "../lib/activity";
 import {
   deleteConversation,
@@ -172,7 +173,9 @@ async function buildTutorContext() {
       ).sort((a, b) => b.at.localeCompare(a.at)),
       LIMITS.recentMistakes,
     ),
+    // The newest saved words, as long as the Worker accepts (40 characters): custom phrases can be longer.
     knownWords: vocab
+      .filter((word) => word.word.trim().length <= 40)
       .sort((a, b) => b.savedAt.localeCompare(a.savedAt))
       .slice(0, 15)
       .map((word) => word.word),
@@ -222,7 +225,10 @@ function TutorChat({
     "/api/ai/tutor",
     (messages) => ({
       profile,
-      messages: messages.map(({ role, content }) => ({ role, content })),
+      messages: recentMessages("tutor", messages).map(({ role, content }) => ({
+        role,
+        content,
+      })),
       context: { ...context, correctionMode: prefs.correctionMode },
     }),
     conversation?.messages ?? [],

@@ -121,8 +121,7 @@ export async function updatePreferences(
       ...(typeof patch === "function" ? patch(memoryPrefs) : patch),
     };
   }
-  events.dispatchEvent(new Event(stores.kv));
-  storeChanges?.postMessage(stores.kv);
+  notifyStore(stores.kv);
 }
 
 export async function minutesToday() {

@@ -126,7 +126,8 @@ const conversation = z.object({
         at: date,
       }),
     )
-    .max(500),
+    // Saved chats have no length limit, so a backup must take long ones back (this was 500).
+    .max(1e4),
   createdAt: date,
   updatedAt: date,
   report: z.unknown().optional(),
