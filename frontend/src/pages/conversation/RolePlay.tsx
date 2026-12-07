@@ -27,6 +27,7 @@ import {
 import { Composer } from "../../components/Composer";
 import { Markdown } from "../../components/Markdown";
 import { useAiProfile } from "../../lib/use-ai-profile";
+import { recentMessages } from "../../lib/chat-history";
 import { useOnline } from "../../lib/use-online";
 import { useActiveTime } from "../../lib/use-active-time";
 import { useChat, type ChatMessage } from "../../lib/use-chat";
@@ -99,7 +100,9 @@ export function RolePlay({
       scenarioId: scenario.id,
       difficulty,
       correctionMode: correction,
-      messages: messages.map(({ role, content }) => ({ role, content })),
+      messages: recentMessages("conversation", messages).map(
+        ({ role, content }) => ({ role, content }),
+      ),
     }),
     [opening],
     (messages) => save(messages),
@@ -134,10 +137,9 @@ export function RolePlay({
           profile,
           scenarioId: scenario.id,
           kind,
-          messages: chat.messages.map(({ role, content }) => ({
-            role,
-            content,
-          })),
+          messages: recentMessages("assist", chat.messages).map(
+            ({ role, content }) => ({ role, content }),
+          ),
         },
       );
       setAssist({ kind, list: reply.suggestions, text: reply.text });
@@ -154,7 +156,9 @@ export function RolePlay({
       const raw = await postJson("/api/ai/report", {
         profile,
         scenarioId: scenario.id,
-        messages: chat.messages.map(({ role, content }) => ({ role, content })),
+        messages: recentMessages("report", chat.messages).map(
+          ({ role, content }) => ({ role, content }),
+        ),
       });
       const parsed = conversationReportSchema.safeParse(raw);
       if (!parsed.success) throw Error("invalid");
