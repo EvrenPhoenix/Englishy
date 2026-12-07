@@ -169,9 +169,8 @@ export function PractisePage() {
         </button>
         {session.ai && (
           <div className="mb-6">
-            <Notice tone="info" title="AI-generated questions">
-              These questions were written by AI and checked automatically for
-              format. They may occasionally contain mistakes.
+            <Notice tone="info" title={t("practise.aiNoticeTitle")}>
+              {t("practise.aiNotice")}
             </Notice>
           </div>
         )}
@@ -209,11 +208,9 @@ export function PractisePage() {
               id="practise-mixed"
               className="text-[1.45rem] leading-snug font-semibold tracking-[-0.01em]"
             >
-              Mixed review
+              {t("practise.mixed")}
             </h2>
-            <p className="mt-0.5 text-muted">
-              Ten quick questions from your lessons.
-            </p>
+            <p className="mt-0.5 text-muted">{t("practise.mixedBody")}</p>
           </div>
         </div>
         {lessonsFailed && !mixed.length ? (
@@ -226,7 +223,7 @@ export function PractisePage() {
             disabled={!mixed.length}
             onClick={() =>
               setSession({
-                title: "Mixed review",
+                title: t("practise.mixed"),
                 exercises: mixed,
                 type: "review",
               })
@@ -240,12 +237,17 @@ export function PractisePage() {
         {mistakes.length > 0 && (
           <ReviewRow
             icon={RotateCcw}
-            title="Review your mistakes"
-            body={`${mistakes.length} question${mistakes.length > 1 ? "s" : ""} you answered incorrectly last time.`}
+            title={t("practise.mistakes")}
+            body={t(
+              mistakes.length > 1
+                ? "practise.mistakesMany"
+                : "practise.mistakesOne",
+              { n: mistakes.length },
+            )}
             badge={String(mistakes.length)}
             onClick={() =>
               setSession({
-                title: "Mistake review",
+                title: t("practise.mistakeReview"),
                 exercises: mistakes,
                 type: "review",
               })
@@ -254,13 +256,13 @@ export function PractisePage() {
         )}
         <ReviewRow
           icon={BookMarked}
-          title="Flashcards"
-          body="Review saved words with spaced repetition."
+          title={t("practise.flashcards")}
+          body={t("practise.flashcardsBody")}
           to="/vocabulary?review=1"
         />
       </ul>
       {topics.length > 0 && (
-        <Section title="Topics to revise" id="practise-topics">
+        <Section title={t("practise.topics")} id="practise-topics">
           <ul className="card divide-y divide-border overflow-hidden">
             {topics.map((topic) => (
               <li key={topic.lessonId}>
@@ -274,12 +276,14 @@ export function PractisePage() {
                 >
                   <Target className="size-5 shrink-0 text-accent" aria-hidden />
                   <span className="min-w-0 flex-1">
-                    <span className="block font-medium">{topic.title}</span>
+                    <span className="block font-medium">
+                      <span lang="en">{topic.title}</span>
+                    </span>
                     <span className="block text-sm text-muted">
-                      {Math.round(topic.accuracy * 100)}
-                      {"% of "}
-                      {topic.attempts}
-                      {" recent answers"}
+                      {t("practise.accuracy", {
+                        pct: Math.round(topic.accuracy * 100),
+                        n: topic.attempts,
+                      })}
                     </span>
                   </span>
                   <ChevronRight
@@ -355,6 +359,7 @@ function ReviewRow({
 
 /** Five AI-written multiple-choice questions on a topic the learner types. */
 function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
+  const t = useTranslate();
   const profile = useAiProfile();
   const online = useOnline();
   const [topic, setTopic] = useState("");
@@ -384,7 +389,7 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
         }));
       if (!exercises.length) throw Error("empty");
       onStart({
-        title: `AI practice: ${topic.trim()}`,
+        title: t("practise.aiTitle", { topic: topic.trim() }),
         exercises,
         type: "review",
         ai: true,
@@ -393,7 +398,7 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
       setError(
         err instanceof Error &&
           (err.message === "invalid" || err.message === "empty")
-          ? "The AI returned questions we could not check. Please try again."
+          ? t("practise.aiInvalid")
           : aiErrorMessage(err),
       );
     } finally {
@@ -402,16 +407,16 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
   };
   return (
     <Section
-      title="Make your own with AI"
+      title={t("practise.custom")}
       id="practise-custom"
       action={
-        !online && <span className="text-sm text-muted">Needs internet</span>
+        !online && (
+          <span className="text-sm text-muted">{t("common.needsInternet")}</span>
+        )
       }
     >
       <div className="card p-5 sm:p-6">
-        <p className="text-muted">
-          Five questions at your level, on any topic you choose.
-        </p>
+        <p className="text-muted">{t("practise.customBody")}</p>
         <form
           className="mt-4 flex flex-col gap-2 sm:flex-row"
           onSubmit={(event) => {
@@ -420,12 +425,12 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
           }}
         >
           <label className="flex-1">
-            <span className="sr-only">Practice topic</span>
+            <span className="sr-only">{t("practise.topicLabel")}</span>
             <input
               value={topic}
               onChange={(event) => setTopic(event.target.value)}
               maxLength={120}
-              placeholder="e.g. past simple, kitchen words"
+              placeholder={t("practise.topicPlaceholder")}
               className="field h-11 w-full px-3.5"
             />
           </label>
@@ -434,14 +439,14 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
             icon={Sparkles}
             disabled={creating || topic.trim().length < 2 || !online}
           >
-            {creating ? "Creating questions…" : "Create questions"}
+            {creating ? t("practise.creating") : t("practise.create")}
           </Button>
         </form>
         {error && <p className="mt-3 text-sm text-danger">{error}</p>}
         {!online && (
           <div className="mt-3">
             <ButtonLink to="/learn" variant="ghost" size="sm">
-              Continue with lessons instead
+              {t("practise.lessonsInstead")}
             </ButtonLink>
           </div>
         )}

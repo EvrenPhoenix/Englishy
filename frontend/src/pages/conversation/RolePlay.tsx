@@ -170,7 +170,7 @@ export function RolePlay({
     } catch (err) {
       setReportError(
         err instanceof Error && err.message === "invalid"
-          ? "The report could not be checked. Please try again."
+          ? t("conversation.reportInvalid")
           : aiErrorMessage(err),
       );
     } finally {
@@ -200,7 +200,7 @@ export function RolePlay({
               type="button"
               onClick={onRestart}
               className="-ms-2.5 grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text"
-              aria-label="Back to scenario"
+              aria-label={t("conversation.back")}
             >
               <ArrowLeft className="size-5 rtl:-scale-x-100" aria-hidden />
             </button>
@@ -208,11 +208,12 @@ export function RolePlay({
               <h1
                 id="conv-title"
                 className="truncate leading-tight font-semibold"
+                lang="en"
               >
                 {scenario.title}
               </h1>
               <p className="truncate text-sm text-muted">
-                <span className="capitalize">{difficulty}</span>
+                {t(`conversation.${difficulty}`)}
                 {" · "}
                 {correctionLabel}
               </p>
@@ -226,11 +227,13 @@ export function RolePlay({
             onClick={() => void finish()}
           >
             {reporting ? (
-              "Writing report…"
+              t("conversation.writingReport")
             ) : (
               <>
-                <span className="sm:hidden">Finish</span>
-                <span className="hidden sm:inline">Finish & get feedback</span>
+                <span className="sm:hidden">{t("conversation.finish")}</span>
+                <span className="hidden sm:inline">
+                  {t("conversation.finishFeedback")}
+                </span>
               </>
             )}
           </Button>
@@ -284,7 +287,7 @@ export function RolePlay({
               role="status"
             >
               <Sparkles className="size-4 animate-pulse" aria-hidden />
-              {" Thinking…"}
+              {t("conversation.thinking")}
             </p>
           )}
           {assist && (
@@ -296,7 +299,9 @@ export function RolePlay({
                 <p>{assist.text}</p>
               ) : assist.list ? (
                 <>
-                  <p className="mb-2.5 font-medium">You could say:</p>
+                  <p className="mb-2.5 font-medium">
+                    {t("conversation.youCouldSay")}
+                  </p>
                   <div className="flex flex-col gap-2">
                     {assist.list.map((suggestion) => (
                       <button
@@ -332,7 +337,7 @@ export function RolePlay({
                   {scenario.vocabulary.map((item) => (
                     <li key={item.word}>
                       <strong lang="en">{item.word}</strong>{" "}
-                      <span className="text-muted">
+                      <span className="text-muted" lang="en">
                         {"— "}
                         {item.meaning}
                       </span>
@@ -365,28 +370,28 @@ export function RolePlay({
           <div
             className="-mx-1 mb-2 flex gap-1.5 overflow-x-auto px-1 pb-1"
             role="group"
-            aria-label="Help"
+            aria-label={t("conversation.help")}
           >
             <HelpChip
               icon={MessageSquareQuote}
               disabled={helpBlocked}
               onClick={() => void help("replies")}
             >
-              Suggest replies
+              {t("conversation.suggest")}
             </HelpChip>
             <HelpChip
               icon={BookOpen}
               active={panel === "vocab"}
               onClick={() => setPanel(panel === "vocab" ? null : "vocab")}
             >
-              Vocabulary
+              {t("conversation.vocab")}
             </HelpChip>
             <HelpChip
               icon={Lightbulb}
               active={panel === "starters"}
               onClick={() => setPanel(panel === "starters" ? null : "starters")}
             >
-              Sentence starters
+              {t("conversation.starters")}
             </HelpChip>
             {prefs.explanationLanguage !== "en" && (
               <HelpChip
@@ -394,7 +399,7 @@ export function RolePlay({
                 disabled={helpBlocked}
                 onClick={() => void help("translate")}
               >
-                Translate
+                {t("conversation.translate")}
               </HelpChip>
             )}
             <HelpChip
@@ -402,7 +407,7 @@ export function RolePlay({
               disabled={helpBlocked}
               onClick={() => void help("explain")}
             >
-              Explain
+              {t("conversation.explain")}
             </HelpChip>
           </div>
           <Composer
@@ -412,8 +417,10 @@ export function RolePlay({
             onStop={chat.stop}
             busy={chat.busy}
             disabled={!online}
-            label="Your reply"
-            placeholder={online ? "Write your reply…" : t("chat.offlineTitle")}
+            label={t("conversation.yourReply")}
+            placeholder={
+              online ? t("conversation.replyPlaceholder") : t("chat.offlineTitle")
+            }
             maxLength={LIMITS.messageChars}
             focusSignal={focusSignal}
             autoFocus

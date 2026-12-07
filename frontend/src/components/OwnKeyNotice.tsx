@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { KeyRound, X } from "lucide-react";
+import { useTranslate } from "../i18n/provider";
 import { useOwnKey, type OwnKeyUse } from "../lib/own-key";
 import { Badge } from "./ui";
 
 /** A short note, on any page, when the learner's own key failed and Englishy's AI answered instead. */
 export function OwnKeyFallbackNotice() {
+  const t = useTranslate();
   const { lastUse } = useOwnKey();
   const [shown, setShown] = useState<OwnKeyUse>(null);
   const seen = useRef(0);
@@ -30,19 +32,19 @@ export function OwnKeyFallbackNotice() {
       >
         <KeyRound className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
         <p className="min-w-0">
-          <span className="font-medium">Your key didn't work, so Englishy's AI answered.</span>{" "}
+          <span className="font-medium">{t("ownKey.fallbackNotice")}</span>{" "}
           <span className="text-muted">{shown.reason}</span>{" "}
           <Link
             to="/ownkey"
             className="font-medium text-primary-text underline underline-offset-2"
             onClick={() => setShown(null)}
           >
-            Key settings
+            {t("ownKey.settingsLink")}
           </Link>
         </p>
         <button
           type="button"
-          aria-label="Close"
+          aria-label={t("common.close")}
           onClick={() => setShown(null)}
           className="-m-1 grid size-7 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2"
         >
@@ -55,16 +57,17 @@ export function OwnKeyFallbackNotice() {
 
 /** Shows that AI requests go to the learner's own key first (or that it is paused). */
 export function OwnKeyBadge() {
+  const t = useTranslate();
   const own = useOwnKey();
   if (!own.stored) return null;
   return (
     <Link
       to="/ownkey"
       className="rounded-full"
-      title={own.pause ? "Your key is paused: Englishy's AI is answering" : "Answered with your own key first"}
+      title={own.pause ? t("ownKey.pausedTitle") : t("ownKey.activeTitle")}
     >
       <Badge icon={KeyRound} tone={own.pause ? "warning" : "primary"}>
-        {own.pause ? "Key paused" : "Your key"}
+        {own.pause ? t("ownKey.badgePaused") : t("ownKey.badge")}
       </Badge>
     </Link>
   );

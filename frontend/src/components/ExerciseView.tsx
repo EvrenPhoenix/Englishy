@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Check,
   CircleCheck,
@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import type { WritingFeedback } from "../../../shared/schemas";
 import type { Exercise } from "../data/types";
-import { useTranslate } from "../i18n/provider";
+import { useTranslate, type MessageKey } from "../i18n/provider";
 import { aiErrorMessage, postJson, streamText } from "../lib/ai";
 import { useAiProfile } from "../lib/use-ai-profile";
 import {
@@ -20,19 +20,20 @@ import {
   type CheckResult,
 } from "../lib/validate";
 import { Button, classes } from "./ui";
+import { Interpolate } from "./Interpolate";
 import { usePreferences } from "./PreferencesProvider";
 
-const instructions: Record<Exercise["type"], string> = {
-  mc: "Choose the correct answer.",
-  blank: "Fill in the gap.",
-  order: "Put the words in the correct order.",
-  match: "Match the pairs.",
-  translate: "Write it in English.",
-  spot: "Find the word that is wrong.",
-  correct: "Correct the sentence.",
-  recall: "Write the word.",
-  reading: "Read and answer.",
-  write: "Write your answer.",
+const instructions: Record<Exercise["type"], MessageKey> = {
+  mc: "exercise.mc",
+  blank: "exercise.blank",
+  order: "exercise.order",
+  match: "exercise.match",
+  translate: "exercise.translate",
+  spot: "exercise.spot",
+  correct: "exercise.correct",
+  recall: "exercise.recall",
+  reading: "exercise.reading",
+  write: "exercise.write",
 };
 
 /** The model answer shown after a mistake and stored with results. */
@@ -127,11 +128,11 @@ export function ExerciseView({
   return (
     <div>
       <p className="mb-1 text-sm font-medium text-muted">
-        {instructions[exercise.type]}
+        {t(instructions[exercise.type])}
       </p>
       {retrying && phase === "answering" && (
         <p className="mb-2 text-xs text-muted">
-          Practice attempt: your first answer has already been recorded.
+          {t("exercise.practiceAttempt")}
         </p>
       )}
       <div key={attempt}>
@@ -158,7 +159,7 @@ export function ExerciseView({
                 className="mt-0.5 size-4 shrink-0 text-accent"
                 aria-hidden
               />
-              {exercise.hint}
+              <span lang="en">{exercise.hint}</span>
             </p>
           ) : (
             <Button
@@ -261,10 +262,17 @@ function Feedback({
         {t(correct ? "lesson.correct" : "lesson.incorrect")}
       </p>
       {showAnswer && (
-        <p className="mt-1">{t("lesson.answer", { answer: expected })}</p>
+        <p className="mt-1">
+          <Interpolate
+            text={t("lesson.answer")}
+            values={{ answer: <span lang="en">{expected}</span> }}
+          />
+        </p>
       )}
       {exercise.explanation && (
-        <p className="mt-1 text-sm text-text/85">{exercise.explanation}</p>
+        <p className="mt-1 text-sm text-text/85" lang="en">
+          {exercise.explanation}
+        </p>
       )}
       {showAnswer && (
         <div className="mt-2">
@@ -298,9 +306,7 @@ function Feedback({
                     },
                   );
                   if (!text)
-                    setExplanation(
-                      "No explanation was returned. Please try again.",
-                    );
+                    setExplanation(t("exercise.noExplanation"));
                 } catch (error) {
                   setExplanation(aiErrorMessage(error));
                 } finally {
@@ -309,7 +315,7 @@ function Feedback({
               }}
               disabled={asking}
             >
-              {asking ? "Asking the tutor…" : t("lesson.explainAi")}
+              {asking ? t("exercise.asking") : t("lesson.explainAi")}
             </Button>
           )}
         </div>
@@ -393,9 +399,22 @@ function Answer(props: AnswerProps) {
   }
 }
 
-function Question({ children }: { children: ReactNode }) {
+/** A question. Its text is English learning content, so callers mark it `lang="en"`, or its English parts. */
+function Question({
+  children,
+  id,
+  lang,
+}: {
+  children: ReactNode;
+  id?: string;
+  lang?: string;
+}) {
   return (
-    <p className="text-xl leading-snug font-semibold tracking-tight text-balance sm:text-2xl">
+    <p
+      id={id}
+      lang={lang}
+      className="text-xl leading-snug font-semibold tracking-tight text-balance sm:text-2xl"
+    >
       {children}
     </p>
   );
@@ -418,6 +437,7 @@ function Choice({
   title?: string;
 }) {
   const t = useTranslate();
+  const questionId = useId();
   const [selected, setSelected] = useState<number | null>(() => {
     const index =
       savedAnswer?.given === undefined
@@ -446,7 +466,7 @@ function Choice({
   return (
     <div>
       {passage && (
-        <article className="mb-5 rounded-2xl bg-surface-2 p-5 leading-relaxed">
+        <article className="mb-5 rounded-2xl bg-surface-2 p-5 leading-relaxed" lang="en">
           {title && <h3 className="mb-2 font-semibold">{title}</h3>}
           {passage.split("\n").map((line, i) => (
             <p key={i} className={i ? "mt-2" : ""}>
@@ -455,10 +475,12 @@ function Choice({
           ))}
         </article>
       )}
-      <Question>{question}</Question>
+      <Question id={questionId} lang="en">
+        {question}
+      </Question>
       <div
         role="radiogroup"
-        aria-label={question}
+        aria-labelledby={questionId}
         className="mt-5 grid gap-2.5 sm:grid-cols-2"
       >
         {options.map((option, i) => {
@@ -490,17 +512,19 @@ function Choice({
               >
                 {i + 1}
               </span>
-              <span className="flex-1">{option}</span>
+              <span className="flex-1">
+                <span lang="en">{option}</span>
+              </span>
               {isAnswer && (
                 <CircleCheck
                   className="size-5 text-success"
-                  aria-label="Correct answer"
+                  aria-label={t("exercise.correctAnswer")}
                 />
               )}
               {isWrongPick && (
                 <CircleX
                   className="size-5 text-danger"
-                  aria-label="Your answer"
+                  aria-label={t("exercise.yourAnswer")}
                 />
               )}
             </button>
@@ -565,17 +589,17 @@ function TypedAnswer({
       }}
     >
       {question && (
-        <Question>
+        <Question lang={parts.length > 1 ? undefined : "en"}>
           {parts.length > 1 ? (
             <>
-              {parts[0]}
+              <span lang="en">{parts[0]}</span>
               <span
                 className="mx-1 inline-block min-w-16 border-b-2 border-primary text-center text-primary-text"
-                aria-label="gap"
+                aria-label={t("exercise.gap")}
               >
                 {answered ? value : " "}
               </span>
-              {parts.slice(1).join("___")}
+              <span lang="en">{parts.slice(1).join("___")}</span>
             </>
           ) : (
             question
@@ -639,7 +663,7 @@ function Translate(props: AnswerProps) {
           {source}
         </p>
       ) : (
-        <p className="mb-1 rounded-2xl bg-surface-2 px-5 py-4 text-lg">
+        <p className="mb-1 rounded-2xl bg-surface-2 px-5 py-4 text-lg" lang="en">
           {exercise.fallback}
         </p>
       )}
@@ -666,7 +690,7 @@ function WordOrder({ exercise, answered, onFinish }: AnswerProps) {
       <p className="text-sm text-muted">{t("lesson.tapWords")}</p>
       <div
         className="mt-3 flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-border-strong p-3"
-        aria-label="Your sentence"
+        aria-label={t("exercise.yourSentence")}
         aria-live="polite"
       >
         {picked.length === 0 && <span className="text-muted">…</span>}
@@ -677,19 +701,23 @@ function WordOrder({ exercise, answered, onFinish }: AnswerProps) {
             disabled={answered}
             onClick={() => setPicked(picked.filter((p) => p.i !== tile.i))}
             className="animate-pop rounded-xl bg-primary-soft px-3.5 py-2 text-lg font-medium text-primary-text"
-            aria-label={`Remove ${tile.w}`}
+            aria-label={t("exercise.removeWord", { word: tile.w })}
           >
             {tile.w}
           </button>
         ))}
       </div>
-      <div className="mt-4 flex flex-wrap gap-2" aria-label="Words">
+      <div
+        className="mt-4 flex flex-wrap gap-2"
+        aria-label={t("exercise.words")}
+      >
         {bank.map((tile) => (
           <button
             key={tile.i}
             type="button"
             disabled={answered || used.has(tile.i)}
             onClick={() => setPicked([...picked, tile])}
+            lang="en"
             className={classes(
               "rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-lg shadow-card transition-opacity",
               used.has(tile.i) && "opacity-30",
@@ -720,7 +748,7 @@ function WordOrder({ exercise, answered, onFinish }: AnswerProps) {
           </Button>
           {picked.length > 0 && (
             <Button variant="ghost" size="lg" onClick={() => setPicked([])}>
-              Clear
+              {t("common.clear")}
             </Button>
           )}
         </div>
@@ -730,6 +758,7 @@ function WordOrder({ exercise, answered, onFinish }: AnswerProps) {
 }
 
 function MatchPairs({ exercise, answered, onFinish }: AnswerProps) {
+  const t = useTranslate();
   const match = exercise as Extract<Exercise, { type: "match" }>;
   const left = match.pairs.map((pair) => pair[0]);
   const right = useMemo(
@@ -764,12 +793,12 @@ function MatchPairs({ exercise, answered, onFinish }: AnswerProps) {
   const done = new Set(Object.values(matched));
   return (
     <div>
-      {match.prompt && <Question>{match.prompt}</Question>}
+      {match.prompt && <Question lang="en">{match.prompt}</Question>}
       <p className="mt-2 text-sm text-muted" aria-live="polite">
         {active
-          ? `Selected "${active}". Now choose its match.`
-          : "Choose an item on the left, then its match on the right."}
-        {mistakes > 0 && ` · Mistakes: ${mistakes}`}
+          ? t("exercise.selected", { item: active })
+          : t("exercise.matchHelp")}
+        {mistakes > 0 && ` · ${t("exercise.mistakes", { n: mistakes })}`}
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div className="space-y-2">
@@ -789,9 +818,9 @@ function MatchPairs({ exercise, answered, onFinish }: AnswerProps) {
                     : "border-transparent bg-surface shadow-[0_1px_2px_#1a1c1b0d] ring-1 ring-border hover:ring-border-strong",
               )}
             >
-              <span>{item}</span>
+              <span lang="en">{item}</span>
               {matched[item] && (
-                <Check className="size-4 text-success" aria-label="matched" />
+                <Check className="size-4 text-success" aria-label={t("exercise.matched")} />
               )}
             </button>
           ))}
@@ -812,9 +841,9 @@ function MatchPairs({ exercise, answered, onFinish }: AnswerProps) {
                     : "border-transparent bg-surface shadow-[0_1px_2px_#1a1c1b0d] ring-1 ring-border hover:ring-border-strong",
               )}
             >
-              <span>{item}</span>
+              <span lang="en">{item}</span>
               {done.has(item) && (
-                <Check className="size-4 text-success" aria-label="matched" />
+                <Check className="size-4 text-success" aria-label={t("exercise.matched")} />
               )}
             </button>
           ))}
@@ -831,11 +860,11 @@ function SpotMistake({ exercise, answered, onFinish }: AnswerProps) {
   const [selected, setSelected] = useState<number | null>(null);
   return (
     <div>
-      {spot.prompt && <Question>{spot.prompt}</Question>}
+      {spot.prompt && <Question lang="en">{spot.prompt}</Question>}
       <div
         className="mt-2 flex flex-wrap gap-2 text-xl"
         role="radiogroup"
-        aria-label="Words in the sentence"
+        aria-label={t("exercise.sentenceWords")}
       >
         {words.map((word, i) => (
           <button
@@ -845,6 +874,7 @@ function SpotMistake({ exercise, answered, onFinish }: AnswerProps) {
             aria-checked={selected === i}
             disabled={answered}
             onClick={() => setSelected(i)}
+            lang="en"
             className={classes(
               "rounded-xl border-2 px-3 py-1.5",
               answered && i === spot.wrongIndex
@@ -860,8 +890,10 @@ function SpotMistake({ exercise, answered, onFinish }: AnswerProps) {
       </div>
       {answered && (
         <p className="mt-3">
-          {"Correction: "}
-          <strong className="text-success">{spot.correction}</strong>
+          {t("exercise.correction")}{" "}
+          <strong className="text-success" lang="en">
+            {spot.correction}
+          </strong>
         </p>
       )}
       {!answered && (
@@ -882,6 +914,7 @@ function SpotMistake({ exercise, answered, onFinish }: AnswerProps) {
 }
 
 function FreeWriting({ exercise, answered, onFinish }: AnswerProps) {
+  const t = useTranslate();
   const task = exercise as Extract<Exercise, { type: "write" }>;
   const profile = useAiProfile();
   const [text, setText] = useState("");
@@ -891,9 +924,9 @@ function FreeWriting({ exercise, answered, onFinish }: AnswerProps) {
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   return (
     <div>
-      <Question>{task.prompt}</Question>
+      <Question lang="en">{task.prompt}</Question>
       <label className="mt-4 block">
-        <span className="sr-only">Your answer</span>
+        <span className="sr-only">{t("exercise.yourAnswer")}</span>
         <textarea
           value={text}
           onChange={(event) => setText(event.target.value)}
@@ -905,10 +938,7 @@ function FreeWriting({ exercise, answered, onFinish }: AnswerProps) {
         />
       </label>
       <p className="mt-1 text-sm text-muted" aria-live="polite">
-        {words}
-        {" / "}
-        {task.minWords}
-        {" words"}
+        {t("exercise.wordCount", { n: words, min: task.minWords })}
       </p>
       {!answered && (
         <div className="mt-4 flex flex-wrap gap-2">
@@ -916,7 +946,7 @@ function FreeWriting({ exercise, answered, onFinish }: AnswerProps) {
             disabled={words < task.minWords}
             onClick={() => onFinish(true, text.slice(0, 400))}
           >
-            Submit
+            {t("exercise.submit")}
           </Button>
           <Button
             variant="secondary"
@@ -942,7 +972,7 @@ function FreeWriting({ exercise, answered, onFinish }: AnswerProps) {
               }
             }}
           >
-            {checking ? "Checking…" : "Get AI feedback (optional)"}
+            {checking ? t("common.checking") : t("exercise.getFeedback")}
           </Button>
         </div>
       )}
@@ -952,7 +982,7 @@ function FreeWriting({ exercise, answered, onFinish }: AnswerProps) {
           <p className="font-medium">{feedback.summary}</p>
           {feedback.issues.filter((issue) => !issue.optional).length > 0 && (
             <>
-              <p className="mt-2 text-muted">Corrected:</p>
+              <p className="mt-2 text-muted">{t("exercise.corrected")}</p>
               <p className="mt-0.5">{feedback.corrected}</p>
             </>
           )}
@@ -966,7 +996,11 @@ function FreeWriting({ exercise, answered, onFinish }: AnswerProps) {
                 <strong>{issue.suggestion}</strong>{" "}
                 <span className="text-muted">
                   {"("}
-                  {issue.optional ? "optional" : issue.category}
+                  {t(
+                    issue.optional
+                      ? "feedback.optional"
+                      : `feedback.${issue.category}`,
+                  )}
                   {") "}
                   {issue.explanation}
                 </span>
@@ -974,13 +1008,13 @@ function FreeWriting({ exercise, answered, onFinish }: AnswerProps) {
             ))}
           </ul>
           <p className="mt-2 text-xs text-muted">
-            AI feedback can be wrong. Use it as a helpful second opinion.
+            {t("exercise.aiCaution")}
           </p>
         </div>
       )}
       {answered && task.sample && (
         <p className="mt-4 rounded-2xl bg-surface-2 p-4 text-sm">
-          <span className="font-medium">Example answer: </span>
+          <span className="font-medium">{t("exercise.example")} </span>
           {task.sample}
         </p>
       )}

@@ -8,7 +8,6 @@ import {
   Layers,
   SkipForward,
 } from "lucide-react";
-import { BRAND } from "../../../shared/brand";
 import { LEVELS, LEVEL_LABELS, type Level } from "../../../shared/constants";
 import type { WritingFeedback } from "../../../shared/schemas";
 import { placement } from "../data/placement";
@@ -23,6 +22,7 @@ import { useActiveTime } from "../lib/use-active-time";
 import { useAiProfile } from "../lib/use-ai-profile";
 import { logActivity } from "../lib/activity";
 import { aiErrorMessage, postJson } from "../lib/ai";
+import { useIntlLocale, useTranslate, type MessageKey } from "../i18n/provider";
 
 interface PlacementAnswer {
   stage: number;
@@ -31,11 +31,11 @@ interface PlacementAnswer {
   correct: boolean;
 }
 
-const skillNames: Record<string, string> = {
-  vocabulary: "Vocabulary",
-  grammar: "Grammar",
-  reading: "Reading",
-  construction: "Sentence building",
+const skillNames: Record<string, MessageKey> = {
+  vocabulary: "placement.skill.vocabulary",
+  grammar: "placement.skill.grammar",
+  reading: "placement.skill.reading",
+  construction: "placement.skill.construction",
 };
 const PASS_RATE = 0.6;
 
@@ -88,7 +88,9 @@ function skillBreakdown(answers: PlacementAnswer[]) {
 }
 
 export function PlacementPage() {
-  usePageMeta({ title: "Placement check", noindex: true });
+  const t = useTranslate();
+  const locale = useIntlLocale();
+  usePageMeta({ title: t("placement.title"), noindex: true });
   const navigate = useNavigate();
   const { update } = usePreferences();
   const activeTime = useActiveTime();
@@ -141,6 +143,8 @@ export function PlacementPage() {
   const suggested = estimatedLevel(answers, reached, stages);
   const level = chosen ?? suggested;
   const skills = skillBreakdown(answers);
+  const skillName = (skill: string) =>
+    Object.hasOwn(skillNames, skill) ? t(skillNames[skill]) : skill;
 
   return (
     <div className="min-h-dvh bg-bg">
@@ -150,7 +154,10 @@ export function PlacementPage() {
             <>
               <ProgressBar
                 value={answeredCount / totalQuestions}
-                label={`${answeredCount} of up to ${totalQuestions} questions answered`}
+                label={t("placement.progress", {
+                  n: answeredCount,
+                  total: totalQuestions,
+                })}
                 className="h-2 flex-1"
               />
               <Button
@@ -158,14 +165,14 @@ export function PlacementPage() {
                 className="-me-3 shrink-0"
                 onClick={() => showResult(stage, answers)}
               >
-                See my result
+                {t("placement.seeResult")}
               </Button>
             </>
           ) : (
             <Link
               to="/"
               className="rounded-lg"
-              aria-label={`${BRAND.name} home`}
+              aria-label={t("app.brandHome")}
             >
               <Brand />
             </Link>
@@ -180,34 +187,27 @@ export function PlacementPage() {
           <div>
             <p className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-text">
               <Compass className="size-4" aria-hidden />
-              Placement check
+              {t("placement.title")}
             </p>
             <h1 className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
-              Find your starting level
+              {t("placement.heading")}
             </h1>
             <p className="mt-4 text-[1.125rem] leading-[1.7] text-muted">
-              Short questions that get harder step by step. It stops on its own
-              when they become too difficult, so you never struggle for long.
+              {t("placement.intro")}
             </p>
             <ul className="mt-8 space-y-4 text-[1.0625rem]">
               {(
                 [
-                  [Clock, "It takes 3 to 10 minutes."],
-                  [
-                    Layers,
-                    "Vocabulary, grammar, reading and sentence building.",
-                  ],
-                  [
-                    SkipForward,
-                    "Not sure? Skip. It simply counts as not answered.",
-                  ],
+                  [Clock, "placement.time"],
+                  [Layers, "placement.skills"],
+                  [SkipForward, "placement.skipNote"],
                 ] as const
               ).map(([Icon, text]) => (
                 <li key={text} className="flex items-center gap-4">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-primary-text">
                     <Icon className="size-5" aria-hidden />
                   </span>
-                  {text}
+                  {t(text)}
                 </li>
               ))}
             </ul>
@@ -216,9 +216,7 @@ export function PlacementPage() {
                 className="mt-0.5 size-5 shrink-0 text-primary-text"
                 aria-hidden
               />
-              This is an informal learning recommendation, not an official or
-              accredited language qualification. You can change your level at
-              any time.
+              {t("placement.disclaimer")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button
@@ -226,25 +224,22 @@ export function PlacementPage() {
                 iconEnd={ArrowRight}
                 onClick={() => setView("test")}
               >
-                Start
+                {t("common.start")}
               </Button>
               <Button
                 size="lg"
                 variant="ghost"
                 onClick={() => navigate("/home")}
               >
-                Skip for now
+                {t("placement.skipForNow")}
               </Button>
             </div>
           </div>
         )}
         {view === "test" && question && (
-          <section aria-label="Placement question">
+          <section aria-label={t("placement.question")}>
             <p className="mb-2 text-sm font-medium text-primary-text">
-              {"Stage "}
-              {stage + 1}
-              {" of "}
-              {stages.length}
+              {t("placement.stage", { n: stage + 1, total: stages.length })}
               {" · "}
               {LEVEL_LABELS[stages[stage].level].code}
             </p>
@@ -276,41 +271,37 @@ export function PlacementPage() {
           <div className="space-y-12">
             <div className="animate-fade-up pt-2 text-center">
               <p className="text-sm font-medium text-muted">
-                Suggested starting level
+                {t("placement.suggested")}
               </p>
               <h1 className="mt-3 text-[3.5rem] leading-none font-semibold tracking-[-0.03em] text-primary-text">
                 {LEVEL_LABELS[suggested].code}
               </h1>
               <p className="mt-2 text-[1.25rem] font-medium">
-                {LEVEL_LABELS[suggested].name}
+                {t(`level.${suggested}`)}
               </p>
               <p className="mx-auto mt-4 max-w-md text-[0.95rem] text-muted">
-                {"Based on "}
-                {answers.length}
-                {
-                  " answers. This is an informal estimate to help you choose where to start, not a certificate."
-                }
+                {t("placement.basedOn", { n: answers.length })}
               </p>
             </div>
             <section aria-labelledby="placement-path">
               <h2 id="placement-path" className={heading}>
-                Where to start
+                {t("placement.whereToStart")}
               </h2>
               <p className="mt-3 text-[1.0625rem] leading-[1.75]">
                 {suggested === "pre-a1"
-                  ? "Start with the Pre-A1 course: letters, sounds and first phrases."
+                  ? t("placement.startPreA1")
                   : suggested === "a1"
-                    ? "Start with A1 Unit 4. You can always review Pre-A1 lessons."
-                    : "The structured course currently covers Pre-A1 and A1, so use A1 lessons as quick review and focus on conversation practice, writing feedback and the grammar library at your level."}
+                    ? t("placement.startA1")
+                    : t("placement.startBeyond")}
               </p>
               <div className="mt-5">
                 <SelectField
-                  label="Your level (you can change it)"
+                  label={t("placement.yourLevel")}
                   value={level}
                   onChange={(value) => setChosen(value)}
                   options={LEVELS.map((value) => ({
                     value,
-                    label: `${LEVEL_LABELS[value].code} · ${LEVEL_LABELS[value].name}${value === suggested ? " (suggested)" : ""}`,
+                    label: `${LEVEL_LABELS[value].code} · ${t(`level.${value}`)}${value === suggested ? ` ${t("placement.suggestedTag")}` : ""}`,
                   }))}
                 />
               </div>
@@ -330,21 +321,19 @@ export function PlacementPage() {
                   navigate(LEVELS.indexOf(level) <= 1 ? "/learn" : "/home");
                 }}
               >
-                {"Use "}
-                {LEVEL_LABELS[level].code}
-                {" and continue"}
+                {t("placement.use", { level: LEVEL_LABELS[level].code })}
               </Button>
             </section>
             {skills.length > 0 && (
               <section aria-labelledby="placement-skills">
                 <h2 id="placement-skills" className={heading}>
-                  Your skills
+                  {t("placement.yourSkills")}
                 </h2>
                 <ul className="card mt-4 space-y-4 p-5 sm:p-6">
                   {skills.map((row) => (
                     <li key={row.skill}>
                       <div className="mb-1.5 flex justify-between text-[0.95rem]">
-                        <span>{skillNames[row.skill]}</span>
+                        <span>{skillName(row.skill)}</span>
                         <span className="text-muted tabular-nums">
                           {row.correct}
                           {"/"}
@@ -353,7 +342,11 @@ export function PlacementPage() {
                       </div>
                       <ProgressBar
                         value={row.correct / row.total}
-                        label={`${skillNames[row.skill]}: ${row.correct} of ${row.total} correct`}
+                        label={t("placement.skillScore", {
+                          skill: skillName(row.skill),
+                          correct: row.correct,
+                          total: row.total,
+                        })}
                       />
                     </li>
                   ))}
@@ -362,10 +355,12 @@ export function PlacementPage() {
                   {(() => {
                     const weak = skills
                       .filter((row) => row.correct / row.total < PASS_RATE)
-                      .map((row) => skillNames[row.skill].toLowerCase());
+                      .map((row) => skillName(row.skill).toLocaleLowerCase(locale));
                     return weak.length
-                      ? `Areas to work on: ${weak.join(", ")}.`
-                      : "Your skills look balanced across the questions you answered.";
+                      ? t("placement.weak", {
+                          areas: new Intl.ListFormat(locale).format(weak),
+                        })
+                      : t("placement.balanced");
                   })()}
                 </p>
               </section>
@@ -382,6 +377,7 @@ const heading = "text-[1.3rem] font-semibold tracking-[-0.01em]";
 
 /** Optional AI feedback on a short writing sample. It never changes the level. */
 function WritingSample() {
+  const t = useTranslate();
   const profile = useAiProfile();
   const [text, setText] = useState("");
   const [feedback, setFeedback] = useState<WritingFeedback | null>(null);
@@ -391,19 +387,16 @@ function WritingSample() {
   return (
     <section aria-labelledby="placement-writing">
       <h2 id="placement-writing" className={heading}>
-        Optional: a writing sample
+        {t("placement.sampleTitle")}
       </h2>
-      <p className="mt-2 text-[0.95rem] text-muted">
-        Write 3–5 sentences about yourself and your plans. AI feedback shows
-        strengths and mistakes; it does not change your level.
-      </p>
+      <p className="mt-2 text-[0.95rem] text-muted">{t("placement.sampleBody")}</p>
       <textarea
         value={text}
         onChange={(event) => setText(event.target.value)}
         rows={4}
         lang="en"
         className="field mt-4 min-h-36 w-full p-4 text-[1.0625rem] leading-[1.75]"
-        aria-label="Writing sample"
+        aria-label={t("placement.sampleAria")}
       />
       <Button
         className="mt-3"
@@ -429,7 +422,7 @@ function WritingSample() {
           }
         }}
       >
-        {checking ? "Checking…" : "Get feedback"}
+        {checking ? t("common.checking") : t("writing.getFeedback")}
       </Button>
       {error && <p className="mt-2 text-sm text-danger">{error}</p>}
       {feedback && (
@@ -437,17 +430,19 @@ function WritingSample() {
           <p>{feedback.summary}</p>
           {feedback.strengths.length > 0 && (
             <p className="mt-2 text-success">
-              {"Strengths: "}
-              {feedback.strengths.join(" · ")}
+              {t("placement.strengths", { list: feedback.strengths.join(" · ") })}
             </p>
           )}
           {serious.length > 0 && (
             <ul className="mt-2 space-y-1">
               {serious.slice(0, 5).map((issue, i) => (
                 <li key={i}>
-                  {issue.original}
-                  {" → "}
-                  <strong>{issue.suggestion}</strong>{" "}
+                  {/* The learner's English and the fix read left to right, also in a right-to-left language. */}
+                  <span lang="en" dir="ltr">
+                    {issue.original}
+                    {" → "}
+                    <strong>{issue.suggestion}</strong>
+                  </span>{" "}
                   <span className="text-muted">
                     {"("}
                     {issue.explanation}

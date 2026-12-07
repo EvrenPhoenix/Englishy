@@ -199,7 +199,7 @@ function DashboardOverview({
             <span className="block font-medium">
               {t("learn.unit", { n: unitNumber(unit) })}
               {" · "}
-              {unit.title}
+              <span lang="en">{unit.title}</span>
             </span>
             <span className="block text-sm text-muted">
               {road.kind === "lesson"
@@ -251,7 +251,7 @@ function AskBar() {
           lang="en"
           dir="auto"
           enterKeyHint="send"
-          className="h-10 min-w-0 flex-1 bg-transparent text-text outline-none placeholder:text-muted"
+          className="h-10 min-w-0 flex-1 bg-transparent text-ellipsis text-text outline-none placeholder:text-muted placeholder:text-ellipsis"
         />
         <button
           type="submit"

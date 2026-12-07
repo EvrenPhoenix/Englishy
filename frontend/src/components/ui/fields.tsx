@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
+import { useTranslate } from "../../i18n/provider";
 import { classes } from "./classes";
 
 export function ChoiceCard({
@@ -10,6 +11,7 @@ export function ChoiceCard({
   icon: Icon,
   multi,
   lang,
+  descriptionLang,
 }: {
   selected: boolean;
   onClick: () => void;
@@ -17,7 +19,9 @@ export function ChoiceCard({
   description?: string;
   icon?: LucideIcon;
   multi?: boolean;
+  /** The language of the title, and of the description, when they are not in the app's language. */
   lang?: string;
+  descriptionLang?: string;
 }) {
   return (
     <button
@@ -44,11 +48,13 @@ export function ChoiceCard({
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span lang={lang} className="block font-medium">
-          {title}
+        <span className="block font-medium">
+          <span lang={lang}>{title}</span>
         </span>
         {description && (
-          <span className="mt-0.5 block text-sm text-muted">{description}</span>
+          <span className="mt-0.5 block text-sm text-muted">
+            <span lang={descriptionLang}>{description}</span>
+          </span>
         )}
       </span>
       <span
@@ -94,6 +100,7 @@ export function SwitchRow({
   description?: ReactNode;
   id?: string;
 }) {
+  const t = useTranslate();
   const generated = useId();
   const switchId = id ?? generated;
   return (
@@ -123,7 +130,9 @@ export function SwitchRow({
             checked ? "start-6" : "start-1",
           )}
         />
-        <span className="sr-only">{checked ? "On" : "Off"}</span>
+        <span className="sr-only">
+          {checked ? t("common.on") : t("common.off")}
+        </span>
       </button>
     </div>
   );

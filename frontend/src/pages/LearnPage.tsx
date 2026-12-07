@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router";
 import { usePageMeta } from "../lib/use-page-meta";
 import { sitePages } from "../data/page-meta";
 import { useTranslate } from "../i18n/provider";
+import { Interpolate } from "../components/Interpolate";
 import {
   BookOpen,
   Check,
@@ -102,22 +103,19 @@ export function LearnPage() {
             {" · "}
             {translate("learn.planned")}
           </p>
-          <p className="mt-1.5 text-muted">
-            The course covers Pre-A1 and A1. At your level, practise with
-            conversations, writing feedback and the grammar library.
-          </p>
+          <p className="mt-1.5 text-muted">{translate("learn.beyondBody")}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <ButtonLink to="/conversation" size="sm">
-              Conversation practice
+              {translate("learn.conversationPractice")}
             </ButtonLink>
             <ButtonLink to="/grammar" variant="secondary" size="sm">
-              Grammar library
+              {translate("grammar.library")}
             </ButtonLink>
           </div>
         </div>
       )}
       <Segmented
-        label="Levels"
+        label={translate("learn.levels")}
         value={level}
         onChange={setLevel}
         options={availableLevels.map((option) => ({
@@ -215,13 +213,20 @@ function UnitCard({
           <span className="block text-sm text-muted">
             {translate("learn.unit", { n: number })}
           </span>
-          <span className="block font-semibold tracking-[-0.01em]">{unit.title}</span>
+          <span className="block font-semibold tracking-[-0.01em]">
+            <span lang="en">{unit.title}</span>
+          </span>
           <span className="block text-sm text-muted">
-            {status.finished
-              ? `${status.completed}/${status.lessons}${status.checkpoint ? ` · ${translate("learn.checkpointPassed")}` : ""}`
-              : current
-                ? `${translate("learn.goal")}: ${unit.canDo}`
-                : translate("learn.unitShape", { n: status.lessons })}
+            {status.finished ? (
+              `${status.completed}/${status.lessons}${status.checkpoint ? ` · ${translate("learn.checkpointPassed")}` : ""}`
+            ) : current ? (
+              <Interpolate
+                text={translate("learn.goalLine")}
+                values={{ goal: <span lang="en">{unit.canDo}</span> }}
+              />
+            ) : (
+              translate("learn.unitShape", { n: status.lessons })
+            )}
           </span>
         </span>
         {!status.finished && status.completed > 0 && (
@@ -234,7 +239,9 @@ function UnitCard({
           className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
         />
       </summary>
-      <p className="-mt-1 px-5 pb-3 text-sm text-muted sm:px-6 sm:ps-20">{unit.description}</p>
+      <p className="-mt-1 px-5 pb-3 text-sm text-muted sm:px-6 sm:ps-20" lang="en">
+        {unit.description}
+      </p>
       <ol className="divide-y divide-border border-t border-border">
         {unitLessons.map((lesson) => {
           const record = savedById.get(lesson.id);
@@ -245,7 +252,7 @@ function UnitCard({
               key={lesson.id}
               to={`/learn/${lesson.id}`}
               icon={contentIcon(lesson.icon)}
-              title={lesson.title}
+              title={<span lang="en">{lesson.title}</span>}
               completed={completed}
               upNext={upNext}
               detail={
@@ -271,7 +278,9 @@ function UnitCard({
           <RoadRow
             to={`/learn/${unit.id}/story`}
             icon={BookOpen}
-            title={`${translate("learn.story")}: ${story}`}
+            title={
+              <Interpolate text={translate("today.story")} values={{ title: <span lang="en">{story}</span> }} />
+            }
             completed={status.story}
             upNext={nextHere?.kind === "story"}
             detail={
@@ -314,7 +323,7 @@ function RoadRow({
 }: {
   to: string;
   icon: LucideIcon;
-  title: string;
+  title: React.ReactNode;
   detail: React.ReactNode;
   completed: boolean;
   upNext: boolean;

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { translate } from "../i18n/provider";
 import { aiErrorMessage, streamText } from "./ai";
 
 export interface ChatMessage {
@@ -53,7 +54,7 @@ export function useChat(
             content:
               text.trim() +
               (result.finishReason === "length"
-                ? "\n\n*(Reply shortened.)*"
+                ? `\n\n*(${translate("chat.shortened")})*`
                 : ""),
             at: new Date().toISOString(),
           },
@@ -76,7 +77,7 @@ export function useChat(
         } else if (!stopped)
           setError(
             err instanceof Error && err.message === "empty"
-              ? "The AI did not return a reply. Please try again."
+              ? translate("ai.noReply")
               : aiErrorMessage(err),
           );
       } finally {

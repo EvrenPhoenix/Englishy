@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useIntlLocale, useTranslate } from "../i18n/provider";
 import type { DayTotal } from "../lib/progress-stats";
 import { classes } from "./ui";
 
@@ -10,12 +11,14 @@ export function ActivityChart({
   days: DayTotal[];
   goal: number;
 }) {
+  const t = useTranslate();
+  const locale = useIntlLocale();
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
   const [showTable, setShowTable] = React.useState(false);
   const scaleMax =
     Math.ceil(Math.max(goal, ...days.map((day) => day.minutes), 5) / 5) * 5;
   const dayLabel = (day: string) =>
-    new Date(`${day}T12:00:00`).toLocaleDateString(undefined, {
+    new Date(`${day}T12:00:00`).toLocaleDateString(locale, {
       weekday: "short",
       day: "numeric",
     });
@@ -28,9 +31,7 @@ export function ActivityChart({
             className="w-5 border-t-2 border-dashed border-muted/70"
             aria-hidden
           />
-          {"Daily goal · "}
-          {goal}
-          {" min"}
+          {t("chart.dailyGoal", { n: goal })}
         </p>
         <button
           type="button"
@@ -38,17 +39,19 @@ export function ActivityChart({
           onClick={() => setShowTable(!showTable)}
           aria-pressed={showTable}
         >
-          {showTable ? "Show chart" : "Show as table"}
+          {showTable ? t("chart.showChart") : t("chart.showTable")}
         </button>
       </div>
       {showTable ? (
         <table className="mt-2 w-full text-[0.95rem]">
-          <caption className="sr-only">Minutes learned per day</caption>
+          <caption className="sr-only">{t("chart.caption")}</caption>
           <thead>
             <tr className="text-sm text-muted">
-              <th className="py-1.5 text-start font-medium">Day</th>
-              <th className="py-1.5 text-end font-medium">Minutes</th>
-              <th className="py-1.5 text-end font-medium">Activities</th>
+              <th className="py-1.5 text-start font-medium">{t("chart.day")}</th>
+              <th className="py-1.5 text-end font-medium">{t("chart.minutes")}</th>
+              <th className="py-1.5 text-end font-medium">
+                {t("chart.activities")}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -65,7 +68,10 @@ export function ActivityChart({
         <div
           className="relative mt-3"
           role="group"
-          aria-label={`Minutes learned per day for the last ${days.length} days. Use "Show as table" for a list.`}
+          aria-label={t("chart.summary", {
+            n: days.length,
+            table: t("chart.showTable"),
+          })}
         >
           {/* The day under the pointer or focus, above the bars. */}
           <p
@@ -79,10 +85,12 @@ export function ActivityChart({
                   {dayLabel(active.day)}
                 </span>
                 {" · "}
-                {active.minutes}
-                {" min · "}
-                {active.activities}
-                {active.activities === 1 ? " activity" : " activities"}
+                {t("common.minutes", { n: active.minutes })}
+                {" · "}
+                {t(
+                  active.activities === 1 ? "chart.activity" : "chart.activityMany",
+                  { n: active.activities },
+                )}
               </>
             )}
           </p>
@@ -108,7 +116,10 @@ export function ActivityChart({
                   onBlur={() => setActiveIndex(null)}
                   tabIndex={0}
                   role="img"
-                  aria-label={`${dayLabel(day.day)}: ${day.minutes} minutes`}
+                  aria-label={t("chart.dayMinutes", {
+                    day: dayLabel(day.day),
+                    n: day.minutes,
+                  })}
                 >
                   <div
                     className={classes(
@@ -132,7 +143,7 @@ export function ActivityChart({
                 key={day.day}
                 className="flex-1 text-center text-sm text-muted"
               >
-                {new Date(`${day.day}T12:00:00`).toLocaleDateString(undefined, {
+                {new Date(`${day.day}T12:00:00`).toLocaleDateString(locale, {
                   weekday: "narrow",
                 })}
               </span>
