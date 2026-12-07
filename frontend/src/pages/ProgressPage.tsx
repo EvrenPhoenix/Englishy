@@ -57,20 +57,33 @@ export function ProgressPage() {
   const earned = awards.filter((award) => award.earned).length;
   const stats = [
     {
-      label: "Lessons completed",
+      label: translate("progress.lessonsCompleted"),
       value: course.completedCount,
       unit: `/ ${course.total}`,
     },
-    { label: "Minutes learned", value: totalMinutes(activities), unit: "" },
-    { label: "Words saved", value: vocab.length, unit: "" },
-    { label: "Experience", value: totalXp(activities), unit: "XP" },
+    {
+      label: translate("progress.minutesLearned"),
+      value: totalMinutes(activities),
+      unit: "",
+    },
+    { label: translate("progress.wordsSaved"), value: vocab.length, unit: "" },
+    {
+      label: translate("progress.experience"),
+      value: totalXp(activities),
+      unit: "XP",
+    },
   ];
-  const thisWeek: [string, string | number][] = [
-    ["Minutes", week.minutes],
-    ["Active days", `${week.days}/7`],
+  // Label, value, and whether it is the streak (shown with a flame).
+  const thisWeek: [string, string | number, boolean][] = [
+    [translate("chart.minutes"), week.minutes, false],
+    [translate("progress.activeDays"), `${week.days}/7`, false],
   ];
   if (prefs.streaksEnabled)
-    thisWeek.push(["Day streak", currentStreak(activities)]);
+    thisWeek.push([
+      translate("progress.dayStreak"),
+      currentStreak(activities),
+      true,
+    ]);
   const row = "flex items-center gap-4 px-5 py-4";
   // What you can do, then what you have done: this week, your words and achievements. What to do next is on Home.
   return (
@@ -93,14 +106,14 @@ export function ProgressPage() {
         ))}
       </dl>
       <div className="mt-12">
-        <Section title="This week" id="progress-week">
+        <Section title={translate("progress.thisWeek")} id="progress-week">
           <div className="card p-5 sm:p-6">
             <dl className="flex flex-wrap gap-x-10 gap-y-4">
-              {thisWeek.map(([label, value]) => (
+              {thisWeek.map(([label, value, streak]) => (
                 <div key={label} className="flex flex-col-reverse gap-1">
                   <dt className="text-sm text-muted">{label}</dt>
                   <dd className="flex items-center gap-1.5 text-[1.35rem] leading-none font-semibold tabular-nums">
-                    {label === "Day streak" && (
+                    {streak && (
                       <Flame className="size-5 text-accent" aria-hidden />
                     )}
                     {value}
@@ -110,7 +123,7 @@ export function ProgressPage() {
             </dl>
             <div className="mt-6 border-t border-border pt-5">
               <h3 className="text-[0.95rem] font-medium">
-                Minutes learned · last 14 days
+                {translate("progress.last14")}
               </h3>
               <div className="mt-1">
                 <ActivityChart days={days} goal={prefs.dailyGoalMinutes} />
@@ -119,41 +132,39 @@ export function ProgressPage() {
           </div>
         </Section>
         <Section
-          title="Words"
+          title={translate("progress.words")}
           id="progress-words"
           action={
             <Link
               to="/vocabulary"
               className="-me-2 inline-flex min-h-11 items-center rounded-lg px-2 text-sm text-primary-text hover:underline"
             >
-              Open your notebook
+              {translate("progress.openNotebook")}
             </Link>
           }
         >
           <div className="card p-5 sm:p-6">
             {vocab.length === 0 ? (
-              <p className="text-muted">
-                Save words from lessons and topics to see how well you know
-                them.
-              </p>
+              <p className="text-muted">{translate("progress.wordsEmpty")}</p>
             ) : (
               <>
                 <WordStageBar counts={mastery} />
                 <p className="mt-4 text-sm text-muted">
-                  A word is mastered when its next review is 21 or more days
-                  away.
+                  {translate("progress.masteredRule")}
                 </p>
               </>
             )}
           </div>
         </Section>
         <Section
-          title="Achievements"
+          title={translate("dashboard.achievements")}
           id="progress-awards"
           action={
             <span className="text-sm text-muted tabular-nums">
-              {earned}/{awards.length}
-              {" earned"}
+              {translate("progress.earnedCount", {
+                n: earned,
+                total: awards.length,
+              })}
             </span>
           }
         >
@@ -175,13 +186,16 @@ export function ProgressPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium">
-                      {award.title}
+                      {translate(`badge.${award.id}` as const)}
                       {award.earned && (
-                        <span className="sr-only"> (earned)</span>
+                        <span className="sr-only">
+                          {" "}
+                          {translate("progress.earned")}
+                        </span>
                       )}
                     </span>
                     <span className="block text-sm text-muted">
-                      {award.description}
+                      {translate(`badge.${award.id}.about` as const)}
                     </span>
                   </span>
                   {award.earned ? (
@@ -193,7 +207,10 @@ export function ProgressPage() {
                     award.progress && (
                       <span
                         className="shrink-0 text-sm text-muted tabular-nums"
-                        aria-label={`${award.progress.current} of ${award.progress.target}`}
+                        aria-label={translate("lesson.cardOf", {
+                          current: award.progress.current,
+                          total: award.progress.target,
+                        })}
                       >
                         {award.progress.current}/{award.progress.target}
                       </span>
@@ -280,9 +297,8 @@ function CanDo({
                       "min-w-0 flex-1 leading-snug",
                       status.finished ? "font-medium" : !status.completed && "text-muted",
                     )}
-                    lang="en"
                   >
-                    {unit.canDo}
+                    <span lang="en">{unit.canDo}</span>
                   </span>
                   {!status.finished && status.completed > 0 && (
                     <span className="shrink-0 text-sm text-muted tabular-nums">

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Brain, ChevronRight, Keyboard, Layers } from "lucide-react";
 import { usePreferences } from "../../components/PreferencesProvider";
+import { useTranslate } from "../../i18n/provider";
 import { EmptyState, classes, Button } from "../../components/ui";
 import { useActiveTime } from "../../lib/use-active-time";
 import { logActivity } from "../../lib/activity";
@@ -20,16 +21,17 @@ export function ReviewChooser({
   words: SavedWord[];
   onBrowse: () => void;
 }) {
+  const t = useTranslate();
   const [mode, setMode] = useState<"cards" | "recall" | null>(null);
   const due = words.filter((word) => isDue(word.srs));
   if (!words.length)
     return (
       <EmptyState
         icon={Layers}
-        title="No words to review yet"
-        action={<Button onClick={onBrowse}>Browse topics</Button>}
+        title={t("review.emptyTitle")}
+        action={<Button onClick={onBrowse}>{t("vocab.browseTopics")}</Button>}
       >
-        Save some words first.
+        {t("review.emptyBody")}
       </EmptyState>
     );
   if (mode)
@@ -45,8 +47,10 @@ export function ReviewChooser({
     <div>
       <p className="mb-5 text-[1.0625rem]">
         {due.length
-          ? `${due.length} word${due.length > 1 ? "s are" : " is"} due for review.`
-          : "Nothing is due right now. You can still practise all your words."}
+          ? t(due.length === 1 ? "review.dueOne" : "review.dueMany", {
+              n: due.length,
+            })
+          : t("review.nothingDue")}
       </p>
       <ul className="card divide-y divide-border overflow-hidden">
         {(
@@ -54,15 +58,10 @@ export function ReviewChooser({
             [
               "cards",
               Layers,
-              "Flashcards",
-              "See the word, remember the meaning, then rate how well you knew it.",
+              t("practise.flashcards"),
+              t("review.cardsBody"),
             ],
-            [
-              "recall",
-              Keyboard,
-              "Recall test",
-              "See the meaning and type the English word. Checked automatically.",
-            ],
+            ["recall", Keyboard, t("review.recall"), t("review.recallBody")],
           ] as const
         ).map(([id, Icon, title, body]) => (
           <li key={id}>
@@ -94,10 +93,10 @@ export function ReviewChooser({
 }
 
 const grades = [
-  [0, "Again"],
-  [3, "Hard"],
-  [4, "Good"],
-  [5, "Easy"],
+  [0, "review.again"],
+  [3, "review.hard"],
+  [4, "review.good"],
+  [5, "review.easy"],
 ] as const;
 
 function ReviewSession({
@@ -110,6 +109,7 @@ function ReviewSession({
   onExit: () => void;
 }) {
   const { prefs } = usePreferences();
+  const t = useTranslate();
   const activeTime = useActiveTime();
   const [queue, setQueue] = useState(() =>
     [...words].sort(() => Math.random() - 0.5),
@@ -121,6 +121,10 @@ function ReviewSession({
   const [finished, setFinished] = useState(false);
   const logged = useRef(false);
   const card = queue[0];
+  // A word recalled correctly can't be marked "Again": the keys 1-4 pick from the grades shown.
+  const shownGrades = grades.filter(
+    ([value]) => mode === "cards" || result !== "correct" || value !== 0,
+  );
 
   const finish = async (count: number) => {
     setFinished(true);
@@ -165,8 +169,10 @@ function ReviewSession({
       ) {
         event.preventDefault();
         setRevealed(true);
-      } else if (revealed && ["1", "2", "3", "4"].includes(event.key))
-        void grade([0, 3, 4, 5][Number(event.key) - 1]);
+      } else if (revealed) {
+        const choice = shownGrades[["1", "2", "3", "4"].indexOf(event.key)];
+        if (choice) void grade(choice[0]);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -182,17 +188,15 @@ function ReviewSession({
           <Brain className="size-8" />
         </span>
         <p className="mt-5 text-[1.6rem] font-semibold tracking-[-0.01em]">
-          Review complete
+          {t("review.complete")}
         </p>
         <p className="mt-2 text-[1.0625rem] text-muted">
-          {"You reviewed "}
-          {reviewed}
-          {" card"}
-          {reviewed === 1 ? "" : "s"}
-          {". Each word will come back when it is due."}
+          {t(reviewed === 1 ? "review.reviewedOne" : "review.reviewedMany", {
+            n: reviewed,
+          })}
         </p>
         <Button className="mt-7" size="lg" onClick={onExit}>
-          Done
+          {t("common.done")}
         </Button>
       </div>
     );
@@ -204,16 +208,13 @@ function ReviewSession({
   return (
     <div className="mx-auto max-w-xl">
       <div className="mb-4 flex items-center justify-between text-sm text-muted">
-        <span>
-          {queue.length}
-          {" left"}
-        </span>
+        <span>{t("review.left", { n: queue.length })}</span>
         <button
           type="button"
           onClick={() => void finish(reviewed).then(onExit)}
           className="-me-2 h-11 rounded-full px-2 hover:text-text"
         >
-          End session
+          {t("review.end")}
         </button>
       </div>
       <div className="card p-7 text-center sm:p-10">
@@ -226,8 +227,13 @@ function ReviewSession({
           </>
         ) : (
           <>
-            <p className="text-sm text-muted">Which English word means…</p>
-            <p className="mt-2 text-xl font-medium">{card.definition}</p>
+            <p className="text-sm text-muted">{t("review.whichWord")}</p>
+            <p
+              className="mt-2 text-xl font-medium"
+              lang={card.custom ? undefined : "en"}
+            >
+              {card.definition}
+            </p>
             {translation && (
               <p className="mt-1 text-muted" lang={prefs.nativeLanguage}>
                 {"("}
@@ -244,7 +250,7 @@ function ReviewSession({
                 }}
               >
                 <label className="sr-only" htmlFor="recall">
-                  Type the word
+                  {t("review.typeWord")}
                 </label>
                 <input
                   id="recall"
@@ -259,7 +265,7 @@ function ReviewSession({
                 />
                 <div className="mt-3 flex justify-center gap-2">
                   <Button type="submit" disabled={!typed.trim()}>
-                    Check
+                    {t("lesson.check")}
                   </Button>
                   <Button
                     variant="ghost"
@@ -268,7 +274,7 @@ function ReviewSession({
                       setRevealed(true);
                     }}
                   >
-                    I don't know
+                    {t("review.dontKnow")}
                   </Button>
                 </div>
               </form>
@@ -290,20 +296,24 @@ function ReviewSession({
                 role="status"
               >
                 {result === "correct"
-                  ? "Correct!"
-                  : result === "almost"
-                    ? `Almost! The spelling is "${card.word}".`
-                    : `The word is "${card.word}".`}
+                  ? t("lesson.correct")
+                  : t(result === "almost" ? "review.almost" : "review.theWord", {
+                      word: card.word,
+                    })}
               </p>
             )}
-            {mode === "cards" && <p className="text-lg">{card.definition}</p>}
+            {mode === "cards" && (
+              <p className="text-lg" lang={card.custom ? undefined : "en"}>
+                {card.definition}
+              </p>
+            )}
             {mode === "cards" && translation && (
               <p className="mt-1 text-muted" lang={prefs.nativeLanguage}>
                 {translation}
               </p>
             )}
             {card.examples[0] && (
-              <p className="mt-2 italic">
+              <p className="mt-2 italic" lang="en">
                 {"“"}
                 {card.examples[0]}
                 {"”"}
@@ -318,21 +328,21 @@ function ReviewSession({
           size="lg"
           onClick={() => setRevealed(true)}
         >
-          Show meaning
+          {t("review.showMeaning")}
         </Button>
       )}
       {revealed && (
         <div className="mt-4">
           <p className="mb-2 text-center text-sm text-muted">
-            How well did you know it?
+            {t("review.howWell")}
           </p>
-          <div className="grid grid-cols-4 gap-2">
-            {grades
-              .filter(
-                ([value]) =>
-                  mode === "cards" || result !== "correct" || value !== 0,
-              )
-              .map(([value, label], i) => (
+          <div
+            className={classes(
+              "grid gap-2",
+              shownGrades.length === 3 ? "grid-cols-3" : "grid-cols-4",
+            )}
+          >
+            {shownGrades.map(([value, label], i) => (
                 <button
                   key={value}
                   type="button"
@@ -347,13 +357,12 @@ function ReviewSession({
                       : "border-transparent bg-surface shadow-[0_1px_2px_#1a1c1b0d] ring-1 ring-border hover:ring-border-strong",
                   )}
                 >
-                  <span className="block font-semibold">{label}</span>
+                  <span className="block font-semibold">{t(label)}</span>
                   <span className="block text-sm text-muted">
                     {nextReviewLabel(card.srs, value)}
                   </span>
                   <span className="sr-only">
-                    {"Shortcut "}
-                    {i + 1}
+                    {t("review.shortcut", { n: i + 1 })}
                   </span>
                 </button>
               ))}

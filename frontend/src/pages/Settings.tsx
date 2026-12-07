@@ -11,7 +11,7 @@ import {
   type NativeLanguage,
 } from "../../../shared/constants";
 import { BRAND } from "../../../shared/brand";
-import { useTranslate, type MessageKey } from "../i18n/provider";
+import { useIntlLocale, useTranslate, type MessageKey } from "../i18n/provider";
 import { usePreferences } from "../components/PreferencesProvider";
 import { usePageMeta } from "../lib/use-page-meta";
 import {
@@ -126,14 +126,17 @@ function Chips<T extends string | number>({
   );
 }
 
-function languageOptions(codes: readonly NativeLanguage[]) {
+function languageOptions(
+  codes: readonly NativeLanguage[],
+  t: ReturnType<typeof useTranslate>,
+) {
   return codes.map((code) => {
     const name = LANGUAGE_NAMES[code];
     return {
       value: code,
       label:
         code === "other"
-          ? "Other (explanations in simple English)"
+          ? t("settings.otherLanguage")
           : name.native === name.english
             ? name.native
             : `${name.native} · ${name.english}`,
@@ -143,6 +146,7 @@ function languageOptions(codes: readonly NativeLanguage[]) {
 
 export function Settings() {
   const t = useTranslate();
+  const locale = useIntlLocale();
   const { prefs, update } = usePreferences();
   usePageMeta({ title: t("settings.title"), noindex: true });
   const [pending, setPending] = useState<BackupFile | null>(null);
@@ -178,9 +182,7 @@ export function Settings() {
     setRestored(null);
     if (!file) return;
     if (file.size > MAX_BACKUP_BYTES)
-      return setImportError(
-        `This file is too large to be a ${BRAND.name} backup file.`,
-      );
+      return setImportError(t("settings.tooLarge"));
     const parsed = parseBackup(await file.text());
     if (!parsed.ok) return setImportError(parsed.error);
     setPending(parsed.file);
@@ -217,7 +219,7 @@ export function Settings() {
             description={t("settings.myLanguageHelp")}
             value={prefs.uiLanguage}
             onChange={setLanguage}
-            options={languageOptions(UI_LANGUAGES)}
+            options={languageOptions(UI_LANGUAGES, t)}
           />
           {translatesTips && (
             <SwitchRow
@@ -403,32 +405,29 @@ export function Settings() {
             {importError && <Notice tone="danger">{importError}</Notice>}
             {restored && (
               <Notice tone="success" title={t("settings.backupDone")}>
-                {"Added or updated "}
-                {restored.lessons}
-                {" lessons, "}
-                {restored.activities}
-                {" activities, "}
-                {restored.vocab}
-                {" words and "}
-                {restored.conversations}
-                {" conversations."}
+                {t("settings.restored", {
+                  lessons: restored.lessons,
+                  activities: restored.activities,
+                  vocab: restored.vocab,
+                  conversations: restored.conversations,
+                })}
               </Notice>
             )}
             {pending && (
               <Notice
                 tone="info"
-                title="Ready to restore"
+                title={t("settings.readyRestore")}
                 action={
                   <div className="flex flex-wrap gap-2">
                     <Button size="sm" onClick={() => void restore("merge")}>
-                      Add to my progress (safe)
+                      {t("settings.merge")}
                     </Button>
                     <Button
                       size="sm"
                       variant="secondary"
                       onClick={() => setConfirmReplace(true)}
                     >
-                      Replace my progress
+                      {t("settings.replace")}
                     </Button>
                     <Button
                       size="sm"
@@ -440,15 +439,11 @@ export function Settings() {
                   </div>
                 }
               >
-                {"Backup from "}
-                {new Date(pending.exportedAt).toLocaleString()}
-                {" with "}
-                {pending.data.lessons.length}
-                {" lessons and "}
-                {pending.data.vocab.length}
-                {
-                  " words. Adding keeps your best results and never deletes anything."
-                }
+                {t("settings.backupInfo", {
+                  date: new Date(pending.exportedAt).toLocaleString(locale),
+                  lessons: pending.data.lessons.length,
+                  words: pending.data.vocab.length,
+                })}
               </Notice>
             )}
           </div>
@@ -463,7 +458,7 @@ export function Settings() {
             </Button>
             {cleared && (
               <p className="mt-2 text-sm text-success" role="status">
-                All learning data was deleted from this device.
+                {t("settings.cleared")}
               </p>
             )}
           </div>
@@ -491,13 +486,13 @@ export function Settings() {
                   uiLanguage: uiLanguage as (typeof UI_LANGUAGES)[number],
                 })
               }
-              options={languageOptions(UI_LANGUAGES)}
+              options={languageOptions(UI_LANGUAGES, t)}
             />
             <SelectField
               label={t("settings.firstLanguage")}
               value={prefs.nativeLanguage}
               onChange={(nativeLanguage) => void update({ nativeLanguage })}
-              options={languageOptions(NATIVE_LANGUAGES)}
+              options={languageOptions(NATIVE_LANGUAGES, t)}
             />
             <SelectField
               label={t("settings.explainLanguage")}
@@ -507,6 +502,7 @@ export function Settings() {
               }
               options={languageOptions(
                 NATIVE_LANGUAGES.filter((code) => code !== "other"),
+                t,
               )}
             />
             <div className="space-y-3 py-4">
@@ -548,7 +544,7 @@ export function Settings() {
       <Dialog
         open={confirmReplace}
         onClose={() => setConfirmReplace(false)}
-        title="Replace your progress?"
+        title={t("settings.replaceTitle")}
         footer={
           <>
             <Button
@@ -558,19 +554,17 @@ export function Settings() {
               {t("common.cancel")}
             </Button>
             <Button variant="danger" onClick={() => void restore("replace")}>
-              Replace
+              {t("settings.replaceButton")}
             </Button>
           </>
         }
       >
-        Your current lessons, activity, words and conversations on this device
-        will be removed and replaced by the backup. Consider downloading a
-        backup first.
+        {t("settings.replaceBody")}
       </Dialog>
       <Dialog
         open={confirmClear}
         onClose={() => setConfirmClear(false)}
-        title={`${t("settings.clear")}?`}
+        title={t("settings.clearTitle")}
         footer={
           <>
             <Button variant="secondary" onClick={() => setConfirmClear(false)}>
@@ -589,9 +583,7 @@ export function Settings() {
           </>
         }
       >
-        This permanently deletes your preferences, lesson progress, activity
-        history, saved words and chats from this browser. This cannot be undone.
-        Nothing is stored on our servers.
+        {t("settings.clearBody")}
       </Dialog>
     </div>
   );

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { LEVEL_LABELS } from "../../../../shared/constants";
 import { useTranslate } from "../../i18n/provider";
+import { Interpolate } from "../../components/Interpolate";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { ButtonLink, Button, classes } from "../../components/ui";
 import { ProgressRing } from "../../components/ProgressIndicators";
@@ -162,9 +163,9 @@ export function LessonComplete({
           </Button>
         ) : nextStep ? (
           <ButtonLink to={nextStep.to} size="lg" iconEnd={ArrowRight}>
-            {t("today.next")}
-            {": "}
-            {labels.short(nextStep)}
+            <span>
+              <Interpolate text={t("today.nextLine")} values={{ title: labels.short(nextStep) }} />
+            </span>
           </ButtonLink>
         ) : road ? (
           <ButtonLink to={stopPath(road)} size="lg" iconEnd={ArrowRight}>

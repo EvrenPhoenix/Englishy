@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from "react";
 import { TriangleAlert } from "lucide-react";
+import { translate } from "../i18n/provider";
 
 /**
  * Catches render errors in a page so the rest of the app keeps working. A failed
@@ -30,11 +31,9 @@ export class ErrorBoundary extends Component<
         >
           <TriangleAlert className="size-6" />
         </span>
-        <h1 className="text-xl font-semibold">Something went wrong</h1>
+        <h1 className="text-xl font-semibold">{translate("error.title")}</h1>
         <p className="mt-2 text-muted">
-          {chunkFailed
-            ? "This part of the app could not be loaded. You may be offline, or a new version was released."
-            : "Sorry, this part of the app had a problem. Your progress is saved."}
+          {translate(chunkFailed ? "error.chunk" : "error.body")}
         </p>
         <div className="mt-6 flex justify-center gap-2">
           <button
@@ -42,13 +41,13 @@ export class ErrorBoundary extends Component<
             onClick={() => window.location.reload()}
             className="h-11 rounded-xl bg-primary px-4 font-medium text-on-primary"
           >
-            Reload page
+            {translate("error.reload")}
           </button>
           <a
             href="/home"
             className="inline-flex h-11 items-center rounded-xl border border-border-strong px-4 font-medium"
           >
-            Go home
+            {translate("error.home")}
           </a>
         </div>
       </div>

@@ -8,6 +8,7 @@ import {
 import { getScenario } from "../../../../shared/scenarios";
 import { useTranslate } from "../../i18n/provider";
 import { usePreferences } from "../../components/PreferencesProvider";
+import { Interpolate } from "../../components/Interpolate";
 import { Button, ChoiceCard, Notice, Segmented } from "../../components/ui";
 import { TutorMark } from "../../components/ChatMessages";
 import { contentIcon } from "../../components/content-icons";
@@ -66,22 +67,29 @@ export function ConversationPage() {
         className="-ms-2 inline-flex h-11 items-center gap-1.5 rounded-full px-2 text-sm text-muted hover:text-text"
       >
         <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden />
-        {" All scenarios"}
+        {t("conversation.allScenarios")}
       </Link>
       <header className="mt-4">
         <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
           <span className="inline-flex items-center gap-1.5 font-medium text-primary-text">
             <Icon className="size-4" aria-hidden />
-            {"From "}
-            {LEVEL_LABELS[scenario.minLevel].code}
+            {t("conversation.from", {
+              level: LEVEL_LABELS[scenario.minLevel].code,
+            })}
           </span>
           <span aria-hidden>·</span>
           <span>{t("nav.conversation")}</span>
         </p>
-        <h1 className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
+        <h1
+          className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]"
+          lang="en"
+        >
           {scenario.title}
         </h1>
-        <p className="mt-3 text-[1.0625rem] leading-relaxed text-muted">
+        <p
+          className="mt-3 text-[1.0625rem] leading-relaxed text-muted"
+          lang="en"
+        >
           {scenario.setting}
         </p>
       </header>
@@ -89,21 +97,36 @@ export function ConversationPage() {
         <div className="flex items-start gap-3">
           <TutorMark className="size-9" />
           <p className="min-w-0">
-            <strong className="font-semibold">{name ?? "Your partner"}</strong>
+            <strong className="font-semibold">
+              {name ?? t("conversation.partner")}
+            </strong>
             <span className="text-muted">
               {" · "}
-              {name
-                ? scenario.aiRole.slice(name.length + 1).trim()
-                : scenario.aiRole}
+              <span lang="en">
+                {name
+                  ? scenario.aiRole.slice(name.length + 1).trim()
+                  : scenario.aiRole}
+              </span>
             </span>
             <br />
-            <span className="text-muted">You are </span>
-            {scenario.learnerRole}
-            {"."}
+            <span className="text-muted">
+              <Interpolate
+                text={t("conversation.youAre")}
+                values={{
+                  role: (
+                    <span className="text-text" lang="en">
+                      {scenario.learnerRole}
+                    </span>
+                  ),
+                }}
+              />
+            </span>
           </p>
         </div>
-        <h2 className="mt-6 text-sm font-medium text-muted">Goals</h2>
-        <ul className="mt-2.5 space-y-2">
+        <h2 className="mt-6 text-sm font-medium text-muted">
+          {t("conversation.goals")}
+        </h2>
+        <ul className="mt-2.5 space-y-2" lang="en">
           {scenario.objectives.map((goal) => (
             <li key={goal} className="flex gap-2.5">
               <CircleCheck
@@ -118,26 +141,28 @@ export function ConversationPage() {
       <div className="mt-10 space-y-8">
         <div>
           <p className="mb-3 font-semibold" id="difficulty">
-            Difficulty
+            {t("conversation.difficulty")}
           </p>
           <Segmented
-            label="Difficulty"
+            label={t("conversation.difficulty")}
             value={difficulty}
             onChange={setDifficulty}
             className="w-full"
             options={[
-              { value: "easy", label: "Easy" },
-              { value: "standard", label: "Standard" },
-              { value: "challenging", label: "Challenging" },
+              { value: "easy", label: t("conversation.easy") },
+              { value: "standard", label: t("conversation.standard") },
+              { value: "challenging", label: t("conversation.challenging") },
             ]}
           />
         </div>
         <fieldset>
-          <legend className="mb-3 font-semibold">Corrections</legend>
+          <legend className="mb-3 font-semibold">
+            {t("conversation.corrections")}
+          </legend>
           <div
             className="grid gap-2"
             role="radiogroup"
-            aria-label="Corrections"
+            aria-label={t("conversation.corrections")}
           >
             {(
               [
@@ -169,10 +194,7 @@ export function ConversationPage() {
           </div>
         </fieldset>
         {status && !status.available && (
-          <Notice tone="warning">
-            The AI partner is not available right now. Try a lesson in the
-            meantime.
-          </Notice>
+          <Notice tone="warning">{t("conversation.unavailable")}</Notice>
         )}
         <Button
           size="lg"
@@ -181,7 +203,7 @@ export function ConversationPage() {
           disabled={status?.available === false}
           onClick={() => setStarted({ difficulty, correction })}
         >
-          Start conversation
+          {t("conversation.start")}
         </Button>
       </div>
     </ScrollPage>

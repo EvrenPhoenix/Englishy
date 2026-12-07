@@ -4,6 +4,7 @@ import type {
   SavedWord,
   ExerciseResult,
 } from "./database";
+import { translate } from "../i18n/provider";
 import { courseLessons, findLesson, lessonsForLevel } from "./course";
 import type { CourseLevel } from "../data/types";
 
@@ -131,7 +132,9 @@ export function revisionTopics(rows: ExerciseResult[], now = new Date()) {
       title:
         findLesson(lessonId)?.title ??
         (lessonId.startsWith("grammar:")
-          ? "Grammar: " + lessonId.slice(8).replace(/-/g, " ")
+          ? translate("practise.grammarTopic", {
+              topic: lessonId.slice(8).replace(/-/g, " "),
+            })
           : lessonId),
     }))
     .sort((a, b) => a.accuracy - b.accuracy)

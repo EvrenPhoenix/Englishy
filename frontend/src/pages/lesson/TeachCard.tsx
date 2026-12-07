@@ -1,7 +1,7 @@
 import type { Lesson, LessonCard } from "../../data/types";
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Sparkles } from "lucide-react";
-import { useTranslate } from "../../i18n/provider";
+import { useTranslate, useUiLang } from "../../i18n/provider";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { Button } from "../../components/ui";
 import { RichText } from "../../components/RichText";
@@ -23,6 +23,7 @@ export function TeachCard({
   onNext: () => void;
 }) {
   const t = useTranslate();
+  const uiLang = useUiLang();
   const { prefs } = usePreferences();
   const native =
     prefs.nativeLanguage !== "en" && prefs.nativeLanguage !== "other"
@@ -48,10 +49,13 @@ export function TeachCard({
           </span>
         )}
       </p>
-      <h1 className="mt-3 text-[1.8rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.2rem]">
+      <h1
+        className="mt-3 text-[1.8rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.2rem]"
+        lang="en"
+      >
         {lesson.title}
       </h1>
-      <div className="mt-5 space-y-4 text-[1.0625rem] leading-[1.75]">
+      <div className="mt-5 space-y-4 text-[1.0625rem] leading-[1.75]" lang="en">
         {paragraphs.map((paragraph, i) => (
           <p key={i}>
             <RichText text={paragraph} />
@@ -59,7 +63,7 @@ export function TeachCard({
         ))}
       </div>
       {examples.length > 0 && (
-        <ul className="mt-6 space-y-2.5">
+        <ul className="mt-6 space-y-2.5" lang="en">
           {examples.map((example) => (
             <li key={example.en} className="rounded-2xl bg-surface-2 px-4 py-3">
               <p className="text-[1.0625rem] font-medium" lang="en">
@@ -78,7 +82,7 @@ export function TeachCard({
           lang={native}
           dir={native === "ar" ? "rtl" : undefined}
         >
-          <p className="mb-1 text-xs font-semibold text-muted" lang="en" dir="ltr">
+          <p className="mb-1 text-xs font-semibold text-muted" lang={uiLang}>
             {t("common.translation")}
           </p>
           <p className="text-[1.05rem] leading-relaxed">{tip}</p>
@@ -142,7 +146,7 @@ function Explain({
         <div className="tint p-5">
           <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-muted">
             <Sparkles className="size-3.5" aria-hidden />
-            {" AI explanation · may contain mistakes"}
+            {t("lesson.aiExplanation")}
           </p>
           <p className="text-[1rem] leading-relaxed whitespace-pre-wrap">
             {explanation}
@@ -156,7 +160,7 @@ function Explain({
           onClick={explain}
           disabled={asking}
         >
-          {asking ? "Asking the tutor…" : t("lesson.explainAi")}
+          {asking ? t("exercise.asking") : t("lesson.explainAi")}
         </Button>
       )}
       {error && <p className="mt-2 text-sm text-danger">{error}</p>}

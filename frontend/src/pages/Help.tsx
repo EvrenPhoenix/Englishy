@@ -86,6 +86,7 @@ export function Help() {
   const articles = helpArticles.filter((article) =>
     matches(`${article.title} ${plainText(article.children)}`),
   );
+  const found = questions.length + articles.length;
   // An address like /help#privacy opens that article; a search opens every article and question it finds.
   const linked = hash.slice(1);
   const heading = "text-[1.2rem] font-semibold tracking-[-0.01em]";
@@ -97,7 +98,7 @@ export function Help() {
         {title}
       </h1>
       <label className="relative mt-6 block">
-        <span className="sr-only">Search help</span>
+        <span className="sr-only">{t("help.search")}</span>
         <Search
           className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-muted"
           aria-hidden
@@ -106,17 +107,18 @@ export function Help() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search help"
+          placeholder={t("help.search")}
           className="field h-12 w-full ps-12 pe-4 text-[1.0625rem]"
         />
       </label>
       {search && (
         <p className="mt-4 text-[0.95rem] text-muted" role="status">
-          {questions.length + articles.length === 0
-            ? `Nothing in help matches “${query.trim()}”. Try another word, or ask the AI tutor.`
-            : `${questions.length + articles.length} ${questions.length + articles.length === 1 ? "result" : "results"}`}
+          {found === 0
+            ? t("help.noMatch", { query: query.trim() })
+            : t(found === 1 ? "help.resultOne" : "help.resultMany", { n: found })}
         </p>
       )}
+      {/* The questions and articles themselves are in English. */}
       {questions.length > 0 && (
         <section
           id="faq"
@@ -124,7 +126,7 @@ export function Help() {
           className="mt-10 scroll-mt-24"
         >
           <h2 id="faq-h" className={heading}>
-            Common questions
+            {t("help.questions")}
           </h2>
           <div className="card mt-4 divide-y divide-border overflow-hidden">
             {questions.map((entry) => (
@@ -132,6 +134,7 @@ export function Help() {
                 key={entry.q + (search ? ":found" : "")}
                 open={Boolean(search)}
                 className="group"
+                lang="en"
               >
                 <summary className={summary}>
                   {entry.q}
@@ -151,7 +154,7 @@ export function Help() {
       {articles.length > 0 && (
         <section aria-labelledby="articles-h" className="mt-10">
           <h2 id="articles-h" className={heading}>
-            {`How ${BRAND.name} works`}
+            {t("help.howItWorks")}
           </h2>
           <div className="card mt-4 divide-y divide-border overflow-hidden">
             {articles.map(({ id, title, children }) => {
@@ -162,6 +165,7 @@ export function Help() {
                   id={id}
                   open={open}
                   className="group scroll-mt-24"
+                  lang="en"
                 >
                   <summary className={summary}>
                     {title}

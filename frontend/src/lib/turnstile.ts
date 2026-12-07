@@ -4,6 +4,7 @@
 // bottom of the screen appears only when Turnstile wants the visitor to tick a box.
 // The service worker never handles this script (it only serves same-origin files), and the page's CSP allows
 // https://challenges.cloudflare.com in script-src and frame-src.
+import { translate } from "../i18n/provider";
 
 const SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const CHALLENGE_TIMEOUT_MS = 120_000;
@@ -62,11 +63,11 @@ function createPanel() {
   panel.className =
     "invisible fixed inset-x-0 bottom-20 z-50 mx-auto w-fit max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-surface p-3 text-sm text-text shadow-raised lg:bottom-6";
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Security check");
+  panel.setAttribute("aria-label", translate("ai.checkTitle"));
   panel.setAttribute("aria-hidden", "true");
   const note = document.createElement("p");
   note.className = "mb-2 text-muted";
-  note.textContent = "Quick security check before the AI replies:";
+  note.textContent = translate("ai.checkNote");
   const slot = document.createElement("div");
   panel.append(note, slot);
   document.body.append(panel);

@@ -331,7 +331,7 @@ function LessonRun({
           >
             {t("nav.learn")}
             {" · "}
-            {lesson.title}
+            <span lang="en">{lesson.title}</span>
           </Link>
         ) : (
           <>
@@ -354,7 +354,7 @@ function LessonRun({
           <LessonComplete lesson={lesson} summary={summary} onRestart={restart} />
         ) : exercise ? (
           <section aria-label={t("lesson.practice")} key={answerKey}>
-            <p className="mb-2 text-sm font-medium text-primary-text">
+            <p className="mb-2 text-sm font-medium text-primary-text" lang={again ? undefined : "en"}>
               {again ? t("lesson.oneMoreLook") : lesson.title}
             </p>
             <ExerciseView

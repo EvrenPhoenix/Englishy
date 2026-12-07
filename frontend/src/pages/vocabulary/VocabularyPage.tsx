@@ -43,16 +43,24 @@ export function VocabularyPage() {
   return (
     <div>
       <h1 className="sr-only">{t("nav.vocabulary")}</h1>
+      {/* On a phone the tabs share the width by the length of their labels, and on the narrowest a long translation
+          takes two lines rather than being cut. */}
       <div
         role="tablist"
-        aria-label="Vocabulary sections"
-        className="relative mb-8 grid w-full grid-cols-3 gap-0.5 rounded-full bg-surface-2 p-1 sm:inline-flex sm:w-auto"
+        aria-label={t("vocab.sections")}
+        className="relative mb-8 flex w-full gap-0.5 rounded-full bg-surface-2 p-1 sm:inline-flex sm:w-auto"
       >
         {(
           [
-            ["notebook", `My words${words ? ` (${words.length})` : ""}`],
-            ["review", `Review${due.length ? ` (${due.length})` : ""}`],
-            ["browse", "Topics"],
+            [
+              "notebook",
+              `${t("vocab.myWords")}${words ? ` (${words.length})` : ""}`,
+            ],
+            [
+              "review",
+              `${t("vocab.review")}${due.length ? ` (${due.length})` : ""}`,
+            ],
+            ["browse", t("vocab.topics")],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -62,7 +70,7 @@ export function VocabularyPage() {
             aria-selected={tab === id}
             onClick={() => go(id)}
             className={classes(
-              "h-10 min-w-0 truncate rounded-full px-2 text-[0.9rem] font-medium whitespace-nowrap transition-colors sm:px-4 sm:text-[0.95rem]",
+              "min-h-10 min-w-min flex-auto rounded-full px-2 py-1 text-[0.9rem] leading-tight font-medium text-balance transition-colors sm:px-4 sm:text-[0.95rem]",
               tab === id
                 ? "bg-raised text-text shadow-[0_1px_3px_#1a1c1b1f]"
                 : "text-muted hover:text-text",

@@ -29,8 +29,9 @@ import {
   type ReplyResult,
   type UnderstandResult,
 } from "../../../shared/schemas";
-import { useTranslate } from "../i18n/provider";
+import { useIntlLocale, useTranslate } from "../i18n/provider";
 import { usePreferences } from "../components/PreferencesProvider";
+import { Interpolate } from "../components/Interpolate";
 import {
   Badge,
   Button,
@@ -125,7 +126,7 @@ export function RealLifePage() {
       if (!request.current.signal.aborted)
         setError(
           err instanceof Error && err.message === "invalid"
-            ? "The answer could not be checked. Please try again."
+            ? t("realLife.invalid")
             : aiErrorMessage(err),
         );
       return null;
@@ -218,12 +219,16 @@ export function RealLifePage() {
     <div className="space-y-6">
       <PageHeader title={t("nav.reallife")} subtitle={t("home.realLifeBody")} />
       <Segmented
-        label="What do you need?"
+        label={t("realLife.need")}
         value={mode}
         onChange={switchMode}
         options={[
-          { value: "understand", label: "Understand it", icon: BookOpenText },
-          { value: "reply", label: "Write a reply", icon: Reply },
+          {
+            value: "understand",
+            label: t("realLife.understand"),
+            icon: BookOpenText,
+          },
+          { value: "reply", label: t("realLife.reply"), icon: Reply },
         ]}
         className="w-full sm:w-auto"
       />
@@ -231,22 +236,24 @@ export function RealLifePage() {
       {mode === "understand" ? (
         <div className="space-y-5">
           <label className="block">
-            <span className="font-medium">The English text you received</span>
+            <span className="font-medium">{t("realLife.received")}</span>
             <span className="mt-0.5 block text-sm text-muted">
-              A message, email, letter, notice, form or advert. Paste or type it
-              here.
+              {t("realLife.receivedHelp")}
             </span>
             <textarea
               value={text}
               onChange={(event) => setText(event.target.value)}
               rows={7}
               lang="en"
-              placeholder="For example: Please confirm your availability for Thursday's shift by EOD."
+              placeholder={t("realLife.textPlaceholder", {
+                example:
+                  "Please confirm your availability for Thursday's shift by EOD.",
+              })}
               className={textareaClass}
             />
           </label>
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-muted">Try an example:</span>
+            <span className="text-muted">{t("realLife.tryExample")}</span>
             {realLifeExamples.map((example) => (
               <button
                 key={example.label}
@@ -254,7 +261,7 @@ export function RealLifePage() {
                 onClick={() => setText(example.text)}
                 className="inline-flex h-9 items-center rounded-full bg-surface px-3.5 ring-1 ring-border hover:ring-border-strong"
               >
-                {example.label}
+                {t(example.label)}
               </button>
             ))}
           </div>
@@ -268,7 +275,7 @@ export function RealLifePage() {
               }
               onClick={() => void explain()}
             >
-              {busy ? "Reading it…" : "Explain it"}
+              {busy ? t("realLife.reading") : t("realLife.explain")}
             </Button>
             {busy && (
               <Button variant="ghost" onClick={() => request.current?.abort()}>
@@ -277,7 +284,7 @@ export function RealLifePage() {
             )}
             {text && !busy && (
               <Button variant="ghost" onClick={() => setText("")}>
-                Clear
+                {t("common.clear")}
               </Button>
             )}
           </div>
@@ -287,9 +294,7 @@ export function RealLifePage() {
           {showReceived ? (
             <label className="block">
               <span className="flex items-center justify-between gap-2">
-                <span className="font-medium">
-                  The message you're answering
-                </span>
+                <span className="font-medium">{t("realLife.answering")}</span>
                 <Button
                   size="sm"
                   variant="ghost"
@@ -299,7 +304,7 @@ export function RealLifePage() {
                     setShowReceived(false);
                   }}
                 >
-                  Remove
+                  {t("common.remove")}
                 </Button>
               </span>
               <textarea
@@ -317,38 +322,37 @@ export function RealLifePage() {
               icon={Plus}
               onClick={() => setShowReceived(true)}
             >
-              Add the message you're answering
+              {t("realLife.addAnswering")}
             </Button>
           )}
           <label className="block">
-            <span className="font-medium">What do you want to say?</span>
+            <span className="font-medium">{t("realLife.say")}</span>
             <span className="mt-0.5 block text-sm text-muted">
-              Write it in any language, or in simple English. Englishy writes
-              the English message for you.
+              {t("realLife.sayHelp")}
             </span>
             <textarea
               ref={intentRef}
               value={intent}
               onChange={(event) => setIntent(event.target.value)}
               rows={5}
-              placeholder="For example: I can work on Saturday, but I will come 2 hours late."
+              placeholder={t("realLife.sayPlaceholder")}
               className={textareaClass}
             />
           </label>
           <div>
-            <span className="block font-medium">Tone</span>
+            <span className="block font-medium">{t("realLife.tone")}</span>
             <Segmented
-              label="Tone"
+              label={t("realLife.tone")}
               value={tone}
               onChange={setTone}
               options={toneOptions.map((option) => ({
                 value: option.value,
-                label: option.label,
+                label: t(option.label),
               }))}
               className="mt-2 flex w-full sm:inline-flex sm:w-auto"
             />
             <p className="mt-1.5 text-sm text-muted">
-              {toneOptions.find((o) => o.value === tone)?.hint}
+              {t(toneOptions.find((o) => o.value === tone)!.hint)}
             </p>
           </div>
           <FormFooter counter={counter(intent)} />
@@ -366,10 +370,10 @@ export function RealLifePage() {
               onClick={() => void writeReply()}
             >
               {busy
-                ? "Writing your reply…"
+                ? t("realLife.writing")
                 : replied
-                  ? "Write it again"
-                  : "Write my reply"}
+                  ? t("realLife.again")
+                  : t("realLife.write")}
             </Button>
             {busy && (
               <Button variant="ghost" onClick={() => request.current?.abort()}>
@@ -378,7 +382,7 @@ export function RealLifePage() {
             )}
             {intent && !busy && (
               <Button variant="ghost" onClick={() => setIntent("")}>
-                Clear
+                {t("common.clear")}
               </Button>
             )}
           </div>
@@ -411,10 +415,11 @@ export function RealLifePage() {
 }
 
 function FormFooter({ counter }: { counter: ReactNode }) {
+  const t = useTranslate();
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
       <span>{counter}</span>
-      <span>Don't paste passwords, codes, or bank or ID numbers.</span>
+      <span>{t("realLife.privacy")}</span>
     </div>
   );
 }
@@ -471,6 +476,7 @@ function UnderstandCard({
   sectionRef: RefObject<HTMLElement | null>;
   onReply: () => void;
 }) {
+  const t = useTranslate();
   const { prefs } = usePreferences();
   const explained = explanationText(prefs.explanationLanguage);
   const saved = useSavedWords();
@@ -491,24 +497,24 @@ function UnderstandCard({
           id="understand-result"
           className="text-[1.3rem] font-semibold tracking-[-0.01em]"
         >
-          What it means
+          {t("realLife.means")}
         </h2>
         <Explained>{result.meaning}</Explained>
       </div>
       {result.warning && (
         <Notice tone="danger">
-          <span className="font-medium">Be careful. </span>
+          <span className="font-medium">{t("realLife.careful")} </span>
           {result.warning}
         </Notice>
       )}
       {result.action && (
         <div className="rounded-2xl bg-warning-soft p-4">
-          <p className="font-medium">What you need to do</p>
+          <p className="font-medium">{t("realLife.todo")}</p>
           <Explained className="mt-1">{result.action}</Explained>
         </div>
       )}
       <div>
-        <h3 className="font-semibold">In simple English</h3>
+        <h3 className="font-semibold">{t("realLife.simple")}</h3>
         <p lang="en" className="mt-1 whitespace-pre-wrap leading-relaxed">
           {result.simple}
         </p>
@@ -518,14 +524,11 @@ function UnderstandCard({
       {!result.warning && (
         <div className="flex flex-wrap gap-2">
           <Button icon={Reply} onClick={onReply}>
-            Write a reply
+            {t("realLife.reply")}
           </Button>
         </div>
       )}
-      <p className="text-sm text-muted">
-        AI can make mistakes. For anything important, such as money, health or
-        official letters, check with the sender or someone you trust.
-      </p>
+      <p className="text-sm text-muted">{t("realLife.understandCaution")}</p>
     </section>
   );
 }
@@ -537,6 +540,7 @@ function ReplyCard({
   result: ReplyResult;
   sectionRef: RefObject<HTMLElement | null>;
 }) {
+  const t = useTranslate();
   const { prefs } = usePreferences();
   const [copied, setCopied] = useState(false);
   const saved = useSavedWords();
@@ -563,7 +567,7 @@ function ReplyCard({
             id="reply-result"
             className="text-[1.3rem] font-semibold tracking-[-0.01em]"
           >
-            Your reply
+            {t("realLife.yourReply")}
           </h2>
           <Button
             size="sm"
@@ -571,7 +575,7 @@ function ReplyCard({
             icon={copied ? Check : Copy}
             onClick={() => void copy()}
           >
-            {copied ? "Copied" : "Copy"}
+            {copied ? t("chat.copied") : t("chat.copy")}
           </Button>
         </div>
         <p
@@ -582,12 +586,12 @@ function ReplyCard({
         </p>
       </div>
       <div>
-        <h3 className="font-semibold">What it says</h3>
+        <h3 className="font-semibold">{t("realLife.says")}</h3>
         <Explained className="mt-1">{result.check}</Explained>
       </div>
       {result.fixes.length > 0 && (
         <div>
-          <h3 className="font-semibold">Your English, corrected</h3>
+          <h3 className="font-semibold">{t("realLife.correctedTitle")}</h3>
           <ul className="mt-2 space-y-2">
             {result.fixes.map((fix) => (
               <li key={fix.original + fix.better} className="tint p-4">
@@ -609,8 +613,7 @@ function ReplyCard({
       )}
       <Words words={result.words} saved={saved} />
       <p className="text-sm text-muted">
-        AI can make mistakes. Read the reply and "What it says" before you send
-        it, and fill in anything in [brackets].
+        {t("realLife.replyCaution", { says: t("realLife.says") })}
       </p>
     </section>
   );
@@ -628,6 +631,7 @@ function useSavedWords() {
 }
 
 function SaveWord({ word, saved }: { word: RealLifeWord; saved: Set<string> }) {
+  const t = useTranslate();
   const { prefs } = usePreferences();
   const [saving, setSaving] = useState(false);
   const isSaved = saved.has(word.english.trim().toLowerCase());
@@ -637,7 +641,9 @@ function SaveWord({ word, saved }: { word: RealLifeWord; saved: Set<string> }) {
       variant={isSaved ? "soft" : "secondary"}
       icon={isSaved ? Check : Plus}
       disabled={isSaved || saving}
-      aria-label={isSaved ? `${word.english}: saved` : `Save ${word.english}`}
+      aria-label={t(isSaved ? "realLife.wordSaved" : "realLife.saveWord", {
+        word: word.english,
+      })}
       onClick={async () => {
         setSaving(true);
         try {
@@ -647,7 +653,7 @@ function SaveWord({ word, saved }: { word: RealLifeWord; saved: Set<string> }) {
         }
       }}
     >
-      {isSaved ? "Saved" : "Save"}
+      {isSaved ? t("settings.saved") : t("common.save")}
     </Button>
   );
 }
@@ -659,10 +665,11 @@ function Words({
   words: RealLifeWord[];
   saved: Set<string>;
 }) {
+  const t = useTranslate();
   if (!words.length) return null;
   return (
     <div>
-      <h3 className="font-semibold">Words to learn</h3>
+      <h3 className="font-semibold">{t("realLife.words")}</h3>
       <ul className="mt-2 grid gap-2 sm:grid-cols-2">
         {words.map((word) => (
           <li key={word.english} className="tint p-4">
@@ -687,14 +694,19 @@ function Words({
         ))}
       </ul>
       <p className="mt-2 text-sm text-muted">
-        Saved words come back in{" "}
-        <Link
-          to="/vocabulary?review=1"
-          className="font-medium text-primary-text underline underline-offset-2"
-        >
-          Vocabulary review
-        </Link>
-        .
+        <Interpolate
+          text={t("realLife.comeBack")}
+          values={{
+            link: (
+              <Link
+                to="/vocabulary?review=1"
+                className="font-medium text-primary-text underline underline-offset-2"
+              >
+                {t("realLife.vocabReview")}
+              </Link>
+            ),
+          }}
+        />
       </p>
     </div>
   );
@@ -709,6 +721,8 @@ function Recent({
   keeping: boolean;
   onOpen: (entry: RealLifeEntry) => void;
 }) {
+  const t = useTranslate();
+  const locale = useIntlLocale();
   if (!entries.length && keeping) return null;
   return (
     <section aria-labelledby="real-life-recent" className="pt-6">
@@ -718,7 +732,7 @@ function Recent({
           className="flex items-center gap-2 text-[1.2rem] font-semibold tracking-[-0.01em]"
         >
           <History className="size-4 text-muted" aria-hidden />
-          Recent, on this device
+          {t("realLife.recent")}
         </h2>
         {entries.length > 0 && (
           <Button
@@ -727,20 +741,25 @@ function Recent({
             icon={Trash}
             onClick={forgetAllEntries}
           >
-            Clear all
+            {t("realLife.clearAll")}
           </Button>
         )}
       </div>
       {!keeping && (
         <p className="mt-2 text-sm text-muted">
-          New ones aren't kept, because "Keep my chats on this device" is off in{" "}
-          <Link
-            to="/settings"
-            className="font-medium text-primary-text underline underline-offset-2"
-          >
-            Settings
-          </Link>
-          .
+          <Interpolate
+            text={t("realLife.notKept", { setting: t("settings.keepChats") })}
+            values={{
+              link: (
+                <Link
+                  to="/settings"
+                  className="font-medium text-primary-text underline underline-offset-2"
+                >
+                  {t("nav.settings")}
+                </Link>
+              ),
+            }}
+          />
         </p>
       )}
       <ul className="mt-2 space-y-1.5">
@@ -754,19 +773,19 @@ function Recent({
               {entry.mode === "understand" ? (
                 <MailOpen
                   className="size-4 shrink-0 text-primary-text"
-                  aria-label="Understood"
+                  aria-label={t("realLife.understood")}
                 />
               ) : (
                 <Reply
                   className="size-4 shrink-0 text-accent"
-                  aria-label="Reply"
+                  aria-label={t("realLife.replyIcon")}
                 />
               )}
-              <span className="min-w-0 flex-1 truncate">
+              <span className="min-w-0 flex-1 truncate" lang="en">
                 {entry.mode === "understand" ? entry.text : entry.result.reply}
               </span>
               <span className="shrink-0 text-sm text-muted">
-                {new Date(entry.at).toLocaleDateString([], {
+                {new Date(entry.at).toLocaleDateString(locale, {
                   day: "numeric",
                   month: "short",
                 })}
@@ -776,8 +795,8 @@ function Recent({
               size="sm"
               variant="ghost"
               icon={X}
-              aria-label="Remove"
-              title="Remove"
+              aria-label={t("common.remove")}
+              title={t("common.remove")}
               onClick={() => forgetEntry(entry.id)}
             />
           </li>

@@ -6,6 +6,7 @@
 // A learner who added their own OpenRouter key (lib/own-key.ts) is answered with it
 // first; if that fails, the same request comes here at once (withOwnKey below).
 
+import { translate, type MessageKey } from "../i18n/provider";
 import { AiError } from "./ai-error";
 import {
   ownKeyReady,
@@ -17,12 +18,31 @@ import { ChallengeError, runChallenge, type ChallengeProblem } from "./turnstile
 
 export { AiError };
 
+// Messages are made in the language the app shows when the error happens.
 const messages = {
-  offline:
-    "You are offline. AI features need an internet connection. Lessons, vocabulary and grammar still work.",
-  network:
-    "We could not reach the AI service. Check your connection and try again.",
-  aborted: "Stopped.",
+  offline: () => translate("ai.offline"),
+  network: () => translate("ai.network"),
+  aborted: () => translate("ai.stopped"),
+};
+/** The Worker's error codes (worker/lib/http.ts), each with its message in the learner's language. */
+const serverMessages: Partial<Record<string, MessageKey>> = {
+  ai_disabled: "ai.disabled",
+  ai_not_configured: "ai.notConfigured",
+  invalid_request: "ai.invalidRequest",
+  rate_limited: "ai.rateLimited",
+  daily_limit: "ai.dailyLimit",
+  upstream_rate_limited: "ai.busy",
+  upstream_unavailable: "ai.unavailable",
+  invalid_model: "ai.invalidModel",
+  timeout: "ai.serverTimeout",
+  invalid_output: "ai.invalidOutput",
+  forbidden_origin: "ai.forbiddenOrigin",
+  payload_too_large: "ai.tooLarge",
+  internal: "ai.internal",
+  verification_required: "ai.checkRequired",
+  verification_failed: "ai.checkFailed",
+  verification_unavailable: "ai.verificationUnavailable",
+  usage_unavailable: "ai.usageUnavailable",
 };
 const STREAM_IDLE_MS = 60_000;
 
@@ -31,18 +51,20 @@ const isOffline = () => typeof navigator !== "undefined" && !navigator.onLine;
 async function errorFromResponse(response: Response) {
   try {
     const body = await response.json();
-    if (body?.error?.code)
+    if (body?.error?.code) {
+      const key = serverMessages[body.error.code];
       return new AiError(
         body.error.code,
-        body.error.message ?? messages.network,
+        key ? translate(key) : (body.error.message ?? messages.network()),
         body.error.retryAfter,
       );
+    }
   } catch {
     // Not JSON: fall through to the generic message.
   }
   return new AiError(
     response.status === 429 ? "rate_limited" : "upstream_unavailable",
-    "The AI service is temporarily unavailable. Please try again shortly.",
+    translate("ai.unavailable"),
   );
 }
 
@@ -51,20 +73,18 @@ function errorFromFailure(error: unknown, signal?: AbortSignal) {
     signal?.aborted ||
     (error instanceof DOMException && error.name === "AbortError")
   )
-    return new AiError("aborted", messages.aborted);
-  if (isOffline()) return new AiError("offline", messages.offline);
-  return new AiError("network", messages.network);
+    return new AiError("aborted", messages.aborted());
+  if (isOffline()) return new AiError("offline", messages.offline());
+  return new AiError("network", messages.network());
 }
 
 // ---- Turnstile session -------------------------------------------------------
 
-const checkMessages: Record<ChallengeProblem, string> = {
-  unavailable:
-    "We could not load the quick security check that protects the AI features. Check your connection (or any blocker for challenges.cloudflare.com) and try again.",
-  failed: "The quick security check did not go through. Please try again.",
-  unsupported:
-    "This browser cannot run the security check the AI features need. Please try another browser. Lessons and practice still work.",
-  timeout: "The quick security check timed out. Please try again.",
+const checkMessages: Record<ChallengeProblem, MessageKey> = {
+  unavailable: "ai.checkUnavailable",
+  failed: "ai.checkFailed",
+  unsupported: "ai.checkUnsupported",
+  timeout: "ai.checkTimeout",
 };
 /** Start a new session this long before the current one ends. */
 const RENEW_BEFORE_MS = 60_000;
@@ -94,13 +114,19 @@ async function startSession(signal?: AbortSignal) {
     return;
   }
   if (!status.siteKey)
-    throw new AiError("verification_unavailable", checkMessages.unavailable);
+    throw new AiError(
+      "verification_unavailable",
+      translate(checkMessages.unavailable),
+    );
   let token: string;
   try {
     token = await runChallenge(status.siteKey, signal);
   } catch (error) {
     if (error instanceof ChallengeError)
-      throw new AiError(`verification_${error.problem}`, checkMessages[error.problem]);
+      throw new AiError(
+        `verification_${error.problem}`,
+        translate(checkMessages[error.problem]),
+      );
     throw error;
   }
   const response = await fetch("/api/ai/session", {
@@ -189,11 +215,11 @@ async function withOwnKey<T>(
     recordOwnKeySuccess(ready.model);
     return value;
   } catch (error) {
-    if (signal?.aborted) throw new AiError("aborted", messages.aborted);
+    if (signal?.aborted) throw new AiError("aborted", messages.aborted());
     recordOwnKeyFailure(
       error instanceof AiError
         ? error
-        : new AiError("upstream_unavailable", "Your key's request didn't work."),
+        : new AiError("upstream_unavailable", translate("ownKey.requestFailed")),
     );
     return SKIP;
   }
@@ -206,7 +232,7 @@ export async function postJson<T>(
   body: unknown,
   signal?: AbortSignal,
 ) {
-  if (isOffline()) throw new AiError("offline", messages.offline);
+  if (isOffline()) throw new AiError("offline", messages.offline());
   const own = await withOwnKey(url, body, signal, async (response) => {
     if (!response.ok) throw await errorFromResponse(response);
     return (await response.json()) as T;
@@ -239,7 +265,7 @@ export async function postJson<T>(
 }
 
 const timeoutError = () =>
-  new AiError("timeout", "The AI took too long to reply. Please try again.");
+  new AiError("timeout", translate("ai.timeout"));
 
 /**
  * Reads Englishy's server-sent events (event: delta / done / error), from the Worker or from the own-key runner,
@@ -277,7 +303,7 @@ async function readEvents(
         else if (event === "error")
           throw new AiError(
             payload.code ?? "upstream_unavailable",
-            "The AI reply was interrupted. Please try again.",
+            translate("ai.interrupted"),
           );
       }
     }
@@ -298,7 +324,7 @@ export async function streamText(
   onDelta: (chunk: string, text: string) => void,
   signal?: AbortSignal,
 ) {
-  if (isOffline()) throw new AiError("offline", messages.offline);
+  if (isOffline()) throw new AiError("offline", messages.offline());
   let shown = false;
   const own = await withOwnKey(url, body, signal, async (response) => {
     if (!response.ok || !response.body) throw await errorFromResponse(response);
@@ -307,9 +333,9 @@ export async function streamText(
       onDelta(chunk, sofar);
     });
     if (result.finishReason === "error")
-      throw new AiError("upstream_unavailable", "Your key's reply broke off.");
+      throw new AiError("upstream_unavailable", translate("ownKey.brokeOff"));
     if (!result.text.trim())
-      throw new AiError("invalid_output", "Your key's model sent an empty reply.");
+      throw new AiError("invalid_output", translate("ownKey.emptyReply"));
     return result;
   });
   if (own !== SKIP) return own;
@@ -371,8 +397,11 @@ export async function streamText(
 }
 
 export function aiErrorMessage(error: unknown) {
-  if (!(error instanceof AiError)) return messages.network;
+  if (!(error instanceof AiError)) return messages.network();
   return error.code === "rate_limited" && error.retryAfter
-    ? `${error.message} (about ${Math.ceil(error.retryAfter)} seconds)`
+    ? translate("ai.retryAfter", {
+        message: error.message,
+        n: Math.ceil(error.retryAfter),
+      })
     : error.message;
 }

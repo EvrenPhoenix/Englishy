@@ -6,19 +6,18 @@ import { useTranslate } from "../i18n/provider";
 import { ChevronRight, Search } from "lucide-react";
 import { LEVEL_LABELS } from "../../../shared/constants";
 import { grammar } from "../data/grammar";
+import { grammarCategories, grammarCategoryLabel } from "../data/grammar-categories";
 import { classes, EmptyState } from "../components/ui";
-const categories = [
-  "All",
-  "Words",
-  "Verbs and tenses",
-  "Sentences",
-  "Advanced structures",
-];
+const order = grammarCategories.map((item) => item.id);
 export function GrammarPage() {
   const translate = useTranslate();
   usePageMeta({ ...sitePages["/grammar"], path: "/grammar" });
   const [search, setSearch] = React.useState("");
   const [category, setCategory] = React.useState("All");
+  const categoryName = (id: string) => {
+    const label = grammarCategoryLabel(id);
+    return label ? translate(label) : id;
+  };
   const query = React.useDeferredValue(search.trim().toLowerCase());
   const visibleTopics = React.useMemo(
     () =>
@@ -38,7 +37,7 @@ export function GrammarPage() {
   const groups: [string | null, typeof visibleTopics][] =
     category === "All" && !query
       ? [...new Set(grammar.map((topic) => topic.category))]
-          .sort((a, b) => categories.indexOf(a) - categories.indexOf(b))
+          .sort((a, b) => order.indexOf(a) - order.indexOf(b))
           .map((name) => [
             name,
             visibleTopics.filter((topic) => topic.category === name),
@@ -57,46 +56,46 @@ export function GrammarPage() {
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           type="search"
-          placeholder="Search, e.g. past, articles, questions"
+          placeholder={translate("grammar.search")}
           className="field h-12 w-full ps-11 pe-3 text-[1.0625rem]"
         />
       </label>
       <div
         className="-mx-1 mt-3 mb-8 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
         role="group"
-        aria-label="Category"
+        aria-label={translate("common.category")}
       >
-        {categories.map((item) => (
+        {grammarCategories.map(({ id, label }) => (
           <button
-            key={item}
+            key={id}
             type="button"
-            aria-pressed={category === item}
-            onClick={() => setCategory(item)}
+            aria-pressed={category === id}
+            onClick={() => setCategory(id)}
             className={classes(
               "h-10 shrink-0 rounded-full px-4 text-[0.95rem] whitespace-nowrap transition-colors",
-              category === item
+              category === id
                 ? "bg-primary-soft font-medium text-primary-text"
                 : "bg-surface text-text/85 ring-1 ring-border hover:ring-border-strong",
             )}
           >
-            {item}
+            {translate(label)}
           </button>
         ))}
       </div>
       {visibleTopics.length === 0 ? (
-        <EmptyState icon={Search} title="No topics found">
-          Try another word, or ask the AI tutor.
+        <EmptyState icon={Search} title={translate("grammar.noTopics")}>
+          {translate("grammar.noTopicsBody")}
         </EmptyState>
       ) : (
         groups.map(([name, topics]) => (
           <section
             key={name ?? "all"}
-            aria-label={name ?? undefined}
+            aria-label={name ? categoryName(name) : undefined}
             className="mt-10 first:mt-0"
           >
             {name && (
               <h2 className="mb-3 text-[1.2rem] font-semibold tracking-[-0.01em]">
-                {name}
+                {categoryName(name)}
               </h2>
             )}
             <ul className="card divide-y divide-border overflow-hidden">
@@ -106,7 +105,7 @@ export function GrammarPage() {
                     to={`/grammar/${topic.id}`}
                     className="group flex items-center gap-4 px-5 py-4 hover:bg-surface-2/60"
                   >
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-0 flex-1" lang="en">
                       <span className="block font-medium">{topic.title}</span>
                       <span className="line-clamp-1 text-sm text-muted sm:line-clamp-2">
                         {topic.summary}

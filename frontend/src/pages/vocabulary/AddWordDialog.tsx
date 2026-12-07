@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { usePreferences } from "../../components/PreferencesProvider";
+import { useTranslate } from "../../i18n/provider";
 import { Button, Dialog } from "../../components/ui";
 import { newId } from "../../lib/activity";
 import { newSrs, saveWord } from "../../lib/vocab";
@@ -30,6 +31,7 @@ export function AddWordDialog({
   onClose: () => void;
 }) {
   const { prefs } = usePreferences();
+  const t = useTranslate();
   const [draft, setDraft] = useState(emptyDraft);
   const valid =
     draft.word.trim().length > 0 && draft.definition.trim().length > 0;
@@ -77,23 +79,25 @@ export function AddWordDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title="Add your own word"
+      title={t("vocab.addTitle")}
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button onClick={() => void save()} disabled={!valid}>
-            Save word
+            {t("vocab.saveWord")}
           </Button>
         </>
       }
     >
       <div className="space-y-3">
-        {field("word", "Word or phrase", true, "en")}
+        {field("word", t("vocab.wordOrPhrase"), true, "en")}
         <label className="block">
-          <span className="text-sm font-medium">Part of speech</span>
+          <span className="text-sm font-medium">{t("vocab.partOfSpeech")}</span>
+          {/* Parts of speech are English grammar terms, like the ones on every saved word. */}
           <select
+            lang="en"
             value={draft.pos}
             onChange={(event) =>
               setDraft({ ...draft, pos: event.target.value })
@@ -105,14 +109,14 @@ export function AddWordDialog({
             ))}
           </select>
         </label>
-        {field("definition", "Meaning", true)}
+        {field("definition", t("vocab.meaning"), true)}
         {field(
           "translation",
-          "Translation (optional)",
+          t("vocab.translationOptional"),
           false,
           prefs.nativeLanguage,
         )}
-        {field("example", "Example sentence (optional)", false, "en")}
+        {field("example", t("vocab.exampleOptional"), false, "en")}
       </div>
     </Dialog>
   );

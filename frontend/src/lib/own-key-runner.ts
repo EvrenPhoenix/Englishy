@@ -7,6 +7,7 @@ import { aiRoutes } from "../../../worker/routes/ai";
 import { NvidiaClient } from "../../../worker/services/nvidia";
 import { ApiError } from "../../../worker/lib/http";
 import type { AiConfig } from "../../../worker/env";
+import { translate } from "../i18n/provider";
 import { AiError } from "./ai-error";
 import { errorFromOpenRouter, modelsInOrder, OPENROUTER } from "./own-key";
 
@@ -28,7 +29,7 @@ export async function runWithOwnKey(
   signal?: AbortSignal,
 ): Promise<Response> {
   const route = ownKeyRoute(url);
-  if (!route) throw new AiError("not_supported", "This feature can't use your key.");
+  if (!route) throw new AiError("not_supported", translate("ownKey.notSupported"));
   const cfg: AiConfig = {
     enabled: true,
     configured: true,
@@ -58,7 +59,7 @@ export async function runWithOwnKey(
       });
     } catch (error) {
       if (!signal?.aborted)
-        failure = new AiError("network", "This device could not reach OpenRouter.");
+        failure = new AiError("network", translate("ownKey.deviceOffline"));
       throw error;
     }
     if (!response.ok) failure = await errorFromOpenRouter(response.clone());
@@ -75,17 +76,19 @@ export async function runWithOwnKey(
   try {
     return await route({ request, cfg, client, headers: {} });
   } catch (error) {
-    if (signal?.aborted) throw new AiError("aborted", "Stopped.");
+    if (signal?.aborted) throw new AiError("aborted", translate("ai.stopped"));
     if (failure) throw failure;
     if (error instanceof ApiError)
       throw new AiError(
         error.code,
-        error.code === "invalid_output"
-          ? "Your key's model gave an answer that didn't pass Englishy's checks."
-          : error.code === "timeout"
-            ? "Your key's model took too long to reply."
-            : "Your key's request didn't work.",
+        translate(
+          error.code === "invalid_output"
+            ? "ownKey.failedChecks"
+            : error.code === "timeout"
+              ? "ownKey.slow"
+              : "ownKey.requestFailed",
+        ),
       );
-    throw new AiError("upstream_unavailable", "Your key's request didn't work.");
+    throw new AiError("upstream_unavailable", translate("ownKey.requestFailed"));
   }
 }

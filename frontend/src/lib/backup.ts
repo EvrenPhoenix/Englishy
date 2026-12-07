@@ -1,7 +1,7 @@
 // Portable progress backups ("linguanest-progress" v1). Existing backup files depend on
 // this exact format and validation; do not rename fields or tighten limits.
 import { z } from "zod";
-import { BRAND } from "../../../shared/brand";
+import { translate } from "../i18n/provider";
 import {
   CORRECTION_MODES,
   GOALS,
@@ -193,7 +193,7 @@ export function parseBackup(
   try {
     raw = JSON.parse(text);
   } catch {
-    return { ok: false, error: "This file is not valid JSON." };
+    return { ok: false, error: translate("settings.notJson") };
   }
   const parsed = backupFile.safeParse(raw);
   if (parsed.success) return { ok: true, file: parsed.data };
@@ -203,9 +203,7 @@ export function parseBackup(
     (raw as { format?: unknown }).format === BACKUP_FORMAT;
   return {
     ok: false,
-    error: looksLikeBackup
-      ? `This ${BRAND.name} file is damaged or from an unsupported version.`
-      : `This is not a ${BRAND.name} backup file.`,
+    error: translate(looksLikeBackup ? "settings.damaged" : "settings.notBackup"),
   };
 }
 

@@ -2,6 +2,7 @@
 // shape and the bank:<id> identities are part of the stored data format.
 import type { Level } from "../../../shared/constants";
 import type { VocabularyWord } from "../data/types";
+import { translate } from "../i18n/provider";
 import { learnerDb, notifyStore } from "./database";
 import { learnerDatabase } from "./storage-keys";
 
@@ -97,14 +98,14 @@ export function wordStage(srs: Srs): WordStage {
 export const isDue = (srs: Srs, now = new Date()) =>
   new Date(srs.due).getTime() <= now.getTime();
 
-/** "10 min", "1 day" or "N days": when a card comes back after this grade. */
+/** "10 min", "1 day" or "N days", in the learner's language: when a card comes back after this grade. */
 export function nextReviewLabel(srs: Srs, grade: number, now = new Date()) {
   const { interval } = scheduleReview(srs, grade, now);
   return interval === 0
-    ? "10 min"
+    ? translate("review.in10min")
     : interval === 1
-      ? "1 day"
-      : `${interval} days`;
+      ? translate("review.inOneDay")
+      : translate("review.inDays", { n: interval });
 }
 
 export async function readVocab(): Promise<SavedWord[]> {

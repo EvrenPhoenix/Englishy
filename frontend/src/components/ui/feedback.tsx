@@ -6,6 +6,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { useTranslate } from "../../i18n/provider";
 import { classes } from "./classes";
 
 const noticeTones = {
@@ -69,6 +70,7 @@ export function Dialog({
   children: ReactNode;
   footer?: ReactNode;
 }) {
+  const t = useTranslate();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
@@ -98,7 +100,7 @@ export function Dialog({
               type="button"
               onClick={onClose}
               className="-m-1.5 grid size-9 place-items-center rounded-full text-muted hover:bg-surface-2"
-              aria-label="Close"
+              aria-label={t("common.close")}
             >
               <X className="size-5" aria-hidden />
             </button>

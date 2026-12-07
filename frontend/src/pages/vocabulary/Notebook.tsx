@@ -2,6 +2,7 @@ import { useDeferredValue, useState } from "react";
 import { BookMarked, Plus, Search, Trash } from "lucide-react";
 import { LEVEL_LABELS } from "../../../../shared/constants";
 import { usePreferences } from "../../components/PreferencesProvider";
+import { useIntlLocale, useTranslate } from "../../i18n/provider";
 import { EmptyState, Button, Dialog, classes } from "../../components/ui";
 import {
   isDue,
@@ -25,6 +26,8 @@ export function Notebook({
   const [adding, setAdding] = useState(false);
   const [removing, setRemoving] = useState<SavedWord | null>(null);
   const { prefs } = usePreferences();
+  const t = useTranslate();
+  const locale = useIntlLocale();
   if (!words) return null;
   const shown = words
     .filter(
@@ -56,26 +59,27 @@ export function Notebook({
       {words.length === 0 ? (
         <EmptyState
           icon={BookMarked}
-          title="Your notebook is empty"
+          title={t("vocab.emptyTitle")}
           action={
             <div className="flex flex-wrap justify-center gap-2">
-              <Button onClick={onBrowse}>Browse topics</Button>
+              <Button onClick={onBrowse}>{t("vocab.browseTopics")}</Button>
               <Button
                 icon={Plus}
                 variant="secondary"
                 onClick={() => setAdding(true)}
               >
-                Add a word
+                {t("vocab.addWord")}
               </Button>
             </div>
           }
         >
-          Save words from lessons, or pick some from beginner topics.
+          {t("vocab.emptyBody")}
         </EmptyState>
       ) : (
-        <div className="flex gap-2">
-          <label className="relative flex-1">
-            <span className="sr-only">Search your words</span>
+        // The search keeps room for its hint; on a narrow phone "Add word" moves under it.
+        <div className="flex flex-wrap gap-2">
+          <label className="relative min-w-0 flex-[1_1_11rem]">
+            <span className="sr-only">{t("vocab.searchMine")}</span>
             <Search
               className="pointer-events-none absolute start-3 top-1/2 size-4.5 -translate-y-1/2 text-muted"
               aria-hidden
@@ -84,7 +88,7 @@ export function Notebook({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               type="search"
-              placeholder="Search your words"
+              placeholder={t("common.search")}
               className="field h-11 w-full ps-10 pe-3"
             />
           </label>
@@ -93,7 +97,7 @@ export function Notebook({
             variant="secondary"
             onClick={() => setAdding(true)}
           >
-            Add a word
+            {t("vocab.addWord")}
           </Button>
         </div>
       )}
@@ -114,7 +118,7 @@ export function Notebook({
                     {word.ipa && (
                       <p
                         className="text-sm text-muted"
-                        title="Broad British IPA"
+                        title={t("vocab.ipa")}
                       >
                         {word.ipa}
                       </p>
@@ -125,12 +129,15 @@ export function Notebook({
                       variant="ghost"
                       size="sm"
                       icon={Trash}
-                      aria-label={`Remove ${word.word}`}
+                      aria-label={t("vocab.removeWord", { word: word.word })}
                       onClick={() => setRemoving(word)}
                     />
                   </div>
                 </div>
-                <p className="mt-2.5">{word.definition}</p>
+                {/* A word the learner added has their own meaning, in any language: only bank words are marked English. */}
+                <p className="mt-2.5" lang={word.custom ? undefined : "en"}>
+                  {word.definition}
+                </p>
                 {word.translation && (
                   <p
                     className="mt-1 text-sm text-muted"
@@ -140,7 +147,7 @@ export function Notebook({
                   </p>
                 )}
                 {word.examples[0] && (
-                  <p className="mt-2 text-sm italic">
+                  <p className="mt-2 text-sm italic" lang="en">
                     {"“"}
                     {word.examples[0]}
                     {"”"}
@@ -150,19 +157,26 @@ export function Notebook({
                   word.synonyms?.length ||
                   word.antonyms?.length) && (
                   <p className="mt-2 text-sm text-muted">
-                    {word.collocations?.length
-                      ? `Often with: ${word.collocations.join(", ")}. `
-                      : ""}
-                    {word.synonyms?.length
-                      ? `Similar: ${word.synonyms.join(", ")}. `
-                      : ""}
-                    {word.antonyms?.length
-                      ? `Opposite: ${word.antonyms.join(", ")}.`
-                      : ""}
+                    {[
+                      word.collocations?.length &&
+                        t("vocab.oftenWith", {
+                          words: word.collocations.join(", "),
+                        }),
+                      word.synonyms?.length &&
+                        t("vocab.similar", {
+                          words: word.synonyms.join(", "),
+                        }),
+                      word.antonyms?.length &&
+                        t("vocab.opposite", {
+                          words: word.antonyms.join(", "),
+                        }),
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
                   </p>
                 )}
                 <p className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-4 text-sm text-muted">
-                  <span className="inline-flex items-center gap-1.5 text-text capitalize">
+                  <span className="inline-flex items-center gap-1.5 text-text">
                     <span
                       className={classes(
                         "size-2 rounded-full",
@@ -170,7 +184,7 @@ export function Notebook({
                       )}
                       aria-hidden
                     />
-                    {stage}
+                    {t(`wordStage.${stage}` as const)}
                   </span>
                   {/* A word saved without a level (an older or hand-made record) still shows, without one. */}
                   {LEVEL_LABELS[word.level] && (
@@ -182,7 +196,7 @@ export function Notebook({
                   {word.custom && (
                     <>
                       <span aria-hidden>·</span>
-                      <span>My word</span>
+                      <span>{t("vocab.myWord")}</span>
                     </>
                   )}
                   <span aria-hidden>·</span>
@@ -192,8 +206,10 @@ export function Notebook({
                     }
                   >
                     {isDue(word.srs)
-                      ? "Due now"
-                      : `Next review ${new Date(word.srs.due).toLocaleDateString()}`}
+                      ? t("vocab.dueNow")
+                      : t("vocab.nextReview", {
+                          date: new Date(word.srs.due).toLocaleDateString(locale),
+                        })}
                   </span>
                 </p>
               </li>
@@ -205,11 +221,11 @@ export function Notebook({
       <Dialog
         open={!!removing}
         onClose={() => setRemoving(null)}
-        title={`Remove "${removing?.word}"?`}
+        title={t("vocab.removeTitle", { word: removing?.word ?? "" })}
         footer={
           <>
             <Button variant="secondary" onClick={() => setRemoving(null)}>
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button
               variant="danger"
@@ -218,12 +234,12 @@ export function Notebook({
                 setRemoving(null);
               }}
             >
-              Remove
+              {t("common.remove")}
             </Button>
           </>
         }
       >
-        Its review history will be deleted. You can save it again later.
+        {t("vocab.removeBody")}
       </Dialog>
     </div>
   );

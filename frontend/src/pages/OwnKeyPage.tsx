@@ -10,7 +10,8 @@ import {
   Sparkles,
   Trash,
 } from "lucide-react";
-import { useTranslate } from "../i18n/provider";
+import { useIntlLocale, useTranslate } from "../i18n/provider";
+import { Interpolate } from "../components/Interpolate";
 import { Button, ButtonLink, Dialog, Notice, SelectField, SwitchRow } from "../components/ui";
 import { usePageMeta } from "../lib/use-page-meta";
 import { useOnline } from "../lib/use-online";
@@ -50,9 +51,7 @@ export function OwnKeyPage() {
           {t("nav.ownkey")}
         </h1>
         <p className="mt-2.5 text-[1.0625rem] leading-relaxed text-muted">
-          Optional. Englishy's AI works without a key. With your own free OpenRouter key, every AI
-          feature uses it first, straight from your device; if it fails, Englishy's AI takes over
-          at once.
+          {t("ownKey.intro")}
         </p>
       </div>
       {own.stored && !changing ? (
@@ -117,40 +116,51 @@ function KeySetup({
         setError(
           err instanceof AiError
             ? err.code === "invalid_key"
-              ? err.message + " Paste it again, or create a new one."
+              ? t("ownKey.pasteAgain", { message: err.message })
               : err.message
-            : "Something went wrong. Please try again.",
+            : t("ownKey.wentWrong"),
         );
     } finally {
       setChecking(false);
     }
   };
 
+  // OpenRouter's own labels (Keys, Create) stay as its English site shows them.
   const steps: ReactNode[] = [
-    <>
-      Create a free account at{" "}
-      <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer" className={link}>
-        openrouter.ai
-      </a>
-      . No card is needed for free models.
-    </>,
-    <>
-      Open{" "}
-      <a
-        href={KEYS_PAGE}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex items-center gap-1 ${link}`}
-      >
-        Keys
-        <ExternalLink className="size-3.5" aria-hidden />
-      </a>{" "}
-      and choose <strong>Create</strong>. Any name is fine.
-    </>,
-    <>
-      Copy the key (it starts with <code className="rounded bg-surface-2 px-1">sk-or-</code>) and
-      paste it below.
-    </>,
+    <Interpolate
+      text={t("ownKey.step1")}
+      values={{
+        link: (
+          <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer" className={link}>
+            openrouter.ai
+          </a>
+        ),
+      }}
+    />,
+    <Interpolate
+      text={t("ownKey.step2")}
+      values={{
+        keys: (
+          <a
+            href={KEYS_PAGE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-1 ${link}`}
+            lang="en"
+          >
+            Keys
+            <ExternalLink className="size-3.5" aria-hidden />
+          </a>
+        ),
+        create: <strong lang="en">Create</strong>,
+      }}
+    />,
+    <Interpolate
+      text={t("ownKey.step3")}
+      values={{
+        prefix: <code className="rounded bg-surface-2 px-1">sk-or-</code>,
+      }}
+    />,
   ];
 
   return (
@@ -174,7 +184,7 @@ function KeySetup({
         noValidate
       >
         <label htmlFor="own-key" className="block font-medium">
-          Your OpenRouter key
+          {t("ownKey.label")}
         </label>
         <div className="mt-2.5 flex items-center gap-2">
           <input
@@ -197,20 +207,16 @@ function KeySetup({
           <Button
             variant="ghost"
             icon={show ? EyeOff : Eye}
-            aria-label={show ? "Hide key" : "Show key"}
-            title={show ? "Hide key" : "Show key"}
+            aria-label={show ? t("ownKey.hide") : t("ownKey.show")}
+            title={show ? t("ownKey.hide") : t("ownKey.show")}
             onClick={() => setShow(!show)}
           />
         </div>
         <SwitchRow
           checked={remember}
           onChange={setRemember}
-          label="Remember on this device"
-          description={
-            remember
-              ? "Kept in this browser until you remove it."
-              : "Forgotten when you close this tab."
-          }
+          label={t("ownKey.remember")}
+          description={remember ? t("ownKey.rememberOn") : t("ownKey.rememberOff")}
         />
         {error && (
           <div id="own-key-error" className="mb-4">
@@ -219,9 +225,7 @@ function KeySetup({
         )}
         {!online && (
           <div className="mb-4">
-            <Notice tone="warning">
-              You are offline. Checking a key needs an internet connection.
-            </Notice>
+            <Notice tone="warning">{t("ownKey.offline")}</Notice>
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2">
@@ -230,7 +234,7 @@ function KeySetup({
             icon={checking ? undefined : ShieldCheck}
             disabled={checking || !online}
           >
-            {checking ? "Checking…" : "Check and save"}
+            {checking ? t("common.checking") : t("ownKey.checkSave")}
           </Button>
           {canCancel && (
             <Button variant="ghost" onClick={onCancel}>
@@ -245,14 +249,19 @@ function KeySetup({
 
 // ---- A key in use -------------------------------------------------------------------
 
-const ago = (at: number) => {
+type Translate = ReturnType<typeof useTranslate>;
+const ago = (at: number, t: Translate, locale: string) => {
   const minutes = Math.round((Date.now() - at) / 60_000);
-  return minutes < 1 ? "just now" : minutes === 1 ? "1 minute ago" : `${minutes} minutes ago`;
+  return minutes < 1
+    ? t("ownKey.justNow")
+    : new Intl.RelativeTimeFormat(locale, { numeric: "always" }).format(-minutes, "minute");
 };
-const until = (time: number) =>
+const until = (time: number, t: Translate, locale: string) =>
   time >= Number.MAX_SAFE_INTEGER
-    ? "until you check the key again"
-    : `until ${new Date(time).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+    ? t("ownKey.untilCheck")
+    : t("ownKey.until", {
+        time: new Date(time).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }),
+      });
 
 function KeyStatus({
   apiKey,
@@ -267,6 +276,8 @@ function KeyStatus({
   onInfo: (info: KeyInfo) => void;
   onChangeKey: () => void;
 }) {
+  const t = useTranslate();
+  const locale = useIntlLocale();
   const own = useOwnKey();
   const online = useOnline();
   const [checking, setChecking] = useState(false);
@@ -288,12 +299,12 @@ function KeyStatus({
         // The key works again (or still has free messages): stop skipping it.
         if (!quiet && (!checked.free || checked.free.remaining > 0)) clearPause();
       } catch (err) {
-        if (!quiet) setCheckError(err instanceof AiError ? err.message : "The check didn't work.");
+        if (!quiet) setCheckError(err instanceof AiError ? err.message : t("ownKey.checkFailed"));
       } finally {
         if (!quiet) setChecking(false);
       }
     },
-    [apiKey, onInfo],
+    [apiKey, onInfo, t],
   );
   useEffect(() => {
     if (!info) void check(true);
@@ -303,18 +314,22 @@ function KeyStatus({
 
   const pause = own.pause;
   const last = own.lastUse;
+  const note = ownKeyModels.find((m) => m.id === own.model)?.note;
   return (
     <section
-      aria-label="Your key"
+      aria-label={t("ownKey.badge")}
       className="mt-8 rounded-3xl border border-border bg-surface p-4 shadow-card sm:p-5"
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="inline-flex items-center gap-1.5 font-medium">
           <KeyRound className="size-4 text-primary-text" aria-hidden />
-          Key <span className="font-mono">{keyHint(apiKey)}</span>
+          <Interpolate
+            text={t("ownKey.keyLabel")}
+            values={{ hint: <span className="font-mono">{keyHint(apiKey)}</span> }}
+          />
         </span>
         <span className="text-sm text-muted">
-          {remembered ? "Saved on this device" : "Kept for this tab only"}
+          {remembered ? t("ownKey.savedDevice") : t("ownKey.tabOnly")}
         </span>
       </div>
 
@@ -329,17 +344,17 @@ function KeyStatus({
         <div className="min-w-0 text-sm">
           {pause ? (
             <>
-              <p className="font-medium">Paused {until(pause.until)}</p>
+              <p className="font-medium">
+                {t("ownKey.paused", { until: until(pause.until, t, locale) })}
+              </p>
               <p className="mt-0.5 text-muted">
-                {pause.reason} Englishy's AI is answering in the meantime.
+                {t("ownKey.pausedBody", { reason: pause.reason })}
               </p>
             </>
           ) : (
             <>
-              <p className="font-medium">In use</p>
-              <p className="mt-0.5 text-muted">
-                AI features ask your key first. If it fails, Englishy's AI answers instead.
-              </p>
+              <p className="font-medium">{t("ownKey.inUse")}</p>
+              <p className="mt-0.5 text-muted">{t("ownKey.inUseBody")}</p>
             </>
           )}
         </div>
@@ -347,32 +362,38 @@ function KeyStatus({
 
       <dl className="mt-4 space-y-2 text-sm">
         <div className="flex flex-wrap gap-x-2">
-          <dt className="text-muted">Free messages today:</dt>
+          <dt className="text-muted">{t("ownKey.freeToday")}</dt>
           <dd className="font-medium">
             {info?.free
-              ? `${info.free.remaining} of ${info.free.limit} left`
+              ? t("ownKey.left", { n: info.free.remaining, limit: info.free.limit })
               : online
-                ? "checking…"
-                : "unknown while offline"}
+                ? t("ownKey.checkingLower")
+                : t("ownKey.unknownOffline")}
           </dd>
         </div>
         <div className="flex flex-wrap gap-x-2">
-          <dt className="text-muted">Last AI request:</dt>
+          <dt className="text-muted">{t("ownKey.lastRequest")}</dt>
           <dd className="font-medium">
             {!last
-              ? "none yet in this visit"
+              ? t("ownKey.noneYet")
               : last.via === "own"
-                ? `answered with your key (${modelName(last.model)}), ${ago(last.at)}`
+                ? t("ownKey.answeredOwn", {
+                    model: modelName(last.model),
+                    ago: ago(last.at, t, locale),
+                  })
                 : last.skipped
-                  ? `answered by Englishy's AI, ${ago(last.at)}, while your key is paused`
-                  : `answered by Englishy's AI, ${ago(last.at)}, because: ${last.reason}`}
+                  ? t("ownKey.answeredSkipped", { ago: ago(last.at, t, locale) })
+                  : t("ownKey.answeredFallback", {
+                      ago: ago(last.at, t, locale),
+                      reason: last.reason,
+                    })}
           </dd>
         </div>
       </dl>
 
       <SelectField<OwnKeyModel>
-        label="Model"
-        description={ownKeyModels.find((m) => m.id === own.model)?.note}
+        label={t("ownKey.model")}
+        description={note && t(note)}
         value={own.model}
         onChange={saveModel}
         options={ownKeyModels.map((m) => ({ value: m.id, label: m.name }))}
@@ -385,7 +406,7 @@ function KeyStatus({
       )}
       <div className="flex flex-wrap items-center gap-2">
         <ButtonLink to="/tutor" icon={Sparkles}>
-          Try it in the AI Tutor
+          {t("ownKey.tryTutor")}
         </ButtonLink>
         <Button
           variant="secondary"
@@ -393,24 +414,24 @@ function KeyStatus({
           onClick={() => void check()}
           disabled={checking || !online}
         >
-          {checking ? "Checking…" : "Check key"}
+          {checking ? t("common.checking") : t("ownKey.checkKey")}
         </Button>
         <Button variant="ghost" onClick={onChangeKey}>
-          Change key
+          {t("ownKey.changeKey")}
         </Button>
         <Button variant="dangerGhost" icon={Trash} onClick={() => setConfirmRemove(true)}>
-          Remove
+          {t("common.remove")}
         </Button>
       </div>
 
       <Dialog
         open={confirmRemove}
         onClose={() => setConfirmRemove(false)}
-        title="Remove your key?"
+        title={t("ownKey.removeTitle")}
         footer={
           <>
             <Button variant="secondary" onClick={() => setConfirmRemove(false)}>
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button
               variant="danger"
@@ -419,53 +440,44 @@ function KeyStatus({
                 forgetKey();
               }}
             >
-              Remove
+              {t("common.remove")}
             </Button>
           </>
         }
       >
-        Englishy will forget it on this device and use its own AI again. The key still works on
-        OpenRouter: delete it there if you no longer need it.
+        {t("ownKey.removeBody")}
       </Dialog>
     </section>
   );
 }
 
 function Notes() {
+  const t = useTranslate();
   return (
     <>
       <ul className="mt-8 space-y-3 text-sm text-muted">
         <li className="flex gap-2.5">
           <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <span>
-            Free models allow 20 messages a minute and 50 a day per OpenRouter account (1,000 a day
-            once you have bought 10 credits). The count resets at midnight UTC. When your key runs
-            out, Englishy's AI carries on.
-          </span>
+          <span>{t("ownKey.freeLimits")}</span>
         </li>
         <li className="flex gap-2.5">
           <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>
-            Your key stays in this browser only and is sent only to OpenRouter. It is not part of
-            backups, and Settings › Delete all my data removes it. OpenRouter and the company
-            running the model receive your messages under their own privacy terms, so don't share
-            personal details.
+            {t("ownKey.privacyNote", {
+              path: `${t("nav.settings")} › ${t("settings.clear")}`,
+            })}
           </span>
         </li>
       </ul>
       <details className="group card mt-6 overflow-hidden">
         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 font-medium hover:bg-surface-2/60 [&::-webkit-details-marker]:hidden">
-          Why not my NVIDIA key?
+          {t("ownKey.whyNotNvidia")}
           <ChevronDown
             className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
             aria-hidden
           />
         </summary>
-        <p className="px-5 pb-5 leading-relaxed text-muted">
-          Keys from build.nvidia.com (they start with nvapi-) only work from servers: NVIDIA's API
-          refuses requests that come from a web page, so a phone browser can't use them. OpenRouter
-          serves the same NVIDIA Nemotron models for free and accepts requests from web pages.
-        </p>
+        <p className="px-5 pb-5 leading-relaxed text-muted">{t("ownKey.whyNotNvidiaBody")}</p>
       </details>
     </>
   );

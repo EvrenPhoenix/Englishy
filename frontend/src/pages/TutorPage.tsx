@@ -475,7 +475,7 @@ function TutorChat({
             )}
           >
             <OwnKeyBadge />
-            {!prefs.saveConversations && <Badge>Not saved</Badge>}
+            {!prefs.saveConversations && <Badge>{t("chat.notSaved")}</Badge>}
             <span>{t("chat.disclaimer")}</span>
           </div>
         </div>
@@ -486,7 +486,7 @@ function TutorChat({
       <Dialog
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
-        title="Delete this chat?"
+        title={t("chat.deleteTitle")}
         footer={
           <>
             <Button variant="secondary" onClick={() => setConfirmDelete(false)}>
@@ -505,7 +505,7 @@ function TutorChat({
           </>
         }
       >
-        It will be removed from this device.
+        {t("chat.deleteBody")}
       </Dialog>
     </section>
   );

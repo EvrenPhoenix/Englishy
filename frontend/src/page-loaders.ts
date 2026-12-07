@@ -146,8 +146,8 @@ export function preloadLinksOnIntent() {
 /**
  * Downloads the other pages one at a time while the phone is idle: the five places and setup first, then the rest.
  * On a first visit it waits for the service worker, which is already downloading every file into its cache, so
- * nothing downloads twice. Skipped when the browser asks to save data or the connection is very slow; links still
- * preload when touched.
+ * nothing downloads twice. It pauses while the device is offline. Skipped when the browser asks to save data or the
+ * connection is very slow; links still preload when touched.
  */
 export function preloadPagesWhenIdle() {
   const connection = (
@@ -182,11 +182,19 @@ export function preloadPagesWhenIdle() {
       ? requestIdleCallback(next, { timeout: 4000 })
       : setTimeout(next, 200);
   const step = () => {
+    // Offline, a download could only fail: carry on once the connection is back.
+    if (!navigator.onLine) {
+      addEventListener("online", () => idle(step), { once: true });
+      return;
+    }
     const page = queue.shift();
     if (page)
       void page
         .preload()
-        .catch(() => {})
+        .catch(() => {
+          // The connection dropped on the way: try this page again when it is back.
+          if (!navigator.onLine) queue.unshift(page);
+        })
         .then(() => idle(step));
   };
   const worker = "serviceWorker" in navigator ? navigator.serviceWorker : null;
