@@ -38,9 +38,7 @@ export function Suggestion({
       disabled={disabled}
       className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm text-text/90 transition-colors hover:border-border-strong hover:bg-surface-2 disabled:opacity-50"
     >
-      {Icon && (
-        <Icon aria-hidden className="size-4 shrink-0 text-primary-text" />
-      )}
+      {Icon && <Icon aria-hidden className="size-4 shrink-0 text-primary-text" />}
       <span className="text-start">{children}</span>
     </button>
   );
@@ -77,10 +75,7 @@ export function Composer({
   }, [value, size, placeholder]);
   React.useEffect(() => {
     const input = textarea.current;
-    focusSignal &&
-      input &&
-      (input.focus(),
-      input.setSelectionRange(input.value.length, input.value.length));
+    focusSignal && input && (input.focus(), input.setSelectionRange(input.value.length, input.value.length));
   }, [focusSignal]);
   React.useEffect(() => {
     autoFocus &&
@@ -132,10 +127,7 @@ export function Composer({
         {showCount && (
           <span
             id={`${id}-count`}
-            className={classes(
-              "px-1 text-xs tabular-nums",
-              tooLong ? "font-semibold text-danger" : "text-muted",
-            )}
+            className={classes("px-1 text-xs tabular-nums", tooLong ? "font-semibold text-danger" : "text-muted")}
           >
             {value.length}/{maxLength}
           </span>
@@ -159,9 +151,7 @@ export function Composer({
             title={t("chat.send")}
             className={classes(
               "grid size-10 place-items-center rounded-full transition-[background-color,transform] active:scale-95",
-              canSend
-                ? "bg-primary text-on-primary hover:bg-primary-hover"
-                : "bg-surface-3 text-muted",
+              canSend ? "bg-primary text-on-primary hover:bg-primary-hover" : "bg-surface-3 text-muted",
             )}
           >
             <ArrowUp className="size-5" aria-hidden={true} />

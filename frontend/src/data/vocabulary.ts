@@ -93,8 +93,7 @@ export const vocabulary: VocabularyWord[] = [
     id: "sorry",
     word: "sorry",
     pos: "adjective",
-    definition:
-      "a word you say when you make a mistake or feel bad about something",
+    definition: "a word you say when you make a mistake or feel bad about something",
     ipa: "/ˈsɒri/",
     topic: "basics",
     level: "pre-a1",
@@ -886,8 +885,7 @@ export const vocabulary: VocabularyWord[] = [
     id: "shirt",
     word: "shirt",
     pos: "noun",
-    definition:
-      "a piece of clothing for the top half of the body, often with buttons",
+    definition: "a piece of clothing for the top half of the body, often with buttons",
     ipa: "/ʃɜːt/",
     topic: "clothes",
     level: "pre-a1",
@@ -1085,8 +1083,7 @@ export const vocabulary: VocabularyWord[] = [
     id: "hospital",
     word: "hospital",
     pos: "noun",
-    definition:
-      "a place where doctors and nurses care for people who are ill or hurt",
+    definition: "a place where doctors and nurses care for people who are ill or hurt",
     ipa: "/ˈhɒspɪtl/",
     topic: "places",
     level: "a1",
@@ -1284,8 +1281,7 @@ export const vocabulary: VocabularyWord[] = [
     id: "ticket",
     word: "ticket",
     pos: "noun",
-    definition:
-      "a piece of paper or digital code that shows you paid to travel or enter",
+    definition: "a piece of paper or digital code that shows you paid to travel or enter",
     ipa: "/ˈtɪkɪt/",
     topic: "travel",
     level: "a1",

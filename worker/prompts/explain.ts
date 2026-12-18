@@ -1,11 +1,12 @@
-import type { ExplainRequest, LearnerProfile } from '../../shared/schemas';
-import { asLearnerData, BRAND, profileGuidance, SAFETY_RULES } from './common';
+import type { ExplainRequest, LearnerProfile } from "../../shared/schemas";
+import { asLearnerData, BRAND, profileGuidance, SAFETY_RULES } from "./common";
 
 const WHAT = {
-  word: 'Explain this English word or phrase: meaning, one or two example sentences, and a common collocation. Mention pronunciation in simple terms (IPA only if you are certain).',
-  lesson: 'Explain the key idea of this English lesson simply, with two or three short examples.',
-  grammar: 'Explain this grammar point simply, with short examples and one common mistake to avoid.',
-  answer: 'The learner answered an exercise. Explain kindly why the expected answer is correct and, if relevant, why their answer was not. If their answer is also acceptable English, say so clearly.',
+  word: "Explain this English word or phrase: meaning, one or two example sentences, and a common collocation. Mention pronunciation in simple terms (IPA only if you are certain).",
+  lesson: "Explain the key idea of this English lesson simply, with two or three short examples.",
+  grammar: "Explain this grammar point simply, with short examples and one common mistake to avoid.",
+  answer:
+    "The learner answered an exercise. Explain kindly why the expected answer is correct and, if relevant, why their answer was not. If their answer is also acceptable English, say so clearly.",
 } as const;
 
 export function explainSystemPrompt(req: ExplainRequest): string {
@@ -19,7 +20,7 @@ ${WHAT[req.topic]} Keep it short. Use Markdown sparingly.`;
 }
 
 export function explainUserMessage(req: ExplainRequest): string {
-  return asLearnerData('Subject', req.subject) + (req.detail ? '\n\n' + asLearnerData('Details', req.detail) : '');
+  return asLearnerData("Subject", req.subject) + (req.detail ? "\n\n" + asLearnerData("Details", req.detail) : "");
 }
 
 export function exerciseSystemPrompt(profile: LearnerProfile): string {

@@ -3,7 +3,10 @@
 import { words as list } from "../word-kit.ts";
 
 export const words = [
-  ...list("free-time", "a1", `
+  ...list(
+    "free-time",
+    "a1",
+    `
     hobby | noun | /ˈhɒbi/ | something you like doing in your free time | My hobby is painting. | afición | passe-temps | passatempo | शौक | শখ | هواية | 爱好
     free time | noun | /ˌfriː ˈtaɪm/ | time when you are not working or studying | What do you do in your free time? | tiempo libre | temps libre | tempo livre | खाली समय | অবসর সময় | وقت الفراغ | 空闲时间
     dance | verb | /dɑːns/ | to move your body to music | Do you like dancing? | bailar | danser | dançar | नाचना | নাচা | يرقص | 跳舞
@@ -32,17 +35,29 @@ export const words = [
     theatre | noun | /ˈθɪətə/ | a building where people go to see plays; US: theater | Is there a theatre in your town? | teatro | théâtre | teatro | थिएटर | থিয়েটার | مسرح | 剧院
     invite | verb | /ɪnˈvaɪt/ | to ask someone to come to a party, a meal or another event | I want to invite you to my party. | invitar | inviter | convidar | आमंत्रित करना | আমন্ত্রণ জানানো | يدعو | 邀请
     free | adjective | /friː/ | not busy, with time to do things | Are you free on Saturday? | libre | libre | livre | खाली | ফাঁকা | متفرغ | 有空的
-  `),
-  ...list("describe", "a1", `
+  `,
+  ),
+  ...list(
+    "describe",
+    "a1",
+    `
     fun | noun | /fʌn/ | something you enjoy; It's fun = you enjoy it | Dancing is really fun! | diversión | amusement | diversão | मज़ा | মজা | متعة | 乐趣
     boring | adjective | /ˈbɔːrɪŋ/ | not interesting | This film is boring. | aburrido | ennuyeux | chato | उबाऊ | বিরক্তিকর | ممل | 无聊的
     interesting | adjective | /ˈɪntrəstɪŋ/ | making you want to know more | This book is very interesting. | interesante | intéressant | interessante | रोचक | আকর্ষণীয় | مثير للاهتمام | 有趣的
     exciting | adjective | /ɪkˈsaɪtɪŋ/ | making you feel very happy and full of energy | Basketball is really exciting! | emocionante | passionnant | emocionante | रोमांचक | রোমাঞ্চকর | مثير | 令人兴奋的
-  `),
-  ...list("things", "a1", `
+  `,
+  ),
+  ...list(
+    "things",
+    "a1",
+    `
     computer | noun | /kəmˈpjuːtə/ | a machine for writing, playing games and using the internet | I play computer games at the weekend. | ordenador | ordinateur | computador | कंप्यूटर | কম্পিউটার | حاسوب | 电脑
-  `),
-  ...list("verbs", "a1", `
+  `,
+  ),
+  ...list(
+    "verbs",
+    "a1",
+    `
     enjoy | verb | /ɪnˈdʒɔɪ/ | to like doing something | I enjoy cooking for my friends. | disfrutar | aimer, apprécier | curtir, gostar de | आनंद लेना | উপভোগ করা | يستمتع | 喜欢，享受
     relax | verb | /rɪˈlæks/ | to rest and do nothing difficult | At the weekend I relax at home. | relajarse | se détendre | relaxar | आराम करना | বিশ্রাম নেওয়া | يسترخي | 放松
     can | modal verb | /kæn/ | to be able to do something | I can swim, but I can't ski. | poder | pouvoir | poder | सकना | পারা | يستطيع | 能，会
@@ -53,8 +68,12 @@ export const words = [
     ski | verb | /skiː/ | to move over snow on two long, thin boards | Can you ski? — No, I can't. | esquiar | skier | esquiar | स्कीइंग करना | স্কি করা | يتزلج | 滑雪
     learn | verb | /lɜːn/ | to get to know something new or how to do it | I'm learning English. | aprender | apprendre | aprender | सीखना | শেখা | يتعلم | 学习
     stay | verb | /steɪ/ | to not leave a place | It's raining, so we're staying at home. | quedarse | rester | ficar | रुकना | থাকা | يبقى | 留下，待
-  `),
-  ...list("basics", "a1", `
+  `,
+  ),
+  ...list(
+    "basics",
+    "a1",
+    `
     me too | phrase | /ˌmiː ˈtuː/ | I also do, like or am that | I love pizza! — Me too! | yo también | moi aussi | eu também | मैं भी | আমিও | وأنا أيضًا | 我也是
     me neither | phrase | /ˌmiː ˈnaɪðə/ | I also don't; US also: me either | I don't like football. — Me neither. | yo tampoco | moi non plus | eu também não | मैं भी नहीं | আমিও না | ولا أنا | 我也不
     well | adverb | /wel/ | in a good way | She speaks English very well. | bien | bien | bem | अच्छी तरह | ভালোভাবে | جيدًا | 好
@@ -67,10 +86,15 @@ export const words = [
     which | determiner | /wɪtʃ/ | used to ask about one thing from a small number | Which bus goes to the station? | cuál | quel | qual | कौन सा | কোনটা | أيّ | 哪个
     together | adverb | /təˈɡeðə/ | with each other | Let's go together! | juntos | ensemble | juntos | साथ में | একসাথে | معًا | 一起
     idea | noun | /aɪˈdɪə/ | a thought or a plan | Let's go to the cinema. — Good idea! | idea | idée | ideia | विचार | বুদ্ধি | فكرة | 主意
-  `),
-  ...list("time", "a1", `
+  `,
+  ),
+  ...list(
+    "time",
+    "a1",
+    `
     now | adverb | /naʊ/ | at this time | Where are you now? — I'm at home. | ahora | maintenant | agora | अभी | এখন | الآن | 现在
     at the moment | phrase | /ət ðə ˈməʊmənt/ | now | She's working at the moment. | en este momento | en ce moment | no momento | इस समय | এই মুহূর্তে | في الوقت الحالي | 此刻
     tonight | adverb | /təˈnaɪt/ | this evening or night | What are you doing tonight? | esta noche | ce soir | hoje à noite | आज रात | আজ রাতে | الليلة | 今晚
-  `),
+  `,
+  ),
 ];

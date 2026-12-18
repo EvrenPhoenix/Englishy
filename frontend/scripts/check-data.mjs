@@ -48,13 +48,7 @@ function compare(name, actual, expected) {
 }
 function records(name, source, compiled) {
   assert.equal(source.length, compiled.length, name);
-  source.forEach((row, index) =>
-    compare(
-      `${name}[${index}] ${row.id ?? row.slug ?? row.level}`,
-      row,
-      compiled[index],
-    ),
-  );
+  source.forEach((row, index) => compare(`${name}[${index}] ${row.id ?? row.slug ?? row.level}`, row, compiled[index]));
   console.log(`${name}: ${source.length}`);
 }
 assert.equal(reference.lessons.length, 104);
@@ -71,14 +65,9 @@ for (const [name, rows] of Object.entries({
   scenarios,
 }))
   records(name, rows, reference[name]);
-for (const [name, value] of Object.entries(metadata))
-  compare(name, value, reference[name]);
+for (const [name, value] of Object.entries(metadata)) compare(name, value, reference[name]);
 compare("page catalogues", { ...catalogues }, reference.catalogues);
-compare(
-  "language and preference constants",
-  { ...constants },
-  reference.constants,
-);
+compare("language and preference constants", { ...constants }, reference.constants);
 
 const locales = new URL("../src/i18n/locales/", import.meta.url);
 compare(
@@ -90,16 +79,9 @@ compare(
 );
 let total = 0;
 for (const [code, messages] of Object.entries(reference.dictionaries)) {
-  const editable = JSON.parse(
-    readFileSync(new URL(code + ".json", locales), "utf8"),
-  );
-  compare(
-    `${code} keys`,
-    Object.keys(editable).sort(),
-    Object.keys(messages).sort(),
-  );
-  for (const key of Object.keys(messages))
-    compare(`${code}.${key}`, editable[key], messages[key]);
+  const editable = JSON.parse(readFileSync(new URL(code + ".json", locales), "utf8"));
+  compare(`${code} keys`, Object.keys(editable).sort(), Object.keys(messages).sort());
+  for (const key of Object.keys(messages)) compare(`${code}.${key}`, editable[key], messages[key]);
   total += Object.keys(messages).length;
   console.log(`${code}: ${Object.keys(messages).length} messages`);
 }
@@ -134,11 +116,7 @@ const partial = {
 for (const state of [empty, partial, populated])
   for (const streaksEnabled of [false, true]) {
     const fixture = { ...state, streaksEnabled };
-    compare(
-      "achievement progress",
-      achievementProgress(fixture),
-      reference.evaluateAchievements(fixture),
-    );
+    compare("achievement progress", achievementProgress(fixture), reference.evaluateAchievements(fixture));
   }
 // Beyond the release: badges earned before the course grew stay earned, and only lessons count as perfect.
 for (const level of ["pre-a1", "a1"])

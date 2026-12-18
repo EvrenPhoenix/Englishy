@@ -8,9 +8,7 @@ const lessonFiles = import.meta.glob<{ lessons: Lesson[]; story?: Story }>([
   "../data/lessons/*.ts",
   "!../data/lessons/index.ts",
 ]);
-const wordFiles = import.meta.glob<{ words: VocabularyWord[] }>(
-  "../data/words/*.ts",
-);
+const wordFiles = import.meta.glob<{ words: VocabularyWord[] }>("../data/words/*.ts");
 
 export interface UnitContent {
   lessons: Lesson[];
@@ -32,9 +30,7 @@ async function read(unitId: string): Promise<UnitContent> {
     import("../data/vocabulary"),
     wordFile ? wordFile().then((file) => file.words) : [],
   ]);
-  const bank = new Map(
-    [...vocabulary, ...own].map((word) => [word.id, word] as const),
-  );
+  const bank = new Map([...vocabulary, ...own].map((word) => [word.id, word] as const));
   const words = new Map<string, VocabularyWord>();
   for (const id of lessons.flatMap((lesson) => lesson.vocab ?? [])) {
     const word = bank.get(id);

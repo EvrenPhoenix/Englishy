@@ -36,6 +36,7 @@ For frontend work with hot reload, run `npm run dev` in `frontend/` alongside `n
 ## Verification and deployment
 
 ```sh
+npm run format:check                      # Prettier (`npm run format` fixes it); see .prettierignore for what it leaves alone
 npm run typecheck
 npm --prefix frontend run typecheck
 npm --prefix frontend run check:data      # content vs the recovered release, and the course's rules (check-course.mjs)

@@ -43,8 +43,7 @@ const pick = (p, n) =>
     .nth(n)
     .click();
 const check = (p) => p.locator(answers + " + button").click();
-const next = (p) =>
-  p.locator('main [aria-live=polite] button[class*="min-w-40"]').click();
+const next = (p) => p.locator('main [aria-live=polite] button[class*="min-w-40"]').click();
 const answerMc = async (p, n) => {
   await pick(p, n);
   await check(p);
@@ -54,8 +53,7 @@ const writingFeedback = {
   json: {
     summary: "Clear and friendly. A few small grammar slips.",
     strengths: ["Good sentence variety", "Clear plans"],
-    corrected:
-      "I am Ana. I live in Lisbon and I want to study nursing next year.",
+    corrected: "I am Ana. I live in Lisbon and I want to study nursing next year.",
     issues: [
       {
         original: "I living",
@@ -207,9 +205,7 @@ export const pages = {
     ready: h1,
     act: async (p) => {
       await upload(p, backup);
-      await p
-        .getByRole("button", { name: "Add to my progress (safe)" })
-        .click();
+      await p.getByRole("button", { name: "Add to my progress (safe)" }).click();
       await p.getByText(/Added or updated/).waitFor();
     },
   },
@@ -283,11 +279,7 @@ export const pages = {
       await placementStart(p);
       await answerMc(p, 2);
       await p.locator("header button").click();
-      await p
-        .locator("main textarea")
-        .fill(
-          "I am Ana and I living in Lisbon. I want study nursing next year.",
-        );
+      await p.locator("main textarea").fill("I am Ana and I living in Lisbon. I want study nursing next year.");
       await p.locator("main textarea + button").click();
       await p.locator("main .rounded-xl.bg-surface-2").waitFor();
     },
@@ -363,8 +355,7 @@ Object.assign(pages, {
     path: "/vocabulary",
     ready: h1,
     viewportOnly: true,
-    act: (p) =>
-      p.locator('main li button[aria-label^="Remove"]').first().click(),
+    act: (p) => p.locator('main li button[aria-label^="Remove"]').first().click(),
   },
   "Vocabulary-browse": {
     path: "/vocabulary?tab=browse",
@@ -389,11 +380,7 @@ Object.assign(pages, {
     ready: h1,
     act: async (p) => {
       await p.locator("main li button.self-start").nth(2).click();
-      await p
-        .locator("main li")
-        .nth(2)
-        .locator("button.self-start[disabled]")
-        .waitFor();
+      await p.locator("main li").nth(2).locator("button.self-start[disabled]").waitFor();
     },
   },
   "Vocabulary-review": {
@@ -449,10 +436,7 @@ Object.assign(pages, {
       await inputs.nth(1).fill("a pot for making tea");
       await inputs.nth(2).fill("bule");
       await inputs.nth(3).fill("The teapot is hot.");
-      await p
-        .locator("dialog[open] footer, dialog[open] .justify-end button")
-        .last()
-        .click();
+      await p.locator("dialog[open] footer, dialog[open] .justify-end button").last().click();
       await p
         .locator("dialog[open]")
         .waitFor({ state: "detached" })
@@ -498,10 +482,8 @@ Object.assign(pages, {
 const writingReply = {
   json: {
     summary: "A friendly message with a few small mistakes.",
-    corrected:
-      "Hi Sam, I am going to the market tomorrow. Do you want to come with me? We can buy some fruit.",
-    improved:
-      "Hi Sam! I'm heading to the market tomorrow. Would you like to join me? We could pick up some fruit.",
+    corrected: "Hi Sam, I am going to the market tomorrow. Do you want to come with me? We can buy some fruit.",
+    improved: "Hi Sam! I'm heading to the market tomorrow. Would you like to join me? We could pick up some fruit.",
     strengths: ["Clear purpose", "Friendly tone"],
     issues: [
       {
@@ -542,8 +524,7 @@ const writingReply = {
     ],
   },
 };
-const writingText =
-  "Hi Sam, I going to the market tomorrow. Do you wants to come with me? We can buy some fruits.";
+const writingText = "Hi Sam, I going to the market tomorrow. Do you wants to come with me? We can buy some fruits.";
 const writingFeedbackFlow = async (p) => {
   await p.locator("main textarea").fill(writingText);
   await p.locator("main fieldset button").nth(1).click();
@@ -645,9 +626,7 @@ Object.assign(pages, {
     act: async (p) => {
       await writingFeedbackFlow(p);
       await p
-        .locator(
-          "main > div > .flex-wrap.gap-2 > button, main .space-y-5 > .flex.flex-wrap.gap-2 > button",
-        )
+        .locator("main > div > .flex-wrap.gap-2 > button, main .space-y-5 > .flex.flex-wrap.gap-2 > button")
         .first()
         .click();
       await p.locator("main textarea").waitFor();
@@ -664,10 +643,7 @@ Object.assign(pages, {
     act: async (p) => {
       await writingFeedbackFlow(p);
       await p.locator("main li .mt-2.flex button").nth(2).click();
-      await p
-        .locator(".space-y-5 > .flex.flex-wrap.gap-2 > button")
-        .first()
-        .click();
+      await p.locator(".space-y-5 > .flex.flex-wrap.gap-2 > button").first().click();
       await p.locator("main textarea").waitFor();
     },
   },
@@ -695,9 +671,7 @@ const practiseResults = async (p) => {
       results.put({
         id: "p" + i,
         at: "2026-11-24T09:0" + i + ":00.000Z",
-        lessonId: exerciseId.startsWith("g-")
-          ? "grammar:articles"
-          : "pa1-alphabet",
+        lessonId: exerciseId.startsWith("g-") ? "grammar:articles" : "pa1-alphabet",
         exerciseId,
         skill: "review",
         correct,
@@ -742,8 +716,7 @@ Object.assign(pages, {
     path: "/practise",
     ready: h1,
     seed: practiseResults,
-    act: (p) =>
-      p.locator("main .md\\:grid-cols-2 .card button").first().click(),
+    act: (p) => p.locator("main .md\\:grid-cols-2 .card button").first().click(),
   },
   "Practise-mixed": {
     path: "/practise",
@@ -786,9 +759,7 @@ Object.assign(pages, {
     act: async (p) => {
       await p.locator("main .md\\:grid-cols-2 .card button").first().click();
       for (let i = 0; i < 12; i++) {
-        const done = await p
-          .locator("main .card .text-lg.font-semibold")
-          .count();
+        const done = await p.locator("main .card .text-lg.font-semibold").count();
         if (done) break;
         await p.locator("main .card .border-t button").click();
       }
@@ -824,8 +795,7 @@ const savedTutorChat = async (p) => {
         },
         {
           role: "assistant",
-          content:
-            "You can say **Hello** or *Hi*.\n\n- Hello, Sam!\n- Hi there!",
+          content: "You can say **Hello** or *Hi*.\n\n- Hello, Sam!\n- Hi there!",
           at: "2026-11-24T09:00:05.000Z",
         },
         {
@@ -887,9 +857,7 @@ Object.assign(pages, {
     act: async (p) => {
       await waitReply(p);
       await p.locator("main .group").last().locator("button").last().click();
-      await p
-        .locator("main .prose-tutor", { hasText: "Regenerated" })
-        .waitFor();
+      await p.locator("main .prose-tutor", { hasText: "Regenerated" }).waitFor();
     },
   },
   "Tutor-error": {
@@ -930,9 +898,7 @@ Object.assign(pages, {
         });
         const tx = db.transaction("kv", "readwrite");
         const kv = tx.objectStore("kv");
-        const prefs = await new Promise(
-          (ok) => (kv.get("prefs").onsuccess = (e) => ok(e.target.result)),
-        );
+        const prefs = await new Promise((ok) => (kv.get("prefs").onsuccess = (e) => ok(e.target.result)));
         kv.put({ ...prefs, saveConversations: false, level: "b1" }, "prefs");
         await new Promise((ok) => (tx.oncomplete = ok));
         db.close();
@@ -1012,9 +978,7 @@ const reportReply = {
         natural: "Could we have the bill, please?",
       },
     ],
-    vocabulary: [
-      { word: "bill", meaning: "the paper that shows how much to pay" },
-    ],
+    vocabulary: [{ word: "bill", meaning: "the paper that shows how much to pay" }],
     nextSteps: ["Practise asking for the menu."],
   },
 };
@@ -1027,8 +991,7 @@ const converse = async (p) => {
   await sendMessage(p, "Hello, I would like a table for two.");
   await p.locator("main .prose-tutor").nth(1).waitFor();
 };
-const chip = (p, n) =>
-  p.locator("main [role=group][aria-label=Help] button").nth(n).click();
+const chip = (p, n) => p.locator("main [role=group][aria-label=Help] button").nth(n).click();
 Object.assign(pages, {
   "Conversation-setup": { path: "/conversation/ordering-food", ready: h1 },
   "Conversation-missing": {
@@ -1073,10 +1036,7 @@ Object.assign(pages, {
     api: {
       assist: {
         json: {
-          suggestions: [
-            "A table for two, please.",
-            "Do you have a free table?",
-          ],
+          suggestions: ["A table for two, please.", "Do you have a free table?"],
         },
       },
     },
@@ -1181,10 +1141,7 @@ const lessonDraft =
   async (p) => {
     await p.evaluate(
       ({ lessonId, count, index, correct, extra }) => {
-        const ids = Array.from(
-          { length: count },
-          (_, i) => `${lessonId}:${i + 1}`,
-        );
+        const ids = Array.from({ length: count }, (_, i) => `${lessonId}:${i + 1}`);
         const outcomes = {};
         ids.slice(0, index).forEach((id) => {
           outcomes[id] = correct
@@ -1206,8 +1163,7 @@ const lessonDraft =
     );
   };
 const skipQuestion = (p) => p.locator("main .border-t.pt-4 button").click();
-const lessonReady = (p) =>
-  p.locator("main h1, main section[aria-label]").first().waitFor();
+const lessonReady = (p) => p.locator("main h1, main section[aria-label]").first().waitFor();
 Object.assign(pages, {
   "Lesson-intro": { path: "/learn/pa1-alphabet", ready: h1 },
   "Lesson-intro-greetings": { path: "/learn/pa1-greetings", ready: h1 },
@@ -1289,17 +1245,12 @@ Object.assign(pages, {
 // Answer the current exercise in a type-agnostic way, then continue.
 async function answerAnything(p, n = 0) {
   const card = p.locator("main section[aria-label]");
-  const radios = card.locator(
-    '[role=radiogroup]:not([aria-label="Playback speed"]) button',
-  );
+  const radios = card.locator('[role=radiogroup]:not([aria-label="Playback speed"]) button');
   const input = card.locator("input:not([type=checkbox])");
   const textarea = card.locator("textarea");
   if (await radios.count()) {
     await radios.nth(n % (await radios.count())).click();
-    await card
-      .locator("button.sm\\:min-w-40, button.sm\\:min-w-40[type=submit]")
-      .first()
-      .click();
+    await card.locator("button.sm\\:min-w-40, button.sm\\:min-w-40[type=submit]").first().click();
   } else if (await input.count()) {
     await input.fill(n % 2 ? "wrong" : "a");
     await input.press("Enter");
@@ -1316,9 +1267,7 @@ async function answerAnything(p, n = 0) {
     await card.locator(".border-t.pt-4 button").click();
     return;
   }
-  const feedback = card.locator(
-    "[aria-live=polite][role=status] button.sm\\:min-w-40",
-  );
+  const feedback = card.locator("[aria-live=polite][role=status] button.sm\\:min-w-40");
   if (await feedback.count()) await feedback.click();
   else await card.locator(".border-t.pt-4 button").click();
 }
@@ -1450,5 +1399,4 @@ const grammarIds = [
   "punctuation",
   "common-mistakes",
 ];
-for (const id of grammarIds)
-  pages["Grammar:" + id] = { path: "/grammar/" + id, ready: h1 };
+for (const id of grammarIds) pages["Grammar:" + id] = { path: "/grammar/" + id, ready: h1 };

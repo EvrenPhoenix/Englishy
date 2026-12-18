@@ -15,13 +15,11 @@ export interface PageMeta {
 export const sitePages = {
   "/learn": {
     title: "Learn English step by step",
-    description:
-      "A structured English course from absolute beginner (Pre-A1) to A1, aligned with CEFR levels.",
+    description: "A structured English course from absolute beginner (Pre-A1) to A1, aligned with CEFR levels.",
   },
   "/grammar": {
     title: "English grammar library",
-    description:
-      "Clear, simple explanations of English grammar with examples, common mistakes and practice exercises.",
+    description: "Clear, simple explanations of English grammar with examples, common mistakes and practice exercises.",
   },
   "/conversation": {
     title: "English conversation practice",
@@ -42,8 +40,7 @@ export const sitePages = {
 
 /** The title and description of the page at a canonical path, or undefined for one with none of its own. */
 export function pageMeta(path: string): PageMeta | undefined {
-  if (Object.hasOwn(sitePages, path))
-    return sitePages[path as keyof typeof sitePages];
+  if (Object.hasOwn(sitePages, path)) return sitePages[path as keyof typeof sitePages];
   const [, section, id, ...rest] = path.split("/");
   if (!id || rest.length) return undefined;
   if (section === "guides") {

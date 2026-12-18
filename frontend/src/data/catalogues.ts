@@ -259,11 +259,7 @@ export const helpArticles = [
     children: [
       {
         tag: "p",
-        children: [
-          "After your first visit, ",
-          "Englishy",
-          " can work without an internet connection:",
-        ],
+        children: ["After your first visit, ", "Englishy", " can work without an internet connection:"],
       },
       {
         tag: "ul",
@@ -275,13 +271,11 @@ export const helpArticles = [
           },
           {
             tag: "li",
-            children:
-              "Needs internet: the AI tutor, conversation practice, writing feedback and AI explanations.",
+            children: "Needs internet: the AI tutor, conversation practice, writing feedback and AI explanations.",
           },
           {
             tag: "li",
-            children:
-              "Your progress is saved on your device immediately, so nothing is lost if your connection drops.",
+            children: "Your progress is saved on your device immediately, so nothing is lost if your connection drops.",
           },
           {
             tag: "li",
@@ -397,13 +391,11 @@ export const helpArticles = [
           },
           {
             tag: "li",
-            children:
-              "Text size options, reduced motion, light and dark themes, and right-to-left layout for Arabic.",
+            children: "Text size options, reduced motion, light and dark themes, and right-to-left layout for Arabic.",
           },
           {
             tag: "li",
-            children:
-              "Feedback never relies on colour alone: icons and text always explain results.",
+            children: "Feedback never relies on colour alone: icons and text always explain results.",
           },
           {
             tag: "li",
@@ -413,8 +405,7 @@ export const helpArticles = [
       },
       {
         tag: "p",
-        children:
-          "We aim to follow WCAG 2.2 AA. If something does not work for you, please let us know.",
+        children: "We aim to follow WCAG 2.2 AA. If something does not work for you, please let us know.",
       },
     ],
   },

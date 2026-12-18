@@ -62,21 +62,13 @@ export function ChoiceCard({
         className={classes(
           "mt-0.5 grid size-5 shrink-0 place-items-center border-2",
           multi ? "rounded-md" : "rounded-full",
-          selected
-            ? "border-primary bg-primary text-on-primary"
-            : "border-border-strong",
+          selected ? "border-primary bg-primary text-on-primary" : "border-border-strong",
         )}
       >
         {selected &&
           (multi ? (
             <svg viewBox="0 0 12 12" className="size-3">
-              <path
-                d="M2 6.5 5 9l5-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
+              <path d="M2 6.5 5 9l5-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
           ) : (
             <span className="size-2 rounded-full bg-current" />
@@ -107,9 +99,7 @@ export function SwitchRow({
     <div className="flex items-start justify-between gap-6 py-4">
       <label htmlFor={switchId} className="min-w-0 cursor-pointer">
         <span className="block font-medium">{label}</span>
-        {description && (
-          <span className="mt-0.5 block text-sm text-muted">{description}</span>
-        )}
+        {description && <span className="mt-0.5 block text-sm text-muted">{description}</span>}
       </label>
       <button
         id={switchId}
@@ -119,9 +109,7 @@ export function SwitchRow({
         onClick={() => onChange(!checked)}
         className={classes(
           "relative mt-0.5 h-7 w-12 shrink-0 rounded-full transition-colors",
-          checked
-            ? "bg-primary"
-            : "bg-surface-3 ring-1 ring-border-strong ring-inset",
+          checked ? "bg-primary" : "bg-surface-3 ring-1 ring-border-strong ring-inset",
         )}
       >
         <span
@@ -130,9 +118,7 @@ export function SwitchRow({
             checked ? "start-6" : "start-1",
           )}
         />
-        <span className="sr-only">
-          {checked ? t("common.on") : t("common.off")}
-        </span>
+        <span className="sr-only">{checked ? t("common.on") : t("common.off")}</span>
       </button>
     </div>
   );
@@ -158,9 +144,7 @@ export function SelectField<T extends string>({
       <label htmlFor={id} className="block font-medium">
         {label}
       </label>
-      {description && (
-        <p className="mt-0.5 text-sm text-muted">{description}</p>
-      )}
+      {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
       <select
         id={id}
         value={value}
@@ -204,10 +188,7 @@ export function Segmented<T extends string | number>({
     <div
       role="radiogroup"
       aria-label={label}
-      className={classes(
-        "inline-flex max-w-full gap-0.5 rounded-full bg-surface-2 p-1",
-        className,
-      )}
+      className={classes("inline-flex max-w-full gap-0.5 rounded-full bg-surface-2 p-1", className)}
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -224,23 +205,11 @@ export function Segmented<T extends string | number>({
             className={classes(
               // On the narrowest phones a long label wraps rather than pushing the page sideways.
               "flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full text-center leading-tight font-medium transition-colors sm:whitespace-nowrap",
-              size === "sm"
-                ? "min-h-8 px-3 py-1.5 text-xs"
-                : "min-h-10 px-3 py-1.5 text-sm sm:px-4",
-              selected
-                ? "bg-raised text-text shadow-[0_1px_3px_#1a1c1b1f]"
-                : "text-muted hover:text-text",
+              size === "sm" ? "min-h-8 px-3 py-1.5 text-xs" : "min-h-10 px-3 py-1.5 text-sm sm:px-4",
+              selected ? "bg-raised text-text shadow-[0_1px_3px_#1a1c1b1f]" : "text-muted hover:text-text",
             )}
           >
-            {Icon && (
-              <Icon
-                aria-hidden
-                className={classes(
-                  "shrink-0",
-                  size === "sm" ? "size-3.5" : "size-4",
-                )}
-              />
-            )}
+            {Icon && <Icon aria-hidden className={classes("shrink-0", size === "sm" ? "size-3.5" : "size-4")} />}
             {option.label}
           </button>
         );

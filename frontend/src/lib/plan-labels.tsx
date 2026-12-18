@@ -11,14 +11,9 @@ export function usePlanLabels() {
     <Interpolate text={t(key)} values={{ title: <span lang="en">{name}</span> }} />
   );
   const title = (step: PlanStep): ReactNode => {
-    if (step.kind === "review")
-      return step.count
-        ? t("today.reviewWords", { n: step.count })
-        : t("today.reviewed");
+    if (step.kind === "review") return step.count ? t("today.reviewWords", { n: step.count }) : t("today.reviewed");
     if (step.kind === "use")
-      return step.practice === "role-play"
-        ? named("today.useIt", step.title)
-        : t("today.mixedReview");
+      return step.practice === "role-play" ? named("today.useIt", step.title) : t("today.mixedReview");
     const kind = step.stop?.kind ?? "lesson";
     return named(`today.${kind}`, step.title);
   };
@@ -32,10 +27,7 @@ export function usePlanLabels() {
           : t("today.whereUnit", { unit: place.unit }),
       );
     }
-    if (step.kind === "use")
-      parts.push(
-        t(step.practice === "role-play" ? "today.rolePlay" : "today.quickQuestions"),
-      );
+    if (step.kind === "use") parts.push(t(step.practice === "role-play" ? "today.rolePlay" : "today.quickQuestions"));
     if (step.done) parts.push(t("today.done"));
     return parts.join(" · ");
   };

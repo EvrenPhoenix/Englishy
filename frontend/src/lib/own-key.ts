@@ -36,13 +36,9 @@ export const ownKeyModels = [
 export type OwnKeyModel = (typeof ownKeyModels)[number]["id"];
 export const defaultModel: OwnKeyModel = ownKeyModels[0].id;
 export const modelName = (id: string) =>
-  ownKeyModels.find((m) => m.id === id)?.name ??
-  id.replace(/^nvidia\//, "").replace(/:free$/, "");
+  ownKeyModels.find((m) => m.id === id)?.name ?? id.replace(/^nvidia\//, "").replace(/:free$/, "");
 /** The chosen model first, then the other free NVIDIA models: OpenRouter tries them in order. */
-export const modelsInOrder = (model: string) => [
-  model,
-  ...ownKeyModels.map((m) => m.id).filter((id) => id !== model),
-];
+export const modelsInOrder = (model: string) => [model, ...ownKeyModels.map((m) => m.id).filter((id) => id !== model)];
 
 // ---- Storage ---------------------------------------------------------------------
 
@@ -290,11 +286,7 @@ export async function errorFromOpenRouter(response: Response) {
     // Not JSON.
   }
   const retry = Number(response.headers.get("Retry-After"));
-  return openRouterError(
-    response.status,
-    message,
-    Number.isFinite(retry) && retry > 0 ? retry : undefined,
-  );
+  return openRouterError(response.status, message, Number.isFinite(retry) && retry > 0 ? retry : undefined);
 }
 
 // ---- Key check -------------------------------------------------------------------
@@ -306,8 +298,7 @@ export interface KeyInfo {
 
 /** Asks OpenRouter about the key. Doesn't use up a free message. */
 export async function checkKey(key: string, signal?: AbortSignal): Promise<KeyInfo> {
-  if (typeof navigator !== "undefined" && !navigator.onLine)
-    throw new AiError("offline", translate("ownKey.offline"));
+  if (typeof navigator !== "undefined" && !navigator.onLine) throw new AiError("offline", translate("ownKey.offline"));
   let response: Response;
   try {
     response = await fetch(`${OPENROUTER}/key`, {
@@ -322,8 +313,7 @@ export async function checkKey(key: string, signal?: AbortSignal): Promise<KeyIn
   if (!response.ok) throw await errorFromOpenRouter(response);
   const data = (await response.json())?.data ?? {};
   const free = data.free_model_daily_requests;
-  const number = (value: unknown) =>
-    typeof value === "number" && Number.isFinite(value) ? value : null;
+  const number = (value: unknown) => (typeof value === "number" && Number.isFinite(value) ? value : null);
   const limit = number(free?.limit);
   if (limit === null) return { free: null };
   const used = number(free.used) ?? 0;

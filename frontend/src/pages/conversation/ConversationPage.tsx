@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArrowLeft, CircleCheck, Sparkles } from "lucide-react";
-import {
-  LEVEL_LABELS,
-  type CorrectionMode,
-} from "../../../../shared/constants";
+import { LEVEL_LABELS, type CorrectionMode } from "../../../../shared/constants";
 import { getScenario } from "../../../../shared/scenarios";
 import { useTranslate } from "../../i18n/provider";
 import { usePreferences } from "../../components/PreferencesProvider";
@@ -39,9 +36,7 @@ export function ConversationPage() {
   const [difficulty, setDifficulty] = useState<Difficulty>(
     ["pre-a1", "a1"].includes(prefs.level) ? "easy" : "standard",
   );
-  const [correction, setCorrection] = useState<CorrectionMode>(
-    prefs.correctionMode,
-  );
+  const [correction, setCorrection] = useState<CorrectionMode>(prefs.correctionMode);
   const status = useAiStatus();
   if (!scenario)
     return (
@@ -86,10 +81,7 @@ export function ConversationPage() {
         >
           {scenario.title}
         </h1>
-        <p
-          className="mt-3 text-[1.0625rem] leading-relaxed text-muted"
-          lang="en"
-        >
+        <p className="mt-3 text-[1.0625rem] leading-relaxed text-muted" lang="en">
           {scenario.setting}
         </p>
       </header>
@@ -97,16 +89,10 @@ export function ConversationPage() {
         <div className="flex items-start gap-3">
           <TutorMark className="size-9" />
           <p className="min-w-0">
-            <strong className="font-semibold">
-              {name ?? t("conversation.partner")}
-            </strong>
+            <strong className="font-semibold">{name ?? t("conversation.partner")}</strong>
             <span className="text-muted">
               {" · "}
-              <span lang="en">
-                {name
-                  ? scenario.aiRole.slice(name.length + 1).trim()
-                  : scenario.aiRole}
-              </span>
+              <span lang="en">{name ? scenario.aiRole.slice(name.length + 1).trim() : scenario.aiRole}</span>
             </span>
             <br />
             <span className="text-muted">
@@ -123,16 +109,11 @@ export function ConversationPage() {
             </span>
           </p>
         </div>
-        <h2 className="mt-6 text-sm font-medium text-muted">
-          {t("conversation.goals")}
-        </h2>
+        <h2 className="mt-6 text-sm font-medium text-muted">{t("conversation.goals")}</h2>
         <ul className="mt-2.5 space-y-2" lang="en">
           {scenario.objectives.map((goal) => (
             <li key={goal} className="flex gap-2.5">
-              <CircleCheck
-                className="mt-1 size-4 shrink-0 text-primary"
-                aria-hidden
-              />
+              <CircleCheck className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
               {goal}
             </li>
           ))}
@@ -156,31 +137,13 @@ export function ConversationPage() {
           />
         </div>
         <fieldset>
-          <legend className="mb-3 font-semibold">
-            {t("conversation.corrections")}
-          </legend>
-          <div
-            className="grid gap-2"
-            role="radiogroup"
-            aria-label={t("conversation.corrections")}
-          >
+          <legend className="mb-3 font-semibold">{t("conversation.corrections")}</legend>
+          <div className="grid gap-2" role="radiogroup" aria-label={t("conversation.corrections")}>
             {(
               [
-                [
-                  "major",
-                  t("settings.correctMajor"),
-                  t("settings.correctMajorHelp"),
-                ],
-                [
-                  "immediate",
-                  t("settings.correctAll"),
-                  t("settings.correctAllHelp"),
-                ],
-                [
-                  "end",
-                  t("settings.correctNone"),
-                  t("settings.correctNoneHelp"),
-                ],
+                ["major", t("settings.correctMajor"), t("settings.correctMajorHelp")],
+                ["immediate", t("settings.correctAll"), t("settings.correctAllHelp")],
+                ["end", t("settings.correctNone"), t("settings.correctNoneHelp")],
               ] as const
             ).map(([mode, title, description]) => (
               <ChoiceCard
@@ -193,9 +156,7 @@ export function ConversationPage() {
             ))}
           </div>
         </fieldset>
-        {status && !status.available && (
-          <Notice tone="warning">{t("conversation.unavailable")}</Notice>
-        )}
+        {status && !status.available && <Notice tone="warning">{t("conversation.unavailable")}</Notice>}
         <Button
           size="lg"
           className="w-full"

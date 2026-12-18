@@ -1,17 +1,10 @@
 // A synthetic existing learner. The literal identifiers and rows freeze the recovered release format.
 // Call only with a fresh, disposable Playwright browser context.
-export async function seedSavedProfile(
-  page,
-  base,
-  color = "light",
-  locale = "en",
-) {
+export async function seedSavedProfile(page, base, color = "light", locale = "en") {
   await page.clock.setFixedTime(new Date("2026-11-24T12:00:00Z"));
   await page.goto(base + "/guides/learn-english-for-beginners");
   await page.waitForFunction(async () =>
-    (await indexedDB.databases()).some(
-      (db) => db.name === "linguanest" && db.version === 2,
-    ),
+    (await indexedDB.databases()).some((db) => db.name === "linguanest" && db.version === 2),
   );
   // The listing can report version 2 before the upgrade commits. Opening without a
   // version waits for it, so leave the page only once all six stores exist.
@@ -147,10 +140,7 @@ export async function seedSavedProfile(
         "ln-lesson-draft:pa1-sounds": JSON.stringify({
           version: 1,
           index: 0,
-          exerciseIds: Array.from(
-            { length: 9 },
-            (_, i) => "pa1-sounds:" + (i + 1),
-          ).join("|"),
+          exerciseIds: Array.from({ length: 9 }, (_, i) => "pa1-sounds:" + (i + 1)).join("|"),
           outcomes: {},
         }),
       }))
@@ -188,10 +178,7 @@ export async function snapshotProfile(page) {
           r.onsuccess = () => ok(r.result);
           r.onerror = () => fail(r.error);
         });
-      const [keys, values] = await Promise.all([
-        req(store.getAllKeys()),
-        req(store.getAll()),
-      ]);
+      const [keys, values] = await Promise.all([req(store.getAllKeys()), req(store.getAll())]);
       result[name] = keys.map((key, index) => ({ key, value: values[index] }));
     }
     db.close();

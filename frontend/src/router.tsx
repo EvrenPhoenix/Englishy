@@ -28,18 +28,9 @@ function PublicLoading() {
   return (
     <div className="mx-auto max-w-4xl p-6">
       <div className="space-y-3" role="status" aria-label={t("app.loading")}>
-        <div
-          className="animate-pulse rounded-2xl bg-surface-2 h-9 w-1/2"
-          aria-hidden
-        />
-        <div
-          className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full"
-          aria-hidden
-        />
-        <div
-          className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full"
-          aria-hidden
-        />
+        <div className="animate-pulse rounded-2xl bg-surface-2 h-9 w-1/2" aria-hidden />
+        <div className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full" aria-hidden />
+        <div className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full" aria-hidden />
       </div>
     </div>
   );

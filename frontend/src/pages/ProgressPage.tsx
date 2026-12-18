@@ -31,18 +31,8 @@ export function ProgressPage() {
     title: translate("nav.progress"),
     noindex: true,
   });
-  const records = useStoredValue(
-    progressStores,
-    readProgressRecords,
-    undefined,
-  );
-  if (!records)
-    return (
-      <div
-        className="animate-pulse rounded-2xl bg-surface-2 h-96 w-full"
-        aria-hidden
-      />
-    );
+  const records = useStoredValue(progressStores, readProgressRecords, undefined);
+  if (!records) return <div className="animate-pulse rounded-2xl bg-surface-2 h-96 w-full" aria-hidden />;
   const { activities, lessons, vocab } = records;
   const course = courseProgress(lessons);
   const week = weekStats(activities);
@@ -78,12 +68,7 @@ export function ProgressPage() {
     [translate("chart.minutes"), week.minutes, false],
     [translate("progress.activeDays"), `${week.days}/7`, false],
   ];
-  if (prefs.streaksEnabled)
-    thisWeek.push([
-      translate("progress.dayStreak"),
-      currentStreak(activities),
-      true,
-    ]);
+  if (prefs.streaksEnabled) thisWeek.push([translate("progress.dayStreak"), currentStreak(activities), true]);
   const row = "flex items-center gap-4 px-5 py-4";
   // What you can do, then what you have done: this week, your words and achievements. What to do next is on Home.
   return (
@@ -97,9 +82,7 @@ export function ProgressPage() {
             <dd className="text-[2rem] leading-none font-semibold tracking-[-0.02em] tabular-nums">
               {stat.value}
               {stat.unit && (
-                <span className="ms-1.5 text-base font-normal tracking-normal text-muted">
-                  {stat.unit}
-                </span>
+                <span className="ms-1.5 text-base font-normal tracking-normal text-muted">{stat.unit}</span>
               )}
             </dd>
           </div>
@@ -113,18 +96,14 @@ export function ProgressPage() {
                 <div key={label} className="flex flex-col-reverse gap-1">
                   <dt className="text-sm text-muted">{label}</dt>
                   <dd className="flex items-center gap-1.5 text-[1.35rem] leading-none font-semibold tabular-nums">
-                    {streak && (
-                      <Flame className="size-5 text-accent" aria-hidden />
-                    )}
+                    {streak && <Flame className="size-5 text-accent" aria-hidden />}
                     {value}
                   </dd>
                 </div>
               ))}
             </dl>
             <div className="mt-6 border-t border-border pt-5">
-              <h3 className="text-[0.95rem] font-medium">
-                {translate("progress.last14")}
-              </h3>
+              <h3 className="text-[0.95rem] font-medium">{translate("progress.last14")}</h3>
               <div className="mt-1">
                 <ActivityChart days={days} goal={prefs.dailyGoalMinutes} />
               </div>
@@ -149,9 +128,7 @@ export function ProgressPage() {
             ) : (
               <>
                 <WordStageBar counts={mastery} />
-                <p className="mt-4 text-sm text-muted">
-                  {translate("progress.masteredRule")}
-                </p>
+                <p className="mt-4 text-sm text-muted">{translate("progress.masteredRule")}</p>
               </>
             )}
           </div>
@@ -176,9 +153,7 @@ export function ProgressPage() {
                   <span
                     className={classes(
                       "grid size-10 shrink-0 place-items-center rounded-xl",
-                      award.earned
-                        ? "bg-accent-soft text-accent"
-                        : "bg-surface-2 text-muted",
+                      award.earned ? "bg-accent-soft text-accent" : "bg-surface-2 text-muted",
                     )}
                     aria-hidden
                   >
@@ -187,22 +162,12 @@ export function ProgressPage() {
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium">
                       {translate(`badge.${award.id}` as const)}
-                      {award.earned && (
-                        <span className="sr-only">
-                          {" "}
-                          {translate("progress.earned")}
-                        </span>
-                      )}
+                      {award.earned && <span className="sr-only"> {translate("progress.earned")}</span>}
                     </span>
-                    <span className="block text-sm text-muted">
-                      {translate(`badge.${award.id}.about` as const)}
-                    </span>
+                    <span className="block text-sm text-muted">{translate(`badge.${award.id}.about` as const)}</span>
                   </span>
                   {award.earned ? (
-                    <Check
-                      className="size-5 shrink-0 text-accent"
-                      aria-hidden
-                    />
+                    <Check className="size-5 shrink-0 text-accent" aria-hidden />
                   ) : (
                     award.progress && (
                       <span
@@ -235,9 +200,7 @@ function CanDo({
   vocab: { srs: { due: string } }[];
 }) {
   const translate = useTranslate();
-  const done = new Set(
-    lessons.filter((row) => row.status === "completed").map((row) => row.lessonId),
-  );
+  const done = new Set(lessons.filter((row) => row.status === "completed").map((row) => row.lessonId));
   // Words to review now, counted as Today counts them; when there are none, those due by the end of tomorrow.
   const now = Date.now();
   const dueNow = vocab.filter((word) => new Date(word.srs.due).getTime() <= now).length;
@@ -271,10 +234,7 @@ function CanDo({
             const status = unitStatus(unit.id, done);
             return (
               <li key={unit.id}>
-                <Link
-                  to={`/learn#${unit.id}`}
-                  className="flex items-center gap-3.5 px-5 py-3.5 hover:bg-surface-2/60"
-                >
+                <Link to={`/learn#${unit.id}`} className="flex items-center gap-3.5 px-5 py-3.5 hover:bg-surface-2/60">
                   <span
                     aria-hidden
                     className={classes(

@@ -12,14 +12,7 @@ import { useUnit } from "../../lib/use-unit";
 import { logActivity, recordResults } from "../../lib/activity";
 import { completeLesson, moveUpAfter, recordLessonAttempt } from "../../lib/lesson-progress";
 import { readLessonProgress } from "../../lib/database";
-import {
-  checkpointKey,
-  findUnit,
-  finishesLevel,
-  lessonAfter,
-  lessonsForUnit,
-  unitNumber,
-} from "../../lib/course";
+import { checkpointKey, findUnit, finishesLevel, lessonAfter, lessonsForUnit, unitNumber } from "../../lib/course";
 import { addWordsToReview, tomorrow } from "../../lib/vocab";
 import { seedFromId, seededShuffle } from "../../lib/validate";
 import type { LessonOutcome } from "../../lib/storage-keys";
@@ -34,16 +27,7 @@ import { LevelFinished } from "./LessonComplete";
 export const CHECKPOINT_PASS = 0.8;
 
 /** Question types that test a lesson's point on their own: no free writing or reading passages. */
-const testable = new Set<Exercise["type"]>([
-  "mc",
-  "blank",
-  "order",
-  "spot",
-  "correct",
-  "recall",
-  "match",
-  "translate",
-]);
+const testable = new Set<Exercise["type"]>(["mc", "blank", "order", "spot", "correct", "recall", "match", "translate"]);
 
 /**
  * Two questions from each lesson of the unit, chosen afresh each day. Each retry asks the lesson's next two, so the
@@ -71,10 +55,7 @@ export function CheckpointPage() {
   const { content, failed, retry } = useUnit(unit?.id);
   const t = useTranslate();
   if (!unit) return <NotFound />;
-  if (!content)
-    return (
-      <UnitLoading title={`${t("learn.checkpoint")} · ${unit.title}`} failed={failed} retry={retry} />
-    );
+  if (!content) return <UnitLoading title={`${t("learn.checkpoint")} · ${unit.title}`} failed={failed} retry={retry} />;
   return <CheckpointRun key={unit.id} unit={unit} lessons={content.lessons} words={content.words} />;
 }
 
@@ -133,9 +114,7 @@ function CheckpointRun({
         // The unit test that skips ahead: lessons not done yet count as done, with no score of their own, and their
         // words join the review, spread over a week so they don't all come back on one day.
         const records = await readLessonProgress();
-        const completed = new Set(
-          records.filter((row) => row.status === "completed").map((row) => row.lessonId),
-        );
+        const completed = new Set(records.filter((row) => row.status === "completed").map((row) => row.lessonId));
         const skipped = lessonsForUnit(unit.id).filter((lesson) => !completed.has(lesson.id));
         for (const lesson of skipped) await completeLesson(lesson.id);
         const skippedIds = new Set(skipped.map((lesson) => lesson.id));
@@ -212,7 +191,13 @@ function CheckpointRun({
           <p className="mt-3 text-[1.0625rem] text-muted">
             <Interpolate
               text={t("learn.goalLine")}
-              values={{ goal: <span className="text-text" lang="en">{unit.canDo}</span> }}
+              values={{
+                goal: (
+                  <span className="text-text" lang="en">
+                    {unit.canDo}
+                  </span>
+                ),
+              }}
             />
           </p>
           <p className="mt-6 text-muted">
@@ -256,9 +241,7 @@ function CheckpointRun({
               {t("checkpoint.notYetBody", { pass: Math.round(CHECKPOINT_PASS * 100) })}
             </p>
           )}
-          <p className="mt-3 text-muted">
-            {t("lesson.score", { correct: result.correct, total: result.total })}
-          </p>
+          <p className="mt-3 text-muted">{t("lesson.score", { correct: result.correct, total: result.total })}</p>
           {result.finishedLevel && (
             <div className="mx-auto mt-6 max-w-md">
               <LevelFinished level={result.finishedLevel} movedUp={!!result.movedUp} />

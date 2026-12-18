@@ -4,19 +4,12 @@ import type { DayTotal } from "../lib/progress-stats";
 import { classes } from "./ui";
 
 /** Minutes learned per day as bars, with the daily goal as a dashed line. Its text stays full size at any width. */
-export function ActivityChart({
-  days,
-  goal,
-}: {
-  days: DayTotal[];
-  goal: number;
-}) {
+export function ActivityChart({ days, goal }: { days: DayTotal[]; goal: number }) {
   const t = useTranslate();
   const locale = useIntlLocale();
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
   const [showTable, setShowTable] = React.useState(false);
-  const scaleMax =
-    Math.ceil(Math.max(goal, ...days.map((day) => day.minutes), 5) / 5) * 5;
+  const scaleMax = Math.ceil(Math.max(goal, ...days.map((day) => day.minutes), 5) / 5) * 5;
   const dayLabel = (day: string) =>
     new Date(`${day}T12:00:00`).toLocaleDateString(locale, {
       weekday: "short",
@@ -27,10 +20,7 @@ export function ActivityChart({
     <div>
       <div className="flex flex-wrap items-center justify-between gap-x-4">
         <p className="flex items-center gap-2 text-sm text-muted">
-          <span
-            className="w-5 border-t-2 border-dashed border-muted/70"
-            aria-hidden
-          />
+          <span className="w-5 border-t-2 border-dashed border-muted/70" aria-hidden />
           {t("chart.dailyGoal", { n: goal })}
         </p>
         <button
@@ -49,9 +39,7 @@ export function ActivityChart({
             <tr className="text-sm text-muted">
               <th className="py-1.5 text-start font-medium">{t("chart.day")}</th>
               <th className="py-1.5 text-end font-medium">{t("chart.minutes")}</th>
-              <th className="py-1.5 text-end font-medium">
-                {t("chart.activities")}
-              </th>
+              <th className="py-1.5 text-end font-medium">{t("chart.activities")}</th>
             </tr>
           </thead>
           <tbody>
@@ -74,23 +62,14 @@ export function ActivityChart({
           })}
         >
           {/* The day under the pointer or focus, above the bars. */}
-          <p
-            className="h-6 text-sm text-muted"
-            role="status"
-            aria-live="polite"
-          >
+          <p className="h-6 text-sm text-muted" role="status" aria-live="polite">
             {active && (
               <>
-                <span className="font-medium text-text">
-                  {dayLabel(active.day)}
-                </span>
+                <span className="font-medium text-text">{dayLabel(active.day)}</span>
                 {" · "}
                 {t("common.minutes", { n: active.minutes })}
                 {" · "}
-                {t(
-                  active.activities === 1 ? "chart.activity" : "chart.activityMany",
-                  { n: active.activities },
-                )}
+                {t(active.activities === 1 ? "chart.activity" : "chart.activityMany", { n: active.activities })}
               </>
             )}
           </p>
@@ -125,9 +104,7 @@ export function ActivityChart({
                     className={classes(
                       "w-full max-w-7 rounded-t-md",
                       day.minutes > 0 ? "bg-chart-1" : "bg-transparent",
-                      activeIndex !== null &&
-                        activeIndex !== index &&
-                        "opacity-55",
+                      activeIndex !== null && activeIndex !== index && "opacity-55",
                     )}
                     style={{
                       height: `${Math.min(100, (day.minutes / scaleMax) * 100)}%`,
@@ -139,10 +116,7 @@ export function ActivityChart({
           </div>
           <div className="mt-1.5 flex gap-1 sm:gap-1.5" aria-hidden>
             {days.map((day) => (
-              <span
-                key={day.day}
-                className="flex-1 text-center text-sm text-muted"
-              >
+              <span key={day.day} className="flex-1 text-center text-sm text-muted">
                 {new Date(`${day.day}T12:00:00`).toLocaleDateString(locale, {
                   weekday: "narrow",
                 })}

@@ -11,5 +11,4 @@ export const grammarCategories: { id: string; label: MessageKey }[] = [
 ];
 
 /** The key of a category's name, if it has one. */
-export const grammarCategoryLabel = (id: string) =>
-  grammarCategories.find((category) => category.id === id)?.label;
+export const grammarCategoryLabel = (id: string) => grammarCategories.find((category) => category.id === id)?.label;

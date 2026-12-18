@@ -24,12 +24,9 @@ export const courseLessons: CourseLesson[] = units.flatMap((unit) =>
 );
 const byId = new Map(courseLessons.map((lesson) => [lesson.id, lesson]));
 
-export const lessonsForUnit = (id: string) =>
-  courseLessons.filter((lesson) => lesson.unitId === id);
-export const unitsForLevel = (level: Level) =>
-  units.filter((unit) => unit.level === level);
-export const lessonsForLevel = (level: Level) =>
-  courseLessons.filter((lesson) => lesson.level === level);
+export const lessonsForUnit = (id: string) => courseLessons.filter((lesson) => lesson.unitId === id);
+export const unitsForLevel = (level: Level) => units.filter((unit) => unit.level === level);
+export const lessonsForLevel = (level: Level) => courseLessons.filter((lesson) => lesson.level === level);
 export const findLesson = (id: string) => byId.get(id);
 export const findUnit = (id: string) => units.find((unit) => unit.id === id);
 /** The unit's number, counted from the start of the course. */
@@ -71,14 +68,11 @@ export const finishesLevel = (level: CourseLevel, before: Set<string>, after: Se
 
 /** A stop on the road: a lesson, or a unit's story or checkpoint. */
 export type RoadStop =
-  | { kind: "lesson"; unit: Unit; lesson: CourseLesson }
-  | { kind: "story" | "checkpoint"; unit: Unit };
+  { kind: "lesson"; unit: Unit; lesson: CourseLesson } | { kind: "story" | "checkpoint"; unit: Unit };
 
 /** Where a stop's page is. */
 export function stopPath(stop: RoadStop) {
-  return stop.kind === "lesson"
-    ? `/learn/${stop.lesson.id}`
-    : `/learn/${stop.unit.id}/${stop.kind}`;
+  return stop.kind === "lesson" ? `/learn/${stop.lesson.id}` : `/learn/${stop.unit.id}/${stop.kind}`;
 }
 
 /**
@@ -93,8 +87,7 @@ export function nextOnRoad(level: Level, done: Set<string>): RoadStop | undefine
   for (const unit of [...units.slice(start), ...units.slice(0, start)]) {
     const lesson = lessonsForUnit(unit.id).find((item) => !done.has(item.id));
     if (lesson) return { kind: "lesson", unit, lesson };
-    if (storyTitle(unit.id) && !done.has(storyKey(unit.id)))
-      return { kind: "story", unit };
+    if (storyTitle(unit.id) && !done.has(storyKey(unit.id))) return { kind: "story", unit };
     if (!done.has(checkpointKey(unit.id))) return { kind: "checkpoint", unit };
   }
 }

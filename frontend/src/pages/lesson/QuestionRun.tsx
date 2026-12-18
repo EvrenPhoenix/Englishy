@@ -2,11 +2,7 @@ import type { Exercise } from "../../data/types";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslate } from "../../i18n/provider";
 import { ProgressBar } from "../../components/ProgressIndicators";
-import {
-  ExerciseView,
-  expectedAnswer,
-  type ExerciseOutcome,
-} from "../../components/ExerciseView";
+import { ExerciseView, expectedAnswer, type ExerciseOutcome } from "../../components/ExerciseView";
 import type { LessonOutcome } from "../../lib/storage-keys";
 import { FocusBar } from "./FocusBar";
 
@@ -62,9 +58,7 @@ export function QuestionRun({
           </p>
           <ExerciseView
             exercise={exercise}
-            onAnswered={(outcome: ExerciseOutcome) =>
-              setOutcomes((all) => ({ ...all, [exercise.id]: outcome }))
-            }
+            onAnswered={(outcome: ExerciseOutcome) => setOutcomes((all) => ({ ...all, [exercise.id]: outcome }))}
             onContinue={() => advance(outcomes)}
             onSkip={() => {
               const all = {

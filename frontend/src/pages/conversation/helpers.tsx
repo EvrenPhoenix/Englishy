@@ -10,9 +10,7 @@ export function partnerName(scenario: Scenario) {
 export function ScrollPage({ children }: { children: ReactNode }) {
   return (
     <div className="h-full overflow-y-auto">
-      <div className="mx-auto max-w-2xl px-4 pt-6 pb-16 sm:px-6 lg:pt-10">
-        {children}
-      </div>
+      <div className="mx-auto max-w-2xl px-4 pt-6 pb-16 sm:px-6 lg:pt-10">{children}</div>
     </div>
   );
 }

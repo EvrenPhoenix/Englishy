@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.wrangler/
+frontend/dist/
+package-lock.json
+frontend/package-lock.json
+# The recovered release, kept as a reference (CLAUDE.md): never edited.
+frontend-compiled/
+# The live configuration: changed only on purpose.
+wrangler.jsonc
+# The Turnstile rule, its copies, the code that enforces it (session check, open routes, fail-closed answers, daily
+# caps, the page's AI calls) and the tests that guard it (AGENTS.md): changed only on purpose, never by a formatter.
+*.md
+.github/copilot-instructions.md
+.gemini/
+worker/index.ts
+worker/env.ts
+worker/lib/http.ts
+worker/services/turnstile.ts
+worker/services/usage.ts
+worker/services/usage-cap.ts
+frontend/src/lib/ai.ts
+frontend/src/lib/turnstile.ts
+test/agent-rules.test.mjs
+test/turnstile-guard.test.mjs
+test/worker.test.mjs
+# Written by `npm --prefix frontend run course-map`.
+frontend/src/data/course-map.ts
+# The Worker reads and rewrites tags in these pages line by line (deploy/embedded-worker.ts), so their layout matters.
+*.html

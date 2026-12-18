@@ -1,10 +1,4 @@
-import {
-  Fragment,
-  useDeferredValue,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { Fragment, useDeferredValue, useEffect, useState, type ReactNode } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { BRAND } from "../../../shared/brand";
@@ -34,26 +28,18 @@ function plainText(node: Content): string {
 }
 function articleText(node: Content, status: Status): ReactNode {
   if (typeof node === "string") return node;
-  if (isList(node))
-    return node.map((item, index) => (
-      <Fragment key={index}>{articleText(item, status)}</Fragment>
-    ));
+  if (isList(node)) return node.map((item, index) => <Fragment key={index}>{articleText(item, status)}</Fragment>);
   if ("statusText" in node) return node.statusText[status];
   const children = articleText(node.children, status);
   if (node.tag === "link")
     return (
-      <Link
-        className="text-primary-text underline underline-offset-2 hover:decoration-2"
-        to={node.to}
-      >
+      <Link className="text-primary-text underline underline-offset-2 hover:decoration-2" to={node.to}>
         {children}
       </Link>
     );
   if (node.tag === "kbd")
     return (
-      <kbd className="rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[0.9em] ring-1 ring-border">
-        {children}
-      </kbd>
+      <kbd className="rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[0.9em] ring-1 ring-border">{children}</kbd>
     );
   const Tag = node.tag;
   return <Tag>{children}</Tag>;
@@ -71,21 +57,15 @@ export function Help() {
   });
   useEffect(() => {
     if (!hash) return;
-    const frame = requestAnimationFrame(() =>
-      document.getElementById(hash.slice(1))?.scrollIntoView(),
-    );
+    const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
     return () => cancelAnimationFrame(frame);
   }, [hash]);
   const [query, setQuery] = useState("");
   const search = useDeferredValue(query.trim().toLowerCase());
-  const availability =
-    status === undefined ? "loading" : status.available ? "online" : "offline";
-  const matches = (text: string) =>
-    !search || text.toLowerCase().includes(search);
+  const availability = status === undefined ? "loading" : status.available ? "online" : "offline";
+  const matches = (text: string) => !search || text.toLowerCase().includes(search);
   const questions = faq.filter((entry) => matches(`${entry.q} ${entry.a}`));
-  const articles = helpArticles.filter((article) =>
-    matches(`${article.title} ${plainText(article.children)}`),
-  );
+  const articles = helpArticles.filter((article) => matches(`${article.title} ${plainText(article.children)}`));
   const found = questions.length + articles.length;
   // An address like /help#privacy opens that article; a search opens every article and question it finds.
   const linked = hash.slice(1);
@@ -120,22 +100,13 @@ export function Help() {
       )}
       {/* The questions and articles themselves are in English. */}
       {questions.length > 0 && (
-        <section
-          id="faq"
-          aria-labelledby="faq-h"
-          className="mt-10 scroll-mt-24"
-        >
+        <section id="faq" aria-labelledby="faq-h" className="mt-10 scroll-mt-24">
           <h2 id="faq-h" className={heading}>
             {t("help.questions")}
           </h2>
           <div className="card mt-4 divide-y divide-border overflow-hidden">
             {questions.map((entry) => (
-              <details
-                key={entry.q + (search ? ":found" : "")}
-                open={Boolean(search)}
-                className="group"
-                lang="en"
-              >
+              <details key={entry.q + (search ? ":found" : "")} open={Boolean(search)} className="group" lang="en">
                 <summary className={summary}>
                   {entry.q}
                   <ChevronDown
@@ -143,9 +114,7 @@ export function Help() {
                     aria-hidden
                   />
                 </summary>
-                <p className="px-5 pb-5 leading-relaxed text-muted">
-                  {entry.a}
-                </p>
+                <p className="px-5 pb-5 leading-relaxed text-muted">{entry.a}</p>
               </details>
             ))}
           </div>
@@ -160,13 +129,7 @@ export function Help() {
             {articles.map(({ id, title, children }) => {
               const open = Boolean(search) || linked === id;
               return (
-                <details
-                  key={id + (open ? ":open" : "")}
-                  id={id}
-                  open={open}
-                  className="group scroll-mt-24"
-                  lang="en"
-                >
+                <details key={id + (open ? ":open" : "")} id={id} open={open} className="group scroll-mt-24" lang="en">
                   <summary className={summary}>
                     {title}
                     <ChevronDown

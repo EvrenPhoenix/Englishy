@@ -12,18 +12,11 @@ import {
 } from "lucide-react";
 import { LIMITS, type CorrectionMode } from "../../../../shared/constants";
 import { type Scenario } from "../../../../shared/scenarios";
-import {
-  conversationReportSchema,
-  type ConversationReport,
-} from "../../../../shared/schemas";
+import { conversationReportSchema, type ConversationReport } from "../../../../shared/schemas";
 import { useTranslate } from "../../i18n/provider";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { classes, Button, Notice } from "../../components/ui";
-import {
-  LearnerBubble,
-  TutorMessage,
-  TypingIndicator,
-} from "../../components/ChatMessages";
+import { LearnerBubble, TutorMessage, TypingIndicator } from "../../components/ChatMessages";
 import { Composer } from "../../components/Composer";
 import { Markdown } from "../../components/Markdown";
 import { useAiProfile } from "../../lib/use-ai-profile";
@@ -100,9 +93,7 @@ export function RolePlay({
       scenarioId: scenario.id,
       difficulty,
       correctionMode: correction,
-      messages: recentMessages("conversation", messages).map(
-        ({ role, content }) => ({ role, content }),
-      ),
+      messages: recentMessages("conversation", messages).map(({ role, content }) => ({ role, content })),
     }),
     [opening],
     (messages) => save(messages),
@@ -131,17 +122,12 @@ export function RolePlay({
     setAssist(null);
     setPanel(null);
     try {
-      const reply = await postJson<{ suggestions?: string[]; text?: string }>(
-        "/api/ai/assist",
-        {
-          profile,
-          scenarioId: scenario.id,
-          kind,
-          messages: recentMessages("assist", chat.messages).map(
-            ({ role, content }) => ({ role, content }),
-          ),
-        },
-      );
+      const reply = await postJson<{ suggestions?: string[]; text?: string }>("/api/ai/assist", {
+        profile,
+        scenarioId: scenario.id,
+        kind,
+        messages: recentMessages("assist", chat.messages).map(({ role, content }) => ({ role, content })),
+      });
       setAssist({ kind, list: reply.suggestions, text: reply.text });
     } catch (err) {
       setAssist({ kind: "error", text: aiErrorMessage(err) });
@@ -156,9 +142,7 @@ export function RolePlay({
       const raw = await postJson("/api/ai/report", {
         profile,
         scenarioId: scenario.id,
-        messages: recentMessages("report", chat.messages).map(
-          ({ role, content }) => ({ role, content }),
-        ),
+        messages: recentMessages("report", chat.messages).map(({ role, content }) => ({ role, content })),
       });
       const parsed = conversationReportSchema.safeParse(raw);
       if (!parsed.success) throw Error("invalid");
@@ -173,19 +157,14 @@ export function RolePlay({
       });
     } catch (err) {
       setReportError(
-        err instanceof Error && err.message === "invalid"
-          ? t("conversation.reportInvalid")
-          : aiErrorMessage(err),
+        err instanceof Error && err.message === "invalid" ? t("conversation.reportInvalid") : aiErrorMessage(err),
       );
     } finally {
       setReporting(false);
     }
   };
 
-  if (report)
-    return (
-      <ReportView scenario={scenario} report={report} onRestart={onRestart} />
-    );
+  if (report) return <ReportView scenario={scenario} report={report} onRestart={onRestart} />;
   const helpBlocked = thinking || chat.busy || !online;
   const correctionLabel = t(
     correction === "immediate"
@@ -209,11 +188,7 @@ export function RolePlay({
               <ArrowLeft className="size-5 rtl:-scale-x-100" aria-hidden />
             </button>
             <div className="min-w-0">
-              <h1
-                id="conv-title"
-                className="truncate leading-tight font-semibold"
-                lang="en"
-              >
+              <h1 id="conv-title" className="truncate leading-tight font-semibold" lang="en">
                 {scenario.title}
               </h1>
               <p className="truncate text-sm text-muted">
@@ -235,19 +210,13 @@ export function RolePlay({
             ) : (
               <>
                 <span className="sm:hidden">{t("conversation.finish")}</span>
-                <span className="hidden sm:inline">
-                  {t("conversation.finishFeedback")}
-                </span>
+                <span className="hidden sm:inline">{t("conversation.finishFeedback")}</span>
               </>
             )}
           </Button>
         </div>
       </header>
-      <div
-        ref={scroller}
-        className="min-h-0 flex-1 overflow-y-auto"
-        aria-busy={chat.busy}
-      >
+      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto" aria-busy={chat.busy}>
         <div className="mx-auto w-full max-w-3xl space-y-7 px-4 pt-4 pb-6 sm:px-6">
           {chat.messages.map((message, i) =>
             message.role === "user" ? (
@@ -260,23 +229,14 @@ export function RolePlay({
           )}
           {chat.streaming !== null && (
             <TutorMessage name={name}>
-              {chat.streaming ? (
-                <Markdown text={chat.streaming} />
-              ) : (
-                <TypingIndicator />
-              )}
+              {chat.streaming ? <Markdown text={chat.streaming} /> : <TypingIndicator />}
             </TutorMessage>
           )}
           {chat.error && (
             <Notice
               tone="danger"
               action={
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  icon={RefreshCw}
-                  onClick={chat.retry}
-                >
+                <Button size="sm" variant="secondary" icon={RefreshCw} onClick={chat.retry}>
                   {t("common.retry")}
                 </Button>
               }
@@ -286,26 +246,18 @@ export function RolePlay({
           )}
           {reportError && <Notice tone="danger">{reportError}</Notice>}
           {thinking && (
-            <p
-              className="flex items-center gap-2 text-sm text-muted"
-              role="status"
-            >
+            <p className="flex items-center gap-2 text-sm text-muted" role="status">
               <Sparkles className="size-4 animate-pulse" aria-hidden />
               {t("conversation.thinking")}
             </p>
           )}
           {assist && (
-            <div
-              className="animate-fade-up rounded-3xl bg-indigo-soft p-4 text-sm"
-              role="status"
-            >
+            <div className="animate-fade-up rounded-3xl bg-indigo-soft p-4 text-sm" role="status">
               {assist.kind === "error" ? (
                 <p>{assist.text}</p>
               ) : assist.list ? (
                 <>
-                  <p className="mb-2.5 font-medium">
-                    {t("conversation.youCouldSay")}
-                  </p>
+                  <p className="mb-2.5 font-medium">{t("conversation.youCouldSay")}</p>
                   <div className="flex flex-col gap-2">
                     {assist.list.map((suggestion) => (
                       <button
@@ -323,11 +275,7 @@ export function RolePlay({
               ) : (
                 <p
                   className="whitespace-pre-wrap"
-                  lang={
-                    assist.kind === "translate"
-                      ? prefs.explanationLanguage
-                      : undefined
-                  }
+                  lang={assist.kind === "translate" ? prefs.explanationLanguage : undefined}
                 >
                   {assist.text}
                 </p>
@@ -355,9 +303,7 @@ export function RolePlay({
                       key={starter}
                       type="button"
                       lang="en"
-                      onClick={() =>
-                        fillDraft(starter.replace("…", "").trimEnd() + " ")
-                      }
+                      onClick={() => fillDraft(starter.replace("…", "").trimEnd() + " ")}
                       className="rounded-full bg-surface px-3.5 py-1.5 transition-colors hover:bg-surface-3"
                     >
                       {starter}
@@ -376,11 +322,7 @@ export function RolePlay({
             role="group"
             aria-label={t("conversation.help")}
           >
-            <HelpChip
-              icon={MessageSquareQuote}
-              disabled={helpBlocked}
-              onClick={() => void help("replies")}
-            >
+            <HelpChip icon={MessageSquareQuote} disabled={helpBlocked} onClick={() => void help("replies")}>
               {t("conversation.suggest")}
             </HelpChip>
             <HelpChip
@@ -398,19 +340,11 @@ export function RolePlay({
               {t("conversation.starters")}
             </HelpChip>
             {prefs.explanationLanguage !== "en" && (
-              <HelpChip
-                icon={Languages}
-                disabled={helpBlocked}
-                onClick={() => void help("translate")}
-              >
+              <HelpChip icon={Languages} disabled={helpBlocked} onClick={() => void help("translate")}>
                 {t("conversation.translate")}
               </HelpChip>
             )}
-            <HelpChip
-              icon={Sparkles}
-              disabled={helpBlocked}
-              onClick={() => void help("explain")}
-            >
+            <HelpChip icon={Sparkles} disabled={helpBlocked} onClick={() => void help("explain")}>
               {t("conversation.explain")}
             </HelpChip>
           </div>
@@ -422,9 +356,7 @@ export function RolePlay({
             busy={chat.busy}
             disabled={!online}
             label={t("conversation.yourReply")}
-            placeholder={
-              online ? t("conversation.replyPlaceholder") : t("chat.offlineTitle")
-            }
+            placeholder={online ? t("conversation.replyPlaceholder") : t("chat.offlineTitle")}
             maxLength={LIMITS.messageChars}
             focusSignal={focusSignal}
             autoFocus
@@ -457,9 +389,7 @@ function HelpChip({
       aria-pressed={active}
       className={classes(
         "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm whitespace-nowrap transition-colors disabled:opacity-45",
-        active
-          ? "border-primary bg-primary-soft text-primary-text"
-          : "border-border bg-surface hover:bg-surface-2",
+        active ? "border-primary bg-primary-soft text-primary-text" : "border-border bg-surface hover:bg-surface-2",
       )}
     >
       <Icon className="size-4" aria-hidden />

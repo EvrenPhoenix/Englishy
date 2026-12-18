@@ -71,10 +71,7 @@ export async function recordResults(results: NewResult[]) {
   const at = new Date().toISOString();
   if (db) {
     const tx = db.transaction(stores.results, "readwrite");
-    await Promise.all([
-      ...results.map((r) => tx.store.put({ ...r, id: newId("res_"), at })),
-      tx.done,
-    ]);
+    await Promise.all([...results.map((r) => tx.store.put({ ...r, id: newId("res_"), at })), tx.done]);
   }
   notifyStore(stores.results);
 }

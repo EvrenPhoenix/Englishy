@@ -6,21 +6,9 @@ import { EmptyState, classes, Button } from "../../components/ui";
 import { useActiveTime } from "../../lib/use-active-time";
 import { logActivity } from "../../lib/activity";
 import { checkText, type CheckResult } from "../../lib/validate";
-import {
-  isDue,
-  nextReviewLabel,
-  saveWord,
-  scheduleReview,
-  type SavedWord,
-} from "../../lib/vocab";
+import { isDue, nextReviewLabel, saveWord, scheduleReview, type SavedWord } from "../../lib/vocab";
 
-export function ReviewChooser({
-  words,
-  onBrowse,
-}: {
-  words: SavedWord[];
-  onBrowse: () => void;
-}) {
+export function ReviewChooser({ words, onBrowse }: { words: SavedWord[]; onBrowse: () => void }) {
   const t = useTranslate();
   const [mode, setMode] = useState<"cards" | "recall" | null>(null);
   const due = words.filter((word) => isDue(word.srs));
@@ -55,12 +43,7 @@ export function ReviewChooser({
       <ul className="card divide-y divide-border overflow-hidden">
         {(
           [
-            [
-              "cards",
-              Layers,
-              t("practise.flashcards"),
-              t("review.cardsBody"),
-            ],
+            ["cards", Layers, t("practise.flashcards"), t("review.cardsBody")],
             ["recall", Keyboard, t("review.recall"), t("review.recallBody")],
           ] as const
         ).map(([id, Icon, title, body]) => (
@@ -99,21 +82,11 @@ const grades = [
   [5, "review.easy"],
 ] as const;
 
-function ReviewSession({
-  mode,
-  words,
-  onExit,
-}: {
-  mode: "cards" | "recall";
-  words: SavedWord[];
-  onExit: () => void;
-}) {
+function ReviewSession({ mode, words, onExit }: { mode: "cards" | "recall"; words: SavedWord[]; onExit: () => void }) {
   const { prefs } = usePreferences();
   const t = useTranslate();
   const activeTime = useActiveTime();
-  const [queue, setQueue] = useState(() =>
-    [...words].sort(() => Math.random() - 0.5),
-  );
+  const [queue, setQueue] = useState(() => [...words].sort(() => Math.random() - 0.5));
   const [revealed, setRevealed] = useState(false);
   const [typed, setTyped] = useState("");
   const [result, setResult] = useState<CheckResult | null>(null);
@@ -122,9 +95,7 @@ function ReviewSession({
   const logged = useRef(false);
   const card = queue[0];
   // A word recalled correctly can't be marked "Again": the keys 1-4 pick from the grades shown.
-  const shownGrades = grades.filter(
-    ([value]) => mode === "cards" || result !== "correct" || value !== 0,
-  );
+  const shownGrades = grades.filter(([value]) => mode === "cards" || result !== "correct" || value !== 0);
 
   const finish = async (count: number) => {
     setFinished(true);
@@ -156,17 +127,8 @@ function ReviewSession({
   };
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (
-        (event.target as HTMLElement).tagName === "INPUT" ||
-        finished ||
-        !card
-      )
-        return;
-      if (
-        mode === "cards" &&
-        !revealed &&
-        (event.key === " " || event.key === "Enter")
-      ) {
+      if ((event.target as HTMLElement).tagName === "INPUT" || finished || !card) return;
+      if (mode === "cards" && !revealed && (event.key === " " || event.key === "Enter")) {
         event.preventDefault();
         setRevealed(true);
       } else if (revealed) {
@@ -187,9 +149,7 @@ function ReviewSession({
         >
           <Brain className="size-8" />
         </span>
-        <p className="mt-5 text-[1.6rem] font-semibold tracking-[-0.01em]">
-          {t("review.complete")}
-        </p>
+        <p className="mt-5 text-[1.6rem] font-semibold tracking-[-0.01em]">{t("review.complete")}</p>
         <p className="mt-2 text-[1.0625rem] text-muted">
           {t(reviewed === 1 ? "review.reviewedOne" : "review.reviewedMany", {
             n: reviewed,
@@ -228,10 +188,7 @@ function ReviewSession({
         ) : (
           <>
             <p className="text-sm text-muted">{t("review.whichWord")}</p>
-            <p
-              className="mt-2 text-xl font-medium"
-              lang={card.custom ? undefined : "en"}
-            >
+            <p className="mt-2 text-xl font-medium" lang={card.custom ? undefined : "en"}>
               {card.definition}
             </p>
             {translation && (
@@ -287,11 +244,7 @@ function ReviewSession({
               <p
                 className={classes(
                   "mb-4 rounded-xl px-4 py-2.5 font-medium",
-                  result === "correct"
-                    ? "bg-success-soft"
-                    : result === "almost"
-                      ? "bg-warning-soft"
-                      : "bg-danger-soft",
+                  result === "correct" ? "bg-success-soft" : result === "almost" ? "bg-warning-soft" : "bg-danger-soft",
                 )}
                 role="status"
               >
@@ -323,49 +276,34 @@ function ReviewSession({
         )}
       </div>
       {mode === "cards" && !revealed && (
-        <Button
-          className="mt-4 w-full"
-          size="lg"
-          onClick={() => setRevealed(true)}
-        >
+        <Button className="mt-4 w-full" size="lg" onClick={() => setRevealed(true)}>
           {t("review.showMeaning")}
         </Button>
       )}
       {revealed && (
         <div className="mt-4">
-          <p className="mb-2 text-center text-sm text-muted">
-            {t("review.howWell")}
-          </p>
-          <div
-            className={classes(
-              "grid gap-2",
-              shownGrades.length === 3 ? "grid-cols-3" : "grid-cols-4",
-            )}
-          >
+          <p className="mb-2 text-center text-sm text-muted">{t("review.howWell")}</p>
+          <div className={classes("grid gap-2", shownGrades.length === 3 ? "grid-cols-3" : "grid-cols-4")}>
             {shownGrades.map(([value, label], i) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => void grade(value)}
-                  className={classes(
-                    "rounded-2xl border-2 px-2 py-3 text-center transition-colors",
-                    mode === "recall" &&
-                      ((result === "correct" && value === 4) ||
-                        (result === "almost" && value === 3) ||
-                        (result === "incorrect" && value === 0))
-                      ? "border-primary bg-primary-soft"
-                      : "border-transparent bg-surface shadow-[0_1px_2px_#1a1c1b0d] ring-1 ring-border hover:ring-border-strong",
-                  )}
-                >
-                  <span className="block font-semibold">{t(label)}</span>
-                  <span className="block text-sm text-muted">
-                    {nextReviewLabel(card.srs, value)}
-                  </span>
-                  <span className="sr-only">
-                    {t("review.shortcut", { n: i + 1 })}
-                  </span>
-                </button>
-              ))}
+              <button
+                key={value}
+                type="button"
+                onClick={() => void grade(value)}
+                className={classes(
+                  "rounded-2xl border-2 px-2 py-3 text-center transition-colors",
+                  mode === "recall" &&
+                    ((result === "correct" && value === 4) ||
+                      (result === "almost" && value === 3) ||
+                      (result === "incorrect" && value === 0))
+                    ? "border-primary bg-primary-soft"
+                    : "border-transparent bg-surface shadow-[0_1px_2px_#1a1c1b0d] ring-1 ring-border hover:ring-border-strong",
+                )}
+              >
+                <span className="block font-semibold">{t(label)}</span>
+                <span className="block text-sm text-muted">{nextReviewLabel(card.srs, value)}</span>
+                <span className="sr-only">{t("review.shortcut", { n: i + 1 })}</span>
+              </button>
+            ))}
           </div>
         </div>
       )}

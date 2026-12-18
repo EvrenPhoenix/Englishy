@@ -79,8 +79,7 @@ export const placement: PlacementStage[] = [
       },
       {
         type: "reading",
-        passage:
-          "Hi Sam! I am at the café near the station. The film starts at 7, so let's meet here at 6:30. — Mia",
+        passage: "Hi Sam! I am at the café near the station. The film starts at 7, so let's meet here at 6:30. — Mia",
         prompt: "Where does Mia want to meet?",
         options: ["at the cinema", "at the café", "at the station"],
         answer: 1,
@@ -272,8 +271,7 @@ export const placement: PlacementStage[] = [
     questions: [
       {
         type: "mc",
-        prompt:
-          "Not until the results were published ___ the scale of the problem.",
+        prompt: "Not until the results were published ___ the scale of the problem.",
         options: ["we realised", "did we realise", "we did realise"],
         answer: 1,
         explanation: undefined,
