@@ -74,7 +74,6 @@ jobs:
         run: |
           node --input-type=module -e '
             import fs from "node:fs";
-            import path from "node:path";
             import crypto from "node:crypto";
 
             const res = await fetch(
@@ -107,27 +106,46 @@ jobs:
               pos = next;
             }
 
-            const expectedFiles = fs.readdirSync("dist/worker").filter((f) => f === "embedded-worker.js" || f === "embedded-worker.js.map");
-            if (!expectedFiles.includes("embedded-worker.js")) throw new Error("Missing dist/worker/embedded-worker.js");
+            const localJs = fs.readFileSync("dist/worker/embedded-worker.js");
+            const remoteJs = parts.get("embedded-worker.js");
             let failed = false;
-            for (const name of expectedFiles) {
-              const local = fs.readFileSync(path.join("dist/worker", name));
-              const remote = parts.get(name);
-              if (!remote) {
-                console.error(`MISSING remote part: ${name}`);
-                failed = true;
-                continue;
-              }
-              const lh = crypto.createHash("sha256").update(local).digest("hex");
-              const rh = crypto.createHash("sha256").update(remote).digest("hex");
-              console.log(`${name}: local=${local.length}B (${lh}) | remote=${remote.length}B (${rh})`);
-              if (!local.equals(remote)) {
-                console.error(`MISMATCH: ${name}`);
+            if (!remoteJs) {
+              console.error("MISSING remote part: embedded-worker.js");
+              failed = true;
+            } else {
+              const lh = crypto.createHash("sha256").update(localJs).digest("hex");
+              const rh = crypto.createHash("sha256").update(remoteJs).digest("hex");
+              console.log(`embedded-worker.js: local=${localJs.length}B (${lh}) | remote=${remoteJs.length}B (${rh})`);
+              if (!localJs.equals(remoteJs)) {
+                console.error("MISMATCH: embedded-worker.js");
                 failed = true;
               }
             }
+            const localMapPath = "dist/worker/embedded-worker.js.map";
+            if (fs.existsSync(localMapPath)) {
+              const remoteMapBuf = parts.get("embedded-worker.js.map");
+              if (!remoteMapBuf) {
+                console.error("MISSING remote part: embedded-worker.js.map");
+                failed = true;
+              } else {
+                const lMap = JSON.parse(fs.readFileSync(localMapPath, "utf8"));
+                const rMap = JSON.parse(remoteMapBuf.toString("utf8"));
+                const rh = crypto.createHash("sha256").update(remoteMapBuf).digest("hex");
+                console.log(`embedded-worker.js.map: remote=${remoteMapBuf.length}B (${rh})`);
+                if (
+                  lMap.mappings !== rMap.mappings ||
+                  JSON.stringify(lMap.names) !== JSON.stringify(rMap.names) ||
+                  JSON.stringify(lMap.sourcesContent) !== JSON.stringify(rMap.sourcesContent)
+                ) {
+                  console.error("MISMATCH: embedded-worker.js.map content differs (mappings/names/sourcesContent)");
+                  failed = true;
+                } else {
+                  console.log("embedded-worker.js.map: mappings, names and sourcesContent match (Cloudflare normalises paths/formatting on upload).");
+                }
+              }
+            }
             if (failed) process.exit(1);
-            console.log("Byte-for-byte verification passed.");
+            console.log("Verification passed.");
           '
       - name: Record new live version ID
         run: |
