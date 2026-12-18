@@ -6,10 +6,7 @@ import { translate } from "../i18n/provider";
  * Catches render errors in a page so the rest of the app keeps working. A failed
  * chunk download (offline or after a new release) gets its own message.
  */
-export class ErrorBoundary extends Component<
-  { children: ReactNode },
-  { error: Error | null }
-> {
+export class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
   static getDerivedStateFromError(error: Error) {
     return { error };
@@ -19,10 +16,7 @@ export class ErrorBoundary extends Component<
   }
   render() {
     if (!this.state.error) return this.props.children;
-    const chunkFailed =
-      /Loading chunk|dynamically imported module|Failed to fetch/i.test(
-        this.state.error.message,
-      );
+    const chunkFailed = /Loading chunk|dynamically imported module|Failed to fetch/i.test(this.state.error.message);
     return (
       <div className="mx-auto max-w-lg py-16 text-center" role="alert">
         <span
@@ -32,9 +26,7 @@ export class ErrorBoundary extends Component<
           <TriangleAlert className="size-6" />
         </span>
         <h1 className="text-xl font-semibold">{translate("error.title")}</h1>
-        <p className="mt-2 text-muted">
-          {translate(chunkFailed ? "error.chunk" : "error.body")}
-        </p>
+        <p className="mt-2 text-muted">{translate(chunkFailed ? "error.chunk" : "error.body")}</p>
         <div className="mt-6 flex justify-center gap-2">
           <button
             type="button"

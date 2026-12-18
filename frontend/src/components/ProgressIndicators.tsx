@@ -41,10 +41,7 @@ export function ProgressBar({
       aria-label={label}
     >
       <div
-        className={classes(
-          "h-full rounded-full transition-[width] duration-500",
-          colors[tone],
-        )}
+        className={classes("h-full rounded-full transition-[width] duration-500", colors[tone])}
         style={{ width: percent + "%" }}
       />
     </div>
@@ -73,14 +70,7 @@ export function ProgressRing({
       aria-label={label}
     >
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke="var(--surface-3)"
-          strokeWidth={stroke}
-        />
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--surface-3)" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -94,9 +84,7 @@ export function ProgressRing({
           className="transition-[stroke-dashoffset] duration-700"
         />
       </svg>
-      <span className="absolute inset-0 grid place-items-center text-sm font-semibold">
-        {children}
-      </span>
+      <span className="absolute inset-0 grid place-items-center text-sm font-semibold">{children}</span>
     </span>
   );
 }

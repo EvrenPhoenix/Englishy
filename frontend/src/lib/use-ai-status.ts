@@ -14,9 +14,7 @@ function loadStatus(refresh = false) {
       headers: { Accept: "application/json" },
     })
       .then(async (response) =>
-        response.ok
-          ? ((await response.json()) as AiStatus)
-          : { available: false, enabled: false, configured: false },
+        response.ok ? ((await response.json()) as AiStatus) : { available: false, enabled: false, configured: false },
       )
       .catch(() => {
         pending = undefined;
@@ -47,10 +45,7 @@ export function useAiStatus() {
   const own = useOwnKey();
   const ownKeyWorks = !!own.stored && !own.pause;
   return useMemo(
-    () =>
-      status && ownKeyWorks && !status.available
-        ? { ...status, available: true }
-        : status,
+    () => (status && ownKeyWorks && !status.available ? { ...status, available: true } : status),
     [status, ownKeyWorks],
   );
 }

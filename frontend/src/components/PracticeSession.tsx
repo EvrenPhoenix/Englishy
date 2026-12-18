@@ -80,9 +80,7 @@ export function PracticeSession({
     return (
       <div className="card p-6 text-center">
         <Trophy className="mx-auto size-10 text-accent" aria-hidden />
-        <p className="mt-3 text-lg font-semibold">
-          {t("lesson.score", { correct, total: scored.length })}
-        </p>
+        <p className="mt-3 text-lg font-semibold">{t("lesson.score", { correct, total: scored.length })}</p>
         <Button
           className="mt-4"
           variant="secondary"
@@ -109,19 +107,13 @@ export function PracticeSession({
         <span>{title}</span>
         <span>{position}</span>
       </div>
-      <ProgressBar
-        value={index / exercises.length}
-        label={position}
-        className="mb-4"
-      />
+      <ProgressBar value={index / exercises.length} label={position} className="mb-4" />
       <div className="card p-5 sm:p-6">
         <ExerciseView
           key={exercise.id}
           exercise={exercise}
           isLast={index + 1 === exercises.length}
-          onAnswered={(outcome) =>
-            setOutcomes((all) => ({ ...all, [exercise.id]: outcome }))
-          }
+          onAnswered={(outcome) => setOutcomes((all) => ({ ...all, [exercise.id]: outcome }))}
           onContinue={() => advance()}
           onSkip={() => {
             const outcome = outcomes[exercise.id] ?? {

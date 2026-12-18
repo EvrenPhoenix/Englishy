@@ -1,24 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, RotateCcw, Sparkles, X } from "lucide-react";
-import {
-  LIMITS,
-  WRITING_MODES,
-  type WritingMode,
-} from "../../../shared/constants";
-import {
-  writingFeedbackSchema,
-  type FeedbackCategory,
-  type WritingFeedback,
-} from "../../../shared/schemas";
+import { LIMITS, WRITING_MODES, type WritingMode } from "../../../shared/constants";
+import { writingFeedbackSchema, type FeedbackCategory, type WritingFeedback } from "../../../shared/schemas";
 import { writingModes } from "../data/catalogues";
 import { useTranslate, type MessageKey } from "../i18n/provider";
-import {
-  Badge,
-  classes,
-  Button,
-  Notice,
-  SwitchRow,
-} from "../components/ui";
+import { Badge, classes, Button, Notice, SwitchRow } from "../components/ui";
 import { usePageMeta } from "../lib/use-page-meta";
 import { sitePages } from "../data/page-meta";
 import { useAiProfile } from "../lib/use-ai-profile";
@@ -28,11 +14,7 @@ import { useActiveTime } from "../lib/use-active-time";
 import { logActivity } from "../lib/activity";
 import { aiErrorMessage, postJson } from "../lib/ai";
 import { storageKeys } from "../lib/storage-keys";
-import {
-  applyAccepted,
-  countWords,
-  segmentText,
-} from "../lib/writing-feedback";
+import { applyAccepted, countWords, segmentText } from "../lib/writing-feedback";
 
 const highlight: Record<FeedbackCategory, string> = {
   grammar: "bg-danger-soft decoration-danger",
@@ -120,13 +102,7 @@ export function WritingPage() {
       if (!parsed.success) throw Error("invalid");
       setReview({ text, data: parsed.data });
       // Real errors start accepted; optional suggestions are opt-in.
-      setAccepted(
-        new Set(
-          parsed.data.issues
-            .map((issue, i) => (issue.optional ? -1 : i))
-            .filter((i) => i >= 0),
-        ),
-      );
+      setAccepted(new Set(parsed.data.issues.map((issue, i) => (issue.optional ? -1 : i)).filter((i) => i >= 0)));
       setFocused(null);
       await logActivity({
         type: "writing",
@@ -135,11 +111,7 @@ export function WritingPage() {
         xp: 10,
       });
     } catch (err) {
-      setError(
-        err instanceof Error && err.message === "invalid"
-          ? t("writing.invalid")
-          : aiErrorMessage(err),
-      );
+      setError(err instanceof Error && err.message === "invalid" ? t("writing.invalid") : aiErrorMessage(err));
     } finally {
       setChecking(false);
     }
@@ -147,12 +119,7 @@ export function WritingPage() {
 
   const issues = useMemo(() => review?.data.issues ?? [], [review]);
   const visible = useMemo(
-    () =>
-      new Set(
-        issues
-          .map((issue, i) => (showOptional || !issue.optional ? i : -1))
-          .filter((i) => i >= 0),
-      ),
+    () => new Set(issues.map((issue, i) => (showOptional || !issue.optional ? i : -1)).filter((i) => i >= 0)),
     [issues, showOptional],
   );
   const corrected = review ? applyAccepted(review.text, issues, accepted) : "";
@@ -182,9 +149,7 @@ export function WritingPage() {
           <div className="card p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-lg font-semibold">
-                  {t("writing.feedback")}
-                </h2>
+                <h2 className="text-lg font-semibold">{t("writing.feedback")}</h2>
                 <p className="mt-1">{review.data.summary}</p>
               </div>
               <div className="flex gap-2">
@@ -193,19 +158,14 @@ export function WritingPage() {
                     n: errorCount,
                   })}
                 </Badge>
-                <Badge tone="indigo">
-                  {t("writing.optionalCount", { n: issues.length - errorCount })}
-                </Badge>
+                <Badge tone="indigo">{t("writing.optionalCount", { n: issues.length - errorCount })}</Badge>
               </div>
             </div>
             {review.data.strengths.length > 0 && (
               <ul className="mt-3 space-y-1 text-sm">
                 {review.data.strengths.map((strength) => (
                   <li key={strength} className="flex gap-2">
-                    <Check
-                      className="mt-0.5 size-4 shrink-0 text-success"
-                      aria-hidden
-                    />
+                    <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
                     {strength}
                   </li>
                 ))}
@@ -236,12 +196,9 @@ export function WritingPage() {
                       key={i}
                       type="button"
                       onClick={() => setFocused(segment.issue!)}
-                      aria-label={t(
-                        issues[segment.issue].optional
-                          ? "writing.suggestionAt"
-                          : "writing.errorAt",
-                        { text: segment.text },
-                      )}
+                      aria-label={t(issues[segment.issue].optional ? "writing.suggestionAt" : "writing.errorAt", {
+                        text: segment.text,
+                      })}
                       className={classes(
                         "rounded px-0.5 underline decoration-2 underline-offset-4",
                         highlight[issues[segment.issue].category],
@@ -258,34 +215,19 @@ export function WritingPage() {
               <p className="mt-4 text-sm text-muted">{t("writing.legend")}</p>
             </div>
             <div className="space-y-3 lg:col-span-2">
-              {issues.length === 0 && (
-                <Notice tone="success">{t("writing.noMistakes")}</Notice>
-              )}
+              {issues.length === 0 && <Notice tone="success">{t("writing.noMistakes")}</Notice>}
               <ul className="space-y-2">
                 {issues.map((issue, i) =>
                   visible.has(i) ? (
-                    <li
-                      key={i}
-                      className={classes(
-                        "card p-3 text-sm",
-                        focused === i && "ring-2 ring-primary",
-                      )}
-                    >
+                    <li key={i} className={classes("card p-3 text-sm", focused === i && "ring-2 ring-primary")}>
                       <div className="flex flex-wrap items-center gap-1.5">
                         <Badge tone={issue.optional ? "indigo" : "danger"}>
-                          {issue.optional
-                            ? t("common.optional")
-                            : t("writing.error")}
+                          {issue.optional ? t("common.optional") : t("writing.error")}
                         </Badge>
-                        <Badge className="capitalize">
-                          {t(`feedback.${issue.category}`)}
-                        </Badge>
+                        <Badge className="capitalize">{t(`feedback.${issue.category}`)}</Badge>
                       </div>
                       <p className="mt-2">
-                        <span
-                          className="line-through decoration-danger/60"
-                          lang="en"
-                        >
+                        <span className="line-through decoration-danger/60" lang="en">
                           {issue.original}
                         </span>
                         {" → "}
@@ -304,17 +246,10 @@ export function WritingPage() {
                           onClick={() => toggle(i)}
                           aria-pressed={accepted.has(i)}
                         >
-                          {accepted.has(i)
-                            ? t("writing.accepted")
-                            : t("writing.accept")}
+                          {accepted.has(i) ? t("writing.accepted") : t("writing.accept")}
                         </Button>
                         {accepted.has(i) && (
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            icon={X}
-                            onClick={() => toggle(i)}
-                          >
+                          <Button size="sm" variant="ghost" icon={X} onClick={() => toggle(i)}>
                             {t("writing.reject")}
                           </Button>
                         )}
@@ -384,9 +319,7 @@ export function WritingPage() {
                   key={id}
                   type="button"
                   aria-pressed={mode === id}
-                  aria-describedby={
-                    mode === id ? "writing-mode-hint" : undefined
-                  }
+                  aria-describedby={mode === id ? "writing-mode-hint" : undefined}
                   onClick={() => setMode(id)}
                   className={classes(
                     "h-10 shrink-0 rounded-full px-4 text-[0.95rem] whitespace-nowrap transition-colors",
@@ -446,22 +379,14 @@ export function WritingPage() {
             onChange={setWantImproved}
           />
           {(status?.available === false || !online) && (
-            <Notice tone="warning">
-              {t(online ? "error.aiUnavailable" : "error.offlineAi")}
-            </Notice>
+            <Notice tone="warning">{t(online ? "error.aiUnavailable" : "error.offlineAi")}</Notice>
           )}
           {error && <Notice tone="danger">{error}</Notice>}
           <div className="flex flex-wrap gap-2">
             <Button
               size="lg"
               icon={Sparkles}
-              disabled={
-                checking ||
-                text.trim().length < 3 ||
-                tooLong ||
-                !online ||
-                status?.available === false
-              }
+              disabled={checking || text.trim().length < 3 || tooLong || !online || status?.available === false}
               onClick={() => void check()}
             >
               {checking ? t("writing.checking") : t("writing.getFeedback")}

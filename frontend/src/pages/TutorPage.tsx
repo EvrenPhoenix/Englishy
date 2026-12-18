@@ -1,34 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
-import {
-  Check,
-  Copy,
-  History,
-  RefreshCw,
-  SquarePen,
-  Trash,
-} from "lucide-react";
+import { Check, Copy, History, RefreshCw, SquarePen, Trash } from "lucide-react";
 import { LIMITS } from "../../../shared/constants";
 import { tutorPrompts } from "../data/catalogues";
 import { useTranslate } from "../i18n/provider";
 import { usePreferences } from "../components/PreferencesProvider";
-import {
-  Badge,
-  Button,
-  ButtonLink,
-  Dialog,
-  Notice,
-  classes,
-} from "../components/ui";
+import { Badge, Button, ButtonLink, Dialog, Notice, classes } from "../components/ui";
 import { SectionTabs } from "../components/Navigation";
 import { places } from "../components/navigation";
-import {
-  ChatAction,
-  LearnerBubble,
-  TutorMark,
-  TutorMessage,
-  TypingIndicator,
-} from "../components/ChatMessages";
+import { ChatAction, LearnerBubble, TutorMark, TutorMessage, TypingIndicator } from "../components/ChatMessages";
 import { Composer } from "../components/Composer";
 import { OwnKeyBadge } from "../components/OwnKeyNotice";
 import { Markdown } from "../components/Markdown";
@@ -41,12 +21,7 @@ import { useStoredValue } from "../lib/use-stored-value";
 import { useChat } from "../lib/use-chat";
 import { recentMessages } from "../lib/chat-history";
 import { logActivity, newId } from "../lib/activity";
-import {
-  deleteConversation,
-  listConversations,
-  saveConversation,
-  type Conversation,
-} from "../lib/conversations";
+import { deleteConversation, listConversations, saveConversation, type Conversation } from "../lib/conversations";
 import { learnerDb } from "../lib/database";
 import { learnerDatabase } from "../lib/storage-keys";
 import { findLesson } from "../lib/course";
@@ -91,12 +66,8 @@ export function TutorPage() {
       justCreated.current = null;
       return;
     }
-    const next = chatId
-      ? { key: chatId, id: chatId }
-      : { key: fresh ?? "default", id: null };
-    setCurrent((prev) =>
-      prev.key === next.key && prev.id === next.id ? prev : next,
-    );
+    const next = chatId ? { key: chatId, id: chatId } : { key: fresh ?? "default", id: null };
+    setCurrent((prev) => (prev.key === next.key && prev.id === next.id ? prev : next));
   }, [chatId, fresh]);
   const autoSend = params.get("send") === "1" ? params.get("q") : null;
   const prefill = params.get("send") === "1" ? "" : (params.get("q") ?? "");
@@ -104,24 +75,13 @@ export function TutorPage() {
     return (
       <div className="mx-auto max-w-3xl p-6">
         <div className="space-y-3" role="status" aria-label={t("app.loading")}>
-          <div
-            className="animate-pulse rounded-2xl bg-surface-2 h-9 w-1/2"
-            aria-hidden
-          />
-          <div
-            className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full"
-            aria-hidden
-          />
-          <div
-            className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full"
-            aria-hidden
-          />
+          <div className="animate-pulse rounded-2xl bg-surface-2 h-9 w-1/2" aria-hidden />
+          <div className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full" aria-hidden />
+          <div className="animate-pulse rounded-2xl bg-surface-2 h-28 w-full" aria-hidden />
         </div>
       </div>
     );
-  const conversation = current.id
-    ? (chats?.find((c) => c.id === current.id) ?? null)
-    : null;
+  const conversation = current.id ? (chats?.find((c) => c.id === current.id) ?? null) : null;
   return (
     <TutorChat
       key={current.key}
@@ -134,9 +94,7 @@ export function TutorPage() {
         justCreated.current = id;
         setParams({ c: id }, { replace: true });
       }}
-      onConsumed={() =>
-        setParams(fresh ? { new: fresh } : {}, { replace: true })
-      }
+      onConsumed={() => setParams(fresh ? { new: fresh } : {}, { replace: true })}
       onDeleted={() => setParams({ new: Date.now().toString(36) })}
     />
   );
@@ -157,8 +115,8 @@ async function buildTutorContext() {
     db?.getAll(stores.results) ?? [],
     readVocab(),
   ]);
-  const latest = (lessons as { lessonId: string; updatedAt: string }[]).sort(
-    (a, b) => b.updatedAt.localeCompare(a.updatedAt),
+  const latest = (lessons as { lessonId: string; updatedAt: string }[]).sort((a, b) =>
+    b.updatedAt.localeCompare(a.updatedAt),
   )[0];
   return {
     currentLesson: latest ? findLesson(latest.lessonId)?.title : undefined,
@@ -206,9 +164,7 @@ function TutorChat({
   const { prefs } = usePreferences();
   const profile = useAiProfile();
   const online = useOnline();
-  const [draft, setDraft] = useState(() =>
-    prefill.slice(0, LIMITS.messageChars),
-  );
+  const [draft, setDraft] = useState(() => prefill.slice(0, LIMITS.messageChars));
   const [savedId, setSavedId] = useState(conversation?.id ?? null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [copied, setCopied] = useState<number | null>(null);
@@ -235,16 +191,14 @@ function TutorChat({
     (messages) => {
       talked.current = true;
       const last = messages.at(-1);
-      if (last?.role === "assistant")
-        setAnnouncement(plainText(last.content).slice(0, 600));
+      if (last?.role === "assistant") setAnnouncement(plainText(last.content).slice(0, 600));
       if (!prefs.saveConversations) return;
       if (!idRef.current) {
         idRef.current = newId("tutor_");
         setSavedId(idRef.current);
         onCreated(idRef.current);
       }
-      const firstQuestion =
-        messages.find((m) => m.role === "user")?.content ?? "Conversation";
+      const firstQuestion = messages.find((m) => m.role === "user")?.content ?? "Conversation";
       void saveConversation({
         id: idRef.current,
         kind: "tutor",
@@ -299,10 +253,7 @@ function TutorChat({
     setDraft("");
   };
   const prompts = useMemo(
-    () =>
-      tutorPrompts[
-        ["pre-a1", "a1"].includes(prefs.level) ? "beginner" : "other"
-      ],
+    () => tutorPrompts[["pre-a1", "a1"].includes(prefs.level) ? "beginner" : "other"],
     [prefs.level],
   );
   const unavailable = aiAvailable === false || !online;
@@ -324,19 +275,10 @@ function TutorChat({
       </h1>
       <div className="shrink-0 px-4 pt-3 sm:px-6 lg:pt-6">
         <div className="mx-auto flex max-w-3xl items-stretch gap-2 border-b border-border">
-          <SectionTabs
-            place={tutorPlace}
-            line={false}
-            className="flex min-w-0 flex-1 items-end"
-          />
+          <SectionTabs place={tutorPlace} line={false} className="flex min-w-0 flex-1 items-end" />
           <div className="flex shrink-0 items-center gap-1 pb-1.5">
             <span className="hidden sm:contents">
-              <ButtonLink
-                to={`/tutor?new=${Date.now().toString(36)}`}
-                variant="ghost"
-                size="sm"
-                icon={SquarePen}
-              >
+              <ButtonLink to={`/tutor?new=${Date.now().toString(36)}`} variant="ghost" size="sm" icon={SquarePen}>
                 {t("chat.new")}
               </ButtonLink>
             </span>
@@ -352,8 +294,7 @@ function TutorChat({
         ref={scroller}
         onScroll={(event) => {
           const box = event.currentTarget;
-          followBottom.current =
-            box.scrollHeight - box.scrollTop - box.clientHeight < 96;
+          followBottom.current = box.scrollHeight - box.scrollTop - box.clientHeight < 96;
         }}
         className="min-h-0 flex-1 overflow-y-auto"
         aria-busy={chat.busy}
@@ -361,12 +302,7 @@ function TutorChat({
         <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-4 pt-2 pb-6 sm:px-6">
           {unavailable && (
             <div className="mb-4">
-              <Notice
-                tone="warning"
-                title={t(
-                  online ? "chat.unavailableTitle" : "chat.offlineTitle",
-                )}
-              >
+              <Notice tone="warning" title={t(online ? "chat.unavailableTitle" : "chat.offlineTitle")}>
                 {t(online ? "error.aiUnavailable" : "error.offlineAi")}
               </Notice>
             </div>
@@ -377,9 +313,7 @@ function TutorChat({
               <h2 className="mt-5 text-[1.7rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2rem]">
                 {t("chat.emptyTitle")}
               </h2>
-              <p className="mt-2.5 max-w-md text-[1.0625rem] text-muted">
-                {t("chat.emptySubtitle")}
-              </p>
+              <p className="mt-2.5 max-w-md text-[1.0625rem] text-muted">{t("chat.emptySubtitle")}</p>
               <div className="mt-8 grid w-full max-w-2xl gap-2.5 sm:grid-cols-2">
                 {prompts.map((prompt) => (
                   <button
@@ -391,9 +325,7 @@ function TutorChat({
                     className="card card-hover p-4 text-start disabled:pointer-events-none disabled:opacity-50"
                   >
                     <span className="block font-medium">{prompt.title}</span>
-                    <span className="mt-0.5 block text-sm text-muted">
-                      {prompt.body}
-                    </span>
+                    <span className="mt-0.5 block text-sm text-muted">{prompt.body}</span>
                   </button>
                 ))}
               </div>
@@ -415,11 +347,7 @@ function TutorChat({
                           onClick={() => void copy(i, message.content)}
                         />
                         {i === lastReply && !chat.busy && (
-                          <ChatAction
-                            icon={RefreshCw}
-                            label={t("chat.regenerate")}
-                            onClick={chat.regenerate}
-                          />
+                          <ChatAction icon={RefreshCw} label={t("chat.regenerate")} onClick={chat.regenerate} />
                         )}
                       </>
                     }
@@ -429,24 +357,13 @@ function TutorChat({
                 ),
               )}
               {chat.streaming !== null && (
-                <TutorMessage>
-                  {chat.streaming ? (
-                    <Markdown text={chat.streaming} />
-                  ) : (
-                    <TypingIndicator />
-                  )}
-                </TutorMessage>
+                <TutorMessage>{chat.streaming ? <Markdown text={chat.streaming} /> : <TypingIndicator />}</TutorMessage>
               )}
               {chat.error && (
                 <Notice
                   tone="danger"
                   action={
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      icon={RefreshCw}
-                      onClick={chat.retry}
-                    >
+                    <Button size="sm" variant="secondary" icon={RefreshCw} onClick={chat.retry}>
                       {t("common.retry")}
                     </Button>
                   }
@@ -552,8 +469,7 @@ function ChatsMenu({
       document.removeEventListener("keydown", escape);
     };
   }, [open]);
-  const item =
-    "flex h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-[0.95rem] hover:bg-surface-2";
+  const item = "flex h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-[0.95rem] hover:bg-surface-2";
   return (
     <div ref={panel} className="relative">
       <Button
@@ -568,18 +484,13 @@ function ChatsMenu({
       />
       {open && (
         <div className="animate-pop absolute end-0 top-full z-40 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-edge bg-raised p-2 shadow-raised">
-          <Link
-            to={`/tutor?new=${Date.now().toString(36)}`}
-            className={classes(item, "font-medium")}
-          >
+          <Link to={`/tutor?new=${Date.now().toString(36)}`} className={classes(item, "font-medium")}>
             <SquarePen className="size-[1.1rem] shrink-0 text-primary-text" aria-hidden />
             {t("chat.new")}
           </Link>
           {chats.length > 0 && (
             <>
-              <p className="mt-2 border-t border-border px-3 pt-3 pb-1 text-sm text-muted">
-                {t("nav.recentChats")}
-              </p>
+              <p className="mt-2 border-t border-border px-3 pt-3 pb-1 text-sm text-muted">{t("nav.recentChats")}</p>
               <ul className="max-h-72 overflow-y-auto">
                 {chats.slice(0, 30).map((chat) => (
                   <li key={chat.id}>

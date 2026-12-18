@@ -17,14 +17,9 @@ export interface Conversation {
 }
 
 /** Saved chats, newest first, optionally of one kind. */
-export async function listConversations(
-  kind?: Conversation["kind"],
-): Promise<Conversation[]> {
-  const rows: Conversation[] =
-    (await (await learnerDb())?.getAll(stores.conversations)) ?? [];
-  return rows
-    .filter((row) => !kind || row.kind === kind)
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+export async function listConversations(kind?: Conversation["kind"]): Promise<Conversation[]> {
+  const rows: Conversation[] = (await (await learnerDb())?.getAll(stores.conversations)) ?? [];
+  return rows.filter((row) => !kind || row.kind === kind).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 export async function saveConversation(conversation: Conversation) {
   await (await learnerDb())?.put(stores.conversations, conversation);

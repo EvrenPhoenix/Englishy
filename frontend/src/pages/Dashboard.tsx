@@ -14,12 +14,7 @@ import { usePreferences } from "../components/PreferencesProvider";
 import { classes, ButtonLink } from "../components/ui";
 import { ProgressBar, ProgressRing } from "../components/ProgressIndicators";
 function Skeleton({ className }: { className: string }) {
-  return (
-    <div
-      aria-hidden
-      className={classes("animate-pulse rounded-2xl bg-surface-2", className)}
-    />
-  );
+  return <div aria-hidden className={classes("animate-pulse rounded-2xl bg-surface-2", className)} />;
 }
 function tutorLink(message: string) {
   return `/tutor?new=${Date.now().toString(36)}&q=${encodeURIComponent(message.slice(0, LIMITS.messageChars))}&send=1`;
@@ -37,13 +32,7 @@ export function Dashboard() {
   });
   const today = useTodayPlan();
   const hour = new Date().getHours();
-  const greeting = translate(
-    hour < 12
-      ? "dashboard.morning"
-      : hour < 18
-        ? "dashboard.afternoon"
-        : "dashboard.evening",
-  );
+  const greeting = translate(hour < 12 ? "dashboard.morning" : hour < 18 ? "dashboard.afternoon" : "dashboard.evening");
   const isNewLearner = today ? today.records.activities.length === 0 : false;
   return (
     <div className="mx-auto max-w-2xl">
@@ -80,11 +69,7 @@ function DashboardOverview({
   // The time today's plan still needs: steps already done don't count.
   const total = plan.steps.filter((step) => !step.done).reduce((sum, step) => sum + step.minutes, 0);
   const { road } = plan;
-  const done = new Set(
-    records.lessons
-      .filter((row) => row.status === "completed")
-      .map((row) => row.lessonId),
-  );
+  const done = new Set(records.lessons.filter((row) => row.status === "completed").map((row) => row.lessonId));
   const unit = road?.unit;
   const status = unit && unitStatus(unit.id, done);
   return (
@@ -184,7 +169,13 @@ function DashboardOverview({
           </ButtonLink>
         ) : (
           road && (
-            <ButtonLink to={stopPath(road)} size="lg" variant="secondary" iconEnd={ArrowRight} className="mt-6 w-full sm:w-auto">
+            <ButtonLink
+              to={stopPath(road)}
+              size="lg"
+              variant="secondary"
+              iconEnd={ArrowRight}
+              className="mt-6 w-full sm:w-auto"
+            >
               {t("today.keepGoing")}
             </ButtonLink>
           )

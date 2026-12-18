@@ -30,6 +30,8 @@ jobs:
             frontend/package-lock.json
       # Installs the root and frontend dependencies (postinstall runs `npm --prefix frontend ci`).
       - run: npm ci
+      - name: Check formatting
+        run: npm run format:check
       - name: Typecheck Worker
         run: npm run typecheck
       - name: Typecheck frontend

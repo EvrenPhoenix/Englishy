@@ -3,7 +3,10 @@
 import { words as list } from "../word-kit.ts";
 
 export const words = [
-  ...list("time", "a1", `
+  ...list(
+    "time",
+    "a1",
+    `
     time | noun | /taɪm/ | what we measure in hours and minutes; what a clock shows | What time is it? | hora | heure | hora | समय | সময় | وقت | 时间
     o'clock @oclock | adverb | /əˈklɒk/ | said after a number to give an exact hour | The film starts at eight o'clock. | en punto | heure(s) pile | em ponto | बजे | টা (বাজে) | تمامًا | 点钟
     quarter | noun | /ˈkwɔːtə/ | 15 minutes; one of four equal parts | It's quarter past three. | cuarto | quart | quarto | चौथाई | চতুর্থাংশ | ربع | 一刻钟
@@ -32,17 +35,29 @@ export const words = [
     cool | adjective | /kuːl/ | a little cold, in a nice way | It's cool in the evening. | fresco | frais | fresco | हल्का ठंडा | শীতল | منعش | 凉爽的
     snow | noun, verb | /snəʊ/ | soft white pieces of frozen water that fall from the sky | It's snowing! Look at the snow! | nieve | neige | neve | बर्फ़ | তুষার | ثلج | 雪
     degree | noun | /dɪˈɡriː/ | a unit for measuring temperature, like °C | It's 25 degrees today. | grado | degré | grau | डिग्री | ডিগ্রি | درجة | 度
-  `),
-  ...list("numbers", "a1", `
+  `,
+  ),
+  ...list(
+    "numbers",
+    "a1",
+    `
     first | number | /fɜːst/ | 1st; before all the others | My birthday is on the first of May. | primero | premier | primeiro | पहला | প্রথম | أول | 第一
     second | number | /ˈsekənd/ | 2nd; after the first | Today is the second of June. | segundo | deuxième | segundo | दूसरा | দ্বিতীয় | ثاني | 第二
     third | number | /θɜːd/ | 3rd; after the second | It's my third English class. | tercero | troisième | terceiro | तीसरा | তৃতীয় | ثالث | 第三
-  `),
-  ...list("food", "a1", `
+  `,
+  ),
+  ...list(
+    "food",
+    "a1",
+    `
     lunch | noun | /lʌntʃ/ | the meal you eat in the middle of the day | I have lunch at one o'clock. | almuerzo | déjeuner | almoço | दोपहर का खाना | দুপুরের খাবার | غداء | 午饭
     dinner | noun | /ˈdɪnə/ | the main meal of the day, usually in the evening | We have dinner at seven. | cena | dîner | jantar | रात का खाना | রাতের খাবার | عشاء | 晚饭
-  `),
-  ...list("verbs", "a1", `
+  `,
+  ),
+  ...list(
+    "verbs",
+    "a1",
+    `
     live | verb | /lɪv/ | to have your home in a place | I live in Madrid. | vivir | habiter | morar | रहना | থাকা | يسكن | 住
     drive | verb | /draɪv/ | to make a car or bus go; past: drove | Does your sister drive? | conducir | conduire | dirigir | गाड़ी चलाना | গাড়ি চালানো | يقود | 开车
     finish | verb | /ˈfɪnɪʃ/ | to come to the end of something | What time do you finish work? | terminar | finir | terminar | ख़त्म करना | শেষ করা | ينهي | 结束
@@ -61,5 +76,6 @@ export const words = [
     hear | verb | /hɪə/ | to get sounds with your ears; past: heard | Can you hear me? | oír | entendre | ouvir | सुनना | শোনা | يسمع | 听见
     love | verb | /lʌv/ | to like something or someone very much | I love cooking. | encantar | adorer | adorar | बहुत पसंद करना | ভালোবাসা | يحب | 爱
     hate | verb | /heɪt/ | to really not like something | I hate cold weather. | odiar | détester | odiar | नफ़रत करना | ঘৃণা করা | يكره | 讨厌
-  `),
+  `,
+  ),
 ];

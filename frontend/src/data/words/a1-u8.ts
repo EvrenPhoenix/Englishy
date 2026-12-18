@@ -3,7 +3,10 @@
 import { words as list } from "../word-kit.ts";
 
 export const words = [
-  ...list("home", "a1", `
+  ...list(
+    "home",
+    "a1",
+    `
     house | noun | /haʊs/ | a building where a family lives | We live in a small house with a garden. | casa | maison | casa | मकान | বাড়ি | منزل | 房子
     flat | noun | /flæt/ | a home on one floor of a bigger building; US: apartment | I live in a flat in the city centre. | piso | appartement | apartamento | फ़्लैट | ফ্ল্যাট | شقة | 公寓
     room | noun | /ruːm/ | a part of a house with walls, a floor and a door | How many rooms are there in your flat? | habitación | pièce | cômodo | कमरा | ঘর | غرفة | 房间
@@ -29,12 +32,20 @@ export const words = [
     rubbish | noun | /ˈrʌbɪʃ/ | things that you throw away because you don't want them; US: trash | Please take out the rubbish. | basura | ordures | lixo | कूड़ा | ময়লা | قمامة | 垃圾
     rent | noun | /rent/ | the money that you pay every month to live in a flat or house | The rent is €500 a month. | alquiler | loyer | aluguel | किराया | ভাড়া | إيجار | 房租
     view | noun | /vjuː/ | what you can see from a place, for example from a window | There's a great view of the park from my window. | vista | vue | vista | नज़ारा | দৃশ্য | منظر | 景色
-  `),
-  ...list("places", "a1", `
+  `,
+  ),
+  ...list(
+    "places",
+    "a1",
+    `
     town | noun | /taʊn/ | a place with houses and shops, smaller than a city | I live in a small town near London. | ciudad pequeña | petite ville | cidade pequena | क़स्बा | ছোট শহর | بلدة | 小镇
     village | noun | /ˈvɪlɪdʒ/ | a very small town in the country | My grandparents live in a village. | pueblo | village | vilarejo | गाँव | গ্রাম | قرية | 村庄
-  `),
-  ...list("describe", "a1", `
+  `,
+  ),
+  ...list(
+    "describe",
+    "a1",
+    `
     quiet | adjective | /ˈkwaɪət/ | with very little noise | My street is very quiet at night. | tranquilo | calme | tranquilo | शांत | শান্ত | هادئ | 安静的
     noisy | adjective | /ˈnɔɪzi/ | with a lot of noise | The city centre is very noisy. | ruidoso | bruyant | barulhento | शोर भरा | কোলাহলপূর্ণ | صاخب | 吵闹的
     comfortable | adjective | /ˈkʌmftəbl/ | nice to sit in, live in or wear | This armchair is very comfortable. | cómodo | confortable | confortável | आरामदायक | আরামদায়ক | مريح | 舒服的
@@ -55,8 +66,12 @@ export const words = [
     hard-working | adjective | /ˌhɑːd ˈwɜːkɪŋ/ | working a lot and very well | My mother is very hard-working. | trabajador | travailleur | trabalhador | मेहनती | পরিশ্রমী | مجتهد | 勤奋的
     polite | adjective | /pəˈlaɪt/ | saying please and thank you, and being nice to people | The children are very polite. | educado | poli | educado | विनम्र | ভদ্র | مهذب | 有礼貌的
     dirty | adjective | /ˈdɜːti/ | not clean | Your shoes are dirty! | sucio | sale | sujo | गंदा | নোংরা | متسخ | 脏的
-  `),
-  ...list("people", "a1", `
+  `,
+  ),
+  ...list(
+    "people",
+    "a1",
+    `
     aunt | noun | /ɑːnt/ | the sister of your mother or father, or your uncle's wife | My aunt lives in Canada. | tía | tante | tia | चाची, मौसी | খালা, ফুফু | عمة، خالة | 阿姨，姑姑
     uncle | noun | /ˈʌŋkl/ | the brother of your mother or father, or your aunt's husband | My uncle is a doctor. | tío | oncle | tio | चाचा, मामा | চাচা, মামা | عم، خال | 叔叔，舅舅
     cousin | noun | /ˈkʌzn/ | the child of your aunt or uncle | I have ten cousins! | primo | cousin | primo | चचेरा भाई-बहन | চাচাতো, মামাতো ভাইবোন | ابن العم، ابنة العم | 表亲，堂亲
@@ -66,22 +81,39 @@ export const words = [
     grandchildren | noun | /ˈɡræntʃɪldrən/ | the children of your son or daughter | They have six grandchildren. | nietos | petits-enfants | netos | पोते-पोतियाँ | নাতি-নাতনি | الأحفاد | 孙子孙女
     married | adjective | /ˈmærid/ | having a husband or a wife | My sister is married. Her husband is called Tom. | casado | marié | casado | शादीशुदा | বিবাহিত | متزوج | 已婚的
     flatmate | noun | /ˈflætmeɪt/ | a person who shares a flat with you; US: roommate | My flatmate is from Spain. | compañero de piso | colocataire | colega de apartamento | फ़्लैटमेट | ফ্ল্যাটমেট | شريك السكن | 室友
-  `),
-  ...list("clothes", "a1", `
+  `,
+  ),
+  ...list(
+    "clothes",
+    "a1",
+    `
     beard | noun | /bɪəd/ | hair on a man's chin and face | My grandfather has a long white beard. | barba | barbe | barba | दाढ़ी | দাড়ি | لحية | 胡子
-  `),
-  ...list("verbs", "a1", `
+  `,
+  ),
+  ...list(
+    "verbs",
+    "a1",
+    `
     clean | verb | /kliːn/ | to make something not dirty | I clean the bathroom on Saturdays. | limpiar | nettoyer | limpar | साफ़ करना | পরিষ্কার করা | ينظف | 打扫
     wash | verb | /wɒʃ/ | to clean something with water | Wash your hands before dinner. | lavar | laver | lavar | धोना | ধোয়া | يغسل | 洗
     tidy | verb | /ˈtaɪdi/ | to put things back in the right places | Please tidy your room! | ordenar | ranger | arrumar | समेटना | গোছানো | يرتب | 整理
     vacuum | verb | /ˈvækjuːm/ | to clean the floor with a machine that takes up dirt | I vacuum the living room every week. | pasar la aspiradora | passer l’aspirateur | aspirar | वैक्यूम करना | ভ্যাকুয়াম করা | يكنس بالمكنسة الكهربائية | 用吸尘器打扫
     share | verb | /ʃeə/ | to have or use something with other people | I share a flat with two friends. | compartir | partager | dividir | साझा करना | ভাগ করে নেওয়া | يشارك | 共用，分享
     visit | verb | /ˈvɪzɪt/ | to go and see a person or a place | Come and visit us soon! | visitar | rendre visite, visiter | visitar | मिलने आना | দেখা করতে আসা | يزور | 拜访
-  `),
-  ...list("basics", "a1", `
+  `,
+  ),
+  ...list(
+    "basics",
+    "a1",
+    `
     dear | adjective | /dɪə/ | a word before a name at the start of a letter or email | Dear Grandma, thank you for the present. | querido | cher | querido | प्रिय | প্রিয় | عزيزي | 亲爱的
-  `),
-  ...list("time", "a1", `
+  `,
+  ),
+  ...list(
+    "time",
+    "a1",
+    `
     soon | adverb | /suːn/ | in a short time from now | See you soon! | pronto | bientôt | logo | जल्द ही | শীঘ্রই | قريبًا | 很快
-  `),
+  `,
+  ),
 ];

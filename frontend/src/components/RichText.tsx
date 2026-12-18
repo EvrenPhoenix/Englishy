@@ -1,13 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 
 /** Renders **bold** and *italic* markers used in lesson and grammar text. */
-export function RichText({
-  text,
-  className,
-}: {
-  text: string;
-  className?: string;
-}) {
+export function RichText({ text, className }: { text: string; className?: string }) {
   return <span className={className}>{parse(text)}</span>;
 }
 
@@ -18,10 +12,7 @@ function parse(text: string) {
     key = 0,
     match: RegExpExecArray | null;
   while ((match = pattern.exec(text))) {
-    if (match.index > last)
-      out.push(
-        <Fragment key={key++}>{text.slice(last, match.index)}</Fragment>,
-      );
+    if (match.index > last) out.push(<Fragment key={key++}>{text.slice(last, match.index)}</Fragment>);
     out.push(
       match[1] ? (
         <strong key={key++} className="font-semibold text-primary-text">
@@ -33,7 +24,6 @@ function parse(text: string) {
     );
     last = match.index + match[0].length;
   }
-  if (last < text.length)
-    out.push(<Fragment key={key++}>{text.slice(last)}</Fragment>);
+  if (last < text.length) out.push(<Fragment key={key++}>{text.slice(last)}</Fragment>);
   return out;
 }

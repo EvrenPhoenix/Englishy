@@ -25,11 +25,14 @@ export async function checkCourse({ draft = false } = {}) {
   const missing = (message) => (draft ? todo : problems).push(message);
 
   const courseMap = readFileSync(new URL("../src/data/course-map.ts", import.meta.url), "utf8");
-  if (courseMap !== (await courseMapSource())) fail("course-map.ts is out of date: run npm --prefix frontend run course-map");
+  if (courseMap !== (await courseMapSource()))
+    fail("course-map.ts is out of date: run npm --prefix frontend run course-map");
 
   const topics = new Set(vocabularyTopics.map((topic) => topic.id));
   const bank = new Map(vocabulary.map((word) => [word.id, { word, unit: null }]));
-  const wordFiles = new Set(readdirSync(new URL("../src/data/words/", import.meta.url)).filter((name) => name.endsWith(".ts")));
+  const wordFiles = new Set(
+    readdirSync(new URL("../src/data/words/", import.meta.url)).filter((name) => name.endsWith(".ts")),
+  );
   const unitIds = new Set(units.map((unit) => unit.id));
   for (const name of wordFiles)
     if (!unitIds.has(name.slice(0, -3)) && name !== "index.ts") fail(`words/${name} is not named after a unit`);
@@ -62,7 +65,8 @@ export async function checkCourse({ draft = false } = {}) {
       if (lesson.level !== unit.level) fail(`${where}: level ${lesson.level} in a ${unit.level} unit`);
       if (lesson.grammarTopic && !grammarIds.has(lesson.grammarTopic)) fail(`${where}: unknown grammar topic`);
       if (!lesson.canDo) missing(`${where}: no can-do line`);
-      else if (!/^[A-Z][^.]*[^.\s]$/.test(lesson.canDo)) fail(`${where}: can-do should be a phrase like "Ask for the time": ${lesson.canDo}`);
+      else if (!/^[A-Z][^.]*[^.\s]$/.test(lesson.canDo))
+        fail(`${where}: can-do should be a phrase like "Ask for the time": ${lesson.canDo}`);
       if (!lesson.cards) missing(`${where}: not split into cards`);
       else checkCards(lesson, fail);
       const exerciseIds = new Set();
@@ -112,7 +116,8 @@ function checkCards(lesson, fail) {
   }
   const all = (n) => Array.from({ length: n }, (_, i) => i).join();
   const sorted = (list) => [...list].sort((a, b) => a - b).join();
-  if (sorted(seen.explain) !== all(lesson.explanation.length)) fail(`${lesson.id}: cards must show every paragraph once`);
+  if (sorted(seen.explain) !== all(lesson.explanation.length))
+    fail(`${lesson.id}: cards must show every paragraph once`);
   if (sorted(seen.examples) !== all(lesson.examples.length)) fail(`${lesson.id}: cards must show every example once`);
   if (sorted(seen.ask) !== all(lesson.exercises.length)) fail(`${lesson.id}: cards must ask every question once`);
 }
@@ -133,11 +138,14 @@ function checkExercise(exercise, fail) {
       if (exercise.words.length < 2 || exercise.words.some((word) => !word)) fail(`${where}: words`);
       break;
     case "match":
-      if (new Set(exercise.pairs.map((pair) => pair[0])).size !== exercise.pairs.length) fail(`${where}: repeated left item`);
-      if (new Set(exercise.pairs.map((pair) => pair[1])).size !== exercise.pairs.length) fail(`${where}: repeated right item`);
+      if (new Set(exercise.pairs.map((pair) => pair[0])).size !== exercise.pairs.length)
+        fail(`${where}: repeated left item`);
+      if (new Set(exercise.pairs.map((pair) => pair[1])).size !== exercise.pairs.length)
+        fail(`${where}: repeated right item`);
       break;
     case "spot":
-      if (!(exercise.wrongIndex >= 0 && exercise.wrongIndex < exercise.sentence.split(" ").length)) fail(`${where}: wrongIndex`);
+      if (!(exercise.wrongIndex >= 0 && exercise.wrongIndex < exercise.sentence.split(" ").length))
+        fail(`${where}: wrongIndex`);
       break;
     case "translate":
       if (!exercise.fallback || !exercise.answers.length) fail(`${where}: fallback and answers`);
@@ -170,7 +178,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(
     `Course: ${counts.lessons} lessons, ${counts.exercises} questions, ${counts.words} words taught (${counts.newWords} new).`,
   );
-  if (todo.length) console.log(`To do (${todo.length}):\n  ${todo.slice(0, 60).join("\n  ")}${todo.length > 60 ? "\n  …" : ""}`);
+  if (todo.length)
+    console.log(`To do (${todo.length}):\n  ${todo.slice(0, 60).join("\n  ")}${todo.length > 60 ? "\n  …" : ""}`);
   for (const problem of problems) console.log("PROBLEM " + problem);
   assert.deepEqual(problems, [], "course problems");
 }

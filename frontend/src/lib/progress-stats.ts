@@ -1,9 +1,4 @@
-import type {
-  Activity,
-  LessonProgress,
-  SavedWord,
-  ExerciseResult,
-} from "./database";
+import type { Activity, LessonProgress, SavedWord, ExerciseResult } from "./database";
 import { translate } from "../i18n/provider";
 import { courseLessons, findLesson, lessonsForLevel } from "./course";
 import type { CourseLevel } from "../data/types";
@@ -20,9 +15,7 @@ function offsetDay(day: string, offset: number) {
   return localDay(new Date(year, month - 1, date + offset));
 }
 export function totalMinutes(rows: Activity[]) {
-  return Math.round(
-    rows.reduce((total, row) => total + row.durationSec, 0) / 60,
-  );
+  return Math.round(rows.reduce((total, row) => total + row.durationSec, 0) / 60);
 }
 export function totalXp(rows: Activity[]) {
   return rows.reduce((total, row) => total + row.xp, 0);
@@ -52,11 +45,7 @@ export interface DayTotal {
   minutes: number;
   activities: number;
 }
-export function dailyTotals(
-  rows: Activity[],
-  count: number,
-  today = localDay(new Date()),
-): DayTotal[] {
+export function dailyTotals(rows: Activity[], count: number, today = localDay(new Date())): DayTotal[] {
   return Array.from({ length: count }, (_, i) => {
     const day = offsetDay(today, 1 - count + i);
     const entries = rows.filter((row) => row.day === day);
@@ -67,11 +56,8 @@ export function weekStats(rows: Activity[], today = localDay(new Date())) {
   const start = offsetDay(today, -6),
     previousStart = offsetDay(today, -13);
   const week = rows.filter((row) => row.day >= start && row.day <= today);
-  const previous = rows.filter(
-    (row) => row.day >= previousStart && row.day < start,
-  );
-  const count = (type: string) =>
-    week.filter((row) => row.type === type).length;
+  const previous = rows.filter((row) => row.day >= previousStart && row.day < start);
+  const count = (type: string) => week.filter((row) => row.type === type).length;
   return {
     minutes: totalMinutes(week),
     previousMinutes: totalMinutes(previous),
@@ -83,11 +69,8 @@ export function weekStats(rows: Activity[], today = localDay(new Date())) {
   };
 }
 export function courseProgress(rows: LessonProgress[]) {
-  const completed = new Set(
-    rows.filter((row) => row.status === "completed").map((row) => row.lessonId),
-  );
-  const count = (items: typeof courseLessons) =>
-    items.filter((lesson) => completed.has(lesson.id)).length;
+  const completed = new Set(rows.filter((row) => row.status === "completed").map((row) => row.lessonId));
+  const count = (items: typeof courseLessons) => items.filter((lesson) => completed.has(lesson.id)).length;
   const forLevel = (level: CourseLevel) => {
     const items = lessonsForLevel(level);
     return { total: items.length, completed: count(items) };
@@ -121,10 +104,7 @@ export function revisionTopics(rows: ExerciseResult[], now = new Date()) {
     scores.set(row.lessonId, score);
   }
   return [...scores]
-    .filter(
-      ([, score]) =>
-        score.attempts >= 3 && score.correct / score.attempts < 0.7,
-    )
+    .filter(([, score]) => score.attempts >= 3 && score.correct / score.attempts < 0.7)
     .map(([lessonId, score]) => ({
       lessonId,
       accuracy: score.correct / score.attempts,
@@ -142,10 +122,7 @@ export function revisionTopics(rows: ExerciseResult[], now = new Date()) {
 }
 
 /** Short notes about recent wrong answers, sent to the tutor as context. */
-export function mistakeNotes(
-  rows: { correct: boolean; given?: string; expected?: string }[],
-  limit = 5,
-) {
+export function mistakeNotes(rows: { correct: boolean; given?: string; expected?: string }[], limit = 5) {
   return rows
     .filter((row) => !row.correct && row.expected)
     .slice(0, limit)

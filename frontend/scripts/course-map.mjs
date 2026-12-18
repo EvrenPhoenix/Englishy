@@ -28,7 +28,12 @@ export async function courseMapSource() {
     lines.push("  ],");
     if (story) stories.push(`  ${JSON.stringify(unit.id)}: ${JSON.stringify(story.title)},`);
   }
-  lines.push("};", "", "/** The title of each unit's story. */", "export const storyTitles: Record<string, string> = {");
+  lines.push(
+    "};",
+    "",
+    "/** The title of each unit's story. */",
+    "export const storyTitles: Record<string, string> = {",
+  );
   lines.push(...stories, "};", "");
   return lines.join("\n");
 }

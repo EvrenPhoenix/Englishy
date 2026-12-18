@@ -3,7 +3,10 @@
 import { words as list } from "../word-kit.ts";
 
 export const words = [
-  ...list("work", "a1", `
+  ...list(
+    "work",
+    "a1",
+    `
     nurse | noun | /nɜːs/ | a person who looks after people who are ill, often in a hospital | My sister is a nurse. She works at night. | enfermero | infirmier | enfermeiro | नर्स | নার্স | ممرض | 护士
     farmer | noun | /ˈfɑːmə/ | a person who grows food or keeps animals on a farm | The farmer has fifty cows. | agricultor | agriculteur | agricultor | किसान | কৃষক | مزارع | 农民
     driver | noun | /ˈdraɪvə/ | a person who drives a car, a bus or a taxi | My father is a bus driver. | conductor | chauffeur | motorista | ड्राइवर | চালক | سائق | 司机
@@ -33,8 +36,12 @@ export const words = [
     attach | verb | /əˈtætʃ/ | to add a file or a photo to an email | I attach the photos to this email. | adjuntar | joindre | anexar | संलग्न करना | সংযুক্ত করা | يرفق | 附上
     regards | noun | /rɪˈɡɑːdz/ | a polite way to end an email: Best regards, Kind regards | Best regards, Anna. | saludos | cordialement | atenciosamente | सादर | শুভেচ্ছান্তে | مع التحية | 此致
     online | adverb | /ˌɒnˈlaɪn/ | on the internet | I buy my train tickets online. | en línea | en ligne | on-line | ऑनलाइन | অনলাইনে | عبر الإنترنت | 在线
-  `),
-  ...list("basics", "a1", `
+  `,
+  ),
+  ...list(
+    "basics",
+    "a1",
+    `
     not | adverb | /nɒt/ | the word that makes a sentence negative | I'm not hungry. | no | ne … pas | não | नहीं | না | ليس | 不
     yet | adverb | /jet/ | until now, in negatives and questions | I'm not ready yet. | todavía | encore | ainda | अभी तक | এখনও | بعد | 还
     form | noun | /fɔːm/ | a paper or a web page with spaces where you write information | Please fill in this form. | formulario | formulaire | formulário | फ़ॉर्म | ফর্ম | استمارة | 表格
@@ -47,24 +54,45 @@ export const words = [
     signature | noun | /ˈsɪɡnətʃə/ | your name written in your own way | Write your signature at the bottom. | firma | signature | assinatura | हस्ताक्षर | স্বাক্ষর | توقيع | 签名
     hold on | phrase | /ˌhəʊld ˈɒn/ | wait a short time, often on the phone | Hold on, please. I'll get her. | espere un momento | ne quittez pas | aguarde um momento | ज़रा रुकिए | একটু ধরুন | انتظر لحظة | 请稍等
     wrong number | phrase | /ˌrɒŋ ˈnʌmbə/ | a phone number that is not the one you want | Sorry, you have the wrong number. | número equivocado | faux numéro | número errado | ग़लत नंबर | ভুল নম্বর | رقم خاطئ | 打错号码
-  `),
-  ...list("verbs", "a1", `
+  `,
+  ),
+  ...list(
+    "verbs",
+    "a1",
+    `
     move | verb | /muːv/ | to go to live in a new place | We want to move to a bigger flat. | mudarse | déménager | mudar-se | घर बदलना | বাসা বদলানো | ينتقل | 搬家
     miss | verb | /mɪs/ | to feel sad because someone is far away; also: to be too late for a bus or train | I miss my family. | echar de menos | manquer à | sentir falta de | याद करना | মিস করা | يشتاق إلى | 想念
     call | verb | /kɔːl/ | to phone someone | I call my mother every Sunday. | llamar | appeler | ligar | फ़ोन करना | ফোন করা | يتصل | 打电话
     call back | verb | /ˌkɔːl ˈbæk/ | to phone someone again, or phone someone who called you | Can you call me back later? | devolver la llamada | rappeler | retornar a ligação | वापस फ़ोन करना | ফিরতি ফোন করা | يعاود الاتصال | 回电话
-  `),
-  ...list("places", "a1", `
+  `,
+  ),
+  ...list(
+    "places",
+    "a1",
+    `
     market | noun | /ˈmɑːkɪt/ | a place where people buy and sell food and other things, often outside | I buy fruit at the market. | mercado | marché | feira | बाज़ार | বাজার | سوق | 市场
-  `),
-  ...list("describe", "a1", `
+  `,
+  ),
+  ...list(
+    "describe",
+    "a1",
+    `
     fresh | adjective | /freʃ/ | (food) made or picked a short time ago | I buy fresh vegetables every Saturday. | fresco | frais | fresco | ताज़ा | তাজা | طازج | 新鲜的
     different | adjective | /ˈdɪfrənt/ | not the same | My new city is very different from my home town. | diferente | différent | diferente | अलग | ভিন্ন | مختلف | 不同的
-  `),
-  ...list("things", "a1", `
+  `,
+  ),
+  ...list(
+    "things",
+    "a1",
+    `
     message | noun | /ˈmesɪdʒ/ | words that you send to someone, or leave for them | Can I leave a message? | mensaje | message | mensagem | संदेश | বার্তা | رسالة | 留言
-  `),
-  ...list("time", "a1", `
+  `,
+  ),
+  ...list(
+    "time",
+    "a1",
+    `
     later | adverb | /ˈleɪtə/ | at a time after now | See you later! | más tarde | plus tard | mais tarde | बाद में | পরে | لاحقًا | 稍后
-  `),
+  `,
+  ),
 ];

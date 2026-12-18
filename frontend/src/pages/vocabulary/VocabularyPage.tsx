@@ -20,26 +20,11 @@ export function VocabularyPage() {
     path: "/vocabulary",
   });
   const [params, setParams] = useSearchParams();
-  const tab: Tab = params.get("review")
-    ? "review"
-    : params.get("tab") === "browse"
-      ? "browse"
-      : "notebook";
-  const words = useStoredValue(
-    learnerDatabase.stores.vocab,
-    readVocab,
-    undefined,
-  );
+  const tab: Tab = params.get("review") ? "review" : params.get("tab") === "browse" ? "browse" : "notebook";
+  const words = useStoredValue(learnerDatabase.stores.vocab, readVocab, undefined);
   const due = (words ?? []).filter((word) => isDue(word.srs));
   const go = (next: Tab) =>
-    setParams(
-      next === "review"
-        ? { review: "1" }
-        : next === "browse"
-          ? { tab: "browse" }
-          : {},
-      { replace: true },
-    );
+    setParams(next === "review" ? { review: "1" } : next === "browse" ? { tab: "browse" } : {}, { replace: true });
   return (
     <div>
       <h1 className="sr-only">{t("nav.vocabulary")}</h1>
@@ -52,14 +37,8 @@ export function VocabularyPage() {
       >
         {(
           [
-            [
-              "notebook",
-              `${t("vocab.myWords")}${words ? ` (${words.length})` : ""}`,
-            ],
-            [
-              "review",
-              `${t("vocab.review")}${due.length ? ` (${due.length})` : ""}`,
-            ],
+            ["notebook", `${t("vocab.myWords")}${words ? ` (${words.length})` : ""}`],
+            ["review", `${t("vocab.review")}${due.length ? ` (${due.length})` : ""}`],
             ["browse", t("vocab.topics")],
           ] as const
         ).map(([id, label]) => (
@@ -71,24 +50,16 @@ export function VocabularyPage() {
             onClick={() => go(id)}
             className={classes(
               "min-h-10 min-w-min flex-auto rounded-full px-2 py-1 text-[0.9rem] leading-tight font-medium text-balance transition-colors sm:px-4 sm:text-[0.95rem]",
-              tab === id
-                ? "bg-raised text-text shadow-[0_1px_3px_#1a1c1b1f]"
-                : "text-muted hover:text-text",
+              tab === id ? "bg-raised text-text shadow-[0_1px_3px_#1a1c1b1f]" : "text-muted hover:text-text",
             )}
           >
             {label}
           </button>
         ))}
       </div>
-      {tab === "notebook" && (
-        <Notebook words={words} onBrowse={() => go("browse")} />
-      )}
-      {tab === "browse" && (
-        <Browse saved={new Set((words ?? []).map((word) => word.id))} />
-      )}
-      {tab === "review" && (
-        <ReviewChooser words={words ?? []} onBrowse={() => go("browse")} />
-      )}
+      {tab === "notebook" && <Notebook words={words} onBrowse={() => go("browse")} />}
+      {tab === "browse" && <Browse saved={new Set((words ?? []).map((word) => word.id))} />}
+      {tab === "review" && <ReviewChooser words={words ?? []} onBrowse={() => go("browse")} />}
     </div>
   );
 }

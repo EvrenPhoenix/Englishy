@@ -108,8 +108,7 @@ function unifySpelling(text: string, strict: boolean) {
 }
 function expandContractions(text: string) {
   let padded = ` ${text} `;
-  for (const [short, long] of Object.entries(contractions))
-    padded = padded.replaceAll(` ${short} `, ` ${long} `);
+  for (const [short, long] of Object.entries(contractions)) padded = padded.replaceAll(` ${short} `, ` ${long} `);
   return padded.trim();
 }
 /** Comparable forms of an answer: as typed, and with contractions expanded. */
@@ -124,19 +123,12 @@ function editDistance(a: string, b: string) {
   if (a === b) return 0;
   if (!a.length) return b.length;
   if (!b.length) return a.length;
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [
-    i,
-    ...Array<number>(b.length).fill(0),
-  ]);
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
   for (let j = 1; j <= b.length; j++) d[0][j] = j;
   for (let i = 1; i <= a.length; i++)
     for (let j = 1; j <= b.length; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      d[i][j] = Math.min(
-        d[i - 1][j] + 1,
-        d[i][j - 1] + 1,
-        d[i - 1][j - 1] + cost,
-      );
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
       if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
         d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
     }
@@ -163,9 +155,7 @@ export function checkText(
       strictSpelling: options.strictSpelling,
     });
     if (loose !== "correct") return loose;
-    return accepted.some((answer) => exactForm(answer) === exactForm(given))
-      ? "correct"
-      : "almost";
+    return accepted.some((answer) => exactForm(answer) === exactForm(given)) ? "correct" : "almost";
   }
   const strict = Boolean(options.strictSpelling);
   const forms = variants(given, strict);
@@ -190,11 +180,7 @@ export function checkText(
 }
 
 /** Word-order answers must match exactly (apart from case and punctuation). */
-export function checkOrder(
-  given: string[],
-  words: string[],
-  alternatives: string[] = [],
-) {
+export function checkOrder(given: string[], words: string[], alternatives: string[] = []) {
   return (
     checkText(given.join(" "), [words.join(" "), ...alternatives], {
       strictSpelling: true,
@@ -215,8 +201,7 @@ export function seededShuffle<T>(items: T[], seed: number) {
     [out[i], out[j]] = [out[j], out[i]];
   }
   // Never present the answer already in order.
-  if (out.length > 1 && out.every((item, i) => item === items[i]))
-    [out[0], out[1]] = [out[1], out[0]];
+  if (out.length > 1 && out.every((item, i) => item === items[i])) [out[0], out[1]] = [out[1], out[0]];
   return out;
 }
 

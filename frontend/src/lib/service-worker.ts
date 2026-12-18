@@ -35,15 +35,9 @@ export function registerServiceWorker() {
         offer(registration.waiting);
         registration.addEventListener("updatefound", () => {
           const installing = registration.installing;
-          installing?.addEventListener(
-            "statechange",
-            () => installing.state === "installed" && offer(installing),
-          );
+          installing?.addEventListener("statechange", () => installing.state === "installed" && offer(installing));
         });
-        setInterval(
-          () => void registration.update().catch(() => {}),
-          3_600_000,
-        );
+        setInterval(() => void registration.update().catch(() => {}), 3_600_000);
       })
       .catch(() => {});
     let reloading = false;

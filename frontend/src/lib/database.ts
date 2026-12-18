@@ -4,14 +4,9 @@ import { defaultPreferences, type Preferences } from "./preferences";
 import { learnerDatabase } from "./storage-keys";
 
 const { stores, keyPaths, indexes, prefsKey } = learnerDatabase;
-const storeChanges =
-  typeof BroadcastChannel === "function"
-    ? new BroadcastChannel("linguanest-store")
-    : null;
+const storeChanges = typeof BroadcastChannel === "function" ? new BroadcastChannel("linguanest-store") : null;
 const events = new EventTarget();
-storeChanges?.addEventListener("message", (event) =>
-  events.dispatchEvent(new Event(event.data)),
-);
+storeChanges?.addEventListener("message", (event) => events.dispatchEvent(new Event(event.data)));
 export function subscribe(store: string, refresh: () => void) {
   events.addEventListener(store, refresh);
   return () => events.removeEventListener(store, refresh);
@@ -42,21 +37,12 @@ async function openLearnerDatabase() {
             });
             results.createIndex(...indexes.results.lesson);
             results.createIndex(...indexes.results.at);
-            tx.objectStore(stores.activities).createIndex(
-              ...indexes.activities.type,
-            );
+            tx.objectStore(stores.activities).createIndex(...indexes.activities.type);
             const kv = tx.objectStore(stores.kv);
             void kv.get(prefsKey).then((prefs) => {
-              if (
-                prefs &&
-                "dailyGoal" in prefs &&
-                !("dailyGoalMinutes" in prefs)
-              ) {
+              if (prefs && "dailyGoal" in prefs && !("dailyGoalMinutes" in prefs)) {
                 const { dailyGoal, ...rest } = prefs;
-                return kv.put(
-                  { ...rest, dailyGoalMinutes: dailyGoal },
-                  prefsKey,
-                );
+                return kv.put({ ...rest, dailyGoalMinutes: dailyGoal }, prefsKey);
               }
             });
           }
@@ -100,9 +86,7 @@ export async function loadPreferences() {
     prefs: mergeDefaults(await db?.get(stores.kv, prefsKey)),
   };
 }
-export async function updatePreferences(
-  patch: Partial<Preferences> | ((prefs: Preferences) => Partial<Preferences>),
-) {
+export async function updatePreferences(patch: Partial<Preferences> | ((prefs: Preferences) => Partial<Preferences>)) {
   const db = await database;
   if (db) {
     // Merge into the current row within a transaction, including fields introduced
@@ -110,10 +94,7 @@ export async function updatePreferences(
     const tx = db.transaction(stores.kv, "readwrite");
     const current = await tx.store.get(prefsKey);
     const prefs = mergeDefaults(current);
-    await tx.store.put(
-      { ...prefs, ...(typeof patch === "function" ? patch(prefs) : patch) },
-      prefsKey,
-    );
+    await tx.store.put({ ...prefs, ...(typeof patch === "function" ? patch(prefs) : patch) }, prefsKey);
     await tx.done;
   } else {
     memoryPrefs = {
@@ -132,13 +113,8 @@ export async function minutesToday() {
     String(date.getDate()).padStart(2, "0"),
   ].join("-");
   const rows: { durationSec: number }[] =
-    (await (
-      await database
-    )?.getAllFromIndex(stores.activities, indexes.activities.day[0], today)) ??
-    [];
-  return Math.round(
-    rows.reduce((seconds, row) => seconds + row.durationSec, 0) / 60,
-  );
+    (await (await database)?.getAllFromIndex(stores.activities, indexes.activities.day[0], today)) ?? [];
+  return Math.round(rows.reduce((seconds, row) => seconds + row.durationSec, 0) / 60);
 }
 export interface LessonProgress {
   lessonId: string;
@@ -169,27 +145,17 @@ export interface ExerciseResult {
   exerciseId: string;
   correct: boolean;
 }
-export const progressStores = [
-  stores.activities,
-  stores.lessons,
-  stores.vocab,
-  stores.results,
-] as const;
+export const progressStores = [stores.activities, stores.lessons, stores.vocab, stores.results] as const;
 export async function readProgressRecords() {
   const db = await database;
-  const [activities, lessons, vocab, results]: [
-    Activity[],
-    LessonProgress[],
-    SavedWord[],
-    ExerciseResult[],
-  ] = await Promise.all([
-    db?.getAll(stores.activities) ?? [],
-    readLessonProgress(),
-    db?.getAll(stores.vocab) ?? [],
-    db?.getAll(stores.results) ?? [],
-  ]);
-  const newestFirst = (a: { at: string }, b: { at: string }) =>
-    b.at.localeCompare(a.at);
+  const [activities, lessons, vocab, results]: [Activity[], LessonProgress[], SavedWord[], ExerciseResult[]] =
+    await Promise.all([
+      db?.getAll(stores.activities) ?? [],
+      readLessonProgress(),
+      db?.getAll(stores.vocab) ?? [],
+      db?.getAll(stores.results) ?? [],
+    ]);
+  const newestFirst = (a: { at: string }, b: { at: string }) => b.at.localeCompare(a.at);
   return {
     activities: activities.sort(newestFirst),
     lessons,

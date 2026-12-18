@@ -10,18 +10,26 @@ export const lessons: Lesson[] = [
       { explain: [1], examples: [0, 1], ask: [1, 2, 4] },
       { explain: [2], examples: [2], ask: [3, 6, 7] },
     ],
-    vocab: ["bank", "supermarket", "pharmacy", "hospital", "library", "park", "station", "post-office", "restaurant", "museum", "cinema"],
+    vocab: [
+      "bank",
+      "supermarket",
+      "pharmacy",
+      "hospital",
+      "library",
+      "park",
+      "station",
+      "post-office",
+      "restaurant",
+      "museum",
+      "cinema",
+    ],
     level: "a1",
     unitId: "a1-u6",
     title: "Places in town",
     minutes: 8,
     skill: "vocabulary",
     icon: "Building2",
-    objectives: [
-      "Name places in a town",
-      "Use there is and there are",
-      "Say what you do in each place",
-    ],
+    objectives: ["Name places in a town", "Use there is and there are", "Say what you do in each place"],
     explanation: [
       "Places: **bank**, **supermarket**, **pharmacy** (UK also: **chemist's**), **hospital**, **post office**, **library**, **park**, **station**, **restaurant**, **café**, **school**, **museum**.",
       "**There is** + one thing: *There's a park near my house.* **There are** + more than one: *There are two cafés.*",
@@ -93,11 +101,9 @@ export const lessons: Lesson[] = [
       },
       {
         type: "write",
-        prompt:
-          "Write 2–3 sentences about your town or area. Use there is and there are.",
+        prompt: "Write 2–3 sentences about your town or area. Use there is and there are.",
         minWords: 12,
-        sample:
-          "There's a small park near my house. There are two supermarkets and a library.",
+        sample: "There's a small park near my house. There are two supermarkets and a library.",
         id: "a1-places:8",
       },
     ],
@@ -115,7 +121,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "Landmark",
-    objectives: ["Name things in a city", "Say where a place is: on a street, in a square, on the corner", "Use along, over, through and past"],
+    objectives: [
+      "Name things in a city",
+      "Say where a place is: on a street, in a square, on the corner",
+      "Use along, over, through and past",
+    ],
     canDo: "Describe where places are in a city centre",
     grammarTopic: "prepositions",
     cards: [
@@ -124,7 +134,10 @@ export const lessons: Lesson[] = [
           "In a city there are **streets** and **roads**, **squares**, tall **buildings**, and **bridges** over a **river**. The **centre** (US: *center*) is the middle of the city: *in the city centre*.",
           "Use **on** with a street: *The bank is **on** King Street.* Use **in** with a square: *The café is **in** Market Square.* The place where two streets meet is a **corner**: *on the corner of King Street and Park Road*.",
         ],
-        examples: [{ en: "The museum is in the city centre, on the corner of Bridge Street." }, { en: "There's a nice café in the main square." }],
+        examples: [
+          { en: "The museum is in the city centre, on the corner of Bridge Street." },
+          { en: "There's a nice café in the main square." },
+        ],
         ask: [
           mc("The bank is ___ King Street.", ["on", "at", "of"], 0),
           recall("The place where two streets meet", ["corner", "a corner", "the corner"]),
@@ -141,7 +154,10 @@ export const lessons: Lesson[] = [
       {
         explain:
           "Say which way to go: **along** the river (next to it, all the way), **over** the bridge (from one side to the other), **through** the park (in one side and out of the other), **past** the station (you go by it and don't stop).",
-        examples: [{ en: "Walk along the river and go over the bridge." }, { en: "Go through the park and past the museum." }],
+        examples: [
+          { en: "Walk along the river and go over the bridge." },
+          { en: "Go through the park and past the museum." },
+        ],
         ask: [
           mc("You walk next to the river for ten minutes. You walk ___ the river.", ["along", "over", "through"], 0),
           blank("Go ___ the bridge. The station is on the other side of the river.", ["over", "across"]),
@@ -157,7 +173,11 @@ export const lessons: Lesson[] = [
               zh: "博物馆在市中心。",
             },
             "Say that the museum is in the city centre.",
-            ["the museum is in the city centre", "the museum is in the centre of the city", "the museum's in the city centre"],
+            [
+              "the museum is in the city centre",
+              "the museum is in the centre of the city",
+              "the museum's in the city centre",
+            ],
           ),
         ],
       },
@@ -285,11 +305,7 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "conversation",
     icon: "Signpost",
-    objectives: [
-      "Ask how to get somewhere",
-      "Understand simple directions",
-      "Give directions with imperatives",
-    ],
+    objectives: ["Ask how to get somewhere", "Understand simple directions", "Give directions with imperatives"],
     explanation: [
       "Ask politely: **Excuse me, where is the station?** / **How do I get to the museum?** / **Is it far?**",
       "Directions use the imperative (base verb): **Go straight on** (US: **go straight ahead**). **Turn left / right.** **Take the second street on the left.** **Cross the road.**",
@@ -339,11 +355,7 @@ export const lessons: Lesson[] = [
         passage:
           "Go out of the hotel and turn right. Walk straight on for two minutes. At the traffic lights, turn left. The museum is on your right, opposite a big park.",
         prompt: "Where is the museum?",
-        options: [
-          "next to the hotel",
-          "opposite a park",
-          "behind the traffic lights",
-        ],
+        options: ["next to the hotel", "opposite a park", "behind the traffic lights"],
         answer: 1,
         explanation: undefined,
         title: "Directions to the museum",
@@ -353,8 +365,7 @@ export const lessons: Lesson[] = [
         type: "correct",
         sentence: "Excuse me, where the station is?",
         answers: ["Excuse me, where is the station?"],
-        explanation:
-          "In questions with be, the verb comes before the subject: Where is the station?",
+        explanation: "In questions with be, the verb comes before the subject: Where is the station?",
         caseSensitive: undefined,
         id: "a1-directions:7",
       },
@@ -381,11 +392,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "Bus",
-    objectives: [
-      "Name types of transport",
-      "Use by + transport and on foot",
-      "Talk about journeys",
-    ],
+    objectives: ["Name types of transport", "Use by + transport and on foot", "Talk about journeys"],
     explanation: [
       "Transport: **car**, **bus**, **train**, **bike** (bicycle), **taxi** (US also: **cab**), **plane**, **boat**, **underground** (UK, London: **the Tube**; US: **subway**), **tram**.",
       "Use **by** + transport with no article: **by bus**, **by train**, **by car**. But **on foot** = walking.",
@@ -474,7 +481,11 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "conversation",
     icon: "Ticket",
-    objectives: ["Ask for a single or a return ticket", "Ask about the platform and the next train", "Understand ticket prices"],
+    objectives: [
+      "Ask for a single or a return ticket",
+      "Ask about the platform and the next train",
+      "Understand ticket prices",
+    ],
     canDo: "Buy a ticket and find your train",
     cards: [
       {
@@ -484,7 +495,11 @@ export const lessons: Lesson[] = [
         ],
         examples: [{ en: "A single to Manchester, please. — That's £24.50." }],
         ask: [
-          mc("You go to Leeds and come back today. You need …", ["a return ticket", "a single ticket", "a platform"], 0),
+          mc(
+            "You go to Leeds and come back today. You need …",
+            ["a return ticket", "a single ticket", "a platform"],
+            0,
+          ),
           order("A return ticket to Leeds , please ."),
           blank("Two ___ to York, please. (one way)", ["singles", "single tickets"]),
         ],
@@ -494,7 +509,10 @@ export const lessons: Lesson[] = [
           "Ask about the train: **When's the next train to York?** / **Which platform is it?** — **Platform 4.** A **platform** is where you get on the train.",
           "Ask how long: **How long is the journey?** — **About two hours.** A **journey** is when you travel from one place to another.",
         ],
-        examples: [{ en: "When's the next train to Oxford? — At 10:20, from platform 2." }, { en: "How long is the journey? — About forty minutes." }],
+        examples: [
+          { en: "When's the next train to Oxford? — At 10:20, from platform 2." },
+          { en: "How long is the journey? — About forty minutes." },
+        ],
         ask: [
           match(
             [
@@ -540,7 +558,12 @@ export const lessons: Lesson[] = [
               zh: "请给我一张去伦敦的往返票。",
             },
             "Ask for a return ticket to London.",
-            ["a return ticket to london please", "a return to london please", "one return ticket to london please", "one return to london please"],
+            [
+              "a return ticket to london please",
+              "a return to london please",
+              "one return ticket to london please",
+              "one return to london please",
+            ],
           ),
         ],
       },
@@ -560,13 +583,20 @@ export const lessons: Lesson[] = [
     minutes: 7,
     skill: "reading",
     icon: "TriangleAlert",
-    objectives: ["Understand common signs", "Find the entrance, the exit, the toilets and the lift", "Understand No … signs"],
+    objectives: [
+      "Understand common signs",
+      "Find the entrance, the exit, the toilets and the lift",
+      "Understand No … signs",
+    ],
     canDo: "Understand common signs in stations and buildings",
     cards: [
       {
         explain:
           "Signs on doors: **Entrance** is the way in and **Exit** is the way out (UK also: *Way out*). **Push** and **Pull** tell you how to open the door.",
-        examples: [{ en: "Excuse me, where's the exit? — It's over there, on the right." }, { en: "The sign says PULL, not PUSH!" }],
+        examples: [
+          { en: "Excuse me, where's the exit? — It's over there, on the right." },
+          { en: "The sign says PULL, not PUSH!" },
+        ],
         ask: [
           match(
             [
@@ -586,16 +616,27 @@ export const lessons: Lesson[] = [
         examples: [{ en: "The toilets are on the first floor. Take the lift or the stairs." }],
         ask: [
           recall("🛗 It takes you up and down in a building.", ["lift", "a lift", "elevator", "an elevator"]),
-          mc("The café is on the second floor. How do you get there?", ["Take the lift or the stairs.", "Go out of the exit.", "Pull the door."], 0),
+          mc(
+            "The café is on the second floor. How do you get there?",
+            ["Take the lift or the stairs.", "Go out of the exit.", "Pull the door."],
+            0,
+          ),
           blank("Excuse me, where are the ___? 🚻", ["toilets", "toilet", "restrooms"]),
         ],
       },
       {
         explain:
           "**No** + a noun or an *-ing* word means you must not do it: **No smoking**, **No parking**, **No entry**. **Out of order** means it doesn't work: *The lift is out of order.*",
-        examples: [{ en: "NO SMOKING: you can't smoke here." }, { en: "The lift is out of order. Please use the stairs." }],
+        examples: [
+          { en: "NO SMOKING: you can't smoke here." },
+          { en: "The lift is out of order. Please use the stairs." },
+        ],
         ask: [
-          mc('A sign says "No parking". What does it mean?', ["You can't leave your car here.", "You can leave your car here.", "There are no cars here."], 0),
+          mc(
+            'A sign says "No parking". What does it mean?',
+            ["You can't leave your car here.", "You can leave your car here.", "There are no cars here."],
+            0,
+          ),
           reading(
             "Notice\nThe lift is out of order today.\nPlease use the stairs.\nToilets: ground floor, next to the café.",
             "What can't you use today?",
@@ -622,7 +663,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "conversation",
     icon: "Map",
-    objectives: ["Ask for things with Can I have …?", "Ask if you can do something with Can I …?", "Ask for help politely with Could you …?"],
+    objectives: [
+      "Ask for things with Can I have …?",
+      "Ask if you can do something with Can I …?",
+      "Ask for help politely with Could you …?",
+    ],
     canDo: "Ask for things and for help politely",
     cards: [
       {
@@ -631,15 +676,22 @@ export const lessons: Lesson[] = [
         examples: [{ en: "Hello. Can I have a map of the city, please? — Of course. Here you are." }],
         ask: [
           order("Can I have a map , please ?", undefined, ["Please can I have a map ?"]),
-          mc("Where can tourists get a map of the city?", ["at the tourist information office", "at the post office", "at the pharmacy"], 0),
+          mc(
+            "Where can tourists get a map of the city?",
+            ["at the tourist information office", "at the post office", "at the pharmacy"],
+            0,
+          ),
         ],
       },
       {
         explain: [
           "Ask if you can do something with **Can I …?**: *Can I sit here?* / *Can I take a photo?* Answers: **Sure.** / **Yes, of course.** / **Sorry, you can't.**",
-          "After **can**, use the base verb: *Can I **take** a photo?* (not \"Can I to take\").",
+          'After **can**, use the base verb: *Can I **take** a photo?* (not "Can I to take").',
         ],
-        examples: [{ en: "Excuse me, can I sit here? — Sure." }, { en: "Can I take a photo of the bridge? — Yes, of course." }],
+        examples: [
+          { en: "Excuse me, can I sit here? — Sure." },
+          { en: "Can I take a photo of the bridge? — Yes, of course." },
+        ],
         ask: [
           fix("Can I to take a photo?", "Can I take a photo?", "After can, use the base verb: Can I take …?"),
           mc('"Can I sit here?" It\'s OK. You say:', ["Sure.", "Sorry, you can't.", "No, thank you."], 0),
@@ -706,6 +758,10 @@ export const story = unitStory({
     mc("What ticket does Ana buy?", ["a single", "a return", "two singles"], 0),
     mc("Where is the museum?", ["on the corner, opposite a park", "next to the station", "in the main square"], 0),
     mc("The museum is closed today because …", ["it's Monday", "it's late", "it's raining"], 0),
-    mc("What does Ana do at the end?", ["She sits in a café by the river.", "She goes home by taxi.", "She buys a return ticket."], 0),
+    mc(
+      "What does Ana do at the end?",
+      ["She sits in a café by the river.", "She goes home by taxi.", "She buys a return ticket."],
+      0,
+    ),
   ],
 });

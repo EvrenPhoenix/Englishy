@@ -54,10 +54,5 @@ export function renderMarkdown(text: string) {
  * every key the learner types or every word a new reply streams in. */
 export const Markdown = memo(function Markdown({ text }: { text: string }) {
   const html = useMemo(() => renderMarkdown(text), [text]);
-  return (
-    <div
-      className="prose-tutor break-words"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
+  return <div className="prose-tutor break-words" dangerouslySetInnerHTML={{ __html: html }} />;
 });

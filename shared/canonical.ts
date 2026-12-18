@@ -4,6 +4,6 @@
  * digits and hyphens; any other path gets the home page's, so nothing a visitor types ends up in the HTML.
  */
 export function canonicalPath(pathname: string): string {
-  const path = pathname.replace(/\/+$/, '') || '/';
-  return /^(\/[a-z0-9-]+)+$/.test(path) ? path : '/';
+  const path = pathname.replace(/\/+$/, "") || "/";
+  return /^(\/[a-z0-9-]+)+$/.test(path) ? path : "/";
 }

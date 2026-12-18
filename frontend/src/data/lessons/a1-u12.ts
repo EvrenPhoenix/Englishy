@@ -1,4 +1,17 @@
-import { blank, fix, lesson, match, mc, order, reading, recall, spot, story as unitStory, translate, write } from "../lesson-kit.ts";
+import {
+  blank,
+  fix,
+  lesson,
+  match,
+  mc,
+  order,
+  reading,
+  recall,
+  spot,
+  story as unitStory,
+  translate,
+  write,
+} from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 const BAD_DAY =
@@ -20,11 +33,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "grammar",
     icon: "History",
-    objectives: [
-      "Use was and were",
-      "Make negatives and questions in the past",
-      "Use past time expressions",
-    ],
+    objectives: ["Use was and were", "Make negatives and questions in the past", "Use past time expressions"],
     explanation: [
       "The past of *be*: **I / he / she / it was** · **you / we / they were**.",
       "Negative: **wasn't** (was not), **weren't** (were not). Question: **Was** it good? **Were** you at home?",
@@ -180,11 +189,7 @@ export const lessons: Lesson[] = [
       {
         type: "correct",
         sentence: "I am go to market yesterday.",
-        answers: [
-          "I went to the market yesterday.",
-          "I went to market yesterday.",
-          "Yesterday I went to the market.",
-        ],
+        answers: ["I went to the market yesterday.", "I went to market yesterday.", "Yesterday I went to the market."],
         explanation: "For a finished past action we use the past simple: went.",
         caseSensitive: undefined,
         id: "a1-past-simple:6",
@@ -201,11 +206,7 @@ export const lessons: Lesson[] = [
         passage:
           "Last Saturday, Hana visited her grandparents. She took the train in the morning and arrived at eleven. They had lunch in the garden. In the afternoon, they looked at old photos. Hana didn't want to leave!",
         prompt: "What did they do in the afternoon?",
-        options: [
-          "They had lunch.",
-          "They looked at old photos.",
-          "They took the train.",
-        ],
+        options: ["They had lunch.", "They looked at old photos.", "They took the train."],
         answer: 1,
         explanation: undefined,
         title: "Hana's weekend",
@@ -215,8 +216,7 @@ export const lessons: Lesson[] = [
         type: "write",
         prompt: "Write 3 sentences about what you did yesterday.",
         minWords: 12,
-        sample:
-          "Yesterday I got up early. I went to work by bus. In the evening, I cooked dinner and watched a film.",
+        sample: "Yesterday I got up early. I went to work by bus. In the evening, I cooked dinner and watched a film.",
         id: "a1-past-simple:9",
       },
     ],
@@ -236,7 +236,11 @@ export const lessons: Lesson[] = [
     skill: "grammar",
     icon: "RotateCcw",
     grammarTopic: "past-tenses",
-    objectives: ["Learn ten more irregular past forms", "Use them to talk about your week", "Remember that put stays put"],
+    objectives: [
+      "Learn ten more irregular past forms",
+      "Use them to talk about your week",
+      "Remember that put stays put",
+    ],
     canDo: "Use common irregular verbs to say what happened",
     cards: [
       {
@@ -270,7 +274,12 @@ export const lessons: Lesson[] = [
           blank("I ___ (lose) my phone at the station yesterday.", "lost"),
           spot("We flyed to Paris last month.", "flyed", "flew", "fly → flew: it's irregular."),
           fix("I forgetted his name.", "I forgot his name.", "forget → forgot."),
-          mc("Last night I ___ the milk in the fridge.", ["put", "putted", "puts"], 0, "put → put: the past is the same."),
+          mc(
+            "Last night I ___ the milk in the fridge.",
+            ["put", "putted", "puts"],
+            0,
+            "put → put: the past is the same.",
+          ),
           recall("🧠 The opposite of forget", "remember"),
         ],
       },
@@ -326,7 +335,11 @@ export const lessons: Lesson[] = [
     skill: "grammar",
     icon: "MessageSquareMore",
     grammarTopic: "questions",
-    objectives: ["Ask where, what, when and who questions in the past", "Ask How was it? and answer", "React: That sounds great! Oh no!"],
+    objectives: [
+      "Ask where, what, when and who questions in the past",
+      "Ask How was it? and answer",
+      "React: That sounds great! Oh no!",
+    ],
     canDo: "Ask questions about the past and react to the answers",
     cards: [
       {
@@ -355,7 +368,10 @@ export const lessons: Lesson[] = [
           "Ask **How was it?** — *It was **amazing** / **wonderful** / **great** / **good** / OK / **bad** / **terrible** / **awful**.* With *was* and *were* there's no *did*: *How **was** the film? How **were** your exams?*",
           "**amazing**, **wonderful** and **great** mean very good. **terrible** and **awful** mean very bad. They're already strong, so don't say *very amazing*.",
         ],
-        examples: [{ en: "How was the concert? — It was amazing!" }, { en: "How was your day? — Terrible. I lost my wallet." }],
+        examples: [
+          { en: "How was the concert? — It was amazing!" },
+          { en: "How was your day? — Terrible. I lost my wallet." },
+        ],
         ask: [
           mc("How ___ the party?", ["was", "did", "were"], 0),
           mc("Which word means very bad?", ["awful", "wonderful", "great"], 0),
@@ -415,7 +431,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "conversation",
     icon: "Popcorn",
-    objectives: ["Talk about weekend activities", "Use go out, stay in and go shopping in the past", "Answer and ask back: How about you?"],
+    objectives: [
+      "Talk about weekend activities",
+      "Use go out, stay in and go shopping in the past",
+      "Answer and ask back: How about you?",
+    ],
     canDo: "Tell a colleague what you did at the weekend",
     cards: [
       {
@@ -449,9 +469,18 @@ export const lessons: Lesson[] = [
           { en: "What did you do at the weekend? — Nothing much. I chatted with my sister on the phone." },
         ],
         ask: [
-          mc("What did you do at the weekend?", ["Nothing much. I stayed in.", "I'm going to the cinema.", "Yes, I do."], 0),
+          mc(
+            "What did you do at the weekend?",
+            ["Nothing much. I stayed in.", "I'm going to the cinema.", "Yes, I do."],
+            0,
+          ),
           order("What did you do at the weekend ?"),
-          spot("I stayed in and chat with my sister.", "chat", "chatted", "Use the past for both verbs: stayed and chatted (chat → chatted, with two t's)."),
+          spot(
+            "I stayed in and chat with my sister.",
+            "chat",
+            "chatted",
+            "Use the past for both verbs: stayed and chatted (chat → chatted, with two t's).",
+          ),
           reading(
             "Tom: Hi, Sara! Did you have a good weekend?\nSara: Yes, thanks! On Saturday I went shopping with my mum, and on Sunday we had a barbecue in the garden.\nTom: That sounds lovely!\nSara: How about you?\nTom: Nothing much. I stayed in and watched football.",
             "What did Tom do at the weekend?",
@@ -518,7 +547,10 @@ export const lessons: Lesson[] = [
           "Big events in a **life**: be born → **grow up** → go to school → **graduate** from university → get a job → **get married** → have children → **retire**.",
           "Use the past simple and **in** + year: *I **was born in** 1998. I **grew up** in a small town. She **graduated in** 2020.*",
         ],
-        examples: [{ en: "My mother was born in 1970 and grew up in a small village." }, { en: "My grandparents got married in 1965." }],
+        examples: [
+          { en: "My mother was born in 1970 and grew up in a small village." },
+          { en: "My grandparents got married in 1965." },
+        ],
         ask: [
           match(
             [
@@ -547,9 +579,7 @@ export const lessons: Lesson[] = [
         ],
       },
       {
-        explain: [
-          "A life story moves through time: *In 1960… · When she was 22… · Later… · Ten years later…*",
-        ],
+        explain: ["A life story moves through time: *In 1960… · When she was 22… · Later… · Ten years later…*"],
         ask: [
           reading(
             "Rosa Lima was born in 1940 in a small village by the sea. She grew up with five brothers and sisters. When she was 22, she moved to the city and became a teacher. She got married in 1968 and had two children. In her free time, she wrote stories for children, and her books became famous. She retired in 2000 and died in 2019, but children still read her stories today.",
@@ -559,7 +589,11 @@ export const lessons: Lesson[] = [
             undefined,
             "The life of Rosa Lima",
           ),
-          mc("Put the events in order: A. She retired. B. She grew up. C. She got married.", ["B, C, A", "C, B, A", "A, B, C"], 0),
+          mc(
+            "Put the events in order: A. She retired. B. She grew up. C. She got married.",
+            ["B, C, A", "C, B, A", "A, B, C"],
+            0,
+          ),
           write(
             "Write 3 sentences about the life of someone in your family. Use was born, grew up and got married.",
             12,
@@ -583,7 +617,11 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "reading",
     icon: "ScrollText",
-    objectives: ["Put a story in order with first, then, after that and in the end", "Use suddenly, luckily and unfortunately", "Ask What happened?"],
+    objectives: [
+      "Put a story in order with first, then, after that and in the end",
+      "Use suddenly, luckily and unfortunately",
+      "Ask What happened?",
+    ],
     canDo: "Tell a short story about something that happened to you",
     cards: [
       {
@@ -591,7 +629,9 @@ export const lessons: Lesson[] = [
           "Tell a **story** in order: **First**, … **Then** … **After that**, … **In the end**, …",
           "**in the end** = after a lot of things happened, often after a problem: *The train was late, but **in the end** we arrived.*",
         ],
-        examples: [{ en: "First, we had breakfast. Then we went to the station. After that, we took the train to the sea." }],
+        examples: [
+          { en: "First, we had breakfast. Then we went to the station. After that, we took the train to the sea." },
+        ],
         ask: [
           mc("We waited for two hours, but ___ the bus came.", ["in the end", "first", "after that"], 0),
           order("After that , we went to the museum .", undefined, ["We went to the museum after that ."]),
@@ -653,7 +693,11 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "vocabulary",
     icon: "TreePalm",
-    objectives: ["Name holiday places: the sea, the mountains, an island", "Ask and answer questions about a holiday", "Write about your last holiday"],
+    objectives: [
+      "Name holiday places: the sea, the mountains, an island",
+      "Ask and answer questions about a holiday",
+      "Write about your last holiday",
+    ],
     canDo: "Describe a holiday you had",
     cards: [
       {
@@ -672,7 +716,11 @@ export const lessons: Lesson[] = [
             ],
             "Match the words and their meanings.",
           ),
-          fix("We went to abroad last year.", ["We went abroad last year.", "Last year we went abroad."], "No to before abroad: We went abroad."),
+          fix(
+            "We went to abroad last year.",
+            ["We went abroad last year.", "Last year we went abroad."],
+            "No to before abroad: We went abroad.",
+          ),
           mc("Where did you stay?", ["In a hotel near the sea.", "For two weeks.", "By plane."], 0),
         ],
       },
@@ -681,7 +729,10 @@ export const lessons: Lesson[] = [
           "Before a trip, you **pack** your **suitcase**. On holiday you can go **sightseeing**, swim in the sea, walk in the mountains and buy **souvenirs**.",
           "Ask about a holiday: **Where did you go? · How long did you stay? · How was the weather? · What did you do?**",
         ],
-        examples: [{ en: "We went sightseeing every day, and I bought souvenirs for my family." }, { en: "How long did you stay? — Ten days." }],
+        examples: [
+          { en: "We went sightseeing every day, and I bought souvenirs for my family." },
+          { en: "How long did you stay? — Ten days." },
+        ],
         ask: [
           blank("I ___ my suitcase the night before the flight.", "packed"),
           mc("A ___ is a small thing you buy on holiday to remember the place.", ["souvenir", "suitcase", "ticket"], 0),
@@ -733,7 +784,19 @@ export const lessons: Lesson[] = [
       "stay in a hotel · go sightseeing · buy souvenirs · pack a suitcase",
       "Where did you go? · How long did you stay? · How was the weather?",
     ],
-    vocab: ["holiday", "abroad", "sea", "mountain", "island", "lake", "hotel", "sightseeing", "souvenir", "suitcase", "pack"],
+    vocab: [
+      "holiday",
+      "abroad",
+      "sea",
+      "mountain",
+      "island",
+      "lake",
+      "hotel",
+      "sightseeing",
+      "souvenir",
+      "suitcase",
+      "pack",
+    ],
   }),
 ];
 
@@ -757,8 +820,16 @@ export const story = unitStory({
   questions: [
     mc("Where did Nadia go on Saturday?", ["to the sea", "to the mountains", "to a football match"], 0),
     mc("Where were the tickets?", ["in her sister's pocket", "at home", "in Nadia's bag"], 0),
-    mc("What did they do when it started to rain?", ["They went into a café.", "They took the train home.", "They swam in the sea."], 0),
+    mc(
+      "What did they do when it started to rain?",
+      ["They went into a café.", "They took the train home.", "They swam in the sea."],
+      0,
+    ),
     mc("What did Nadia do on Sunday?", ["She stayed in and slept.", "She went shopping.", "She watched a match."], 0),
-    mc("What did Leo do at the weekend?", ["He stayed in and watched football.", "He went to the sea.", "He had a barbecue."], 0),
+    mc(
+      "What did Leo do at the weekend?",
+      ["He stayed in and watched football.", "He went to the sea.", "He had a barbecue."],
+      0,
+    ),
   ],
 });

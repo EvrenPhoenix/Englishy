@@ -25,8 +25,7 @@ async function check(browser, base, name) {
     });
     page.on("request", (r) => {
       const u = new URL(r.url());
-      if (u.pathname.startsWith("/api/"))
-        api.push([r.method(), u.pathname + u.search, r.postData()]);
+      if (u.pathname.startsWith("/api/")) api.push([r.method(), u.pathname + u.search, r.postData()]);
     });
     await seedSavedProfile(page, base, "light", "en");
     const before = await snapshotProfile(page);
@@ -96,8 +95,7 @@ async function check(browser, base, name) {
     }
     await ctx.setOffline(true);
     await page.waitForFunction(() => !navigator.onLine);
-    if (name !== "Landing")
-      await page.getByText(/^You are offline\. Lessons/).waitFor();
+    if (name !== "Landing") await page.getByText(/^You are offline\. Lessons/).waitFor();
     if (name === "ProgressPage") await btn("Show as table").click();
     if (name === "GrammarPage") await btn("Sentences").click();
     await save();
@@ -118,21 +116,12 @@ try {
     assert.ok(Object.hasOwn(routes, name), "Unknown page: " + name);
     const live = await check(
       browser,
-      process.env.REFERENCE_URL ??
-        "https://englishy.assistant-service.workers.dev",
+      process.env.REFERENCE_URL ?? "https://englishy.assistant-service.workers.dev",
       name,
     );
-    const local = await check(
-      browser,
-      process.env.FRONTEND_URL ?? "http://127.0.0.1:4173",
-      name,
-    );
+    const local = await check(browser, process.env.FRONTEND_URL ?? "http://127.0.0.1:4173", name);
     assert.deepEqual(local, live, name);
-    console.log(
-      name,
-      live.states.length,
-      "matching interaction states; saved profile preserved",
-    );
+    console.log(name, live.states.length, "matching interaction states; saved profile preserved");
   }
 } finally {
   await browser.close();

@@ -41,13 +41,10 @@ export function mergeLessons(
       if (!current) return row;
       // Older local rows may predate updatedAt/lastScore; then the backup's attempt wins.
       const localIsNewer =
-        current.updatedAt !== undefined &&
-        current.lastScore !== undefined &&
-        current.updatedAt > row.updatedAt;
+        current.updatedAt !== undefined && current.lastScore !== undefined && current.updatedAt > row.updatedAt;
       // Completion is permanent: a lesson completed on either side stays completed, from the earlier completion.
       const completed = row.status === "completed" || current.status === "completed";
-      const completedAt =
-        [row.completedAt, current.completedAt].filter((at): at is string => !!at).sort()[0] ?? null;
+      const completedAt = [row.completedAt, current.completedAt].filter((at): at is string => !!at).sort()[0] ?? null;
       return {
         ...row,
         status: completed ? "completed" : "started",
@@ -55,12 +52,8 @@ export function mergeLessons(
         bestScore: Math.max(row.bestScore, current.bestScore ?? 0),
         attempts: Math.max(row.attempts, current.attempts ?? 0),
         startedAt:
-          current.startedAt !== undefined && current.startedAt < row.startedAt
-            ? current.startedAt
-            : row.startedAt,
-        ...(localIsNewer
-          ? { lastScore: current.lastScore!, updatedAt: current.updatedAt! }
-          : {}),
+          current.startedAt !== undefined && current.startedAt < row.startedAt ? current.startedAt : row.startedAt,
+        ...(localIsNewer ? { lastScore: current.lastScore!, updatedAt: current.updatedAt! } : {}),
       };
     });
 }

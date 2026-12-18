@@ -1,4 +1,17 @@
-import { blank, fix, lesson, match, mc, order, reading, recall, spot, story as unitStory, translate, write } from "../lesson-kit.ts";
+import {
+  blank,
+  fix,
+  lesson,
+  match,
+  mc,
+  order,
+  reading,
+  recall,
+  spot,
+  story as unitStory,
+  translate,
+  write,
+} from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 const EMAIL =
@@ -39,7 +52,10 @@ export const lessons: Lesson[] = [
       {
         explain:
           "Describe your home with **has** and **there is / there are**: *My flat **has** three rooms. **There's** a big kitchen, but **there isn't** a garden.*",
-        examples: [{ en: "Our house has three bedrooms and a big garden." }, { en: "Is there a bath? — No, there's only a shower." }],
+        examples: [
+          { en: "Our house has three bedrooms and a big garden." },
+          { en: "Is there a bath? — No, there's only a shower." },
+        ],
         ask: [
           blank("My flat ___ two bedrooms.", "has"),
           mc("___ there a garden? — No, there isn't.", ["Is", "Are", "Has"], 0),
@@ -55,7 +71,12 @@ export const lessons: Lesson[] = [
               zh: "我家有两个卧室。",
             },
             "Say that your house has two bedrooms.",
-            ["my house has two bedrooms", "my house has got two bedrooms", "there are two bedrooms in my house", "my home has two bedrooms"],
+            [
+              "my house has two bedrooms",
+              "my house has got two bedrooms",
+              "there are two bedrooms in my house",
+              "my home has two bedrooms",
+            ],
           ),
         ],
       },
@@ -84,7 +105,10 @@ export const lessons: Lesson[] = [
           "In the living room: a **sofa**, an **armchair**, a **lamp** and a **shelf** for books. In the bedroom: a bed, a **wardrobe** (US: *closet*) for clothes and a **mirror**. In the kitchen: **cupboards** for cups, plates and food.",
           "Every room has a **door**, and most rooms have a **window**.",
         ],
-        examples: [{ en: "There's a big sofa and two armchairs in the living room." }, { en: "My clothes are in the wardrobe." }],
+        examples: [
+          { en: "There's a big sofa and two armchairs in the living room." },
+          { en: "My clothes are in the wardrobe." },
+        ],
         ask: [
           match(
             [
@@ -120,7 +144,12 @@ export const lessons: Lesson[] = [
               zh: "沙发旁边有一盏灯。",
             },
             "Say that there's a lamp next to the sofa.",
-            ["there's a lamp next to the sofa", "a lamp is next to the sofa", "the lamp is next to the sofa", "there's a lamp beside the sofa"],
+            [
+              "there's a lamp next to the sofa",
+              "a lamp is next to the sofa",
+              "the lamp is next to the sofa",
+              "there's a lamp beside the sofa",
+            ],
           ),
         ],
       },
@@ -140,7 +169,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "conversation",
     icon: "MapPinHouse",
-    objectives: ["Say where you live: a city, a town or a village", "Use upstairs and downstairs", "Say what your home is like"],
+    objectives: [
+      "Say where you live: a city, a town or a village",
+      "Use upstairs and downstairs",
+      "Say what your home is like",
+    ],
     canDo: "Say where you live and what your home is like",
     cards: [
       {
@@ -148,10 +181,16 @@ export const lessons: Lesson[] = [
           "**Where do you live?** — **I live in** a big city / a small **town** / a **village** (a very small town in the country). *I live **in** London. I live **on** King Street.*",
           "In a house, **upstairs** is on a higher floor and **downstairs** is on a lower floor: *The bedrooms are upstairs. The kitchen is downstairs.*",
         ],
-        examples: [{ en: "I live in a small village near Oxford." }, { en: "The bathroom is upstairs, next to my bedroom." }],
+        examples: [
+          { en: "I live in a small village near Oxford." },
+          { en: "The bathroom is upstairs, next to my bedroom." },
+        ],
         ask: [
           mc("A very small town in the country is a …", ["village", "city", "square"], 0),
-          blank("The kitchen is on the ground floor and the bedrooms are on the first floor. The bedrooms are ___.", "upstairs"),
+          blank(
+            "The kitchen is on the ground floor and the bedrooms are on the first floor. The bedrooms are ___.",
+            "upstairs",
+          ),
           order("I live in a flat in the city centre .", undefined, ["I live in the city centre in a flat ."]),
         ],
       },
@@ -160,7 +199,10 @@ export const lessons: Lesson[] = [
           "Ask: **What's your home like?** Answer: *It's small but **comfortable**. It has a **balcony**.*",
           "Describe the street: **quiet** (with very little noise) or **noisy** (with a lot of noise).",
         ],
-        examples: [{ en: "What's your flat like? — It's small, but it's very comfortable." }, { en: "Our street is noisy in the day but quiet at night." }],
+        examples: [
+          { en: "What's your flat like? — It's small, but it's very comfortable." },
+          { en: "Our street is noisy in the day but quiet at night." },
+        ],
         ask: [
           match(
             [
@@ -203,7 +245,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "UsersRound",
-    objectives: ["Name more people in your family", "Say who is who: my mother's sister", "Ask about family: Are you married?"],
+    objectives: [
+      "Name more people in your family",
+      "Say who is who: my mother's sister",
+      "Ask about family: Are you married?",
+    ],
     canDo: "Talk about the people in your family",
     cards: [
       {
@@ -211,7 +257,10 @@ export const lessons: Lesson[] = [
           "Your mother's or father's sister is your **aunt**, and their brother is your **uncle**. The children of your aunts and uncles are your **cousins**.",
           "Your brother's or sister's son is your **nephew**, and their daughter is your **niece**.",
         ],
-        examples: [{ en: "My aunt Sara is my mother's sister." }, { en: "I have six cousins, and they all live in Lagos." }],
+        examples: [
+          { en: "My aunt Sara is my mother's sister." },
+          { en: "I have six cousins, and they all live in Lagos." },
+        ],
         ask: [
           match(
             [
@@ -231,11 +280,18 @@ export const lessons: Lesson[] = [
           "Your grandmother and grandfather are your **grandparents**. You and your cousins are their **grandchildren**.",
           "**Married** means with a husband or a wife: *My aunt is married to Paul.* Ask: **Are you married?** — *Yes, I am.* / *No, I'm not.* **Do you have any children?**",
         ],
-        examples: [{ en: "My grandparents have eight grandchildren." }, { en: "Are you married? — Yes, my wife's name is Lina." }],
+        examples: [
+          { en: "My grandparents have eight grandchildren." },
+          { en: "Are you married? — Yes, my wife's name is Lina." },
+        ],
         ask: [
           blank("My father's parents are my ___.", "grandparents"),
           mc("Are you ___? — Yes, my husband's name is Ali.", ["married", "a cousin", "a nephew"], 0),
-          fix("My brother have two childs.", ["My brother has two children.", "My brother has got two children."], "He has … · one child, two children."),
+          fix(
+            "My brother have two childs.",
+            ["My brother has two children.", "My brother has got two children."],
+            "He has … · one child, two children.",
+          ),
           translate(
             {
               hi: "मेरे दादा-दादी एक गाँव में रहते हैं।",
@@ -268,7 +324,11 @@ export const lessons: Lesson[] = [
     skill: "vocabulary",
     icon: "ScanFace",
     grammarTopic: "adjectives",
-    objectives: ["Ask what people look like", "Describe people: tall, short, slim", "Describe hair: long, curly, blond"],
+    objectives: [
+      "Ask what people look like",
+      "Describe people: tall, short, slim",
+      "Describe hair: long, curly, blond",
+    ],
     canDo: "Describe what people look like",
     cards: [
       {
@@ -314,7 +374,14 @@ export const lessons: Lesson[] = [
               zh: "她的头发又长又黑。",
             },
             "Say that she has long, dark hair.",
-            ["she has long dark hair", "she's got long dark hair", "she has got long dark hair", "her hair is long and dark", "she has long black hair", "her hair is long and black"],
+            [
+              "she has long dark hair",
+              "she's got long dark hair",
+              "she has got long dark hair",
+              "her hair is long and dark",
+              "she has long black hair",
+              "her hair is long and black",
+            ],
           ),
         ],
       },
@@ -334,7 +401,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "HeartHandshake",
-    objectives: ["Ask what people are like", "Describe character: kind, funny, shy", "Use very, really, quite and a bit"],
+    objectives: [
+      "Ask what people are like",
+      "Describe character: kind, funny, shy",
+      "Use very, really, quite and a bit",
+    ],
     canDo: "Say what people are like",
     cards: [
       {
@@ -342,7 +413,10 @@ export const lessons: Lesson[] = [
           "**What's she like?** asks about character: *She's **kind** and **friendly**.* But **What does she look like?** asks about looks: *She's tall.*",
           "More words: **funny** (makes you laugh), **shy** (quiet with new people), **clever** (learns fast; US also *smart*), **lazy** (doesn't want to work), **hard-working** (works a lot), **polite** (says please and thank you).",
         ],
-        examples: [{ en: "What's your new teacher like? — She's really friendly." }, { en: "My cousin is clever, but he's a bit lazy." }],
+        examples: [
+          { en: "What's your new teacher like? — She's really friendly." },
+          { en: "My cousin is clever, but he's a bit lazy." },
+        ],
         ask: [
           mc("What's your brother like?", ["He's very funny.", "He's tall and slim.", "He likes pizza."], 0),
           match(
@@ -363,7 +437,12 @@ export const lessons: Lesson[] = [
         examples: [{ en: "Our neighbours are really kind." }, { en: "I'm a bit shy with new people." }],
         ask: [
           mc("He makes everyone laugh. He's …", ["funny", "shy", "lazy"], 0),
-          mc("Which one sounds right?", ["He's a bit lazy.", "He's a bit kind.", "He's a bit friendly."], 0, "Use a bit for bad things."),
+          mc(
+            "Which one sounds right?",
+            ["He's a bit lazy.", "He's a bit kind.", "He's a bit friendly."],
+            0,
+            "Use a bit for bad things.",
+          ),
           translate(
             {
               hi: "मेरी दादी बहुत दयालु हैं।",
@@ -375,7 +454,12 @@ export const lessons: Lesson[] = [
               zh: "我奶奶很善良。",
             },
             "Say that your grandmother is very kind.",
-            ["my grandmother is very kind", "my grandma is very kind", "my granny is very kind", "my grandmother is really kind"],
+            [
+              "my grandmother is very kind",
+              "my grandma is very kind",
+              "my granny is very kind",
+              "my grandmother is really kind",
+            ],
           ),
         ],
       },
@@ -421,7 +505,10 @@ export const lessons: Lesson[] = [
       {
         explain:
           "Say who and how often: *I **clean** the kitchen every week. My brother never **does the dishes**!* Ask: **Who does the housework in your home?** — *We all help.*",
-        examples: [{ en: "Who does the dishes in your house? — My dad does." }, { en: "How often do you vacuum? — Every Saturday." }],
+        examples: [
+          { en: "Who does the dishes in your house? — My dad does." },
+          { en: "How often do you vacuum? — Every Saturday." },
+        ],
         ask: [
           mc("How often do you clean your room?", ["Every week.", "In the kitchen.", "Yes, I do."], 0),
           order("Can you take out the rubbish , please ?"),
@@ -436,7 +523,13 @@ export const lessons: Lesson[] = [
               zh: "我每个星期天整理房间。",
             },
             "Say that you tidy your room every Sunday.",
-            ["i tidy my room every sunday", "every sunday i tidy my room", "i tidy up my room every sunday", "i tidy my bedroom every sunday", "i clean my room every sunday"],
+            [
+              "i tidy my room every sunday",
+              "every sunday i tidy my room",
+              "i tidy up my room every sunday",
+              "i tidy my bedroom every sunday",
+              "i clean my room every sunday",
+            ],
           ),
         ],
       },
@@ -473,11 +566,35 @@ export const lessons: Lesson[] = [
       {
         explain:
           "Words for a new home: you **share** a flat with **flatmates** (US: *roommates*), you pay **rent** every month, and the **view** is what you can see from the window.",
-        examples: [{ en: "I share a flat with two flatmates." }, { en: "There's a great view of the river from my room." }],
+        examples: [
+          { en: "I share a flat with two flatmates." },
+          { en: "There's a great view of the river from my room." },
+        ],
         ask: [
-          reading(EMAIL, "Who does Sofia live with?", ["two flatmates", "her family", "her aunt"], 0, undefined, "My new flat"),
-          reading(EMAIL, "What can Sofia see from the balcony?", ["a park", "a river", "the station"], 0, undefined, "My new flat"),
-          reading(EMAIL, "Why is the rent quite expensive?", ["The flat is in the city centre.", "The flat is very big.", "The flat has a garden."], 0, undefined, "My new flat"),
+          reading(
+            EMAIL,
+            "Who does Sofia live with?",
+            ["two flatmates", "her family", "her aunt"],
+            0,
+            undefined,
+            "My new flat",
+          ),
+          reading(
+            EMAIL,
+            "What can Sofia see from the balcony?",
+            ["a park", "a river", "the station"],
+            0,
+            undefined,
+            "My new flat",
+          ),
+          reading(
+            EMAIL,
+            "Why is the rent quite expensive?",
+            ["The flat is in the city centre.", "The flat is very big.", "The flat has a garden."],
+            0,
+            undefined,
+            "My new flat",
+          ),
         ],
       },
       {
@@ -520,10 +637,22 @@ export const story = unitStory({
   ],
   questions: [
     mc("What is downstairs from Emma's flat?", ["a café", "a bank", "a garden"], 0),
-    mc("What is in Kenji's bedroom?", ["a bed, a wardrobe and a desk", "a sofa and a lamp", "two beds and a mirror"], 0),
+    mc(
+      "What is in Kenji's bedroom?",
+      ["a bed, a wardrobe and a desk", "a sofa and a lamp", "two beds and a mirror"],
+      0,
+    ),
     mc("When is it noisy?", ["in the morning", "at night", "at the weekend"], 0),
     mc("Who is the tall man with the beard?", ["Emma's uncle", "Emma's father", "Emma's cousin"], 0),
     mc("Who is the girl with long, blond hair?", ["Emma", "Emma's cousin", "Emma's aunt"], 0),
-    mc("What housework does Kenji say yes to?", ["taking out the rubbish and doing the dishes", "cleaning the kitchen and the bathroom", "vacuuming the living room"], 0),
+    mc(
+      "What housework does Kenji say yes to?",
+      [
+        "taking out the rubbish and doing the dishes",
+        "cleaning the kitchen and the bathroom",
+        "vacuuming the living room",
+      ],
+      0,
+    ),
   ],
 });

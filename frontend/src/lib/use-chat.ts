@@ -51,11 +51,7 @@ export function useChat(
           ...history,
           {
             role: "assistant",
-            content:
-              text.trim() +
-              (result.finishReason === "length"
-                ? `\n\n*(${translate("chat.shortened")})*`
-                : ""),
+            content: text.trim() + (result.finishReason === "length" ? `\n\n*(${translate("chat.shortened")})*` : ""),
             at: new Date().toISOString(),
           },
         ];
@@ -75,11 +71,7 @@ export function useChat(
           setMessages(next);
           changed.current?.(next);
         } else if (!stopped)
-          setError(
-            err instanceof Error && err.message === "empty"
-              ? translate("ai.noReply")
-              : aiErrorMessage(err),
-          );
+          setError(err instanceof Error && err.message === "empty" ? translate("ai.noReply") : aiErrorMessage(err));
       } finally {
         setStreaming(null);
         controller.current = null;
@@ -89,10 +81,7 @@ export function useChat(
   );
   const send = useCallback(
     (content: string) => {
-      const next: ChatMessage[] = [
-        ...messages,
-        { role: "user", content, at: new Date().toISOString() },
-      ];
+      const next: ChatMessage[] = [...messages, { role: "user", content, at: new Date().toISOString() }];
       setMessages(next);
       changed.current?.(next);
       void reply(next);

@@ -17,11 +17,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "Hash",
-    objectives: [
-      "Count from 0 to 20",
-      "Say your age",
-      "Understand numbers when you hear them",
-    ],
+    objectives: ["Count from 0 to 20", "Say your age", "Understand numbers when you hear them"],
     explanation: [
       '**0** zero (also "oh" in phone numbers) · **1** one · **2** two · **3** three · **4** four · **5** five · **6** six · **7** seven · **8** eight · **9** nine · **10** ten',
       "**11** eleven · **12** twelve · **13** thirteen · **14** fourteen · **15** fifteen · **16** sixteen · **17** seventeen · **18** eighteen · **19** nineteen · **20** twenty",
@@ -108,11 +104,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "Calculator",
-    objectives: [
-      "Count in tens to 100",
-      "Say numbers like 34 and 99",
-      "Understand simple prices",
-    ],
+    objectives: ["Count in tens to 100", "Say numbers like 34 and 99", "Understand simple prices"],
     explanation: [
       "Tens: **20** twenty · **30** thirty · **40** forty · **50** fifty · **60** sixty · **70** seventy · **80** eighty · **90** ninety · **100** one hundred",
       'Note the spelling: **forty** (not "fourty").',
@@ -199,13 +191,18 @@ export const lessons: Lesson[] = [
     cards: [
       {
         explain: [
-          'Say a **phone number** one number at a time. For **0**, people often say **oh**; you can also say **zero**.',
+          "Say a **phone number** one number at a time. For **0**, people often say **oh**; you can also say **zero**.",
           'When the same number comes twice, say **double**: *55* is "double five".',
         ],
         examples: [{ en: "My number is 07944 621: oh seven nine double four, six two one." }],
         ask: [
           mc("In a phone number, people often say 0 as …", ['"oh"', '"of"', '"one"'], 0, 'Say "oh" or "zero".'),
-          mc("How do you say 33 in a phone number?", ["double three", "thirty-three", "three three three"], 0, "Two of the same number: double three."),
+          mc(
+            "How do you say 33 in a phone number?",
+            ["double three", "thirty-three", "three three three"],
+            0,
+            "Two of the same number: double three.",
+          ),
           blank("0123 = ___ one two three", ["oh", "zero"]),
         ],
       },
@@ -226,7 +223,12 @@ export const lessons: Lesson[] = [
               zh: "你的电话号码是多少？",
             },
             "Ask someone for their phone number.",
-            ["what's your phone number", "what's your mobile number", "what's your number", "can i have your phone number"],
+            [
+              "what's your phone number",
+              "what's your mobile number",
+              "what's your number",
+              "can i have your phone number",
+            ],
           ),
         ],
       },
@@ -264,11 +266,7 @@ export const lessons: Lesson[] = [
     minutes: 6,
     skill: "vocabulary",
     icon: "Palette",
-    objectives: [
-      "Name common colours",
-      "Put a colour before a noun",
-      'Ask "What colour is it?"',
-    ],
+    objectives: ["Name common colours", "Put a colour before a noun", 'Ask "What colour is it?"'],
     explanation: [
       "Common colours: **red**, **blue**, **green**, **yellow**, **orange**, **purple**, **pink**, **brown**, **black**, **white**, **grey** (US: **gray**).",
       'The colour comes **before** the thing: **a red car**, **blue eyes**. Not "a car red".',
@@ -361,11 +359,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "Backpack",
-    objectives: [
-      "Name common objects",
-      "Use this and that",
-      'Ask "What is this?"',
-    ],
+    objectives: ["Name common objects", "Use this and that", 'Ask "What is this?"'],
     explanation: [
       "Common objects: **a phone**, **a key**, **a bag**, **a book**, **a pen**, **a table**, **a chair**, **a cup**, **a bottle**, **an umbrella**.",
       "Use **this** for something near you, and **that** for something far from you.",
@@ -398,12 +392,7 @@ export const lessons: Lesson[] = [
       {
         type: "recall",
         clue: "☂️ What is this?",
-        answers: [
-          "an umbrella",
-          "umbrella",
-          "it's an umbrella",
-          "it is an umbrella",
-        ],
+        answers: ["an umbrella", "umbrella", "it's an umbrella", "it is an umbrella"],
         hint: undefined,
         id: "pa1-objects:2",
       },
@@ -452,11 +441,7 @@ export const lessons: Lesson[] = [
         id: "pa1-objects:7",
       },
     ],
-    review: [
-      "this = near · that = far",
-      "What's this? — It's a/an …",
-      "an + vowel sound: an apple, an umbrella",
-    ],
+    review: ["this = near · that = far", "What's this? — It's a/an …", "an + vowel sound: an apple, an umbrella"],
     grammarTopic: "articles",
   },
   lesson({
@@ -467,7 +452,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "School",
-    objectives: ["Name things in a classroom", "Understand instructions like Open your book", "Find a page by its number"],
+    objectives: [
+      "Name things in a classroom",
+      "Understand instructions like Open your book",
+      "Find a page by its number",
+    ],
     canDo: "Name classroom things and follow simple instructions",
     nativeTip: {
       hi: "कक्षा के निर्देश क्रिया (verb) से शुरू होते हैं: Open your book. Write your name. Listen. पेज नंबर के लिए: Open your book at page 12।",
@@ -493,7 +482,12 @@ export const lessons: Lesson[] = [
             ],
             "Match the picture to the word.",
           ),
-          recall("The big flat thing on the wall. The teacher writes on it.", ["board", "a board", "the board", "whiteboard"]),
+          recall("The big flat thing on the wall. The teacher writes on it.", [
+            "board",
+            "a board",
+            "the board",
+            "whiteboard",
+          ]),
         ],
       },
       {
@@ -542,7 +536,20 @@ export const lessons: Lesson[] = [
       "Instructions start with a verb: Open, Close, Read, Write, Listen, Look.",
       "Open your book at page 12.",
     ],
-    vocab: ["school", "pencil", "desk", "board", "notebook", "page", "open", "close", "read", "write", "listen", "look"],
+    vocab: [
+      "school",
+      "pencil",
+      "desk",
+      "board",
+      "notebook",
+      "page",
+      "open",
+      "close",
+      "read",
+      "write",
+      "listen",
+      "look",
+    ],
   }),
   lesson({
     id: "pa1-bag",
@@ -596,7 +603,8 @@ export const lessons: Lesson[] = [
         ],
       },
       {
-        explain: "Ask a friend: **What's in your bag?** Answer with a list. Put **and** before the last thing: *My phone, my keys **and** my wallet.*",
+        explain:
+          "Ask a friend: **What's in your bag?** Answer with a list. Put **and** before the last thing: *My phone, my keys **and** my wallet.*",
         examples: [{ en: "What's in your bag? — A notebook, two pens and my glasses." }],
         ask: [
           order("What's in your bag ?"),
@@ -644,7 +652,8 @@ export const lessons: Lesson[] = [
     },
     cards: [
       {
-        explain: "Animals: **a dog**, **a cat**, **a bird**, **a fish**, **a rabbit**, **a mouse**, **a horse**, **a cow**.",
+        explain:
+          "Animals: **a dog**, **a cat**, **a bird**, **a fish**, **a rabbit**, **a mouse**, **a horse**, **a cow**.",
         examples: [{ en: "🐶 a dog · 🐱 a cat · 🐦 a bird · 🐴 a horse · 🐄 a cow" }],
         ask: [
           match(
@@ -664,9 +673,16 @@ export const lessons: Lesson[] = [
           "A **pet** is an animal that lives with you at home. Ask: **Do you have a pet?** Answer: **Yes, I have a cat.** / **No, I don't.**",
           "Describe animals with colours: *a black cat*, *a white rabbit*.",
         ],
-        examples: [{ en: "Do you have a pet? — Yes, I have a dog. His name is Max." }, { en: "My cat is black and white." }],
+        examples: [
+          { en: "Do you have a pet? — Yes, I have a dog. His name is Max." },
+          { en: "My cat is black and white." },
+        ],
         ask: [
-          mc('"Do you have a pet?" You have a cat. You say:', ["Yes, I have a cat.", "Yes, I am a cat.", "No, I have a cat."], 0),
+          mc(
+            '"Do you have a pet?" You have a cat. You say:',
+            ["Yes, I have a cat.", "Yes, I am a cat.", "No, I have a cat."],
+            0,
+          ),
           order("I have a white rabbit ."),
         ],
       },
@@ -724,7 +740,11 @@ export const story = unitStory({
     mc("How old is Sara?", ["twenty", "twelve", "forty"], 0),
     mc("What colour is the rabbit?", ["white", "yellow", "brown"], 0),
     mc("How much is the rabbit?", ["£40", "£25", "£14"], 0),
-    mc("What is in Sara's bag?", ["a phone, two keys, a pen and glasses", "a rabbit and a bird", "a watch and a charger"], 0),
+    mc(
+      "What is in Sara's bag?",
+      ["a phone, two keys, a pen and glasses", "a rabbit and a bird", "a watch and a charger"],
+      0,
+    ),
     mc("Where is Sara's wallet?", ["on the chair", "in her bag", "on the desk"], 0),
     mc("What is the rabbit's name?", ["Coco", "Leo", "Sara"], 0),
   ],
