@@ -1,5 +1,5 @@
 import { lazyPage } from "./lib/lazy-page";
-import type { Destination } from "./components/navigation";
+import type { Destination } from "./components/navigation-data";
 
 // Every page downloads on its own, so a visitor first downloads only the page they open (and the app shell). The
 // rest then download while the phone is idle, and a page starts downloading as soon as a link to it is touched, so

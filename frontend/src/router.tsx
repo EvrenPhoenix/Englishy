@@ -4,7 +4,7 @@ import { useTranslate } from "./i18n/provider";
 import { NotFound } from "./pages/NotFound";
 import { createBrowserRouter, Navigate, Outlet } from "react-router";
 import { AppShell } from "./components/AppShell";
-import { navItems, type Destination } from "./components/navigation";
+import { navItems, type Destination } from "./components/navigation-data";
 import {
   appPages,
   CertificatePage,

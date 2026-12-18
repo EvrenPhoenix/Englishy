@@ -7,7 +7,7 @@ import { useTranslate } from "../i18n/provider";
 import { usePreferences } from "../components/PreferencesProvider";
 import { Badge, Button, ButtonLink, Dialog, Notice, classes } from "../components/ui";
 import { SectionTabs } from "../components/Navigation";
-import { places } from "../components/navigation";
+import { places } from "../components/navigation-data";
 import { ChatAction, LearnerBubble, TutorMark, TutorMessage, TypingIndicator } from "../components/ChatMessages";
 import { Composer } from "../components/Composer";
 import { OwnKeyBadge } from "../components/OwnKeyNotice";
