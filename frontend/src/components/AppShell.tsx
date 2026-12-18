@@ -7,7 +7,7 @@ import { applyUpdate, onUpdateReady } from "../lib/service-worker";
 import { useTranslate } from "../i18n/provider";
 import { usePreferences } from "./PreferencesProvider";
 import { BottomBar, MobileTopBar, SectionTabs, TopBar } from "./Navigation";
-import { placeOf } from "./navigation";
+import { placeOf } from "./navigation-data";
 import { OwnKeyFallbackNotice } from "./OwnKeyNotice";
 
 export function AppShell() {

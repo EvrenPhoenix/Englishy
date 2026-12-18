@@ -11,7 +11,7 @@ import { Brand } from "./Brand";
 import { usePreferences } from "./PreferencesProvider";
 import { ThemeToggle } from "./ThemeToggle";
 import { classes } from "./ui";
-import { accountLinks, navItems, placeOf, places, type Place } from "./navigation";
+import { accountLinks, navItems, placeOf, places, type Place } from "./navigation-data";
 
 /** Desktop: the brand, the five places and the profile menu in one calm bar. */
 export function TopBar() {
