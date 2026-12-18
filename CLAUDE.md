@@ -5,7 +5,8 @@ All shared rules for AI agents live in AGENTS.md; open and follow it before chan
 # Englishy: notes for Claude
 
 - This repository is the source of the live Cloudflare Worker `englishy`. Building `main` reproduces the live Worker,
-  so a deploy is a release: the owner makes deploys by hand, and CI never deploys.
+  so a deploy is a release: deploy by hand from `main` via the manual GitHub Actions workflow
+  (`.github/workflows/deploy.yml`), or with `npm run deploy` as a fallback. Nothing deploys automatically on push.
 - Commands are in `README.md`. `npm run test:worker` runs the Worker tests, the Turnstile guard test and the
   agent-rules drift check; CI runs the same with `TURNSTILE_LIVE_SITEVERIFY=1`, which adds a check against the real
   Siteverify with Cloudflare's public test keys.
@@ -13,10 +14,12 @@ All shared rules for AI agents live in AGENTS.md; open and follow it before chan
 
 ## Rules
 
-- **Deploys are made by hand.** `npm run deploy` builds and deploys with `wrangler.jsonc` (Wrangler uses
-  `CLOUDFLARE_API_TOKEN` from the environment or a `npx wrangler login` session), from Windows: the source map
-  Wrangler uploads names files by paths that depend on the operating system. CI tests every push and pull request
-  but never deploys. Push only changes the owner asked for, with `npm run test:worker` passing.
+- **Deploys are made by hand.** Run the manual GitHub Actions workflow **Deploy** (`.github/workflows/deploy.yml`,
+  `workflow_dispatch` from `main`, using the `production` environment): it runs the full install, checks, tests and
+  build, deploys with `wrangler.jsonc`, and downloads the deployed Worker to verify it matches the build byte for byte.
+  As a fallback, run `npm run deploy` locally (Wrangler uses `CLOUDFLARE_API_TOKEN` from the environment or a
+  `npx wrangler login` session). Pushing to `main` never deploys automatically. Push only changes the owner asked for,
+  with `npm run test:worker` passing.
 - **Secrets** (`NVIDIA_API_KEY`, `TURNSTILE_SECRET_KEY`) live only on Cloudflare. Never put them in the repository,
   in `wrangler.jsonc` or in logs. Deploys keep them. `secrets.required` in `wrangler.jsonc` lists every one, so a
   deploy fails if one is missing; update that list when a secret is added or removed. The Turnstile widget is
