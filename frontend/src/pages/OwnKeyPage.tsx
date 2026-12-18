@@ -32,8 +32,7 @@ import {
   type OwnKeyModel,
 } from "../lib/own-key";
 
-const link =
-  "font-medium text-primary-text underline underline-offset-2 hover:no-underline";
+const link = "font-medium text-primary-text underline underline-offset-2 hover:no-underline";
 
 export function OwnKeyPage() {
   const t = useTranslate();
@@ -50,9 +49,7 @@ export function OwnKeyPage() {
         <h1 className="mt-4 text-[1.85rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.3rem]">
           {t("nav.ownkey")}
         </h1>
-        <p className="mt-2.5 text-[1.0625rem] leading-relaxed text-muted">
-          {t("ownKey.intro")}
-        </p>
+        <p className="mt-2.5 text-[1.0625rem] leading-relaxed text-muted">{t("ownKey.intro")}</p>
       </div>
       {own.stored && !changing ? (
         <KeyStatus
@@ -229,11 +226,7 @@ function KeySetup({
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="submit"
-            icon={checking ? undefined : ShieldCheck}
-            disabled={checking || !online}
-          >
+          <Button type="submit" icon={checking ? undefined : ShieldCheck} disabled={checking || !online}>
             {checking ? t("common.checking") : t("ownKey.checkSave")}
           </Button>
           {canCancel && (
@@ -328,28 +321,19 @@ function KeyStatus({
             values={{ hint: <span className="font-mono">{keyHint(apiKey)}</span> }}
           />
         </span>
-        <span className="text-sm text-muted">
-          {remembered ? t("ownKey.savedDevice") : t("ownKey.tabOnly")}
-        </span>
+        <span className="text-sm text-muted">{remembered ? t("ownKey.savedDevice") : t("ownKey.tabOnly")}</span>
       </div>
 
       <div
         className={`mt-4 flex items-start gap-3 rounded-2xl p-3.5 ${pause ? "bg-warning-soft" : "bg-success-soft"}`}
         role="status"
       >
-        <span
-          aria-hidden
-          className={`mt-1.5 size-2.5 shrink-0 rounded-full ${pause ? "bg-warning" : "bg-success"}`}
-        />
+        <span aria-hidden className={`mt-1.5 size-2.5 shrink-0 rounded-full ${pause ? "bg-warning" : "bg-success"}`} />
         <div className="min-w-0 text-sm">
           {pause ? (
             <>
-              <p className="font-medium">
-                {t("ownKey.paused", { until: until(pause.until, t, locale) })}
-              </p>
-              <p className="mt-0.5 text-muted">
-                {t("ownKey.pausedBody", { reason: pause.reason })}
-              </p>
+              <p className="font-medium">{t("ownKey.paused", { until: until(pause.until, t, locale) })}</p>
+              <p className="mt-0.5 text-muted">{t("ownKey.pausedBody", { reason: pause.reason })}</p>
             </>
           ) : (
             <>
@@ -408,12 +392,7 @@ function KeyStatus({
         <ButtonLink to="/tutor" icon={Sparkles}>
           {t("ownKey.tryTutor")}
         </ButtonLink>
-        <Button
-          variant="secondary"
-          icon={RefreshCw}
-          onClick={() => void check()}
-          disabled={checking || !online}
-        >
+        <Button variant="secondary" icon={RefreshCw} onClick={() => void check()} disabled={checking || !online}>
           {checking ? t("common.checking") : t("ownKey.checkKey")}
         </Button>
         <Button variant="ghost" onClick={onChangeKey}>
@@ -472,14 +451,10 @@ function Notes() {
       <details className="group card mt-6 overflow-hidden">
         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 font-medium hover:bg-surface-2/60 [&::-webkit-details-marker]:hidden">
           {t("ownKey.whyNotNvidia")}
-          <ChevronDown
-            className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
-            aria-hidden
-          />
+          <ChevronDown className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden />
         </summary>
         <p className="px-5 pb-5 leading-relaxed text-muted">{t("ownKey.whyNotNvidiaBody")}</p>
       </details>
     </>
   );
 }
-

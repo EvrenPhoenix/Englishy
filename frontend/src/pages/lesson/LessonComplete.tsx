@@ -1,16 +1,6 @@
 import type { CourseLevel, Lesson, VocabularyWord } from "../../data/types";
 import { Link } from "react-router";
-import {
-  ArrowRight,
-  Award,
-  Check,
-  ChevronRight,
-  Clock,
-  Library,
-  RotateCcw,
-  Target,
-  Trophy,
-} from "lucide-react";
+import { ArrowRight, Award, Check, ChevronRight, Clock, Library, RotateCcw, Target, Trophy } from "lucide-react";
 import { LEVEL_LABELS } from "../../../../shared/constants";
 import { useTranslate } from "../../i18n/provider";
 import { Interpolate } from "../../components/Interpolate";
@@ -96,25 +86,18 @@ export function LessonComplete({
         >
           {completed ? <Trophy className="size-9" /> : <RotateCcw className="size-8" />}
         </span>
-        <h1
-          id="summary-title"
-          className="mt-6 text-[2rem] leading-tight font-semibold tracking-[-0.02em]"
-        >
+        <h1 id="summary-title" className="mt-6 text-[2rem] leading-tight font-semibold tracking-[-0.02em]">
           {t(completed ? "lesson.complete" : "lesson.practised")}
         </h1>
         {completed && lesson.canDo ? (
           <p className="mx-auto mt-3 max-w-md text-balance">
-            <span className="block text-sm font-medium text-muted">
-              {t("lesson.youCanNow")}
-            </span>
+            <span className="block text-sm font-medium text-muted">{t("lesson.youCanNow")}</span>
             <span className="mt-0.5 block text-[1.3rem] leading-snug font-semibold text-primary-text" lang="en">
               {lesson.canDo}
             </span>
           </p>
         ) : (
-          !completed && (
-            <p className="mx-auto mt-3 max-w-md text-muted">{t("lesson.completeRule")}</p>
-          )
+          !completed && <p className="mx-auto mt-3 max-w-md text-muted">{t("lesson.completeRule")}</p>
         )}
       </div>
       {completed && summary.finishedLevel && (
@@ -122,16 +105,8 @@ export function LessonComplete({
       )}
       <ul className="grid grid-cols-3 gap-2 text-center sm:gap-3">
         <Stat icon={Clock} value={t("common.minutes", { n: summary.minutes })} />
-        <Stat
-          icon={Target}
-          value={`${summary.firstTry}/${summary.total}`}
-          label={t("lesson.rightFirstTime")}
-        />
-        <Stat
-          icon={Check}
-          value={`+${summary.added}`}
-          label={t("lesson.wordsAdded")}
-        />
+        <Stat icon={Target} value={`${summary.firstTry}/${summary.total}`} label={t("lesson.rightFirstTime")} />
+        <Stat icon={Check} value={`+${summary.added}`} label={t("lesson.wordsAdded")} />
       </ul>
       {summary.missed > 0 && summary.fixed === summary.missed && (
         <p className="-mt-4 text-center text-sm text-muted">{t("lesson.allFixed")}</p>
@@ -150,9 +125,7 @@ export function LessonComplete({
           </ProgressRing>
           <div className="min-w-0 flex-1">
             <p className="text-sm text-muted">{t("today.plan")}</p>
-            <p className="font-semibold">
-              {nextStep ? labels.title(nextStep) : t("today.allDone")}
-            </p>
+            <p className="font-semibold">{nextStep ? labels.title(nextStep) : t("today.allDone")}</p>
           </div>
         </div>
       )}
@@ -183,9 +156,7 @@ export function LessonComplete({
         )}
       </div>
       <div>
-        <h2 className="mb-3 text-[1.2rem] font-semibold tracking-[-0.01em]">
-          {t("lesson.review")}
-        </h2>
+        <h2 className="mb-3 text-[1.2rem] font-semibold tracking-[-0.01em]">{t("lesson.review")}</h2>
         <ul className="space-y-2">
           {lesson.review.map((point) => (
             <li key={point} className="flex gap-2">
@@ -195,31 +166,19 @@ export function LessonComplete({
           ))}
         </ul>
         {lesson.grammarTopic && (
-          <ButtonLink
-            to={`/grammar/${lesson.grammarTopic}`}
-            variant="soft"
-            size="sm"
-            icon={Library}
-            className="mt-4"
-          >
+          <ButtonLink to={`/grammar/${lesson.grammarTopic}`} variant="soft" size="sm" icon={Library} className="mt-4">
             {t("lesson.grammarMore")}
           </ButtonLink>
         )}
       </div>
       {summary.words.length > 0 && (
         <div>
-          <h2 className="mb-3 text-[1.2rem] font-semibold tracking-[-0.01em]">
-            {t("lesson.words")}
-          </h2>
+          <h2 className="mb-3 text-[1.2rem] font-semibold tracking-[-0.01em]">{t("lesson.words")}</h2>
           <ul className="flex flex-wrap gap-2">
             {summary.words.map((word) => {
               const native = translation(word);
               return (
-                <li
-                  key={word.id}
-                  className="rounded-full bg-surface-2 px-3.5 py-1.5 text-sm"
-                  title={word.definition}
-                >
+                <li key={word.id} className="rounded-full bg-surface-2 px-3.5 py-1.5 text-sm" title={word.definition}>
                   <span className="font-medium" lang="en">
                     {word.word}
                   </span>
@@ -239,15 +198,7 @@ export function LessonComplete({
   );
 }
 
-function Stat({
-  icon: Icon,
-  value,
-  label,
-}: {
-  icon: typeof Clock;
-  value: string;
-  label?: string;
-}) {
+function Stat({ icon: Icon, value, label }: { icon: typeof Clock; value: string; label?: string }) {
   return (
     <li className="rounded-2xl bg-surface-2 px-2 py-4">
       <Icon className="mx-auto size-5 text-primary-text" aria-hidden />

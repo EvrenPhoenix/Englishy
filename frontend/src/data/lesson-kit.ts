@@ -5,11 +5,7 @@ import type { Exercise, Lesson, LessonCard, Story } from "./types";
 
 type Translations = NonNullable<Lesson["nativeTip"]>;
 /** An exercise before it has an id. */
-export type Question = Exercise extends infer E
-  ? E extends unknown
-    ? Omit<E, "id">
-    : never
-  : never;
+export type Question = Exercise extends infer E ? (E extends unknown ? Omit<E, "id"> : never) : never;
 
 const extra = (explanation?: string, hint?: string) => ({
   ...(explanation ? { explanation } : {}),
@@ -32,12 +28,7 @@ export const mc = (
 });
 
 /** A gap (___) to fill. The first answer is the one shown after a mistake. */
-export const blank = (
-  prompt: string,
-  answers: string | string[],
-  explanation?: string,
-  hint?: string,
-): Question => ({
+export const blank = (prompt: string, answers: string | string[], explanation?: string, hint?: string): Question => ({
   type: "blank",
   prompt,
   answers: typeof answers === "string" ? [answers] : answers,
@@ -45,11 +36,7 @@ export const blank = (
 });
 
 /** Put the words in order. Words are separated by spaces; punctuation is a word of its own ("Where is it ?"). */
-export const order = (
-  sentence: string,
-  explanation?: string,
-  alternatives?: string[],
-): Question => ({
+export const order = (sentence: string, explanation?: string, alternatives?: string[]): Question => ({
   type: "order",
   words: sentence.split(" "),
   ...(alternatives ? { alternatives } : {}),
@@ -57,18 +44,14 @@ export const order = (
 });
 
 /** Match pairs: the left side stays in order, the right side is shuffled. */
-export const match = (
-  pairs: [string, string][],
-  prompt?: string,
-): Question => ({ type: "match", pairs, ...(prompt ? { prompt } : {}) });
+export const match = (pairs: [string, string][], prompt?: string): Question => ({
+  type: "match",
+  pairs,
+  ...(prompt ? { prompt } : {}),
+});
 
 /** Find the wrong word: `wrong` is the word as it appears in the sentence. */
-export const spot = (
-  sentence: string,
-  wrong: string,
-  correction: string,
-  explanation?: string,
-): Question => {
+export const spot = (sentence: string, wrong: string, correction: string, explanation?: string): Question => {
   const wrongIndex = sentence.split(" ").indexOf(wrong);
   if (wrongIndex < 0) throw new Error(`"${wrong}" is not a word of "${sentence}"`);
   return {
@@ -96,11 +79,7 @@ export const fix = (
 });
 
 /** Write the word for a clue. */
-export const recall = (
-  clue: string,
-  answers: string | string[],
-  explanation?: string,
-): Question => ({
+export const recall = (clue: string, answers: string | string[], explanation?: string): Question => ({
   type: "recall",
   clue,
   answers: typeof answers === "string" ? [answers] : answers,
@@ -169,26 +148,19 @@ export function lesson({ cards: drafts, ...rest }: LessonDraft): Lesson {
     const card: LessonCard = {
       explain: paragraphs.map((text) => explanation.push(text) - 1),
       ask: draft.ask.map(
-        (question) =>
-          exercises.push({ ...question, id: `${rest.id}:${exercises.length + 1}` } as Exercise) - 1,
+        (question) => exercises.push({ ...question, id: `${rest.id}:${exercises.length + 1}` } as Exercise) - 1,
       ),
     };
-    if (draft.examples?.length)
-      card.examples = draft.examples.map((example) => examples.push(example) - 1);
+    if (draft.examples?.length) card.examples = draft.examples.map((example) => examples.push(example) - 1);
     cards.push(card);
   }
   return { ...rest, explanation, examples, exercises, cards };
 }
 
 /** A unit's story. Question ids are `story:<unit id>:1`, `:2` and so on. */
-export function story({
-  questions,
-  ...rest
-}: Omit<Story, "questions"> & { questions: Question[] }): Story {
+export function story({ questions, ...rest }: Omit<Story, "questions"> & { questions: Question[] }): Story {
   return {
     ...rest,
-    questions: questions.map(
-      (question, i) => ({ ...question, id: `story:${rest.unitId}:${i + 1}` }) as Exercise,
-    ),
+    questions: questions.map((question, i) => ({ ...question, id: `story:${rest.unitId}:${i + 1}` }) as Exercise),
   };
 }

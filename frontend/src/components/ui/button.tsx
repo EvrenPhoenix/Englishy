@@ -10,8 +10,7 @@ const tones = {
   secondary:
     "bg-surface text-text shadow-[0_1px_2px_#1a1c1b0d] ring-1 ring-border hover:bg-surface-2 hover:ring-border-strong disabled:opacity-55",
   ghost: "text-text hover:bg-surface-2 disabled:opacity-50",
-  danger:
-    "bg-danger text-white hover:opacity-90 dark:text-[#2a0d0a] disabled:bg-surface-3 disabled:text-muted",
+  danger: "bg-danger text-white hover:opacity-90 dark:text-[#2a0d0a] disabled:bg-surface-3 disabled:text-muted",
   dangerGhost: "text-danger hover:bg-danger-soft disabled:opacity-50",
   soft: "bg-primary-soft text-primary-text hover:brightness-[0.97] dark:hover:brightness-110 disabled:bg-surface-2 disabled:text-muted",
   subtle: "bg-surface-2 text-text hover:bg-surface-3 disabled:opacity-55",
@@ -63,11 +62,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button
-      type="button"
-      className={buttonClass(variant, size, Boolean(children || End), className)}
-      {...props}
-    >
+    <button type="button" className={buttonClass(variant, size, Boolean(children || End), className)} {...props}>
       {Icon && <Icon aria-hidden className={iconClass(Icon)} />}
       {children}
       {End && <End aria-hidden className={iconClass(End)} />}

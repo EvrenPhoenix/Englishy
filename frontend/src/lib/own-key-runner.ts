@@ -58,8 +58,7 @@ export async function runWithOwnKey(
         cache: "no-store",
       });
     } catch (error) {
-      if (!signal?.aborted)
-        failure = new AiError("network", translate("ownKey.deviceOffline"));
+      if (!signal?.aborted) failure = new AiError("network", translate("ownKey.deviceOffline"));
       throw error;
     }
     if (!response.ok) failure = await errorFromOpenRouter(response.clone());

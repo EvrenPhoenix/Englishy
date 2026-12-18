@@ -4,15 +4,7 @@ import { usePageMeta } from "../lib/use-page-meta";
 import { sitePages } from "../data/page-meta";
 import { useTranslate } from "../i18n/provider";
 import { Interpolate } from "../components/Interpolate";
-import {
-  BookOpen,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  Flag,
-  Lock,
-  type LucideIcon,
-} from "lucide-react";
+import { BookOpen, Check, ChevronDown, ChevronRight, Flag, Lock, type LucideIcon } from "lucide-react";
 import { LEVEL_LABELS, LEVELS, type Level } from "../../../shared/constants";
 import { usePreferences } from "../components/PreferencesProvider";
 import { classes, ButtonLink, Segmented } from "../components/ui";
@@ -45,29 +37,19 @@ export function LearnPage() {
   const { prefs } = usePreferences();
   const location = useLocation();
   usePageMeta({ ...sitePages["/learn"], path: "/learn" });
-  const savedLessons = useStoredValue(
-    learnerDatabase.stores.lessons,
-    readLessonProgress,
-    undefined,
-  );
+  const savedLessons = useStoredValue(learnerDatabase.stores.lessons, readLessonProgress, undefined);
   const linkedUnit = units.find((unit) => `#${unit.id}` === location.hash);
   const [linkedLevelOnEntry] = React.useState(linkedUnit?.level);
-  const savedById = new Map(
-    (savedLessons ?? []).map((record) => [record.lessonId, record]),
-  );
+  const savedById = new Map((savedLessons ?? []).map((record) => [record.lessonId, record]));
   const done = new Set(
-    (savedLessons ?? [])
-      .filter((record) => record.status === "completed")
-      .map((record) => record.lessonId),
+    (savedLessons ?? []).filter((record) => record.status === "completed").map((record) => record.lessonId),
   );
   const road = nextOnRoad(prefs.level, done);
   // Learn opens on the unit linked to, else where the next stop on the road is, else the learner's level.
   const initialLevel =
     linkedLevelOnEntry ??
     road?.unit.level ??
-    (availableLevels.some((option) => option === prefs.level)
-      ? prefs.level
-      : "a1");
+    (availableLevels.some((option) => option === prefs.level) ? prefs.level : "a1");
   const [selectedLevel, setLevel] = React.useState<Level | null>(null);
   const level = selectedLevel ?? initialLevel;
   const levelLessons = lessonsForLevel(level);
@@ -89,9 +71,7 @@ export function LearnPage() {
   const beyondCourse = !availableLevels.some((option) => option === prefs.level);
   // After the course's last level, the level that comes next on the road.
   const nextLevel =
-    level === availableLevels[availableLevels.length - 1]
-      ? LEVELS[LEVELS.indexOf(level) + 1]
-      : undefined;
+    level === availableLevels[availableLevels.length - 1] ? LEVELS[LEVELS.indexOf(level) + 1] : undefined;
   return (
     <div>
       <h1 className="sr-only">{translate("nav.learn")}</h1>
@@ -210,9 +190,7 @@ function UnitCard({
           {status.finished ? <Check className="size-5" strokeWidth={2.6} /> : number}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm text-muted">
-            {translate("learn.unit", { n: number })}
-          </span>
+          <span className="block text-sm text-muted">{translate("learn.unit", { n: number })}</span>
           <span className="block font-semibold tracking-[-0.01em]">
             <span lang="en">{unit.title}</span>
           </span>
@@ -220,10 +198,7 @@ function UnitCard({
             {status.finished ? (
               `${status.completed}/${status.lessons}${status.checkpoint ? ` · ${translate("learn.checkpointPassed")}` : ""}`
             ) : current ? (
-              <Interpolate
-                text={translate("learn.goalLine")}
-                values={{ goal: <span lang="en">{unit.canDo}</span> }}
-              />
+              <Interpolate text={translate("learn.goalLine")} values={{ goal: <span lang="en">{unit.canDo}</span> }} />
             ) : (
               translate("learn.unitShape", { n: status.lessons })
             )}
@@ -234,10 +209,7 @@ function UnitCard({
             {status.completed}/{status.lessons}
           </span>
         )}
-        <ChevronDown
-          aria-hidden
-          className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
-        />
+        <ChevronDown aria-hidden className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" />
       </summary>
       <p className="-mt-1 px-5 pb-3 text-sm text-muted sm:px-6 sm:ps-20" lang="en">
         {unit.description}
@@ -278,9 +250,7 @@ function UnitCard({
           <RoadRow
             to={`/learn/${unit.id}/story`}
             icon={BookOpen}
-            title={
-              <Interpolate text={translate("today.story")} values={{ title: <span lang="en">{story}</span> }} />
-            }
+            title={<Interpolate text={translate("today.story")} values={{ title: <span lang="en">{story}</span> }} />}
             completed={status.story}
             upNext={nextHere?.kind === "story"}
             detail={

@@ -17,11 +17,7 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "vocabulary",
     icon: "Clock",
-    objectives: [
-      "Ask and say the time",
-      "Use past, to, half and quarter",
-      "Use at with times",
-    ],
+    objectives: ["Ask and say the time", "Use past, to, half and quarter", "Use at with times"],
     explanation: [
       "Ask: **What time is it?** / **What's the time?** Answer: **It's …**",
       "**3:00** three o'clock · **3:15** quarter past three · **3:30** half past three · **3:45** quarter to four",
@@ -50,11 +46,7 @@ export const lessons: Lesson[] = [
       {
         type: "mc",
         prompt: "🕦 11:30",
-        options: [
-          "half past eleven",
-          "half past twelve",
-          "quarter past eleven",
-        ],
+        options: ["half past eleven", "half past twelve", "quarter past eleven"],
         answer: 0,
         explanation: undefined,
         hint: undefined,
@@ -114,11 +106,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "CalendarCheck",
-    objectives: [
-      "Use ordinal numbers (first, second…)",
-      "Say and write dates",
-      "Use in, on and at for time",
-    ],
+    objectives: ["Use ordinal numbers (first, second…)", "Say and write dates", "Use in, on and at for time"],
     explanation: [
       "Ordinal numbers: **1st** first · **2nd** second · **3rd** third · **4th** fourth · **5th** fifth · **9th** ninth · **12th** twelfth · **20th** twentieth · **21st** twenty-first · **31st** thirty-first.",
       'British English often writes *12 May* and says "the twelfth of May". American English often writes *May 12* and says "May twelfth".',
@@ -266,11 +254,7 @@ export const lessons: Lesson[] = [
       {
         type: "mc",
         prompt: 'Put the word in the right place: "I drink coffee." (never)',
-        options: [
-          "I drink never coffee.",
-          "I never drink coffee.",
-          "Never I drink coffee.",
-        ],
+        options: ["I drink never coffee.", "I never drink coffee.", "Never I drink coffee."],
         answer: 1,
         explanation: "Frequency words go before the main verb.",
         hint: undefined,
@@ -325,11 +309,7 @@ export const lessons: Lesson[] = [
     minutes: 10,
     skill: "grammar",
     icon: "MessageCircleQuestion",
-    objectives: [
-      "Use don't and doesn't",
-      "Ask questions with do and does",
-      "Give short answers",
-    ],
+    objectives: ["Use don't and doesn't", "Ask questions with do and does", "Give short answers"],
     explanation: [
       "Negative: **don't** (do not) for I/you/we/they, **doesn't** (does not) for he/she/it, then the **base verb**: *She **doesn't like** fish.* (not \"doesn't likes\").",
       "Questions: **Do / Does + subject + base verb**: ***Do** you **speak** French? **Does** he **work** here?*",
@@ -401,11 +381,7 @@ export const lessons: Lesson[] = [
         id: "a1-present-simple-questions:7",
       },
     ],
-    review: [
-      "don't / doesn't + base verb",
-      "Do/Does + subject + base verb?",
-      "Yes, I do. / No, she doesn't.",
-    ],
+    review: ["don't / doesn't + base verb", "Do/Does + subject + base verb?", "Yes, I do. / No, she doesn't."],
     grammarTopic: "questions",
   },
   {
@@ -423,11 +399,7 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "vocabulary",
     icon: "Sunrise",
-    objectives: [
-      "Describe your day",
-      "Use routine phrases like get up and have breakfast",
-      "Use sequence words",
-    ],
+    objectives: ["Describe your day", "Use routine phrases like get up and have breakfast", "Use sequence words"],
     explanation: [
       "Routine phrases: **wake up**, **get up**, **have a shower**, **get dressed**, **have breakfast**, **go to work / school**, **have lunch**, **get home**, **cook dinner**, **go to bed**.",
       "Note: **go home** and **get home** have no *to*: *I get home at six.*",
@@ -477,18 +449,7 @@ export const lessons: Lesson[] = [
       },
       {
         type: "order",
-        words: [
-          "After",
-          "that",
-          ",",
-          "I",
-          "go",
-          "to",
-          "work",
-          "by",
-          "bus",
-          ".",
-        ],
+        words: ["After", "that", ",", "I", "go", "to", "work", "by", "bus", "."],
         explanation: undefined,
         alternatives: ["After that I go to work by bus ."],
         id: "a1-routines:5",
@@ -506,8 +467,7 @@ export const lessons: Lesson[] = [
       },
       {
         type: "write",
-        prompt:
-          "Write 3–4 sentences about your morning routine. Use first, then and after that.",
+        prompt: "Write 3–4 sentences about your morning routine. Use first, then and after that.",
         minWords: 15,
         sample:
           "First, I wake up at seven. Then I have a shower and get dressed. After that, I have breakfast with my family.",
@@ -537,7 +497,10 @@ export const lessons: Lesson[] = [
           "Ask about opening hours: **What time does the bank open?** — **It opens at nine.** / **When does the shop close?** — **It closes at six.**",
           "Say how long with **from … to** or **until**: *The museum is open **from** 10 a.m. **to** 5 p.m.* / *The café is open **until** midnight.* A sign that says **Closed** means it is not open.",
         ],
-        examples: [{ en: "What time does the pharmacy open on Sunday? — At ten." }, { en: "The supermarket is open from 8 a.m. until 10 p.m." }],
+        examples: [
+          { en: "What time does the pharmacy open on Sunday? — At ten." },
+          { en: "The supermarket is open from 8 a.m. until 10 p.m." },
+        ],
         ask: [
           blank("What time ___ the shop open? — At nine.", "does"),
           mc("The café is open ___ midnight.", ["until", "at", "on"], 0),
@@ -568,9 +531,16 @@ export const lessons: Lesson[] = [
           "**Every** means again and again: *The bus comes **every** 20 minutes.* / *The shop is open **every** day.*",
           "Timetables often use the **24-hour clock**: *18:30* is half past six in the evening (6:30 p.m.).",
         ],
-        examples: [{ en: "Trains to the airport leave every fifteen minutes." }, { en: "The last train is at 23:10: ten past eleven at night." }],
+        examples: [
+          { en: "Trains to the airport leave every fifteen minutes." },
+          { en: "The last train is at 23:10: ten past eleven at night." },
+        ],
         ask: [
-          mc("18:30 is …", ["half past six in the evening", "half past eight in the evening", "half past six in the morning"], 0),
+          mc(
+            "18:30 is …",
+            ["half past six in the evening", "half past eight in the evening", "half past six in the morning"],
+            0,
+          ),
           reading(
             "Bus 42: Central Station → Airport\nFirst bus: 05:30\nThen every 20 minutes\nLast bus: 23:50",
             "How often does bus 42 go to the airport?",
@@ -618,11 +588,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "Footprints",
-    objectives: [
-      "Use 15 very common verbs",
-      "Understand make vs do",
-      "Use like + -ing",
-    ],
+    objectives: ["Use 15 very common verbs", "Understand make vs do", "Use like + -ing"],
     explanation: [
       "Very common verbs: **go**, **come**, **eat**, **drink**, **sleep**, **read**, **write**, **listen (to)**, **watch**, **play**, **work**, **study**, **buy**, **speak**, **help**.",
       "**make** is often for creating something: *make dinner, make a cake, make a mistake*. **do** is often for tasks and activities: *do homework, do the shopping, do exercise*.",
@@ -701,12 +667,7 @@ export const lessons: Lesson[] = [
           zh: "我喜欢做饭。",
         },
         fallback: "Say that you like cooking.",
-        answers: [
-          "i like cooking",
-          "i like to cook",
-          "i love cooking",
-          "i love to cook",
-        ],
+        answers: ["i like cooking", "i like to cook", "i love cooking", "i love to cook"],
         explanation: undefined,
         id: "a1-common-verbs:7",
       },
@@ -732,11 +693,7 @@ export const lessons: Lesson[] = [
     minutes: 7,
     skill: "vocabulary",
     icon: "CloudSun",
-    objectives: [
-      "Describe the weather",
-      'Ask "What\'s the weather like?"',
-      "Use it's + adjective and it's + -ing",
-    ],
+    objectives: ["Describe the weather", 'Ask "What\'s the weather like?"', "Use it's + adjective and it's + -ing"],
     explanation: [
       "Ask: **What's the weather like?** Answer with **It's …**",
       "Adjectives: **sunny**, **cloudy**, **windy**, **rainy**, **foggy**, **hot**, **warm**, **cool**, **cold**.",

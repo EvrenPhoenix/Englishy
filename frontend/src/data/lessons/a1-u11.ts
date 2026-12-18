@@ -1,4 +1,17 @@
-import { blank, fix, lesson, match, mc, order, reading, recall, spot, story as unitStory, translate, write } from "../lesson-kit.ts";
+import {
+  blank,
+  fix,
+  lesson,
+  match,
+  mc,
+  order,
+  reading,
+  recall,
+  spot,
+  story as unitStory,
+  translate,
+  write,
+} from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 const ARTICLE =
@@ -14,7 +27,11 @@ export const lessons: Lesson[] = [
     skill: "vocabulary",
     icon: "Laugh",
     grammarTopic: "adjectives",
-    objectives: ["Name feelings: angry, worried, nervous", "Ask how someone feels", "Use bored and boring, excited and exciting"],
+    objectives: [
+      "Name feelings: angry, worried, nervous",
+      "Ask how someone feels",
+      "Use bored and boring, excited and exciting",
+    ],
     canDo: "Say how you feel and ask how others feel",
     cards: [
       {
@@ -22,7 +39,10 @@ export const lessons: Lesson[] = [
           "Ask: **How do you feel?** or **How are you feeling?** — *I **feel** great!* · *I'm a bit tired.*",
           "Feelings: happy, sad, **angry**, **worried** (you think about bad things), **nervous** (before an exam), **scared** (afraid), **surprised**, **excited** (before something good) and **bored**.",
         ],
-        examples: [{ en: "I'm worried about my mum. She's ill." }, { en: "I'm so excited! We're going to Paris tomorrow." }],
+        examples: [
+          { en: "I'm worried about my mum. She's ill." },
+          { en: "I'm so excited! We're going to Paris tomorrow." },
+        ],
         ask: [
           match(
             [
@@ -55,7 +75,14 @@ export const lessons: Lesson[] = [
               zh: "我有点紧张。",
             },
             "Say that you feel a bit nervous.",
-            ["i feel a bit nervous", "i'm a bit nervous", "i feel a little nervous", "i'm a little nervous", "i'm feeling a bit nervous", "i'm feeling a little nervous"],
+            [
+              "i feel a bit nervous",
+              "i'm a bit nervous",
+              "i feel a little nervous",
+              "i'm a little nervous",
+              "i'm feeling a bit nervous",
+              "i'm feeling a little nervous",
+            ],
           ),
         ],
       },
@@ -105,7 +132,11 @@ export const lessons: Lesson[] = [
         ask: [
           blank("My stomach ___. — Oh no! Sit down.", "hurts"),
           blank("My feet ___ after the long walk.", "hurt"),
-          fix("The head hurts me.", ["My head hurts.", "I have a headache.", "I've got a headache."], "Say: My head hurts."),
+          fix(
+            "The head hurts me.",
+            ["My head hurts.", "I have a headache.", "I've got a headache."],
+            "Say: My head hurts.",
+          ),
           translate(
             {
               hi: "मेरे कंधे में दर्द है।",
@@ -263,7 +294,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "conversation",
     icon: "Pill",
-    objectives: ["Ask for something for an illness", "Understand how to take medicine", "Use once, twice and three times a day"],
+    objectives: [
+      "Ask for something for an illness",
+      "Understand how to take medicine",
+      "Use once, twice and three times a day",
+    ],
     canDo: "Buy medicine and understand how to take it",
     cards: [
       {
@@ -305,7 +340,12 @@ export const lessons: Lesson[] = [
               zh: "每天吃两次，每次一片。",
             },
             "Tell someone to take one pill twice a day.",
-            ["take one pill twice a day", "take a pill twice a day", "take one tablet twice a day", "take a tablet twice a day"],
+            [
+              "take one pill twice a day",
+              "take a pill twice a day",
+              "take one tablet twice a day",
+              "take a tablet twice a day",
+            ],
           ),
         ],
       },
@@ -326,7 +366,11 @@ export const lessons: Lesson[] = [
     skill: "vocabulary",
     icon: "Dumbbell",
     grammarTopic: "nouns",
-    objectives: ["Talk about healthy and unhealthy habits", "Use too much, too many and enough", "Say what you should do"],
+    objectives: [
+      "Talk about healthy and unhealthy habits",
+      "Use too much, too many and enough",
+      "Say what you should do",
+    ],
     canDo: "Talk about healthy and unhealthy habits",
     cards: [
       {
@@ -334,7 +378,10 @@ export const lessons: Lesson[] = [
           "**Healthy** habits: eat fruit and vegetables, do **exercise**, drink water and sleep eight hours. You are **fit** when you do a lot of exercise.",
           "**Unhealthy** habits: eat a lot of **fast food**, **smoke**, sit all day. A **habit** is something you do often.",
         ],
-        examples: [{ en: "I walk to work every day. It's a good habit." }, { en: "My grandfather is eighty, but he's very fit." }],
+        examples: [
+          { en: "I walk to work every day. It's a good habit." },
+          { en: "My grandfather is eighty, but he's very fit." },
+        ],
         ask: [
           mc("Which one is a healthy habit?", ["doing exercise every day", "eating fast food every day", "smoking"], 0),
           match(
@@ -390,7 +437,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "conversation",
     icon: "Siren",
-    objectives: ["Ask for help fast", "Call for an ambulance and say where you are", "Understand warnings: Be careful!"],
+    objectives: [
+      "Ask for help fast",
+      "Call for an ambulance and say where you are",
+      "Understand warnings: Be careful!",
+    ],
     canDo: "Ask for help in an emergency",
     cards: [
       {
@@ -421,7 +472,11 @@ export const lessons: Lesson[] = [
         examples: [{ en: "Be careful! This road is dangerous." }],
         ask: [
           blank("Be ___! The road is very busy.", "careful"),
-          mc("Where are you?", ["On Bridge Street, near the station.", "An ambulance, please.", "Yes, I'm careful."], 0),
+          mc(
+            "Where are you?",
+            ["On Bridge Street, near the station.", "An ambulance, please.", "Yes, I'm careful."],
+            0,
+          ),
           translate(
             {
               hi: "जल्दी से एम्बुलेंस बुलाओ!",
@@ -433,7 +488,12 @@ export const lessons: Lesson[] = [
               zh: "快叫救护车！",
             },
             "Tell someone to call an ambulance quickly.",
-            ["call an ambulance quickly", "quickly call an ambulance", "call an ambulance quick", "call an ambulance now"],
+            [
+              "call an ambulance quickly",
+              "quickly call an ambulance",
+              "call an ambulance quick",
+              "call an ambulance now",
+            ],
           ),
         ],
       },
@@ -453,7 +513,11 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "reading",
     icon: "HeartPulse",
-    objectives: ["Read a short article about health", "Find the main idea and the details", "Say what you do to stay healthy"],
+    objectives: [
+      "Read a short article about health",
+      "Find the main idea and the details",
+      "Say what you do to stay healthy",
+    ],
     canDo: "Read simple health advice and say what you do to stay well",
     cards: [
       {
@@ -476,9 +540,30 @@ export const lessons: Lesson[] = [
       {
         explain: "Now read the article. First read for the main idea, then read again for the details.",
         ask: [
-          reading(ARTICLE, "What is the article about?", ["easy ways to be healthy every day", "how to cook breakfast", "why phones are bad"], 0, undefined, "Five steps to a healthy day"),
-          reading(ARTICLE, "Why should you take the stairs?", ["It's good for your heart.", "The lift is out of order.", "It's quicker."], 0, undefined, "Five steps to a healthy day"),
-          reading(ARTICLE, "What should you do an hour before bed?", ["put your phone away", "drink a coffee", "do some exercise"], 0, undefined, "Five steps to a healthy day"),
+          reading(
+            ARTICLE,
+            "What is the article about?",
+            ["easy ways to be healthy every day", "how to cook breakfast", "why phones are bad"],
+            0,
+            undefined,
+            "Five steps to a healthy day",
+          ),
+          reading(
+            ARTICLE,
+            "Why should you take the stairs?",
+            ["It's good for your heart.", "The lift is out of order.", "It's quicker."],
+            0,
+            undefined,
+            "Five steps to a healthy day",
+          ),
+          reading(
+            ARTICLE,
+            "What should you do an hour before bed?",
+            ["put your phone away", "drink a coffee", "do some exercise"],
+            0,
+            undefined,
+            "Five steps to a healthy day",
+          ),
           write(
             "What do you do to stay healthy? Write 2–3 sentences.",
             15,
@@ -513,7 +598,11 @@ export const story = unitStory({
     "A week later, the teacher gives back the exams. Mia passes with 92%! She's very happy, and very healthy.",
   ],
   questions: [
-    mc("What's wrong with Mia on Monday?", ["She has a headache, a sore throat and a temperature.", "Her knee hurts.", "She has a stomach ache."], 0),
+    mc(
+      "What's wrong with Mia on Monday?",
+      ["She has a headache, a sore throat and a temperature.", "Her knee hurts.", "She has a stomach ache."],
+      0,
+    ),
     mc("Why is Mia worried?", ["She has an exam on Friday.", "Her mum is ill.", "She can't find the doctor."], 0),
     mc("What does the doctor say Mia has?", ["flu", "a cold", "a cough"], 0),
     mc("How often should Mia take the medicine?", ["twice a day", "once a day", "three times a day"], 0),

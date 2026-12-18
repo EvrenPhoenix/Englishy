@@ -13,28 +13,13 @@ const emptyDraft = {
   example: "",
 };
 
-const partsOfSpeech = [
-  "noun",
-  "verb",
-  "adjective",
-  "adverb",
-  "phrase",
-  "preposition",
-  "other",
-];
+const partsOfSpeech = ["noun", "verb", "adjective", "adverb", "phrase", "preposition", "other"];
 
-export function AddWordDialog({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
+export function AddWordDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { prefs } = usePreferences();
   const t = useTranslate();
   const [draft, setDraft] = useState(emptyDraft);
-  const valid =
-    draft.word.trim().length > 0 && draft.definition.trim().length > 0;
+  const valid = draft.word.trim().length > 0 && draft.definition.trim().length > 0;
   const save = async () => {
     if (!valid) return;
     await saveWord({
@@ -43,9 +28,7 @@ export function AddWordDialog({
       pos: draft.pos,
       definition: draft.definition.trim().slice(0, 500),
       translation: draft.translation.trim().slice(0, 200) || undefined,
-      examples: draft.example.trim()
-        ? [draft.example.trim().slice(0, 300)]
-        : [],
+      examples: draft.example.trim() ? [draft.example.trim().slice(0, 300)] : [],
       level: prefs.level,
       topic: "custom",
       custom: true,
@@ -55,12 +38,7 @@ export function AddWordDialog({
     setDraft(emptyDraft);
     onClose();
   };
-  const field = (
-    key: keyof typeof emptyDraft,
-    label: string,
-    required = false,
-    lang?: string,
-  ) => (
+  const field = (key: keyof typeof emptyDraft, label: string, required = false, lang?: string) => (
     <label className="block">
       <span className="text-sm font-medium">
         {label}
@@ -99,9 +77,7 @@ export function AddWordDialog({
           <select
             lang="en"
             value={draft.pos}
-            onChange={(event) =>
-              setDraft({ ...draft, pos: event.target.value })
-            }
+            onChange={(event) => setDraft({ ...draft, pos: event.target.value })}
             className="mt-1 field h-11 w-full px-3.5"
           >
             {partsOfSpeech.map((pos) => (
@@ -110,12 +86,7 @@ export function AddWordDialog({
           </select>
         </label>
         {field("definition", t("vocab.meaning"), true)}
-        {field(
-          "translation",
-          t("vocab.translationOptional"),
-          false,
-          prefs.nativeLanguage,
-        )}
+        {field("translation", t("vocab.translationOptional"), false, prefs.nativeLanguage)}
         {field("example", t("vocab.exampleOptional"), false, "en")}
       </div>
     </Dialog>

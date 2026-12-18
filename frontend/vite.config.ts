@@ -41,11 +41,8 @@ function serviceWorker(): Plugin {
     apply: "build",
     generateBundle(_options, bundle) {
       const files = Object.values(bundle).map((item) => item.fileName);
-      const entry = Object.values(bundle).find(
-        (item) => item.type === "chunk" && item.isEntry,
-      )!.fileName;
-      const byType = (pattern: RegExp) =>
-        files.filter((file) => file !== entry && pattern.test(file)).sort();
+      const entry = Object.values(bundle).find((item) => item.type === "chunk" && item.isEntry)!.fileName;
+      const byType = (pattern: RegExp) => files.filter((file) => file !== entry && pattern.test(file)).sort();
       const assets = [
         entry,
         ...byType(/^assets\/.*\.js$/),
@@ -55,23 +52,9 @@ function serviceWorker(): Plugin {
       const icons = readdirSync(new URL("./public/icons", import.meta.url))
         .sort()
         .map((name) => `/icons/${name}`);
-      const version =
-        "englishy-" +
-        createHash("sha256")
-          .update(assets.join("\n"))
-          .digest("hex")
-          .slice(0, 12);
-      const precache = [
-        "/",
-        ...assets.map((file) => "/" + file),
-        ...icons,
-        "/theme-init.js",
-        "/offline.html",
-      ];
-      const source = readFileSync(
-        new URL("./sw-template.js", import.meta.url),
-        "utf8",
-      )
+      const version = "englishy-" + createHash("sha256").update(assets.join("\n")).digest("hex").slice(0, 12);
+      const precache = ["/", ...assets.map((file) => "/" + file), ...icons, "/theme-init.js", "/offline.html"];
+      const source = readFileSync(new URL("./sw-template.js", import.meta.url), "utf8")
         .replace("__VERSION__", JSON.stringify(version))
         .replace("__PRECACHE__", JSON.stringify(precache, null, 2));
       this.emitFile({ type: "asset", fileName: "sw.js", source });

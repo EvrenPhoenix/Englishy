@@ -117,15 +117,10 @@ function drawCertificate(canvas: HTMLCanvasElement, text: CertificateText) {
   ctx.textAlign = "center";
   ctx.fillStyle = "#5b605e";
   ctx.font = `400 26px ${FONT}`;
-  ctx.fillText(
-    `${text.date} · ${BRAND.defaultSiteUrl.replace(/^https:\/\//, "")}`,
-    WIDTH / 2,
-    HEIGHT - 132,
-  );
+  ctx.fillText(`${text.date} · ${BRAND.defaultSiteUrl.replace(/^https:\/\//, "")}`, WIDTH / 2, HEIGHT - 132);
 }
 
-const isLevel = (value: string): value is CourseLevel =>
-  availableLevels.some((level) => level === value);
+const isLevel = (value: string): value is CourseLevel => availableLevels.some((level) => level === value);
 
 /** A level's certificate, to save as a picture or share. The name is optional and never leaves the page. */
 export function CertificatePage() {
@@ -139,12 +134,7 @@ function Certificate({ level }: { level: CourseLevel }) {
   usePageMeta({ title: t("certificate.title", { level: code }), noindex: true });
   const records = useStoredValue(learnerDatabase.stores.lessons, readLessonProgress, undefined);
   const done = useMemo(
-    () =>
-      new Set(
-        (records ?? [])
-          .filter((row) => row.status === "completed")
-          .map((row) => row.lessonId),
-      ),
+    () => new Set((records ?? []).filter((row) => row.status === "completed").map((row) => row.lessonId)),
     [records],
   );
   const complete = records ? levelComplete(level, done) : false;
@@ -165,10 +155,7 @@ function Certificate({ level }: { level: CourseLevel }) {
     let active = true;
     const canvas = document.createElement("canvas");
     // Draw once the font is ready, so the card uses Englishy's typeface.
-    void Promise.all([
-      document.fonts.load(`600 40px ${FONT}`),
-      document.fonts.load(`400 30px ${FONT}`),
-    ])
+    void Promise.all([document.fonts.load(`600 40px ${FONT}`), document.fonts.load(`400 30px ${FONT}`)])
       .catch(() => {})
       .then(() => {
         if (!active) return;
@@ -184,16 +171,14 @@ function Certificate({ level }: { level: CourseLevel }) {
         });
         setImage(canvas.toDataURL("image/png"));
         canvas.toBlob((blob) => {
-          if (active && blob)
-            setFile(new File([blob], `${BRAND.name}-${code}-certificate.png`, { type: "image/png" }));
+          if (active && blob) setFile(new File([blob], `${BRAND.name}-${code}-certificate.png`, { type: "image/png" }));
         }, "image/png");
       });
     return () => {
       active = false;
     };
   }, [complete, name, code, level, finishedOn]);
-  const canShare =
-    !!file && typeof navigator.canShare === "function" && navigator.canShare({ files: [file] });
+  const canShare = !!file && typeof navigator.canShare === "function" && navigator.canShare({ files: [file] });
   return (
     <div className="mx-auto max-w-3xl">
       <Link

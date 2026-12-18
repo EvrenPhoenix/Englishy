@@ -18,9 +18,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "2. Survival phrases",
-        paragraphs: [
-          "These phrases help in every situation, even when you know very little:",
-        ],
+        paragraphs: ["These phrases help in every situation, even when you know very little:"],
         list: [
           "Hello / Goodbye",
           "Please / Thank you / Sorry",
@@ -74,9 +72,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Present continuous for now",
-        paragraphs: [
-          "am/is/are + -ing for actions happening now: I'm reading. It's raining.",
-        ],
+        paragraphs: ["am/is/are + -ing for actions happening now: I'm reading. It's raining."],
       },
       {
         heading: "Past simple for finished actions",
@@ -110,9 +106,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Always learn an example sentence",
-        paragraphs: [
-          "A sentence shows how a word is really used. Say it aloud.",
-        ],
+        paragraphs: ["A sentence shows how a word is really used. Say it aloud."],
       },
       {
         heading: "Use spaced repetition",
@@ -122,9 +116,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Use new words quickly",
-        paragraphs: [
-          "Use a new word in a message, a conversation or a short piece of writing within a day or two.",
-        ],
+        paragraphs: ["Use a new word in a message, a conversation or a short piece of writing within a day or two."],
       },
     ],
     cta: { label: "Explore the vocabulary notebook", to: "/vocabulary" },
@@ -169,8 +161,7 @@ export const guides: Guide[] = [
     title: "Common English mistakes and how to fix them",
     description:
       'Ten common English mistakes beginners make — like "I have 20 years" or "He don\'t" — with simple explanations and corrections.',
-    intro:
-      "These mistakes are very common, and they are easy to fix once you notice them.",
+    intro: "These mistakes are very common, and they are easy to fix once you notice them.",
     sections: [
       {
         heading: "Ten frequent mistakes",
@@ -222,9 +213,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Rewrite it yourself",
-        paragraphs: [
-          "After feedback, write the text again without looking. This helps you remember the corrections.",
-        ],
+        paragraphs: ["After feedback, write the text again without looking. This helps you remember the corrections."],
       },
     ],
     cta: { label: "Open the writing assistant", to: "/writing" },

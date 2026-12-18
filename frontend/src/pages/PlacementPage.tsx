@@ -1,13 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import {
-  ArrowRight,
-  Clock,
-  Compass,
-  Info,
-  Layers,
-  SkipForward,
-} from "lucide-react";
+import { ArrowRight, Clock, Compass, Info, Layers, SkipForward } from "lucide-react";
 import { LEVELS, LEVEL_LABELS, type Level } from "../../../shared/constants";
 import type { WritingFeedback } from "../../../shared/schemas";
 import { placement } from "../data/placement";
@@ -47,33 +40,18 @@ function stageScore(answers: PlacementAnswer[], stage: number) {
   };
 }
 /** A stage is passed with 60% of its questions answered correctly. */
-function passedStage(
-  answers: PlacementAnswer[],
-  stage: number,
-  stages: PlacementStage[],
-) {
+function passedStage(answers: PlacementAnswer[], stage: number, stages: PlacementStage[]) {
   const { correct, total } = stageScore(answers, stage);
   const asked = Math.min(total, stages[stage].questions.length);
   return asked > 0 && correct / asked >= PASS_RATE;
 }
-function nextStage(
-  answers: PlacementAnswer[],
-  stage: number,
-  stages: PlacementStage[],
-) {
-  return passedStage(answers, stage, stages) && stage + 1 < stages.length
-    ? stage + 1
-    : null;
+function nextStage(answers: PlacementAnswer[], stage: number, stages: PlacementStage[]) {
+  return passedStage(answers, stage, stages) && stage + 1 < stages.length ? stage + 1 : null;
 }
 /** The highest level whose stage, and every stage before it, was passed. */
-function estimatedLevel(
-  answers: PlacementAnswer[],
-  reached: number,
-  stages: PlacementStage[],
-) {
+function estimatedLevel(answers: PlacementAnswer[], reached: number, stages: PlacementStage[]) {
   let level: Level = "pre-a1";
-  for (let i = 0; i < reached && passedStage(answers, i, stages); i++)
-    level = stages[i].level;
+  for (let i = 0; i < reached && passedStage(answers, i, stages); i++) level = stages[i].level;
   return level;
 }
 function skillBreakdown(answers: PlacementAnswer[]) {
@@ -143,8 +121,7 @@ export function PlacementPage() {
   const suggested = estimatedLevel(answers, reached, stages);
   const level = chosen ?? suggested;
   const skills = skillBreakdown(answers);
-  const skillName = (skill: string) =>
-    Object.hasOwn(skillNames, skill) ? t(skillNames[skill]) : skill;
+  const skillName = (skill: string) => (Object.hasOwn(skillNames, skill) ? t(skillNames[skill]) : skill);
 
   return (
     <div className="min-h-dvh bg-bg">
@@ -160,29 +137,18 @@ export function PlacementPage() {
                 })}
                 className="h-2 flex-1"
               />
-              <Button
-                variant="ghost"
-                className="-me-3 shrink-0"
-                onClick={() => showResult(stage, answers)}
-              >
+              <Button variant="ghost" className="-me-3 shrink-0" onClick={() => showResult(stage, answers)}>
                 {t("placement.seeResult")}
               </Button>
             </>
           ) : (
-            <Link
-              to="/"
-              className="rounded-lg"
-              aria-label={t("app.brandHome")}
-            >
+            <Link to="/" className="rounded-lg" aria-label={t("app.brandHome")}>
               <Brand />
             </Link>
           )}
         </div>
       </header>
-      <main
-        id="main"
-        className="mx-auto max-w-2xl px-5 pt-6 pb-20 sm:px-8 sm:pt-10"
-      >
+      <main id="main" className="mx-auto max-w-2xl px-5 pt-6 pb-20 sm:px-8 sm:pt-10">
         {view === "intro" && (
           <div>
             <p className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-text">
@@ -192,9 +158,7 @@ export function PlacementPage() {
             <h1 className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
               {t("placement.heading")}
             </h1>
-            <p className="mt-4 text-[1.125rem] leading-[1.7] text-muted">
-              {t("placement.intro")}
-            </p>
+            <p className="mt-4 text-[1.125rem] leading-[1.7] text-muted">{t("placement.intro")}</p>
             <ul className="mt-8 space-y-4 text-[1.0625rem]">
               {(
                 [
@@ -212,25 +176,14 @@ export function PlacementPage() {
               ))}
             </ul>
             <p className="tint mt-8 flex gap-3 p-4 text-[0.95rem] text-muted">
-              <Info
-                className="mt-0.5 size-5 shrink-0 text-primary-text"
-                aria-hidden
-              />
+              <Info className="mt-0.5 size-5 shrink-0 text-primary-text" aria-hidden />
               {t("placement.disclaimer")}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button
-                size="lg"
-                iconEnd={ArrowRight}
-                onClick={() => setView("test")}
-              >
+              <Button size="lg" iconEnd={ArrowRight} onClick={() => setView("test")}>
                 {t("common.start")}
               </Button>
-              <Button
-                size="lg"
-                variant="ghost"
-                onClick={() => navigate("/home")}
-              >
+              <Button size="lg" variant="ghost" onClick={() => navigate("/home")}>
                 {t("placement.skipForNow")}
               </Button>
             </div>
@@ -251,9 +204,7 @@ export function PlacementPage() {
               onContinue={() => advance()}
               onSkip={() => {
                 const next = [
-                  ...answers.filter(
-                    (answer) => answer.questionId !== question.id,
-                  ),
+                  ...answers.filter((answer) => answer.questionId !== question.id),
                   {
                     stage,
                     questionId: question.id,
@@ -270,15 +221,11 @@ export function PlacementPage() {
         {view === "result" && (
           <div className="space-y-12">
             <div className="animate-fade-up pt-2 text-center">
-              <p className="text-sm font-medium text-muted">
-                {t("placement.suggested")}
-              </p>
+              <p className="text-sm font-medium text-muted">{t("placement.suggested")}</p>
               <h1 className="mt-3 text-[3.5rem] leading-none font-semibold tracking-[-0.03em] text-primary-text">
                 {LEVEL_LABELS[suggested].code}
               </h1>
-              <p className="mt-2 text-[1.25rem] font-medium">
-                {t(`level.${suggested}`)}
-              </p>
+              <p className="mt-2 text-[1.25rem] font-medium">{t(`level.${suggested}`)}</p>
               <p className="mx-auto mt-4 max-w-md text-[0.95rem] text-muted">
                 {t("placement.basedOn", { n: answers.length })}
               </p>
@@ -429,9 +376,7 @@ function WritingSample() {
         <div className="tint mt-4 p-5 text-[0.95rem] leading-relaxed">
           <p>{feedback.summary}</p>
           {feedback.strengths.length > 0 && (
-            <p className="mt-2 text-success">
-              {t("placement.strengths", { list: feedback.strengths.join(" · ") })}
-            </p>
+            <p className="mt-2 text-success">{t("placement.strengths", { list: feedback.strengths.join(" · ") })}</p>
           )}
           {serious.length > 0 && (
             <ul className="mt-2 space-y-1">

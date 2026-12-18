@@ -109,9 +109,7 @@ const scenarios = {
       }),
     ]),
     run: async (p) => {
-      await p
-        .getByRole("button", { name: "Add to my progress (safe)" })
-        .click();
+      await p.getByRole("button", { name: "Add to my progress (safe)" }).click();
       await p.getByText(/Added or updated/).waitFor();
     },
   },
@@ -119,10 +117,7 @@ const scenarios = {
     file: backup([lesson({})]),
     run: async (p) => {
       await p.getByRole("button", { name: "Replace my progress" }).click();
-      await p
-        .locator("dialog[open]")
-        .getByRole("button", { name: "Replace", exact: true })
-        .click();
+      await p.locator("dialog[open]").getByRole("button", { name: "Replace", exact: true }).click();
       await p.getByText(/Added or updated/).waitFor();
     },
   },
@@ -130,9 +125,7 @@ const scenarios = {
     run: async (p) => {
       await p.locator('main button[class*="-ms-3"]').click();
       await p.locator("dialog[open] button.bg-danger").click();
-      await p
-        .getByText("All learning data was deleted from this device.")
-        .waitFor();
+      await p.getByText("All learning data was deleted from this device.").waitFor();
     },
   },
   "stop-saving-chats": {
@@ -200,18 +193,12 @@ async function run(browser, base, name) {
   return snap;
 }
 
-const browser = await chromium.launch(
-  process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
-);
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let failed = 0;
 for (const name of Object.keys(scenarios)) {
-  const [ref, neu] = await Promise.all([
-    run(browser, REF, name),
-    run(browser, NEW, name),
-  ]);
+  const [ref, neu] = await Promise.all([run(browser, REF, name), run(browser, NEW, name)]);
   if (name === "merge" && mergeFixed) {
-    const pick = (s) =>
-      s.db.lessons.find((r) => r.key === "pa1-alphabet").value;
+    const pick = (s) => s.db.lessons.find((r) => r.key === "pa1-alphabet").value;
     const a = pick(ref),
       b = pick(neu);
     // Reference still shows the bug: the older backup attempt overwrites the newer one.

@@ -3,7 +3,10 @@
 import { words as list } from "../word-kit.ts";
 
 export const words = [
-  ...list("people", "pre-a1", `
+  ...list(
+    "people",
+    "pre-a1",
+    `
     boy | noun | /bɔɪ/ | a male child | The boy is ten years old. | niño | garçon | menino | लड़का | ছেলে | ولد | 男孩
     girl | noun | /ɡɜːl/ | a female child | The girl has a red bag. | niña | fille | menina | लड़की | মেয়ে | بنت | 女孩
     person | noun | /ˈpɜːsn/ | a man, a woman or a child; plural: people | She's a nice person. | persona | personne | pessoa | व्यक्ति | ব্যক্তি | شخص | 人
@@ -13,8 +16,12 @@ export const words = [
     daughter | noun | /ˈdɔːtə/ | a person's female child | Their daughter is a doctor. | hija | fille | filha | बेटी | মেয়ে | ابنة | 女儿
     grandmother | noun | /ˈɡrænmʌðə/ | the mother of your mother or father | My grandmother is eighty. | abuela | grand-mère | avó | दादी / नानी | দাদি / নানি | جدة | 奶奶 / 外婆
     grandfather | noun | /ˈɡrænfɑːðə/ | the father of your mother or father | My grandfather has a white cat. | abuelo | grand-père | avô | दादा / नाना | দাদা / নানা | جد | 爷爷 / 外公
-  `),
-  ...list("time", "pre-a1", `
+  `,
+  ),
+  ...list(
+    "time",
+    "pre-a1",
+    `
     Monday | noun | /ˈmʌndeɪ/ | the day after Sunday | I have English class on Monday. | lunes | lundi | segunda-feira | सोमवार | সোমবার | الاثنين | 星期一
     Tuesday | noun | /ˈtjuːzdeɪ/ | the day after Monday | See you on Tuesday! | martes | mardi | terça-feira | मंगलवार | মঙ্গলবার | الثلاثاء | 星期二
     Wednesday | noun | /ˈwenzdeɪ/ | the day after Tuesday | Today is Wednesday. | miércoles | mercredi | quarta-feira | बुधवार | বুধবার | الأربعاء | 星期三
@@ -41,12 +48,20 @@ export const words = [
     summer | noun | /ˈsʌmə/ | the hottest season of the year | It's hot in summer. | verano | été | verão | गर्मी | গ্রীষ্ম | الصيف | 夏天
     autumn | noun | /ˈɔːtəm/ | the season after summer; US: fall | The leaves are brown in autumn. | otoño | automne | outono | पतझड़ | শরৎ | الخريف | 秋天
     winter | noun | /ˈwɪntə/ | the coldest season of the year | It's cold in winter. | invierno | hiver | inverno | सर्दी | শীত | الشتاء | 冬天
-  `),
-  ...list("food", "pre-a1", `
+  `,
+  ),
+  ...list(
+    "food",
+    "pre-a1",
+    `
     fruit | noun | /fruːt/ | apples, bananas and oranges are fruit | I eat fruit every day. | fruta | fruit | fruta | फल | ফল | فاكهة | 水果
     juice | noun | /dʒuːs/ | a drink made from fruit | An orange juice, please. | zumo | jus | suco | जूस | জুস | عصير | 果汁
-  `),
-  ...list("clothes", "pre-a1", `
+  `,
+  ),
+  ...list(
+    "clothes",
+    "pre-a1",
+    `
     T-shirt | noun | /ˈtiː ʃɜːt/ | a simple shirt with short sleeves and no buttons | I'm wearing a blue T-shirt. | camiseta | t-shirt | camiseta | टी-शर्ट | টি-শার্ট | تي شيرت | T恤
     dress | noun | /dres/ | a piece of clothing for a woman or a girl that covers the body and part of the legs | She's wearing a red dress. | vestido | robe | vestido | ड्रेस | জামা | فستان | 连衣裙
     skirt | noun | /skɜːt/ | a piece of clothing for a woman or a girl that hangs from the middle of the body | I have a long black skirt. | falda | jupe | saia | स्कर्ट | স্কার্ট | تنورة | 裙子
@@ -64,20 +79,37 @@ export const words = [
     leg | noun | /leɡ/ | one of the two long parts of your body that you walk with | A dog has four legs. | pierna | jambe | perna | टाँग | পা | ساق | 腿
     back | noun | /bæk/ | the part of your body behind you, between your head and your legs | My back hurts. | espalda | dos | costas | पीठ | পিঠ | ظهر | 背
     tooth | noun | /tuːθ/ | one of the hard white things in your mouth; plural: teeth | I brush my teeth every morning. | diente | dent | dente | दाँत | দাঁত | سن | 牙齿
-  `),
-  ...list("verbs", "pre-a1", `
+  `,
+  ),
+  ...list(
+    "verbs",
+    "pre-a1",
+    `
     wear | verb | /weə/ | to have clothes on your body; past: wore | I'm wearing a white shirt today. | llevar | porter | vestir | पहनना | পরা | يرتدي | 穿
-  `),
-  ...list("health", "pre-a1", `
+  `,
+  ),
+  ...list(
+    "health",
+    "pre-a1",
+    `
     hurt | verb | /hɜːt/ | to give you pain; past: hurt | My head hurts. | doler | faire mal | doer | दर्द होना | ব্যথা করা | يؤلم | 疼
-  `),
-  ...list("basics", "pre-a1", `
+  `,
+  ),
+  ...list(
+    "basics",
+    "pre-a1",
+    `
     repeat | verb | /rɪˈpiːt/ | to say something again | Can you repeat that, please? | repetir | répéter | repetir | दोहराना | আবার বলা | يكرر | 重复
     slowly | adverb | /ˈsləʊli/ | not fast | Can you speak more slowly, please? | despacio | lentement | devagar | धीरे | ধীরে | ببطء | 慢慢地
     mean | verb | /miːn/ | to have as a meaning; past: meant | What does "busy" mean? | significar | vouloir dire | significar | मतलब होना | মানে হওয়া | يعني | 意思是
     say | verb | /seɪ/ | to speak words; past: said | How do you say "gracias" in English? | decir | dire | dizer | कहना | বলা | يقول | 说
-  `),
-  ...list("countries", "pre-a1", `
+  `,
+  ),
+  ...list(
+    "countries",
+    "pre-a1",
+    `
     English | noun | /ˈɪŋɡlɪʃ/ | the language of the UK, the USA and many other countries | I speak a little English. | inglés | anglais | inglês | अंग्रेज़ी | ইংরেজি | الإنجليزية | 英语
-  `),
+  `,
+  ),
 ];

@@ -2,8 +2,7 @@ import type { Exercise, Lesson, LessonCard } from "../../data/types";
 
 /** One screen of a lesson: a card to read, or a question. */
 export type Step =
-  | { kind: "card"; card: LessonCard; number: number; cards: number }
-  | { kind: "question"; exercise: Exercise };
+  { kind: "card"; card: LessonCard; number: number; cards: number } | { kind: "question"; exercise: Exercise };
 
 /** A lesson's cards: its own, or (for a lesson without them) one card per paragraph with the questions at the end. */
 export function lessonCards(lesson: Lesson): LessonCard[] {

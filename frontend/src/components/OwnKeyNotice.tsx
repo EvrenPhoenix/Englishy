@@ -61,11 +61,7 @@ export function OwnKeyBadge() {
   const own = useOwnKey();
   if (!own.stored) return null;
   return (
-    <Link
-      to="/ownkey"
-      className="rounded-full"
-      title={own.pause ? t("ownKey.pausedTitle") : t("ownKey.activeTitle")}
-    >
+    <Link to="/ownkey" className="rounded-full" title={own.pause ? t("ownKey.pausedTitle") : t("ownKey.activeTitle")}>
       <Badge icon={KeyRound} tone={own.pause ? "warning" : "primary"}>
         {own.pause ? t("ownKey.badgePaused") : t("ownKey.badge")}
       </Badge>

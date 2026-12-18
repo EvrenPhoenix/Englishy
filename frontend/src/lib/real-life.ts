@@ -4,12 +4,7 @@
 // to Vocabulary, where they come back in review.
 
 import { useSyncExternalStore } from "react";
-import {
-  LANGUAGE_NAMES,
-  type Level,
-  type NativeLanguage,
-  type ReplyTone,
-} from "../../../shared/constants";
+import { LANGUAGE_NAMES, type Level, type NativeLanguage, type ReplyTone } from "../../../shared/constants";
 import {
   replyResultSchema,
   understandResultSchema,

@@ -26,10 +26,7 @@ async function bindings(file, names, result, scope = {}) {
       for (const variable of statement.declarationList.declarations) {
         declarations.set(variable.name.text, "var " + variable.getText());
       }
-    } else if (
-      ts.isImportDeclaration(statement) &&
-      statement.moduleSpecifier.text === "./" + exerciseFile
-    ) {
+    } else if (ts.isImportDeclaration(statement) && statement.moduleSpecifier.text === "./" + exerciseFile) {
       const helpers = await import(chunk(exerciseFile));
       for (const spec of statement.importClause.namedBindings.elements) {
         scope[spec.name.text] = helpers[(spec.propertyName ?? spec.name).text];
@@ -67,8 +64,7 @@ function landingLists(scope) {
   function visit(node) {
     if (ts.isArrayLiteralExpression(node)) {
       for (const [name, prefix] of Object.entries(starts)) {
-        if (node.getText().startsWith(prefix))
-          lists[name] = runInNewContext(node.getText(), scope);
+        if (node.getText().startsWith(prefix)) lists[name] = runInNewContext(node.getText(), scope);
       }
     }
     ts.forEachChild(node, visit);
@@ -102,8 +98,7 @@ async function helpArticles(brand) {
     t: "link",
     m: "section",
   });
-  const sectionNodes = () =>
-    render().children.filter((node) => node.tag === "section");
+  const sectionNodes = () => render().children.filter((node) => node.tag === "section");
   const statusText = {};
   for (const [key, value] of [
     ["loading", undefined],
@@ -112,19 +107,13 @@ async function helpArticles(brand) {
   ]) {
     status = value;
     const section = sectionNodes().find((node) => node.id === "ai");
-    statusText[key] = section.children[0].children.find(
-      (node) => node.tag === "strong",
-    ).children;
+    statusText[key] = section.children[0].children.find((node) => node.tag === "strong").children;
   }
   const articles = sectionNodes();
-  articles
-    .find((node) => node.id === "ai")
-    .children[0].children.find((node) => node.tag === "strong").children = {
+  articles.find((node) => node.id === "ai").children[0].children.find((node) => node.tag === "strong").children = {
     statusText,
   };
-  return articles
-    .filter((node) => node.tag === "section")
-    .map(({ id, title, children }) => ({ id, title, children }));
+  return articles.filter((node) => node.tag === "section").map(({ id, title, children }) => ({ id, title, children }));
 }
 
 /** The achievements an evaluator describes, as listed in achievements.ts. */
@@ -135,38 +124,19 @@ export function achievementList(evaluateAchievements) {
     vocab: [],
     streaksEnabled: true,
   };
-  return evaluateAchievements(empty).map(
-    ({ id, title, description, icon, progress }) => ({
-      id,
-      title,
-      description,
-      icon,
-      target: progress.target,
-    }),
-  );
+  return evaluateAchievements(empty).map(({ id, title, description, icon, progress }) => ({
+    id,
+    title,
+    description,
+    icon,
+    target: progress.target,
+  }));
 }
 
 export async function compiledContent() {
   const course = await bindings(
     entry,
-    [
-      "Nn",
-      "Pn",
-      "jn",
-      "Mn",
-      "Fn",
-      "In",
-      "Ln",
-      "Rn",
-      "or",
-      "Yn",
-      "sr",
-      "rr",
-      "at",
-      "ot",
-      "$n",
-      "er",
-    ],
+    ["Nn", "Pn", "jn", "Mn", "Fn", "In", "Ln", "Rn", "or", "Yn", "sr", "rr", "at", "ot", "$n", "er"],
     "({ lessons: Rn, units: Fn, availableLevels: In, levelDescriptions: Ln, progress: or, vocabCounts: sr, minutes: rr, streak: er })",
   );
   // The release's achievement evaluator, with its own course progress function counting over `lessons`.
@@ -185,31 +155,24 @@ export async function compiledContent() {
   const dictionaries = { en: english };
   for (const locale of i18n.f.filter((code) => code !== "en")) {
     // Use the release's own registry to resolve the file and named export.
-    const matched = localeChunks[locale]
-      .toString()
-      .match(/import\(`\.\/([^`]+)`\)\.then\(\w+=>\w+\.(\w+)\)/);
+    const matched = localeChunks[locale].toString().match(/import\(`\.\/([^`]+)`\)\.then\(\w+=>\w+\.(\w+)\)/);
     assert(matched, `Unrecognised locale loader for ${locale}`);
     dictionaries[locale] = (await import(chunk(matched[1])))[matched[2]];
   }
   const vocabulary = await import(chunk("data-Dz1-iQqH.js"));
   const { t: scenarios } = await import(chunk("scenarios-CSJufgkR.js"));
   const { n: brand } = await import(chunk("brand-29nU70PD.js"));
-  const landing = await bindings(
-    "Landing-BItdrU_K.js",
-    ["L", "R"],
-    "({features:L,faq:R})",
-    {
-      i: brand,
-      x: course.lessons,
-      A: scenarios,
-      m: "GraduationCap",
-      f: "Sparkles",
-      v: "MessageCircle",
-      p: "Mic",
-      h: "BookBookmark",
-      y: "PenLine",
-    },
-  );
+  const landing = await bindings("Landing-BItdrU_K.js", ["L", "R"], "({features:L,faq:R})", {
+    i: brand,
+    x: course.lessons,
+    A: scenarios,
+    m: "GraduationCap",
+    f: "Sparkles",
+    v: "MessageCircle",
+    p: "Mic",
+    h: "BookBookmark",
+    y: "PenLine",
+  });
   const catalogues = {
     ...landing,
     ...landingLists({
@@ -231,16 +194,8 @@ export async function compiledContent() {
     }),
     writingModes: await bindings("WritingPage-BYUUGQRC.js", ["w"], "w"),
     tutorPrompts: await bindings("TutorPage-NIENWIWu.js", ["fe"], "fe"),
-    scenarioCategories: await bindings(
-      "ConversationList-BKBigtTZ.js",
-      ["y"],
-      "y",
-    ),
-    activityLabels: await bindings(
-      "englishy-eb9f4dbb9de9/Dashboard-CCpx_uau.js",
-      ["Y"],
-      "Y",
-    ),
+    scenarioCategories: await bindings("ConversationList-BKBigtTZ.js", ["y"], "y"),
+    activityLabels: await bindings("englishy-eb9f4dbb9de9/Dashboard-CCpx_uau.js", ["Y"], "Y"),
   };
   return {
     lessons: course.lessons,

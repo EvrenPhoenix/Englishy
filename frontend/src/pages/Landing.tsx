@@ -21,18 +21,8 @@ import { BRAND } from "../../../shared/brand";
 import { Brand } from "../components/Brand";
 import { ButtonLink } from "../components/ui";
 import { ThemeToggle } from "../components/ThemeToggle";
-import {
-  TutorMark,
-  TutorMessage,
-  LearnerBubble,
-} from "../components/ChatMessages";
-import {
-  badges,
-  steps,
-  features,
-  trustFeatures,
-  faq,
-} from "../data/catalogues";
+import { TutorMark, TutorMessage, LearnerBubble } from "../components/ChatMessages";
+import { badges, steps, features, trustFeatures, faq } from "../data/catalogues";
 import { scenarios } from "../data/scenarios";
 import { guides } from "../data/guides";
 import { usePageMeta } from "../lib/use-page-meta";
@@ -81,20 +71,13 @@ function SiteHeader() {
         <Link to="/" aria-label={`${BRAND.name} home`} className="rounded-lg">
           <Brand />
         </Link>
-        <nav
-          aria-label="Site"
-          className="hidden items-center gap-1 text-[0.95rem] text-muted md:flex"
-        >
+        <nav aria-label="Site" className="hidden items-center gap-1 text-[0.95rem] text-muted md:flex">
           {[
             [`#features`, `Features`],
             [`#privacy`, `Privacy`],
             [`#faq`, `FAQ`],
           ].map(([href, label]) => (
-            <a
-              key={href}
-              href={href}
-              className="rounded-full px-3.5 py-2 hover:bg-surface-2 hover:text-text"
-            >
+            <a key={href} href={href} className="rounded-full px-3.5 py-2 hover:bg-surface-2 hover:text-text">
               {label}
             </a>
           ))}
@@ -115,38 +98,26 @@ function Hero() {
   return (
     <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pt-9 pb-12 sm:px-8 sm:pt-12 sm:pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-24 lg:pb-24">
       <div>
-        <p className="text-[0.95rem] font-medium text-primary-text">
-          Free · No account needed
-        </p>
+        <p className="text-[0.95rem] font-medium text-primary-text">Free · No account needed</p>
         <h1 className="mt-3 text-[2.35rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:mt-4 sm:text-[3.4rem] lg:text-[3.75rem]">
           Learn English from your very first word.
         </h1>
         <p className="mt-5 max-w-xl text-[1.125rem] leading-relaxed text-pretty text-muted sm:text-[1.2rem]">
           {BRAND.tagline}
-          {
-            " Clear lessons, friendly practice and a patient AI tutor that explains things at your level."
-          }
+          {" Clear lessons, friendly practice and a patient AI tutor that explains things at your level."}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink to="/start" size="lg" iconEnd={ArrowRight}>
             Start learning
           </ButtonLink>
-          <ButtonLink
-            to="/tutor"
-            size="lg"
-            variant="secondary"
-            icon={MessageCircle}
-          >
+          <ButtonLink to="/tutor" size="lg" variant="secondary" icon={MessageCircle}>
             Try the AI tutor
           </ButtonLink>
         </div>
         <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem] text-muted sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-x-6">
           {badges.map((badge) => (
             <li key={badge} className="flex items-center gap-2">
-              <Check
-                className="size-4 shrink-0 text-primary"
-                aria-hidden={true}
-              />
+              <Check className="size-4 shrink-0 text-primary" aria-hidden={true} />
               {badge}
             </li>
           ))}
@@ -180,17 +151,13 @@ function FirstSteps() {
 }
 function Features() {
   return (
-    <section
-      id="features"
-      className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:py-28"
-    >
+    <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
       <div className="max-w-2xl">
         <h2 className="text-[1.85rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
           Everything you need to start speaking
         </h2>
         <p className="mt-4 text-[1.125rem] text-muted">
-          A real course, not just a chatbot. AI helps where it adds value; the
-          core lessons work without it.
+          A real course, not just a chatbot. AI helps where it adds value; the core lessons work without it.
         </p>
       </div>
       <ul className="mt-10 grid gap-x-10 gap-y-7 sm:mt-12 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
@@ -203,9 +170,7 @@ function Features() {
               <Icon className="size-5" />
             </span>
             <div>
-              <h3 className="text-[1.0625rem] font-semibold sm:mt-4">
-                {title}
-              </h3>
+              <h3 className="text-[1.0625rem] font-semibold sm:mt-4">{title}</h3>
               <p className="mt-1 text-muted sm:mt-1.5">{text}</p>
             </div>
           </li>
@@ -249,21 +214,13 @@ function RealLife() {
 }
 function TrustFeatures() {
   return (
-    <section
-      id="privacy"
-      className="scroll-mt-20 border-y border-border/70 bg-surface-2/50"
-    >
+    <section id="privacy" className="scroll-mt-20 border-y border-border/70 bg-surface-2/50">
       <ul className="mx-auto grid max-w-6xl gap-7 px-5 py-12 sm:px-8 sm:py-16 md:grid-cols-3 md:gap-10">
         {trustCards.map(({ icon: Icon, t: title, d: description }) => (
           <li key={title} className="flex gap-4 md:block">
-            <Icon
-              className="mt-0.5 size-6 shrink-0 text-primary"
-              aria-hidden={true}
-            />
+            <Icon className="mt-0.5 size-6 shrink-0 text-primary" aria-hidden={true} />
             <div>
-              <h2 className="text-[1.0625rem] font-semibold md:mt-4">
-                {title}
-              </h2>
+              <h2 className="text-[1.0625rem] font-semibold md:mt-4">{title}</h2>
               <p className="mt-1 text-muted md:mt-1.5">{description}</p>
             </div>
           </li>
@@ -274,10 +231,7 @@ function TrustFeatures() {
 }
 function FrequentlyAskedQuestions() {
   return (
-    <section
-      id="faq"
-      className="mx-auto max-w-3xl scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:py-28"
-    >
+    <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
       <h2 className="text-[1.85rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.5rem]">
         Frequently asked questions
       </h2>
@@ -296,9 +250,7 @@ function FrequentlyAskedQuestions() {
         ))}
       </div>
       <div className="mt-14 text-center sm:mt-20">
-        <h2 className="text-[1.75rem] font-semibold tracking-[-0.02em]">
-          Ready for your first lesson?
-        </h2>
+        <h2 className="text-[1.75rem] font-semibold tracking-[-0.02em]">Ready for your first lesson?</h2>
         <p className="mt-2 text-[1.0625rem] text-muted">
           It takes about a minute to set up. You can skip every question.
         </p>
@@ -403,9 +355,7 @@ function TutorPreview() {
             <p>Good try! I understood what you meant. 😊</p>
             <p className="mt-2">
               {"A more natural sentence is: "}
-              <strong className="text-primary-text">
-                I went to the market yesterday.
-              </strong>
+              <strong className="text-primary-text">I went to the market yesterday.</strong>
             </p>
             <p className="mt-2">
               {"We use "}
@@ -413,9 +363,7 @@ function TutorPreview() {
               {" because the action happened in the past. "}
               <span className="text-muted">(“went” = “fui”)</span>
             </p>
-            <p className="mt-2">
-              Can you tell me something else you did yesterday?
-            </p>
+            <p className="mt-2">Can you tell me something else you did yesterday?</p>
           </TutorMessage>
         </div>
         <div className="px-4 pb-4" aria-hidden={true}>

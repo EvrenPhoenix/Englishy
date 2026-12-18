@@ -11,19 +11,13 @@ export function useActiveTime() {
   const lastInput = useRef(Date.now());
   useEffect(() => {
     const touch = () => (lastInput.current = Date.now());
-    for (const name of ACTIVITY_EVENTS)
-      window.addEventListener(name, touch, { passive: true });
+    for (const name of ACTIVITY_EVENTS) window.addEventListener(name, touch, { passive: true });
     const timer = setInterval(() => {
-      if (
-        document.visibilityState === "visible" &&
-        Date.now() - lastInput.current < 120_000
-      )
-        seconds.current += 1;
+      if (document.visibilityState === "visible" && Date.now() - lastInput.current < 120_000) seconds.current += 1;
     }, 1000);
     return () => {
       clearInterval(timer);
-      for (const name of ACTIVITY_EVENTS)
-        window.removeEventListener(name, touch);
+      for (const name of ACTIVITY_EVENTS) window.removeEventListener(name, touch);
     };
   }, []);
   return {

@@ -42,10 +42,7 @@ export function Browse({ saved }: { saved: Set<string> }) {
       ),
     [vocabulary, topic, search],
   );
-  const language =
-    prefs.nativeLanguage !== "en" && prefs.nativeLanguage !== "other"
-      ? prefs.nativeLanguage
-      : null;
+  const language = prefs.nativeLanguage !== "en" && prefs.nativeLanguage !== "other" ? prefs.nativeLanguage : null;
   if (failed)
     return (
       <LoadFailed
@@ -92,8 +89,7 @@ export function Browse({ saved }: { saved: Set<string> }) {
                     : "bg-surface text-text/85 ring-1 ring-border hover:ring-border-strong",
                 )}
               >
-                <Icon className="size-4" aria-hidden />{" "}
-                <span lang="en">{item.title}</span>
+                <Icon className="size-4" aria-hidden /> <span lang="en">{item.title}</span>
               </button>
             );
           })}
@@ -102,9 +98,7 @@ export function Browse({ saved }: { saved: Set<string> }) {
       <ul className="grid gap-3 sm:grid-cols-2">
         {shown.map((entry) => {
           const isSaved = saved.has(`bank:${entry.id}`);
-          const translation = language
-            ? entry.translations[language as keyof typeof entry.translations]
-            : undefined;
+          const translation = language ? entry.translations[language as keyof typeof entry.translations] : undefined;
           return (
             <li key={entry.id} className="card flex flex-col p-5">
               <div className="flex items-start justify-between gap-2">
@@ -124,9 +118,7 @@ export function Browse({ saved }: { saved: Set<string> }) {
                   variant="ghost"
                   icon={isSaved ? BookmarkCheck : BookmarkPlus}
                   disabled={isSaved}
-                  onClick={() =>
-                    void saveWord(wordFromBank(entry, prefs.nativeLanguage))
-                  }
+                  onClick={() => void saveWord(wordFromBank(entry, prefs.nativeLanguage))}
                 >
                   {isSaved ? t("settings.saved") : t("common.save")}
                 </Button>

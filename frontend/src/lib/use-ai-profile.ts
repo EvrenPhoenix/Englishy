@@ -12,13 +12,7 @@ export function useAiProfile() {
       variety: prefs.variety,
       goals: prefs.goals,
     }),
-    [
-      prefs.level,
-      prefs.nativeLanguage,
-      prefs.explanationLanguage,
-      prefs.variety,
-      prefs.goals,
-    ],
+    [prefs.level, prefs.nativeLanguage, prefs.explanationLanguage, prefs.variety, prefs.goals],
   );
 }
 export type AiProfile = ReturnType<typeof useAiProfile>;

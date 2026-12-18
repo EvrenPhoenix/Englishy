@@ -14,9 +14,7 @@ function locateIssues(text: string, issues: WritingIssue[]) {
   issues.forEach((issue, index) => {
     let start = text.indexOf(issue.original, from);
     if (start === -1) start = text.indexOf(issue.original);
-    const overlaps = positions.some(
-      (p) => start < p.end && start + issue.original.length > p.start,
-    );
+    const overlaps = positions.some((p) => start < p.end && start + issue.original.length > p.start);
     if (start === -1 || overlaps) missing.push(index);
     else {
       positions.push({ index, start, end: start + issue.original.length });
@@ -33,10 +31,7 @@ export interface TextSegment {
 }
 
 /** The text split into plain runs and runs that belong to an issue. */
-export function segmentText(
-  text: string,
-  issues: WritingIssue[],
-): TextSegment[] {
+export function segmentText(text: string, issues: WritingIssue[]): TextSegment[] {
   const { positions } = locateIssues(text, issues);
   const segments: TextSegment[] = [];
   let at = 0;
@@ -50,17 +45,9 @@ export function segmentText(
 }
 
 /** The text with the accepted suggestions applied. */
-export function applyAccepted(
-  text: string,
-  issues: WritingIssue[],
-  accepted: Set<number>,
-) {
+export function applyAccepted(text: string, issues: WritingIssue[], accepted: Set<number>) {
   return segmentText(text, issues)
-    .map((s) =>
-      s.issue !== undefined && accepted.has(s.issue)
-        ? issues[s.issue].suggestion
-        : s.text,
-    )
+    .map((s) => (s.issue !== undefined && accepted.has(s.issue) ? issues[s.issue].suggestion : s.text))
     .join("");
 }
 

@@ -12,17 +12,10 @@ interface PageMeta {
 }
 
 /** Keeps the page's title, description, canonical link and social preview tags (index.html) in step with the page. */
-export function usePageMeta({
-  title,
-  description = BRAND.description,
-  path,
-  noindex = false,
-}: PageMeta) {
+export function usePageMeta({ title, description = BRAND.description, path, noindex = false }: PageMeta) {
   const { pathname } = useLocation();
   useEffect(() => {
-    document.title = title
-      ? `${title} · ${BRAND.name}`
-      : `${BRAND.name} · ${BRAND.tagline}`;
+    document.title = title ? `${title} · ${BRAND.name}` : `${BRAND.name} · ${BRAND.tagline}`;
     const url = BRAND.defaultSiteUrl + (path ?? canonicalPath(pathname));
     const head = document.head;
     const set = (selector: string, value: string) => {

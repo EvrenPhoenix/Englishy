@@ -8,10 +8,7 @@ type AnyComponent = ComponentType<any>;
  * - once it has downloaded it shows at once, with no loading placeholder flashing for a frame. React.lazy only waits
  *   for a promise, and even a finished promise takes a tick, so it hands React an already-settled thenable instead.
  */
-export function lazyPage<Module, Name extends keyof Module>(
-  load: () => Promise<Module>,
-  name: Name,
-) {
+export function lazyPage<Module, Name extends keyof Module>(load: () => Promise<Module>, name: Name) {
   let loaded: Module | undefined;
   let loading: Promise<Module> | undefined;
   const preload = () =>
@@ -29,8 +26,7 @@ export function lazyPage<Module, Name extends keyof Module>(
   const Page = lazy(() =>
     loaded
       ? ({
-          then: (resolve: (value: { default: AnyComponent }) => void) =>
-            resolve(component(loaded!)),
+          then: (resolve: (value: { default: AnyComponent }) => void) => resolve(component(loaded!)),
         } as unknown as Promise<{ default: AnyComponent }>)
       : preload().then(component),
   );

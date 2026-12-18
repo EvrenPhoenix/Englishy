@@ -6,8 +6,7 @@ export const grammar: GrammarTopic[] = [
     title: "Parts of speech",
     level: "a1",
     category: "Words",
-    summary:
-      "The main types of words: nouns, verbs, adjectives, adverbs and more.",
+    summary: "The main types of words: nouns, verbs, adjectives, adverbs and more.",
     simple: [
       "Every word has a job in a sentence. A **noun** is a thing or person (book, Maria). A **verb** is an action or state (run, be). An **adjective** describes a noun (big, happy). An **adverb** describes a verb (quickly).",
     ],
@@ -26,9 +25,7 @@ export const grammar: GrammarTopic[] = [
         why: "To describe how someone does an action, use an adverb.",
       },
     ],
-    notes: [
-      "Dictionaries show the part of speech next to each word, for example (n) noun, (v) verb, (adj) adjective.",
-    ],
+    notes: ["Dictionaries show the part of speech next to each word, for example (n) noun, (v) verb, (adj) adjective."],
     related: ["nouns", "adjectives", "adverbs", "verbs"],
     exercises: [
       {
@@ -65,8 +62,7 @@ export const grammar: GrammarTopic[] = [
     title: "Nouns: singular, plural, countable and uncountable",
     level: "a1",
     category: "Words",
-    summary:
-      "Plural spelling, irregular plurals, and countable versus uncountable nouns.",
+    summary: "Plural spelling, irregular plurals, and countable versus uncountable nouns.",
     simple: [
       "Most nouns add **-s** for plural: one cat, two cats. Some nouns are irregular: man → men, child → children, person → people.",
     ],
@@ -152,9 +148,7 @@ export const grammar: GrammarTopic[] = [
         why: '"its" = belonging to it. "it\'s" = it is.',
       },
     ],
-    notes: [
-      'English has no formal/informal "you": the same word is used for everyone.',
-    ],
+    notes: ['English has no formal/informal "you": the same word is used for everyone.'],
     related: ["nouns", "sentence-structure"],
     exercises: [
       {
@@ -199,11 +193,7 @@ export const grammar: GrammarTopic[] = [
       "Use **no article** for plural or uncountable nouns in general (Dogs are friendly. Water is important), for most names of people, cities and countries (Paris, Japan), and in phrases like *at home, go to bed, by bus*.",
       "Choose a/an by **sound**, not spelling: **a** university (you-), **an** MBA (em-).",
     ],
-    examples: [
-      "I saw **a** film. **The** film was great.",
-      "She is **an** engineer.",
-      "**Life** is beautiful.",
-    ],
+    examples: ["I saw **a** film. **The** film was great.", "She is **an** engineer.", "**Life** is beautiful."],
     mistakes: [
       {
         wrong: "She is doctor.",
@@ -253,8 +243,7 @@ export const grammar: GrammarTopic[] = [
     title: "Adjectives, comparatives and superlatives",
     level: "a1",
     category: "Words",
-    summary:
-      "Where adjectives go, and how to compare with -er/-est and more/most.",
+    summary: "Where adjectives go, and how to compare with -er/-est and more/most.",
     simple: [
       "Adjectives describe nouns. They go **before a noun** (a big house) or **after be** (the house is big). They never take -s.",
     ],
@@ -318,8 +307,7 @@ export const grammar: GrammarTopic[] = [
     title: "Adverbs",
     level: "a2",
     category: "Words",
-    summary:
-      "Adverbs of manner (-ly), frequency and degree, and where they go.",
+    summary: "Adverbs of manner (-ly), frequency and degree, and where they go.",
     simple: [
       "Adverbs say **how**, **how often** or **how much**. Many adverbs of manner add **-ly** to an adjective: quick → quickly, careful → carefully.",
     ],
@@ -328,11 +316,7 @@ export const grammar: GrammarTopic[] = [
       "Adverbs of frequency (always, usually, often, sometimes, never) go **before the main verb** but **after be**: *I often walk. She is often late.*",
       "Adverbs of degree make adjectives stronger or weaker: very, really, quite, extremely, a bit.",
     ],
-    examples: [
-      "She speaks English **well**.",
-      "Please drive **carefully**.",
-      "We **usually** eat at seven.",
-    ],
+    examples: ["She speaks English **well**.", "Please drive **carefully**.", "We **usually** eat at seven."],
     mistakes: [
       {
         wrong: "He plays football very good.",
@@ -340,9 +324,7 @@ export const grammar: GrammarTopic[] = [
         why: '"Well" is the adverb of "good".',
       },
     ],
-    notes: [
-      '"Fine", "fast", "late", "early" can be adjectives or adverbs without -ly.',
-    ],
+    notes: ['"Fine", "fast", "late", "early" can be adjectives or adverbs without -ly.'],
     related: ["adjectives", "sentence-structure"],
     exercises: [
       {
@@ -376,8 +358,7 @@ export const grammar: GrammarTopic[] = [
     title: "Verbs: regular and irregular",
     level: "a1",
     category: "Verbs and tenses",
-    summary:
-      "Base form, past simple and past participle, with the most common irregular verbs.",
+    summary: "Base form, past simple and past participle, with the most common irregular verbs.",
     simple: [
       "Verbs show actions or states. **Regular** verbs add -ed in the past (play → played). **Irregular** verbs change in other ways (go → went).",
     ],
@@ -386,10 +367,7 @@ export const grammar: GrammarTopic[] = [
       "Common irregular verbs: be – was/were – been · have – had – had · do – did – done · go – went – gone · get – got – got (US: gotten) · make – made – made · see – saw – seen · come – came – come · take – took – taken · give – gave – given · know – knew – known · think – thought – thought · buy – bought – bought · write – wrote – written · eat – ate – eaten.",
       "State verbs (know, like, want, believe, belong) are not usually used in continuous tenses.",
     ],
-    examples: [
-      "I **have written** three emails today.",
-      "We **bought** a new car last year.",
-    ],
+    examples: ["I **have written** three emails today.", "We **bought** a new car last year."],
     mistakes: [
       {
         wrong: "I have went there.",
@@ -397,9 +375,7 @@ export const grammar: GrammarTopic[] = [
         why: 'After "have", use the past participle.',
       },
     ],
-    notes: [
-      "Some verbs have British and American forms: learnt/learned, dreamt/dreamed. Both are correct.",
-    ],
+    notes: ["Some verbs have British and American forms: learnt/learned, dreamt/dreamed. Both are correct."],
     related: ["past-tenses", "perfect-tenses", "auxiliary-verbs"],
     exercises: [
       {
@@ -444,11 +420,7 @@ export const grammar: GrammarTopic[] = [
       "Use *be* for identity, jobs, age, origin, feelings, descriptions, location and time: *I'm 30. It's 5 o'clock. They're in Lima.*",
       "**There is / there are** say that something exists.",
     ],
-    examples: [
-      "I'm a student.",
-      "They weren't at home.",
-      "Is she your sister?",
-    ],
+    examples: ["I'm a student.", "They weren't at home.", "Is she your sister?"],
     mistakes: [
       {
         wrong: "I have 25 years.",
@@ -461,9 +433,7 @@ export const grammar: GrammarTopic[] = [
         why: 'English sentences need a verb; "be" cannot be left out.',
       },
     ],
-    notes: [
-      '"Amn\'t" is not standard. Use "I\'m not". In questions, "Aren\'t I?" is common.',
-    ],
+    notes: ['"Amn\'t" is not standard. Use "I\'m not". In questions, "Aren\'t I?" is common.'],
     related: ["pronouns", "questions", "present-simple"],
     exercises: [
       {
@@ -507,10 +477,7 @@ export const grammar: GrammarTopic[] = [
       "We **have** finished. → have + past participle.",
       "Auxiliaries are used in short answers and question tags: *Yes, I do. You're coming, aren't you?*",
     ],
-    examples: [
-      "**Does** he work here? — Yes, he **does**.",
-      "The letters **were** sent yesterday.",
-    ],
+    examples: ["**Does** he work here? — Yes, he **does**.", "The letters **were** sent yesterday."],
     mistakes: [
       {
         wrong: "Do she like tea?",
@@ -518,9 +485,7 @@ export const grammar: GrammarTopic[] = [
         why: 'He/she/it uses "does".',
       },
     ],
-    notes: [
-      "For emphasis, you can use do in positive sentences: *I **do** like it!*",
-    ],
+    notes: ["For emphasis, you can use do in positive sentences: *I **do** like it!*"],
     related: ["questions", "present-simple", "perfect-tenses", "passive-voice"],
     exercises: [
       {
@@ -566,11 +531,7 @@ export const grammar: GrammarTopic[] = [
       "**must / have to**: obligation (I must finish this. I have to wear a uniform). **mustn't** = it is not allowed; **don't have to** = it is not necessary.",
       "**might / may**: possibility (It might rain). **will / would**: future, offers, polite requests (Would you like tea?).",
     ],
-    examples: [
-      "You **should** try the soup.",
-      "You **mustn't** smoke here.",
-      "It **might** be busy tomorrow.",
-    ],
+    examples: ["You **should** try the soup.", "You **mustn't** smoke here.", "It **might** be busy tomorrow."],
     mistakes: [
       {
         wrong: "She can speaks French.",
@@ -583,9 +544,7 @@ export const grammar: GrammarTopic[] = [
         why: 'No "to" after must.',
       },
     ],
-    notes: [
-      '"Have got to" is common in British speech for obligation: *I\'ve got to go.*',
-    ],
+    notes: ['"Have got to" is common in British speech for obligation: *I\'ve got to go.*'],
     related: ["verbs", "auxiliary-verbs"],
     exercises: [
       {
@@ -648,9 +607,7 @@ export const grammar: GrammarTopic[] = [
         why: "After does/doesn't, use the base verb.",
       },
     ],
-    notes: [
-      "The -s ending is easy to forget in speech, but people will still understand you.",
-    ],
+    notes: ["The -s ending is easy to forget in speech, but people will still understand you."],
     related: ["present-continuous", "auxiliary-verbs", "questions"],
     exercises: [
       {
@@ -685,8 +642,7 @@ export const grammar: GrammarTopic[] = [
     title: "Present continuous",
     level: "a1",
     category: "Verbs and tenses",
-    summary:
-      "Actions happening now, temporary situations and future arrangements.",
+    summary: "Actions happening now, temporary situations and future arrangements.",
     simple: [
       "**am/is/are + -ing** for things happening now: *I'm reading.* Also for temporary situations: *She's staying with friends this week.*",
     ],
@@ -696,10 +652,7 @@ export const grammar: GrammarTopic[] = [
       "Compare: *I live in Rome* (permanent) / *I'm living in Rome this year* (temporary).",
       "State verbs (know, want, like, understand, belong) are not normally continuous.",
     ],
-    examples: [
-      "Look! It's **snowing**.",
-      "We're **having** dinner with my parents tomorrow.",
-    ],
+    examples: ["Look! It's **snowing**.", "We're **having** dinner with my parents tomorrow."],
     mistakes: [
       {
         wrong: "I am understanding you.",
@@ -707,9 +660,7 @@ export const grammar: GrammarTopic[] = [
         why: '"Understand" is a state verb.',
       },
     ],
-    notes: [
-      '"I\'m loving it" is a famous slogan, but in general "love" is a state verb.',
-    ],
+    notes: ['"I\'m loving it" is a famous slogan, but in general "love" is a state verb.'],
     related: ["present-simple", "continuous-tenses", "future"],
     exercises: [
       {
@@ -772,9 +723,7 @@ export const grammar: GrammarTopic[] = [
         why: "Finished past time → past simple.",
       },
     ],
-    notes: [
-      "Past simple is used with finished time expressions: yesterday, last week, in 2010, ago.",
-    ],
+    notes: ["Past simple is used with finished time expressions: yesterday, last week, in 2010, ago."],
     related: ["verbs", "perfect-tenses", "continuous-tenses"],
     exercises: [
       {
@@ -809,8 +758,7 @@ export const grammar: GrammarTopic[] = [
     title: "Future expressions",
     level: "a1",
     category: "Verbs and tenses",
-    summary:
-      "will, going to, present continuous and present simple for the future.",
+    summary: "will, going to, present continuous and present simple for the future.",
     simple: [
       "**going to** for plans: *I'm going to study tonight.* **will** for decisions now, promises and predictions: *I'll help you.*",
     ],
@@ -820,11 +768,7 @@ export const grammar: GrammarTopic[] = [
       "**going to** for predictions with evidence now: *Look at the sky. It's going to rain.*",
       'After **when, if, as soon as** we use the present for the future: *I\'ll call you when I arrive* (not "when I will arrive").',
     ],
-    examples: [
-      "I think it'll be sunny tomorrow.",
-      "We're going to move house next year.",
-      "I'm meeting Sam at six.",
-    ],
+    examples: ["I think it'll be sunny tomorrow.", "We're going to move house next year.", "I'm meeting Sam at six."],
     mistakes: [
       {
         wrong: "I will call you when I will arrive.",
@@ -832,9 +776,7 @@ export const grammar: GrammarTopic[] = [
         why: 'Present tense after "when" for future time.',
       },
     ],
-    notes: [
-      '"Shall I…?" is used in British English for offers: *Shall I open the window?*',
-    ],
+    notes: ['"Shall I…?" is used in British English for offers: *Shall I open the window?*'],
     related: ["present-continuous", "modal-verbs", "conditionals"],
     exercises: [
       {
@@ -849,11 +791,7 @@ export const grammar: GrammarTopic[] = [
       {
         type: "correct",
         sentence: "Tell me when you will finish.",
-        answers: [
-          "Tell me when you finish.",
-          "Tell me when you've finished.",
-          "Tell me when you have finished.",
-        ],
+        answers: ["Tell me when you finish.", "Tell me when you've finished.", "Tell me when you have finished."],
         explanation: 'Use the present after "when".',
         caseSensitive: undefined,
         id: "g-future:2",
@@ -874,17 +812,12 @@ export const grammar: GrammarTopic[] = [
     level: "a2",
     category: "Verbs and tenses",
     summary: "be + -ing across present, past, future and perfect.",
-    simple: [
-      "Continuous (progressive) tenses use **be + -ing** for actions in progress at a particular time.",
-    ],
+    simple: ["Continuous (progressive) tenses use **be + -ing** for actions in progress at a particular time."],
     detailed: [
       "Present continuous: *I am working.* Past continuous: *I was working.* Future continuous: *I will be working at 9 tomorrow.* Present perfect continuous: *I have been working all day.*",
       "They focus on the activity and its duration, not completion: *I've been reading this book* (not finished) vs *I've read this book* (finished).",
     ],
-    examples: [
-      "This time tomorrow I'll be flying to Toronto.",
-      "She's been learning English for two years.",
-    ],
+    examples: ["This time tomorrow I'll be flying to Toronto.", "She's been learning English for two years."],
     mistakes: [
       {
         wrong: "I'm knowing him for years.",
@@ -930,11 +863,7 @@ export const grammar: GrammarTopic[] = [
       "**Past perfect** (had + past participle) for something earlier than another past event: *When I arrived, the film had started.*",
       "In American English, the past simple is often used with just/already/yet: *I already ate.* Both are correct.",
     ],
-    examples: [
-      "I've just finished my homework.",
-      "She has lived here since 2018.",
-      "Have you ever tried sushi?",
-    ],
+    examples: ["I've just finished my homework.", "She has lived here since 2018.", "Have you ever tried sushi?"],
     mistakes: [
       {
         wrong: "I have seen her yesterday.",
@@ -947,9 +876,7 @@ export const grammar: GrammarTopic[] = [
         why: "From the past until now → present perfect.",
       },
     ],
-    notes: [
-      '"Been" vs "gone": *She has been to Paris* (and come back) / *She has gone to Paris* (she is there now).',
-    ],
+    notes: ['"Been" vs "gone": *She has been to Paris* (and come back) / *She has gone to Paris* (she is there now).'],
     related: ["past-tenses", "verbs", "continuous-tenses"],
     exercises: [
       {
@@ -1033,20 +960,14 @@ export const grammar: GrammarTopic[] = [
     title: "The passive voice",
     level: "b1",
     category: "Advanced structures",
-    summary:
-      "be + past participle, when the action matters more than who did it.",
-    simple: [
-      "Passive = **be + past participle**: *English **is spoken** here. The bridge **was built** in 1900.*",
-    ],
+    summary: "be + past participle, when the action matters more than who did it.",
+    simple: ["Passive = **be + past participle**: *English **is spoken** here. The bridge **was built** in 1900.*"],
     detailed: [
       "Use the passive when the doer is unknown, obvious or unimportant, or in formal and scientific writing.",
       "Add **by** to say who did it: *The book was written by a nurse.*",
       "Tenses: is made / was made / has been made / will be made / is being made.",
     ],
-    examples: [
-      "My phone was stolen.",
-      "The results will be announced tomorrow.",
-    ],
+    examples: ["My phone was stolen.", "The results will be announced tomorrow."],
     mistakes: [
       {
         wrong: "The car was wash yesterday.",
@@ -1054,9 +975,7 @@ export const grammar: GrammarTopic[] = [
         why: "Use the past participle after be.",
       },
     ],
-    notes: [
-      "Active is often clearer in everyday writing. Use the passive when it helps the reader.",
-    ],
+    notes: ["Active is often clearer in everyday writing. Use the passive when it helps the reader."],
     related: ["verbs", "auxiliary-verbs"],
     exercises: [
       {
@@ -1083,8 +1002,7 @@ export const grammar: GrammarTopic[] = [
     title: "Reported speech",
     level: "b1",
     category: "Advanced structures",
-    summary:
-      "Saying what someone else said: tense changes, say vs tell, reported questions.",
+    summary: "Saying what someone else said: tense changes, say vs tell, reported questions.",
     simple: [
       'Direct: *"I\'m tired," she said.* Reported: *She said (that) she **was** tired.* Tenses often move one step back.',
     ],
@@ -1134,20 +1052,14 @@ export const grammar: GrammarTopic[] = [
     title: "Relative clauses",
     level: "b1",
     category: "Advanced structures",
-    summary:
-      "who, which, that, where, whose — adding information about a noun.",
-    simple: [
-      "Relative clauses give more information about a noun: *The woman **who lives next door** is a doctor.*",
-    ],
+    summary: "who, which, that, where, whose — adding information about a noun.",
+    simple: ["Relative clauses give more information about a noun: *The woman **who lives next door** is a doctor.*"],
     detailed: [
       "**who** for people, **which** for things, **that** for people or things (in defining clauses), **where** for places, **whose** for possession.",
       '**Defining** clauses identify which one (no commas). **Non-defining** clauses add extra information (with commas, and you cannot use "that"): *My brother, who lives in Lima, is a chef.*',
       "In defining clauses you can leave out the relative pronoun when it is the object: *The film (that) we watched was great.*",
     ],
-    examples: [
-      "This is the café where we met.",
-      "I have a friend whose father is a pilot.",
-    ],
+    examples: ["This is the café where we met.", "I have a friend whose father is a pilot."],
     mistakes: [
       {
         wrong: "The man which called you…",
@@ -1210,9 +1122,7 @@ export const grammar: GrammarTopic[] = [
         why: "No preposition before next/last.",
       },
     ],
-    notes: [
-      "Prepositions often have to be learned in phrases: interested in, good at, afraid of, depend on.",
-    ],
+    notes: ["Prepositions often have to be learned in phrases: interested in, good at, afraid of, depend on."],
     related: ["sentence-structure"],
     exercises: [
       {
@@ -1269,9 +1179,7 @@ export const grammar: GrammarTopic[] = [
         why: "Use although OR but, not both.",
       },
     ],
-    notes: [
-      'Starting a sentence with "And" or "But" is common in informal writing.',
-    ],
+    notes: ['Starting a sentence with "And" or "But" is common in informal writing.'],
     related: ["sentence-structure", "punctuation"],
     exercises: [
       {
@@ -1309,11 +1217,7 @@ export const grammar: GrammarTopic[] = [
       "Prepositions often go at the end in everyday English: *Where are you from? Who are you talking to?*",
       "Indirect questions are more polite and use statement order: *Could you tell me where the station **is**?*",
     ],
-    examples: [
-      "How often do you exercise?",
-      "Who wrote this song?",
-      "Do you know what time it is?",
-    ],
+    examples: ["How often do you exercise?", "Who wrote this song?", "Do you know what time it is?"],
     mistakes: [
       {
         wrong: "Where you are going?",
@@ -1326,9 +1230,7 @@ export const grammar: GrammarTopic[] = [
         why: "Subject questions do not use did.",
       },
     ],
-    notes: [
-      "Rising intonation on a statement (*You're coming?*) can make a question in informal speech.",
-    ],
+    notes: ["Rising intonation on a statement (*You're coming?*) can make a question in informal speech."],
     related: ["auxiliary-verbs", "verb-to-be", "present-simple"],
     exercises: [
       {
@@ -1372,10 +1274,7 @@ export const grammar: GrammarTopic[] = [
       'English needs a subject even when it is obvious: *It is raining. It\'s nice to meet you.* (not "Is raining").',
       "Compound sentences join two clauses with and/but/so; complex sentences use because/although/when/if.",
     ],
-    examples: [
-      "She bought a new phone last week.",
-      "It's important to drink water.",
-    ],
+    examples: ["She bought a new phone last week.", "It's important to drink water."],
     mistakes: [
       {
         wrong: "Is very cold today.",
@@ -1393,16 +1292,7 @@ export const grammar: GrammarTopic[] = [
     exercises: [
       {
         type: "order",
-        words: [
-          "We",
-          "played",
-          "football",
-          "in",
-          "the",
-          "park",
-          "yesterday",
-          ".",
-        ],
+        words: ["We", "played", "football", "in", "the", "park", "yesterday", "."],
         explanation: undefined,
         alternatives: undefined,
         id: "g-sentence-structure:1",
@@ -1430,8 +1320,7 @@ export const grammar: GrammarTopic[] = [
     title: "Punctuation",
     level: "a2",
     category: "Sentences",
-    summary:
-      "Capital letters, full stops, commas, question marks and apostrophes.",
+    summary: "Capital letters, full stops, commas, question marks and apostrophes.",
     simple: [
       "Start sentences and names with a **capital letter**. End with a **full stop** (US: period) **.**, a question mark **?** or an exclamation mark **!**",
     ],
@@ -1441,11 +1330,7 @@ export const grammar: GrammarTopic[] = [
       "Apostrophes show contractions (*don't, it's*) and possession (*Anna's bag, the students' books*). Never use an apostrophe for a simple plural (*two cats*, not *two cat's*).",
       'The comma before "and" in a list (the Oxford comma) is optional; be consistent.',
     ],
-    examples: [
-      "My friend's name is Omar.",
-      "We bought eggs, milk and bread.",
-      "Do you speak French?",
-    ],
+    examples: ["My friend's name is Omar.", "We bought eggs, milk and bread.", "Do you speak French?"],
     mistakes: [
       {
         wrong: "I like apple's.",
@@ -1458,9 +1343,7 @@ export const grammar: GrammarTopic[] = [
         why: "Capital I, capital for countries, full stop at the end.",
       },
     ],
-    notes: [
-      "British English often uses single quotation marks; American English uses double.",
-    ],
+    notes: ["British English often uses single quotation marks; American English uses double."],
     related: ["sentence-structure", "conjunctions"],
     exercises: [
       {
@@ -1476,8 +1359,7 @@ export const grammar: GrammarTopic[] = [
         type: "correct",
         sentence: "my sister lives in canada",
         answers: ["My sister lives in Canada."],
-        explanation:
-          "Capitals for the first word and countries; end with a full stop.",
+        explanation: "Capitals for the first word and countries; end with a full stop.",
         caseSensitive: true,
         id: "g-punctuation:2",
       },
@@ -1499,11 +1381,7 @@ export const grammar: GrammarTopic[] = [
       "People is plural: *People are friendly.* Information, advice and furniture are uncountable.",
       "Make vs do: *make a mistake, do homework*.",
     ],
-    examples: [
-      "I agree with you.",
-      "People are very kind here.",
-      "Can you explain it to me?",
-    ],
+    examples: ["I agree with you.", "People are very kind here.", "Can you explain it to me?"],
     mistakes: [
       {
         wrong: "I am agree.",
@@ -1526,9 +1404,7 @@ export const grammar: GrammarTopic[] = [
         why: 'We say "make a mistake".',
       },
     ],
-    notes: [
-      "Differences between British and American English (colour/color, have got/have) are not mistakes.",
-    ],
+    notes: ["Differences between British and American English (colour/color, have got/have) are not mistakes."],
     related: ["present-simple", "modal-verbs", "nouns"],
     exercises: [
       {

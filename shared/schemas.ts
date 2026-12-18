@@ -1,5 +1,14 @@
-import { z } from 'zod';
-import { CORRECTION_MODES, GOALS, LEVELS, LIMITS, NATIVE_LANGUAGES, REPLY_TONES, VARIETIES, WRITING_MODES } from './constants';
+import { z } from "zod";
+import {
+  CORRECTION_MODES,
+  GOALS,
+  LEVELS,
+  LIMITS,
+  NATIVE_LANGUAGES,
+  REPLY_TONES,
+  VARIETIES,
+  WRITING_MODES,
+} from "./constants";
 
 /** A trimmed learner profile. Only these fields are ever sent to the AI provider. */
 export const learnerProfileSchema = z.object({
@@ -14,7 +23,7 @@ export type LearnerProfile = z.infer<typeof learnerProfileSchema>;
 const shortText = (max: number) => z.string().trim().max(max);
 
 export const chatMessageSchema = z.object({
-  role: z.enum(['user', 'assistant']),
+  role: z.enum(["user", "assistant"]),
   content: z.string().max(LIMITS.messageChars * 4),
 });
 export type ChatMessage = z.infer<typeof chatMessageSchema>;
@@ -38,7 +47,7 @@ export type TutorRequest = z.infer<typeof tutorRequestSchema>;
 export const conversationRequestSchema = z.object({
   profile: learnerProfileSchema,
   scenarioId: z.string().regex(/^[a-z0-9-]{2,60}$/),
-  difficulty: z.enum(['easy', 'standard', 'challenging']),
+  difficulty: z.enum(["easy", "standard", "challenging"]),
   correctionMode: z.enum(CORRECTION_MODES),
   messages: history,
 });
@@ -47,7 +56,7 @@ export type ConversationRequest = z.infer<typeof conversationRequestSchema>;
 export const assistRequestSchema = z.object({
   profile: learnerProfileSchema,
   scenarioId: z.string().regex(/^[a-z0-9-]{2,60}$/),
-  kind: z.enum(['replies', 'translate', 'explain']),
+  kind: z.enum(["replies", "translate", "explain"]),
   messages: history,
 });
 export type AssistRequest = z.infer<typeof assistRequestSchema>;
@@ -69,7 +78,7 @@ export type WritingRequest = z.infer<typeof writingRequestSchema>;
 
 export const explainRequestSchema = z.object({
   profile: learnerProfileSchema,
-  topic: z.enum(['word', 'lesson', 'grammar', 'answer']),
+  topic: z.enum(["word", "lesson", "grammar", "answer"]),
   subject: shortText(200).min(1),
   detail: shortText(800).optional(),
 });
@@ -102,15 +111,15 @@ export const exerciseRequestSchema = z.object({
 // ---------- Structured AI responses (validated on the server and again on the client) ----------
 
 export const FEEDBACK_CATEGORIES = [
-  'grammar',
-  'spelling',
-  'punctuation',
-  'phrasing',
-  'vocabulary',
-  'tone',
-  'clarity',
-  'structure',
-  'style',
+  "grammar",
+  "spelling",
+  "punctuation",
+  "phrasing",
+  "vocabulary",
+  "tone",
+  "clarity",
+  "structure",
+  "style",
 ] as const;
 export type FeedbackCategory = (typeof FEEDBACK_CATEGORIES)[number];
 
@@ -127,7 +136,11 @@ export type WritingIssue = z.infer<typeof writingIssueSchema>;
 export const writingFeedbackSchema = z.object({
   summary: z.string().max(600),
   corrected: z.string().max(LIMITS.writingChars * 2),
-  improved: z.string().max(LIMITS.writingChars * 2).optional().nullable(),
+  improved: z
+    .string()
+    .max(LIMITS.writingChars * 2)
+    .optional()
+    .nullable(),
   issues: z.array(writingIssueSchema).max(40),
   strengths: z.array(z.string().max(300)).max(6).default([]),
 });
@@ -136,7 +149,9 @@ export type WritingFeedback = z.infer<typeof writingFeedbackSchema>;
 export const conversationReportSchema = z.object({
   successes: z.array(z.string().max(300)).max(8),
   corrections: z
-    .array(z.object({ original: z.string().max(300), corrected: z.string().max(300), explanation: z.string().max(400) }))
+    .array(
+      z.object({ original: z.string().max(300), corrected: z.string().max(300), explanation: z.string().max(400) }),
+    )
     .max(10),
   alternatives: z.array(z.object({ original: z.string().max(300), natural: z.string().max(300) })).max(8),
   vocabulary: z.array(z.object({ word: z.string().max(60), meaning: z.string().max(200) })).max(12),
@@ -164,19 +179,33 @@ export const understandResultSchema = z.object({
   /** A caution when the text looks like a scam; otherwise null. */
   warning: z.string().trim().max(800).nullable().default(null),
   /** The whole text again, in very simple English. */
-  simple: z.string().trim().min(1).max(LIMITS.realLifeChars * 2),
+  simple: z
+    .string()
+    .trim()
+    .min(1)
+    .max(LIMITS.realLifeChars * 2),
   words: z.array(realLifeWordSchema).max(6).default([]),
 });
 export type UnderstandResult = z.infer<typeof understandResultSchema>;
 
 export const replyResultSchema = z.object({
   /** The message, ready to send. */
-  reply: z.string().trim().min(1).max(LIMITS.realLifeChars * 2),
+  reply: z
+    .string()
+    .trim()
+    .min(1)
+    .max(LIMITS.realLifeChars * 2),
   /** What the reply says, in the explanation language, so the learner can check it. */
   check: z.string().trim().min(1).max(1500),
   /** Mistakes in the English the learner wrote themselves. */
   fixes: z
-    .array(z.object({ original: z.string().min(1).max(300), better: z.string().min(1).max(300), why: z.string().min(1).max(400) }))
+    .array(
+      z.object({
+        original: z.string().min(1).max(300),
+        better: z.string().min(1).max(300),
+        why: z.string().min(1).max(400),
+      }),
+    )
     .max(8)
     .default([]),
   words: z.array(realLifeWordSchema).max(6).default([]),
@@ -204,25 +233,25 @@ export type GeneratedExercises = z.infer<typeof generatedExerciseSchema>;
 
 /** Shape of AI error responses returned by the Worker. */
 export const AI_ERROR_CODES = [
-  'ai_disabled',
-  'ai_not_configured',
-  'invalid_request',
-  'rate_limited',
-  'daily_limit',
-  'upstream_rate_limited',
-  'upstream_unavailable',
-  'invalid_model',
-  'timeout',
-  'invalid_output',
-  'forbidden_origin',
-  'payload_too_large',
-  'internal',
+  "ai_disabled",
+  "ai_not_configured",
+  "invalid_request",
+  "rate_limited",
+  "daily_limit",
+  "upstream_rate_limited",
+  "upstream_unavailable",
+  "invalid_model",
+  "timeout",
+  "invalid_output",
+  "forbidden_origin",
+  "payload_too_large",
+  "internal",
   // Turnstile bot check (worker/services/turnstile.ts)
-  'verification_required',
-  'verification_failed',
-  'verification_unavailable',
+  "verification_required",
+  "verification_failed",
+  "verification_unavailable",
   // Daily caps (worker/services/usage.ts): the counter can't be reached, so the request is refused
-  'usage_unavailable',
+  "usage_unavailable",
 ] as const;
 export type AiErrorCode = (typeof AI_ERROR_CODES)[number];
 export type AiErrorBody = { error: { code: AiErrorCode; message: string; retryAfter?: number } };

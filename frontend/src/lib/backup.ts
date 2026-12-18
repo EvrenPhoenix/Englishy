@@ -2,14 +2,7 @@
 // this exact format and validation; do not rename fields or tighten limits.
 import { z } from "zod";
 import { translate } from "../i18n/provider";
-import {
-  CORRECTION_MODES,
-  GOALS,
-  LEVELS,
-  NATIVE_LANGUAGES,
-  UI_LANGUAGES,
-  VARIETIES,
-} from "../../../shared/constants";
+import { CORRECTION_MODES, GOALS, LEVELS, NATIVE_LANGUAGES, UI_LANGUAGES, VARIETIES } from "../../../shared/constants";
 import { learnerDb, notifyStore } from "./database";
 import { mergeLessons } from "./merge-lessons";
 import { learnerDatabase } from "./storage-keys";
@@ -148,13 +141,7 @@ const backupFile = z.object({
 export type BackupFile = z.infer<typeof backupFile>;
 type LessonRecord = z.infer<typeof lesson>;
 
-const progressStores = [
-  stores.lessons,
-  stores.activities,
-  stores.results,
-  stores.vocab,
-  stores.conversations,
-] as const;
+const progressStores = [stores.lessons, stores.activities, stores.results, stores.vocab, stores.conversations] as const;
 const allStores = [stores.kv, ...progressStores] as const;
 
 /** Merge saved preferences with today's defaults, like the preferences loader. */
@@ -180,16 +167,12 @@ export async function createBackup(includeConversations = true) {
       activities: await all(stores.activities),
       results: await all(stores.results),
       vocab: await all(stores.vocab),
-      conversations: includeConversations
-        ? await all(stores.conversations)
-        : [],
+      conversations: includeConversations ? await all(stores.conversations) : [],
     },
   };
 }
 
-export function parseBackup(
-  text: string,
-): { ok: true; file: BackupFile } | { ok: false; error: string } {
+export function parseBackup(text: string): { ok: true; file: BackupFile } | { ok: false; error: string } {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -199,9 +182,7 @@ export function parseBackup(
   const parsed = backupFile.safeParse(raw);
   if (parsed.success) return { ok: true, file: parsed.data };
   const looksLikeBackup =
-    typeof raw === "object" &&
-    raw !== null &&
-    (raw as { format?: unknown }).format === BACKUP_FORMAT;
+    typeof raw === "object" && raw !== null && (raw as { format?: unknown }).format === BACKUP_FORMAT;
   return {
     ok: false,
     error: translate(looksLikeBackup ? "settings.damaged" : "settings.notBackup"),
@@ -212,10 +193,7 @@ export function parseBackup(
  * Restore a backup. "merge" keeps everything on this device and adds what is new;
  * "replace" clears progress first (preferences are overwritten only if present).
  */
-export async function restoreBackup(
-  file: BackupFile,
-  mode: "merge" | "replace",
-) {
+export async function restoreBackup(file: BackupFile, mode: "merge" | "replace") {
   const db = await learnerDb();
   const counts = { lessons: 0, activities: 0, vocab: 0, conversations: 0 };
   if (!db) return counts;
@@ -233,22 +211,12 @@ export async function restoreBackup(
   };
   const lessons = mergeLessons(
     data.lessons,
-    new Map(
-      ((await db.getAll(stores.lessons)) as LessonRecord[]).map((row) => [
-        row.lessonId,
-        row,
-      ]),
-    ),
+    new Map(((await db.getAll(stores.lessons)) as LessonRecord[]).map((row) => [row.lessonId, row])),
   );
   await putMany(stores.lessons, lessons);
-  const ids = async (store: string) =>
-    new Set(
-      ((await db.getAll(store)) as { id: string }[]).map((row) => row.id),
-    );
+  const ids = async (store: string) => new Set(((await db.getAll(store)) as { id: string }[]).map((row) => row.id));
   const knownActivities = await ids(stores.activities);
-  const activities = data.activities.filter(
-    (row) => !knownActivities.has(row.id),
-  );
+  const activities = data.activities.filter((row) => !knownActivities.has(row.id));
   await putMany(stores.activities, activities);
   const knownResults = await ids(stores.results);
   await putMany(
@@ -256,22 +224,12 @@ export async function restoreBackup(
     data.results.filter((row) => !knownResults.has(row.id)),
   );
   const knownChats = await ids(stores.conversations);
-  const conversations = data.conversations.filter(
-    (row) => !knownChats.has(row.id),
-  );
+  const conversations = data.conversations.filter((row) => !knownChats.has(row.id));
   await putMany(stores.conversations, conversations);
-  const localWords = new Map(
-    ((await db.getAll(stores.vocab)) as z.infer<typeof word>[]).map((row) => [
-      row.id,
-      row,
-    ]),
-  );
+  const localWords = new Map(((await db.getAll(stores.vocab)) as z.infer<typeof word>[]).map((row) => [row.id, row]));
   const vocab = data.vocab.filter((row) => {
     const current = localWords.get(row.id);
-    return (
-      !current ||
-      (row.srs.lastReviewed ?? "") > (current.srs.lastReviewed ?? "")
-    );
+    return !current || (row.srs.lastReviewed ?? "") > (current.srs.lastReviewed ?? "");
   });
   await putMany(stores.vocab, vocab);
   for (const store of allStores) notifyStore(store);
@@ -302,8 +260,7 @@ export async function clearAllData() {
   for (const area of [() => localStorage, () => sessionStorage])
     try {
       const store = area();
-      for (const key of Object.keys(store))
-        if (key.startsWith("ln-")) store.removeItem(key);
+      for (const key of Object.keys(store)) if (key.startsWith("ln-")) store.removeItem(key);
     } catch {
       // Storage blocked: nothing to remove.
     }

@@ -21,23 +21,17 @@ export function ReportView({
       <header className="flex items-start gap-4">
         <TutorMark className="size-12" />
         <div className="min-w-0">
-          <p className="text-sm font-medium text-primary-text">
-            {t("conversation.report")}
-          </p>
+          <p className="text-sm font-medium text-primary-text">{t("conversation.report")}</p>
           <h1 className="text-3xl font-semibold tracking-tight" lang="en">
             {scenario.title}
           </h1>
-          <p className="mt-1 text-sm text-muted">
-            {t("conversation.reportNote")}
-          </p>
+          <p className="mt-1 text-sm text-muted">{t("conversation.reportNote")}</p>
         </div>
       </header>
       <div className="mt-6 space-y-4">
         {report.successes.length > 0 && (
           <div className="card p-5">
-            <h2 className="font-semibold text-success">
-              {t("conversation.wentWell")}
-            </h2>
+            <h2 className="font-semibold text-success">{t("conversation.wentWell")}</h2>
             <ul className="mt-2 list-disc space-y-1 ps-5">
               {report.successes.map((item) => (
                 <li key={item}>{item}</li>
@@ -53,10 +47,7 @@ export function ReportView({
             <ul className="mt-3 space-y-3">
               {report.corrections.map((item, i) => (
                 <li key={i} className="rounded-2xl bg-surface-2 p-4">
-                  <p
-                    className="text-muted line-through decoration-danger/60"
-                    lang="en"
-                  >
+                  <p className="text-muted line-through decoration-danger/60" lang="en">
                     {item.original}
                   </p>
                   <p className="font-medium" lang="en">
@@ -87,10 +78,7 @@ export function ReportView({
             <h2 className="font-semibold">{t("conversation.usefulVocab")}</h2>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {report.vocabulary.map((item) => (
-                <li
-                  key={item.word}
-                  className="rounded-2xl bg-surface-2 px-4 py-2.5"
-                >
+                <li key={item.word} className="rounded-2xl bg-surface-2 px-4 py-2.5">
                   <strong lang="en">{item.word}</strong>
                   {" — "}
                   {item.meaning}

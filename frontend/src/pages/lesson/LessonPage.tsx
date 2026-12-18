@@ -6,11 +6,7 @@ import { useTranslate } from "../../i18n/provider";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { Button } from "../../components/ui";
 import { ProgressBar } from "../../components/ProgressIndicators";
-import {
-  ExerciseView,
-  expectedAnswer,
-  type ExerciseOutcome,
-} from "../../components/ExerciseView";
+import { ExerciseView, expectedAnswer, type ExerciseOutcome } from "../../components/ExerciseView";
 import { usePageMeta } from "../../lib/use-page-meta";
 import { useActiveTime } from "../../lib/use-active-time";
 import { useUnit } from "../../lib/use-unit";
@@ -40,33 +36,16 @@ export function LessonPage() {
   const { content, failed, retry } = useUnit(summary?.unitId);
   const lesson = content?.lessons.find((item) => item.id === lessonId);
   if (!summary) return <NotFound />;
-  if (lesson && content)
-    return <LessonRun key={lesson.id} lesson={lesson} words={content.words} />;
-  return (
-    <UnitLoading
-      title={summary.title}
-      failed={failed || (!!content && !lesson)}
-      retry={retry}
-    />
-  );
+  if (lesson && content) return <LessonRun key={lesson.id} lesson={lesson} words={content.words} />;
+  return <UnitLoading title={summary.title} failed={failed || (!!content && !lesson)} retry={retry} />;
 }
 
 /** While a unit downloads (usually a moment), or when it could not download. */
-export function UnitLoading({
-  title,
-  failed,
-  retry,
-}: {
-  title: string;
-  failed: boolean;
-  retry: () => void;
-}) {
+export function UnitLoading({ title, failed, retry }: { title: string; failed: boolean; retry: () => void }) {
   const t = useTranslate();
   return (
     <div className="mx-auto max-w-2xl pt-6" role="status">
-      <h1 className="text-[1.8rem] leading-tight font-semibold tracking-[-0.02em]">
-        {title}
-      </h1>
+      <h1 className="text-[1.8rem] leading-tight font-semibold tracking-[-0.02em]">{title}</h1>
       {failed ? (
         <div className="mt-6">
           <p className="flex items-start gap-2 text-muted">
@@ -102,9 +81,7 @@ function startingPoint(lesson: Lesson, steps: Step[]) {
   if (!draft) return { position: 0, outcomes: {} };
   const open = askingOrder(steps).find((exercise) => !draft.outcomes[exercise.id]);
   let position = open
-    ? steps.findIndex(
-        (step) => step.kind === "question" && step.exercise.id === open.id,
-      )
+    ? steps.findIndex((step) => step.kind === "question" && step.exercise.id === open.id)
     : steps.length - 1;
   while (position > 0 && steps[position].kind !== "card") position--;
   return { position: Math.max(0, position), outcomes: draft.outcomes };
@@ -115,13 +92,7 @@ function startingPoint(lesson: Lesson, steps: Step[]) {
  * skipped come back at the end ("one more look") until they are answered right or skipped again. The score is the
  * share right first time; the lesson completes when at least 70% are right by the end.
  */
-function LessonRun({
-  lesson,
-  words,
-}: {
-  lesson: Lesson;
-  words: Map<string, VocabularyWord>;
-}) {
+function LessonRun({ lesson, words }: { lesson: Lesson; words: Map<string, VocabularyWord> }) {
   const t = useTranslate();
   const { prefs } = usePreferences();
   const activeTime = useActiveTime();
@@ -129,8 +100,7 @@ function LessonRun({
   const order = useMemo(() => askingOrder(steps), [steps]);
   const [start] = useState(() => startingPoint(lesson, steps));
   const [position, setPosition] = useState(start.position);
-  const [outcomes, setOutcomes] =
-    useState<Record<string, LessonOutcome>>(start.outcomes);
+  const [outcomes, setOutcomes] = useState<Record<string, LessonOutcome>>(start.outcomes);
   // The "one more look" round: questions still to answer right, in order, and those answered right in it.
   const [again, setAgain] = useState<string[] | null>(null);
   const [fixed, setFixed] = useState<string[]>([]);
@@ -174,9 +144,7 @@ function LessonRun({
     const score = total ? firstTry / total : 1;
     const completed = !total || (firstTry + fixedIds.length) / total >= PASS_SCORE;
     const seconds = Math.min(activeTime.take(), 3600);
-    const lessonWords = (lesson.vocab ?? [])
-      .map((id) => words.get(id))
-      .filter((word) => !!word);
+    const lessonWords = (lesson.vocab ?? []).map((id) => words.get(id)).filter((word) => !!word);
     let finishedLevel: LessonSummary["finishedLevel"];
     let movedUp = false;
     let added = 0;
@@ -325,10 +293,7 @@ function LessonRun({
     <div className="mx-auto max-w-2xl">
       <FocusBar>
         {summary ? (
-          <Link
-            to="/learn"
-            className="min-w-0 truncate rounded text-sm text-muted hover:text-text"
-          >
+          <Link to="/learn" className="min-w-0 truncate rounded text-sm text-muted hover:text-text">
             {t("nav.learn")}
             {" · "}
             <span lang="en">{lesson.title}</span>
@@ -342,9 +307,7 @@ function LessonRun({
               tone={again ? "accent" : "primary"}
             />
             {again && (
-              <span className="shrink-0 text-sm text-muted tabular-nums">
-                {t("lesson.toGo", { n: again.length })}
-              </span>
+              <span className="shrink-0 text-sm text-muted tabular-nums">{t("lesson.toGo", { n: again.length })}</span>
             )}
           </>
         )}

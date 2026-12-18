@@ -17,12 +17,7 @@ import {
   School,
   Sprout,
 } from "lucide-react";
-import {
-  GOALS,
-  LANGUAGE_NAMES,
-  UI_LANGUAGES,
-  NATIVE_LANGUAGES,
-} from "../../../shared/constants";
+import { GOALS, LANGUAGE_NAMES, UI_LANGUAGES, NATIVE_LANGUAGES } from "../../../shared/constants";
 import { usePageMeta } from "../lib/use-page-meta";
 import { useTranslate } from "../i18n/provider";
 import { usePreferences } from "../components/PreferencesProvider";
@@ -89,14 +84,7 @@ export function Onboarding() {
   const chooseExperience = (choice: Experience) => {
     setExperience(choice);
     update({
-      level:
-        choice === "none"
-          ? "pre-a1"
-          : choice === "few"
-            ? "a1"
-            : choice === "some"
-              ? "a2"
-              : "pre-a1",
+      level: choice === "none" ? "pre-a1" : choice === "few" ? "a1" : choice === "some" ? "a2" : "pre-a1",
     });
   };
   let content;
@@ -113,10 +101,7 @@ export function Onboarding() {
                   void update({
                     uiLanguage: language,
                     // Until the next step is answered, the first language follows the menus.
-                    nativeLanguage:
-                      prefs.onboarding.step <= 1
-                        ? language
-                        : prefs.nativeLanguage,
+                    nativeLanguage: prefs.onboarding.step <= 1 ? language : prefs.nativeLanguage,
                     explanationLanguage: language,
                   })
                 }
@@ -132,10 +117,7 @@ export function Onboarding() {
       break;
     case "native":
       content = (
-        <Step
-          title={translate("onboarding.nativeLanguage")}
-          help={translate("onboarding.nativeHelp")}
-        >
+        <Step title={translate("onboarding.nativeLanguage")} help={translate("onboarding.nativeHelp")}>
           <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
             {NATIVE_LANGUAGES.map((language) => (
               <ChoiceCard
@@ -149,33 +131,26 @@ export function Onboarding() {
                 }
                 title={LANGUAGE_NAMES[language].native}
                 description={
-                  language === "other"
-                    ? translate("onboarding.otherHelp")
-                    : LANGUAGE_NAMES[language].english
+                  language === "other" ? translate("onboarding.otherHelp") : LANGUAGE_NAMES[language].english
                 }
                 lang={language === "other" ? undefined : language}
                 descriptionLang={language === "other" ? undefined : "en"}
               />
             ))}
           </div>
-          {prefs.nativeLanguage !== "en" &&
-            prefs.nativeLanguage !== "other" && (
-              <div className="mt-6 border-t border-border pt-2">
-                <SelectField
-                  label={translate("onboarding.explanationLanguage")}
-                  value={prefs.explanationLanguage}
-                  onChange={(language) =>
-                    void update({ explanationLanguage: language })
-                  }
-                  options={[prefs.nativeLanguage, "en" as const].map(
-                    (language) => ({
-                      value: language,
-                      label: LANGUAGE_NAMES[language].native,
-                    }),
-                  )}
-                />
-              </div>
-            )}
+          {prefs.nativeLanguage !== "en" && prefs.nativeLanguage !== "other" && (
+            <div className="mt-6 border-t border-border pt-2">
+              <SelectField
+                label={translate("onboarding.explanationLanguage")}
+                value={prefs.explanationLanguage}
+                onChange={(language) => void update({ explanationLanguage: language })}
+                options={[prefs.nativeLanguage, "en" as const].map((language) => ({
+                  value: language,
+                  label: LANGUAGE_NAMES[language].native,
+                }))}
+              />
+            </div>
+          )}
         </Step>
       );
       break;
@@ -217,10 +192,7 @@ export function Onboarding() {
       break;
     case "goals":
       content = (
-        <Step
-          title={translate("onboarding.goals")}
-          help={translate("onboarding.goalsHelp")}
-        >
+        <Step title={translate("onboarding.goals")} help={translate("onboarding.goalsHelp")}>
           <div className="grid gap-2 sm:grid-cols-2">
             {GOALS.map((goal) => {
               const selected = prefs.goals.includes(goal);
@@ -232,9 +204,7 @@ export function Onboarding() {
                   icon={goalIcons[goal]}
                   onClick={() =>
                     void update((current) => ({
-                      goals: selected
-                        ? current.goals.filter((item) => item !== goal)
-                        : [...current.goals, goal],
+                      goals: selected ? current.goals.filter((item) => item !== goal) : [...current.goals, goal],
                     }))
                   }
                   title={translate(`goal.${goal}`)}
@@ -247,10 +217,7 @@ export function Onboarding() {
       break;
     case "routine":
       content = (
-        <Step
-          title={translate("onboarding.dailyGoal")}
-          help={translate("onboarding.dailyGoalHelp")}
-        >
+        <Step title={translate("onboarding.dailyGoal")} help={translate("onboarding.dailyGoalHelp")}>
           <div
             role="radiogroup"
             aria-label={translate("onboarding.dailyGoal")}
@@ -275,9 +242,7 @@ export function Onboarding() {
                 )}
               >
                 {minutes}
-                <span className="block text-sm font-normal text-muted">
-                  {translate("onboarding.min")}
-                </span>
+                <span className="block text-sm font-normal text-muted">{translate("onboarding.min")}</span>
               </button>
             ))}
             <label
@@ -288,9 +253,7 @@ export function Onboarding() {
                   : "bg-primary-soft ring-2 ring-primary",
               )}
             >
-              <span className="block text-sm text-muted">
-                {translate("onboarding.custom")}
-              </span>
+              <span className="block text-sm text-muted">{translate("onboarding.custom")}</span>
               <input
                 type="number"
                 min={1}
@@ -315,14 +278,8 @@ export function Onboarding() {
             <p className="font-medium" id="variety-label">
               {translate("onboarding.variety")}
             </p>
-            <p className="mt-0.5 text-sm text-muted">
-              {translate("onboarding.varietyHelp")}
-            </p>
-            <div
-              role="radiogroup"
-              aria-labelledby="variety-label"
-              className="mt-3 grid gap-2 sm:grid-cols-2"
-            >
+            <p className="mt-0.5 text-sm text-muted">{translate("onboarding.varietyHelp")}</p>
+            <div role="radiogroup" aria-labelledby="variety-label" className="mt-3 grid gap-2 sm:grid-cols-2">
               <ChoiceCard
                 selected={prefs.variety === "british"}
                 onClick={() => void update({ variety: "british" })}
@@ -345,11 +302,7 @@ export function Onboarding() {
   return (
     <div className="min-h-dvh bg-bg">
       <header className="mx-auto flex h-16 max-w-2xl items-center px-5 sm:px-8">
-        <Link
-          to="/"
-          className="inline-flex items-center rounded-lg"
-          aria-label={translate("app.brandHome")}
-        >
+        <Link to="/" className="inline-flex items-center rounded-lg" aria-label={translate("app.brandHome")}>
           <Brand small />
         </Link>
       </header>
@@ -374,24 +327,15 @@ export function Onboarding() {
             <h1 className="text-[1.85rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.2rem]">
               {translate("onboarding.title")}
             </h1>
-            <p className="mt-2 text-[1.0625rem] text-muted">
-              {translate("onboarding.subtitle")}
-            </p>
+            <p className="mt-2 text-[1.0625rem] text-muted">{translate("onboarding.subtitle")}</p>
           </div>
         )}
-        {stepIndex > 0 && (
-          <h1 className="sr-only">{translate("onboarding.title")}</h1>
-        )}
+        {stepIndex > 0 && <h1 className="sr-only">{translate("onboarding.title")}</h1>}
         <div key={step} className="mt-8">
           {content}
         </div>
         <div className="sticky bottom-0 -mx-5 mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-bg px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:-mx-8 sm:px-8">
-          <Button
-            variant="ghost"
-            icon={ArrowLeft}
-            onClick={() => goToStep(stepIndex - 1)}
-            disabled={stepIndex === 0}
-          >
+          <Button variant="ghost" icon={ArrowLeft} onClick={() => goToStep(stepIndex - 1)} disabled={stepIndex === 0}>
             {translate("common.back")}
           </Button>
           <div className="flex flex-wrap gap-2">
@@ -412,10 +356,7 @@ export function Onboarding() {
                 </Button>
               </Fragment>
             ) : (
-              <Button
-                onClick={() => goToStep(stepIndex + 1)}
-                iconEnd={ArrowRight}
-              >
+              <Button onClick={() => goToStep(stepIndex + 1)} iconEnd={ArrowRight}>
                 {translate("common.next")}
               </Button>
             )}
@@ -434,20 +375,10 @@ export function Onboarding() {
     </div>
   );
 }
-function Step({
-  title,
-  help,
-  children,
-}: {
-  title: string;
-  help?: string;
-  children: React.ReactNode;
-}) {
+function Step({ title, help, children }: { title: string; help?: string; children: React.ReactNode }) {
   return (
     <fieldset>
-      <legend className="text-[1.35rem] leading-snug font-semibold tracking-[-0.01em]">
-        {title}
-      </legend>
+      <legend className="text-[1.35rem] leading-snug font-semibold tracking-[-0.01em]">{title}</legend>
       {help && <p className="mt-1.5 text-muted">{help}</p>}
       <div className="mt-6">{children}</div>
     </fieldset>

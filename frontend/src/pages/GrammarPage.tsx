@@ -26,10 +26,7 @@ export function GrammarPage() {
         .filter(
           (topic) =>
             !query ||
-            [topic.title, topic.summary, ...topic.examples, ...topic.simple]
-              .join(" ")
-              .toLowerCase()
-              .includes(query),
+            [topic.title, topic.summary, ...topic.examples, ...topic.simple].join(" ").toLowerCase().includes(query),
         ),
     [query, category],
   );
@@ -38,10 +35,7 @@ export function GrammarPage() {
     category === "All" && !query
       ? [...new Set(grammar.map((topic) => topic.category))]
           .sort((a, b) => order.indexOf(a) - order.indexOf(b))
-          .map((name) => [
-            name,
-            visibleTopics.filter((topic) => topic.category === name),
-          ])
+          .map((name) => [name, visibleTopics.filter((topic) => topic.category === name)])
       : [[null, visibleTopics]];
   return (
     <div>
@@ -88,16 +82,8 @@ export function GrammarPage() {
         </EmptyState>
       ) : (
         groups.map(([name, topics]) => (
-          <section
-            key={name ?? "all"}
-            aria-label={name ? categoryName(name) : undefined}
-            className="mt-10 first:mt-0"
-          >
-            {name && (
-              <h2 className="mb-3 text-[1.2rem] font-semibold tracking-[-0.01em]">
-                {categoryName(name)}
-              </h2>
-            )}
+          <section key={name ?? "all"} aria-label={name ? categoryName(name) : undefined} className="mt-10 first:mt-0">
+            {name && <h2 className="mb-3 text-[1.2rem] font-semibold tracking-[-0.01em]">{categoryName(name)}</h2>}
             <ul className="card divide-y divide-border overflow-hidden">
               {topics.map((topic) => (
                 <li key={topic.id}>
@@ -107,9 +93,7 @@ export function GrammarPage() {
                   >
                     <span className="min-w-0 flex-1" lang="en">
                       <span className="block font-medium">{topic.title}</span>
-                      <span className="line-clamp-1 text-sm text-muted sm:line-clamp-2">
-                        {topic.summary}
-                      </span>
+                      <span className="line-clamp-1 text-sm text-muted sm:line-clamp-2">{topic.summary}</span>
                     </span>
                     <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-0.5 text-sm text-muted">
                       {LEVEL_LABELS[topic.level].code}

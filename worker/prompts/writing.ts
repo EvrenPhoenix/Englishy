@@ -1,14 +1,16 @@
-import type { WritingRequest } from '../../shared/schemas';
-import { asLearnerData, BRAND, profileGuidance, SAFETY_RULES } from './common';
+import type { WritingRequest } from "../../shared/schemas";
+import { asLearnerData, BRAND, profileGuidance, SAFETY_RULES } from "./common";
 
-const MODE: Record<WritingRequest['mode'], string> = {
-  everyday: 'everyday personal writing (messages, notes, short posts)',
-  email: 'an email; pay attention to greeting, sign-off, politeness and appropriate tone',
-  academic: 'academic writing; pay attention to formal register, hedging, cohesion and avoiding contractions where appropriate',
-  business: 'business writing; pay attention to clarity, concision and a professional, polite tone',
-  creative: 'creative writing; respect the author\'s voice and style choices; only mark clear errors as errors',
-  exam: 'exam practice writing (general English exam style); comment on task achievement, organisation, range and accuracy without giving a band score',
-  grammar: 'grammar correction only; focus on grammar, spelling and punctuation errors and do not suggest style changes',
+const MODE: Record<WritingRequest["mode"], string> = {
+  everyday: "everyday personal writing (messages, notes, short posts)",
+  email: "an email; pay attention to greeting, sign-off, politeness and appropriate tone",
+  academic:
+    "academic writing; pay attention to formal register, hedging, cohesion and avoiding contractions where appropriate",
+  business: "business writing; pay attention to clarity, concision and a professional, polite tone",
+  creative: "creative writing; respect the author's voice and style choices; only mark clear errors as errors",
+  exam: "exam practice writing (general English exam style); comment on task achievement, organisation, range and accuracy without giving a band score",
+  grammar:
+    "grammar correction only; focus on grammar, spelling and punctuation errors and do not suggest style changes",
 };
 
 export function writingSystemPrompt(req: WritingRequest): string {
@@ -37,5 +39,8 @@ Respond ONLY with JSON:
 }
 
 export function writingUserMessage(req: WritingRequest): string {
-  return (req.prompt ? asLearnerData('Writing task the learner was answering', req.prompt) + '\n\n' : '') + asLearnerData('Learner text', req.text);
+  return (
+    (req.prompt ? asLearnerData("Writing task the learner was answering", req.prompt) + "\n\n" : "") +
+    asLearnerData("Learner text", req.text)
+  );
 }

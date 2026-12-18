@@ -1,11 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
-import {
-  CircleCheck,
-  Info,
-  TriangleAlert,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import { CircleCheck, Info, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { useTranslate } from "../../i18n/provider";
 import { classes } from "./classes";
 
@@ -41,15 +35,10 @@ export function Notice({
       className={classes("flex gap-3 rounded-2xl p-4 text-sm", style.box)}
       role={tone === "danger" ? "alert" : "status"}
     >
-      <Icon
-        aria-hidden
-        className={classes("mt-0.5 size-5 shrink-0", style.text)}
-      />
+      <Icon aria-hidden className={classes("mt-0.5 size-5 shrink-0", style.text)} />
       <div className="min-w-0 flex-1">
         {title && <p className="font-semibold">{title}</p>}
-        <div className={classes(Boolean(title) && "mt-0.5", "text-text/90")}>
-          {children}
-        </div>
+        <div className={classes(Boolean(title) && "mt-0.5", "text-text/90")}>{children}</div>
         {action && <div className="mt-3">{action}</div>}
       </div>
     </div>
@@ -106,11 +95,7 @@ export function Dialog({
             </button>
           </div>
           <div className="text-[0.95rem] text-text/90">{children}</div>
-          {footer && (
-            <div className="mt-6 flex flex-wrap justify-end gap-2">
-              {footer}
-            </div>
-          )}
+          {footer && <div className="mt-6 flex flex-wrap justify-end gap-2">{footer}</div>}
         </div>
       )}
     </dialog>

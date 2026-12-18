@@ -3,7 +3,10 @@
 import { words as list } from "../word-kit.ts";
 
 export const words = [
-  ...list("places", "a1", `
+  ...list(
+    "places",
+    "a1",
+    `
     post office | noun | /ˈpəʊst ɒfɪs/ | a place where you send letters and parcels | Is there a post office near here? | oficina de correos | bureau de poste | correios | डाकघर | ডাকঘর | مكتب البريد | 邮局
     restaurant | noun | /ˈrestrɒnt/ | a place where you pay to sit and eat a meal | We often eat at an Indian restaurant. | restaurante | restaurant | restaurante | रेस्टोरेंट | রেস্তোরাঁ | مطعم | 餐馆
     museum | noun | /mjuˈziːəm/ | a building where you can see old or interesting things | The museum is open every day. | museo | musée | museu | संग्रहालय | জাদুঘর | متحف | 博物馆
@@ -22,8 +25,12 @@ export const words = [
     behind | preposition | /bɪˈhaɪnd/ | at the back of | The park is behind the school. | detrás de | derrière | atrás de | के पीछे | পেছনে | خلف | 在…后面
     in front of | preposition | /ɪn ˈfrʌnt əv/ | near the front of something, facing it | The bus stop is in front of the hotel. | delante de | devant | em frente de | के सामने | সামনে | أمام | 在…前面
     opposite | preposition | /ˈɒpəzɪt/ | on the other side, often across a street | The bank is opposite the station. | enfrente de | en face de | do outro lado de | सामने वाली तरफ़ | উল্টো দিকে | مقابل | 在…对面
-  `),
-  ...list("travel", "a1", `
+  `,
+  ),
+  ...list(
+    "travel",
+    "a1",
+    `
     traffic lights | noun | /ˈtræfɪk laɪts/ | red, yellow and green lights that tell cars when to stop and go | Turn right at the traffic lights. | semáforo | feux | semáforo | ट्रैफ़िक लाइट | ট্রাফিক লাইট | إشارة المرور | 红绿灯
     turn | verb | /tɜːn/ | to change direction | Turn left at the bank. | girar | tourner | virar | मुड़ना | বাঁক নেওয়া | ينعطف | 转弯
     straight on | adverb | /streɪt ˈɒn/ | forward, without turning; US: straight ahead | Go straight on for two minutes. | todo recto | tout droit | sempre em frente | सीधे | সোজা | إلى الأمام مباشرة | 一直往前
@@ -47,11 +54,19 @@ export const words = [
     next | adjective | /nekst/ | coming straight after this one | When's the next train? | próximo | prochain | próximo | अगला | পরের | التالي | 下一个
     map | noun | /mæp/ | a drawing of an area that shows its streets, rivers and places | Can I have a map of the city? | mapa | plan | mapa | नक़्शा | মানচিত্র | خريطة | 地图
     tourist | noun | /ˈtʊərɪst/ | a person who visits a place on holiday | The city is full of tourists in summer. | turista | touriste | turista | पर्यटक | পর্যটক | سائح | 游客
-  `),
-  ...list("people", "a1", `
+  `,
+  ),
+  ...list(
+    "people",
+    "a1",
+    `
     adult | noun | /ˈædʌlt/ | a grown-up person, not a child | One adult and two children, please. | adulto | adulte | adulto | वयस्क | প্রাপ্তবয়স্ক | بالغ | 成人
-  `),
-  ...list("things", "a1", `
+  `,
+  ),
+  ...list(
+    "things",
+    "a1",
+    `
     entrance | noun | /ˈentrəns/ | the door or place where you go in | The entrance is on the left. | entrada | entrée | entrada | प्रवेश द्वार | প্রবেশপথ | مدخل | 入口
     exit | noun | /ˈeksɪt/ | the door or place where you go out | Where's the exit? | salida | sortie | saída | निकास | প্রস্থানপথ | مخرج | 出口
     toilet | noun | /ˈtɔɪlət/ | a room with a toilet in it; US: restroom | Where are the toilets, please? | baño | toilettes | banheiro | शौचालय | টয়লেট | دورة المياه | 洗手间
@@ -60,14 +75,23 @@ export const words = [
     floor | noun | /flɔː/ | one level of a building; also the part of a room you walk on | My office is on the third floor. | piso | étage | andar | मंज़िल | তলা | طابق | 楼层
     information | noun | /ˌɪnfəˈmeɪʃn/ | facts about something | Where's the tourist information office? | información | informations | informação | जानकारी | তথ্য | معلومات | 信息
     photo | noun | /ˈfəʊtəʊ/ | a picture made with a camera | Can I take a photo? | foto | photo | foto | फ़ोटो | ছবি | صورة | 照片
-  `),
-  ...list("verbs", "a1", `
+  `,
+  ),
+  ...list(
+    "verbs",
+    "a1",
+    `
     push | verb | /pʊʃ/ | to move something away from you | Push the door to open it. | empujar | pousser | empurrar | धकेलना | ঠেলা | يدفع | 推
     pull | verb | /pʊl/ | to move something towards you | Pull the door, don't push it! | tirar | tirer | puxar | खींचना | টানা | يسحب | 拉
     show | verb | /ʃəʊ/ | to let someone see something | Could you show me on the map? | mostrar | montrer | mostrar | दिखाना | দেখানো | يُري | 给…看
-  `),
-  ...list("basics", "a1", `
+  `,
+  ),
+  ...list(
+    "basics",
+    "a1",
+    `
     sure | exclamation | /ʃʊə/ | yes; I'm happy to | Can I sit here? — Sure. | claro | d’accord | claro | ज़रूर | নিশ্চয়ই | طبعًا | 当然可以
     of course | phrase | /əv ˈkɔːs/ | yes, certainly | Can I have a map? — Of course. Here you are. | por supuesto | bien sûr | com certeza | बेशक | অবশ্যই | بالطبع | 当然
-  `),
+  `,
+  ),
 ];

@@ -3,7 +3,10 @@
 import { words as list } from "../word-kit.ts";
 
 export const words = [
-  ...list("health", "a1", `
+  ...list(
+    "health",
+    "a1",
+    `
     feel | verb | /fiːl/ | to have a feeling in your body or mind | How do you feel today? — I feel great! | sentirse | se sentir | sentir-se | महसूस करना | অনুভব করা | يشعر | 感觉
     angry | adjective | /ˈæŋɡri/ | feeling very unhappy with someone, for example when they do something bad | My dad is angry because I'm late. | enfadado | en colère | bravo | नाराज़ | রাগান্বিত | غاضب | 生气的
     worried | adjective | /ˈwʌrid/ | thinking a lot about bad things that can happen | I'm worried about my exam. | preocupado | inquiet | preocupado | चिंतित | চিন্তিত | قلق | 担心的
@@ -50,8 +53,12 @@ export const words = [
     strong | adjective | /strɒŋ/ | with a lot of power in your body | Exercise makes you strong. | fuerte | fort | forte | मज़बूत | শক্তিশালী | قوي | 强壮的
     energy | noun | /ˈenədʒi/ | the power to do things without feeling tired | I have a lot of energy in the morning. | energía | énergie | energia | ऊर्जा | শক্তি | طاقة | 精力
     stretch | verb | /stretʃ/ | to make your arms, legs or body long, to relax them | Stand up and stretch every hour. | estirarse | s’étirer | alongar-se | स्ट्रेच करना | স্ট্রেচ করা | يتمطّى | 伸展
-  `),
-  ...list("clothes", "a1", `
+  `,
+  ),
+  ...list(
+    "clothes",
+    "a1",
+    `
     face | noun | /feɪs/ | the front of your head, with your eyes, nose and mouth | Wash your face and hands. | cara | visage | rosto | चेहरा | মুখমণ্ডল | وجه | 脸
     neck | noun | /nek/ | the part of your body between your head and your shoulders | She has a long neck. | cuello | cou | pescoço | गर्दन | ঘাড় | رقبة | 脖子
     shoulder | noun | /ˈʃəʊldə/ | the part of your body between your neck and your arm | My shoulder hurts. | hombro | épaule | ombro | कंधा | কাঁধ | كتف | 肩膀
@@ -62,16 +69,29 @@ export const words = [
     throat | noun | /θrəʊt/ | the inside of your neck, where food and air go down | I have a sore throat. | garganta | gorge | garganta | गला | গলা | حلق | 喉咙
     body | noun | /ˈbɒdi/ | all of a person: the head, the arms, the legs and everything | Exercise is good for your body. | cuerpo | corps | corpo | शरीर | শরীর | جسم | 身体
     heart | noun | /hɑːt/ | the part inside you that sends blood round your body | Running is good for your heart. | corazón | cœur | coração | दिल | হৃদয় | قلب | 心脏
-  `),
-  ...list("numbers", "a1", `
+  `,
+  ),
+  ...list(
+    "numbers",
+    "a1",
+    `
     once | adverb | /wʌns/ | one time | Take it once a day. | una vez | une fois | uma vez | एक बार | একবার | مرة واحدة | 一次
     twice | adverb | /twaɪs/ | two times | I go to the gym twice a week. | dos veces | deux fois | duas vezes | दो बार | দুবার | مرتين | 两次
-  `),
-  ...list("time", "a1", `
+  `,
+  ),
+  ...list(
+    "time",
+    "a1",
+    `
     before | preposition | /bɪˈfɔː/ | earlier than | Wash your hands before lunch. | antes de | avant | antes de | से पहले | আগে | قبل | 在…之前
     after | preposition | /ˈɑːftə/ | later than | Take the pills after breakfast. | después de | après | depois de | के बाद | পরে | بعد | 在…之后
-  `),
-  ...list("things", "a1", `
+  `,
+  ),
+  ...list(
+    "things",
+    "a1",
+    `
     screen | noun | /skriːn/ | the flat glass part of a phone, a computer or a TV | Don't look at a screen before bed. | pantalla | écran | tela | स्क्रीन | স্ক্রিন | شاشة | 屏幕
-  `),
+  `,
+  ),
 ];

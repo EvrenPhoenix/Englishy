@@ -1,4 +1,16 @@
-import { blank, fix, lesson, match, mc, order, reading, recall, story as unitStory, translate, write } from "../lesson-kit.ts";
+import {
+  blank,
+  fix,
+  lesson,
+  match,
+  mc,
+  order,
+  reading,
+  recall,
+  story as unitStory,
+  translate,
+  write,
+} from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 const CALL =
@@ -17,7 +29,11 @@ export const lessons: Lesson[] = [
     skill: "grammar",
     icon: "Telescope",
     grammarTopic: "future",
-    objectives: ["Talk about plans with going to", "Ask: What are you going to do?", "Say what's going to happen: Look at the clouds!"],
+    objectives: [
+      "Talk about plans with going to",
+      "Ask: What are you going to do?",
+      "Say what's going to happen: Look at the clouds!",
+    ],
     canDo: "Talk about your plans for the weekend and the year",
     cards: [
       {
@@ -25,11 +41,18 @@ export const lessons: Lesson[] = [
           "**be going to + verb** is for **plans**: things you **decided** before now. *I'm **going to** visit my aunt. She's **going to** start a new job. We're **going to** buy a car.*",
           "Negative and question: *I'm **not going to** watch TV tonight. **Are** you **going to** come? — Yes, I am. / No, I'm not.*",
         ],
-        examples: [{ en: "We're going to save money for a holiday." }, { en: "What are you going to do this summer? — I'm going to learn to swim." }],
+        examples: [
+          { en: "We're going to save money for a holiday." },
+          { en: "What are you going to do this summer? — I'm going to learn to swim." },
+        ],
         ask: [
           blank("She ___ going to start a new job in June.", ["is", "'s"]),
           mc("___ you going to come to the party?", ["Are", "Do", "Will"], 0),
-          fix("I going to visit my grandparents.", ["I'm going to visit my grandparents.", "I am going to visit my grandparents."], "Don't forget be: I'm going to…"),
+          fix(
+            "I going to visit my grandparents.",
+            ["I'm going to visit my grandparents.", "I am going to visit my grandparents."],
+            "Don't forget be: I'm going to…",
+          ),
           order("Are you going to cook tonight ?"),
         ],
       },
@@ -40,7 +63,11 @@ export const lessons: Lesson[] = [
         ],
         examples: [{ en: "My dream is to open a small café one day." }],
         ask: [
-          mc("What are your plans for the weekend?", ["I'm going to visit my cousins.", "I visited my cousins.", "I visit my cousins every day."], 0),
+          mc(
+            "What are your plans for the weekend?",
+            ["I'm going to visit my cousins.", "I visited my cousins.", "I visit my cousins every day."],
+            0,
+          ),
           match(
             [
               ["a plan", "something you decide to do"],
@@ -105,7 +132,11 @@ export const lessons: Lesson[] = [
     skill: "grammar",
     icon: "CalendarPlus",
     grammarTopic: "present-continuous",
-    objectives: ["Use the present continuous for arrangements", "Read a diary", "Say the day after tomorrow, next week, in two weeks"],
+    objectives: [
+      "Use the present continuous for arrangements",
+      "Read a diary",
+      "Say the day after tomorrow, next week, in two weeks",
+    ],
     canDo: "Say what you're doing next week and find a free day",
     cards: [
       {
@@ -113,7 +144,10 @@ export const lessons: Lesson[] = [
           "For **arrangements** (plans with a time and a place, often with other people), use the present continuous: *I'm **meeting** Sam at seven tonight. We're **flying** to Rome on Friday.*",
           "Ask about someone's plans: **What are you doing** on Saturday? · **Are you doing** anything tonight?",
         ],
-        examples: [{ en: "I'm seeing the dentist on Tuesday at ten." }, { en: "What are you doing this weekend? — I'm having dinner with my parents." }],
+        examples: [
+          { en: "I'm seeing the dentist on Tuesday at ten." },
+          { en: "What are you doing this weekend? — I'm having dinner with my parents." },
+        ],
         ask: [
           blank("I ___ (meet) my brother for lunch tomorrow.", ["am meeting", "'m meeting"]),
           mc("What ___ you doing on Friday evening?", ["are", "do", "did"], 0),
@@ -144,7 +178,15 @@ export const lessons: Lesson[] = [
           "Find a free day: *Are you free on Thursday? — Sorry, I'm **working** late on Thursday. What about Friday? — Yes, Friday's good!*",
         ],
         ask: [
-          mc("Are you free on Saturday?", ["Sorry, I'm visiting my grandparents.", "Sorry, I visited my grandparents.", "Sorry, I visit my grandparents."], 0),
+          mc(
+            "Are you free on Saturday?",
+            [
+              "Sorry, I'm visiting my grandparents.",
+              "Sorry, I visited my grandparents.",
+              "Sorry, I visit my grandparents.",
+            ],
+            0,
+          ),
           translate(
             {
               hi: "मैं कल शाम सारा से मिल रहा हूँ।",
@@ -252,34 +294,21 @@ export const lessons: Lesson[] = [
         sentence: "Tomorrow I will to call you.",
         wrongIndex: 3,
         correction: "will call",
-        explanation:
-          "After will, use the base verb without to: I will call you.",
+        explanation: "After will, use the base verb without to: I will call you.",
         id: "a1-future:5",
       },
       {
         type: "order",
-        words: [
-          "What",
-          "are",
-          "you",
-          "going",
-          "to",
-          "do",
-          "this",
-          "weekend",
-          "?",
-        ],
+        words: ["What", "are", "you", "going", "to", "do", "this", "weekend", "?"],
         explanation: undefined,
         alternatives: undefined,
         id: "a1-future:6",
       },
       {
         type: "write",
-        prompt:
-          "Write 2–3 sentences about your plans for next week. Use going to.",
+        prompt: "Write 2–3 sentences about your plans for next week. Use going to.",
         minWords: 12,
-        sample:
-          "Next week I'm going to visit my cousin. We're going to cook a big dinner.",
+        sample: "Next week I'm going to visit my cousin. We're going to cook a big dinner.",
         id: "a1-future:8",
       },
     ],
@@ -298,7 +327,11 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "conversation",
     icon: "PhoneOutgoing",
-    objectives: ["Suggest a time and a place with Shall we…?", "Change a plan: Can we meet at eight instead?", "Say you're running late"],
+    objectives: [
+      "Suggest a time and a place with Shall we…?",
+      "Change a plan: Can we meet at eight instead?",
+      "Say you're running late",
+    ],
     canDo: "Arrange a time and a place to meet on the phone",
     cards: [
       {
@@ -319,7 +352,10 @@ export const lessons: Lesson[] = [
           "Change a plan: *Can we meet at eight **instead**? · Sorry, I need to **cancel**. I'm ill. · **Maybe** another day?*",
           "Late? **Text** your friend: *Sorry, I'm running late! I'll be there in ten minutes.* The film starts at eight, so be **on time**!",
         ],
-        examples: [{ en: "I can't come on Friday. Can we meet on Saturday instead?" }, { en: "I'm sorry, but I need to cancel our dinner tonight." }],
+        examples: [
+          { en: "I can't come on Friday. Can we meet on Saturday instead?" },
+          { en: "I'm sorry, but I need to cancel our dinner tonight." },
+        ],
         ask: [
           mc("I'm busy at six. Can we meet at seven ___?", ["instead", "outside", "on time"], 0),
           blank("The meeting starts at nine. Please be on ___.", "time"),
@@ -332,8 +368,22 @@ export const lessons: Lesson[] = [
           "On the phone, check the plan at the end: ***So**, seven o'clock outside the cinema? — Yes, perfect. **See you then!***",
         ],
         ask: [
-          reading(CALL, "What time are Max and Ella going to meet?", ["at seven", "at half past seven", "at eight"], 0, undefined, "A phone call"),
-          reading(CALL, "Why does Ella want to meet earlier?", ["to have a coffee first", "to buy the tickets", "because the film starts at seven"], 0, undefined, "A phone call"),
+          reading(
+            CALL,
+            "What time are Max and Ella going to meet?",
+            ["at seven", "at half past seven", "at eight"],
+            0,
+            undefined,
+            "A phone call",
+          ),
+          reading(
+            CALL,
+            "Why does Ella want to meet earlier?",
+            ["to have a coffee first", "to buy the tickets", "because the film starts at seven"],
+            0,
+            undefined,
+            "A phone call",
+          ),
           write(
             "Write a text to a friend. Suggest a time and a place to meet this weekend.",
             12,
@@ -428,11 +478,9 @@ export const lessons: Lesson[] = [
       },
       {
         type: "write",
-        prompt:
-          "Write a short message inviting a friend to do something this weekend.",
+        prompt: "Write a short message inviting a friend to do something this weekend.",
         minWords: 12,
-        sample:
-          "Hi Sam! Do you want to go to the park on Saturday? We could have a picnic. Let me know!",
+        sample: "Hi Sam! Do you want to go to the park on Saturday? We could have a picnic. Let me know!",
         id: "a1-everyday-conversation:7",
       },
     ],
@@ -451,7 +499,11 @@ export const lessons: Lesson[] = [
     skill: "vocabulary",
     icon: "PlaneTakeoff",
     grammarTopic: "future",
-    objectives: ["Book a flight and a hotel", "Talk about a trip with going to", "Understand a weather forecast with will"],
+    objectives: [
+      "Book a flight and a hotel",
+      "Talk about a trip with going to",
+      "Understand a weather forecast with will",
+    ],
     canDo: "Plan a trip and understand a weather forecast",
     cards: [
       {
@@ -459,7 +511,10 @@ export const lessons: Lesson[] = [
           "Before a trip, you **book** a **flight**, a train ticket or a hotel room: *I **booked** a flight online. We're going to **book** a hotel near the beach.*",
           "At the airport, you **check in** and leave your suitcase. At a hotel, you **check in** when you arrive.",
         ],
-        examples: [{ en: "We booked our flight to Lisbon three months ago." }, { en: "You can check in online the day before your flight." }],
+        examples: [
+          { en: "We booked our flight to Lisbon three months ago." },
+          { en: "You can check in online the day before your flight." },
+        ],
         ask: [
           mc("I'd like to ___ a table for two at eight o'clock.", ["book", "pack", "travel"], 0),
           blank("Our ___ leaves at 6:30, so we need to be at the airport at 4:30.", "flight"),
@@ -541,7 +596,11 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "vocabulary",
     icon: "Cake",
-    objectives: ["Name celebrations: birthdays, weddings, New Year", "Say the right thing: Congratulations! Happy birthday!", "Read and write a party invitation"],
+    objectives: [
+      "Name celebrations: birthdays, weddings, New Year",
+      "Say the right thing: Congratulations! Happy birthday!",
+      "Read and write a party invitation",
+    ],
     canDo: "Invite people to a celebration and say the right thing",
     cards: [
       {
@@ -575,7 +634,11 @@ export const lessons: Lesson[] = [
         examples: [{ en: "I passed my driving test! — Congratulations!" }],
         ask: [
           mc("Your friend is getting married.", ["Congratulations!", "Happy New Year!", "I'm sorry to hear that."], 0),
-          mc("It's the first of January.", ["Happy New Year!", "Happy birthday!", "Congratulations on your new job!"], 0),
+          mc(
+            "It's the first of January.",
+            ["Happy New Year!", "Happy birthday!", "Congratulations on your new job!"],
+            0,
+          ),
           translate(
             {
               hi: "जन्मदिन मुबारक हो!",
@@ -596,8 +659,22 @@ export const lessons: Lesson[] = [
           "An **invitation** says what, when and where, and asks people to reply. The people you invite are your **guests**.",
         ],
         ask: [
-          reading(INVITE, "When is the party?", ["on Saturday evening", "on Saturday morning", "on Sunday evening"], 0, undefined, "An invitation"),
-          reading(INVITE, "What do the guests need to do by 7 June?", ["reply to Lena", "buy a cake", "book a table"], 0, undefined, "An invitation"),
+          reading(
+            INVITE,
+            "When is the party?",
+            ["on Saturday evening", "on Saturday morning", "on Sunday evening"],
+            0,
+            undefined,
+            "An invitation",
+          ),
+          reading(
+            INVITE,
+            "What do the guests need to do by 7 June?",
+            ["reply to Lena", "buy a cake", "book a table"],
+            0,
+            undefined,
+            "An invitation",
+          ),
           write(
             "Write a short invitation to your party. Say what it's for, when and where.",
             15,
@@ -611,7 +688,17 @@ export const lessons: Lesson[] = [
       "Happy birthday! · Happy New Year! · Congratulations!",
       "An invitation: what, when, where, please reply · guests",
     ],
-    vocab: ["celebrate", "wedding", "festival", "guest", "invitation", "congratulations", "candle", "fireworks", "new-year"],
+    vocab: [
+      "celebrate",
+      "wedding",
+      "festival",
+      "guest",
+      "invitation",
+      "congratulations",
+      "candle",
+      "fireworks",
+      "new-year",
+    ],
   }),
   lesson({
     id: "a1-next-steps",
@@ -646,7 +733,11 @@ export const lessons: Lesson[] = [
         ],
         examples: [{ en: "I still make mistakes, but I'm much more confident now." }],
         ask: [
-          mc("Which is a good way to learn?", ["Practise for ten minutes every day.", "Never make mistakes.", "Only study the night before an exam."], 0),
+          mc(
+            "Which is a good way to learn?",
+            ["Practise for ten minutes every day.", "Never make mistakes.", "Only study the night before an exam."],
+            0,
+          ),
           match(
             [
               ["practise", "do something again and again to get better"],
@@ -703,14 +794,26 @@ export const story = unitStory({
     "Amira: Good idea. I'm working on Friday, but I'm free on Saturday morning. Shall we meet at ten, outside the bakery on Market Street?",
     "Daniel: Perfect. And please don't tell Grace! She thinks we're going to have a quiet dinner at a restaurant.",
     "On Saturday morning, Daniel and Amira buy a big chocolate cake with forty candles. In the afternoon, they decorate the flat with balloons.",
-    "At eight o'clock, Grace opens the door. The flat is dark and quiet. Suddenly the lights go on, and everyone shouts \"Surprise! Happy birthday!\"",
+    'At eight o\'clock, Grace opens the door. The flat is dark and quiet. Suddenly the lights go on, and everyone shouts "Surprise! Happy birthday!"',
     "Grace: Wow! I don't believe it! Thank you, everyone!",
     "Amira: Happy birthday, Grace! Now, who wants some cake?",
   ],
   questions: [
-    mc("Why does Daniel call Amira?", ["to invite her to a surprise party", "to book a restaurant", "to ask about the gym"], 0),
-    mc("When and where are Daniel and Amira going to meet?", ["at ten, outside the bakery", "at eight, at the flat", "on Friday, at the gym"], 0),
-    mc("What does Grace think she's doing on Saturday evening?", ["having a quiet dinner at a restaurant", "going to the gym", "buying a cake"], 0),
+    mc(
+      "Why does Daniel call Amira?",
+      ["to invite her to a surprise party", "to book a restaurant", "to ask about the gym"],
+      0,
+    ),
+    mc(
+      "When and where are Daniel and Amira going to meet?",
+      ["at ten, outside the bakery", "at eight, at the flat", "on Friday, at the gym"],
+      0,
+    ),
+    mc(
+      "What does Grace think she's doing on Saturday evening?",
+      ["having a quiet dinner at a restaurant", "going to the gym", "buying a cake"],
+      0,
+    ),
     mc("How many candles are there on the cake?", ["forty", "twenty", "ten"], 0),
     mc("How does Grace feel at the party?", ["surprised and very happy", "angry", "bored"], 0),
   ],

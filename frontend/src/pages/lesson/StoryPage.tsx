@@ -23,8 +23,7 @@ export function StoryPage() {
   const title = storyTitle(unitId);
   const { content, failed, retry } = useUnit(unit && title ? unit.id : undefined);
   if (!unit || !title) return <NotFound />;
-  if (!content?.story)
-    return <UnitLoading title={title} failed={failed || !!content} retry={retry} />;
+  if (!content?.story) return <UnitLoading title={title} failed={failed || !!content} retry={retry} />;
   return <StoryRun key={unit.id} story={content.story} unitNumber={unitNumber(unit)} />;
 }
 
@@ -97,9 +96,7 @@ function StoryRun({ story, unitNumber }: { story: Story; unitNumber: number }) {
           labelLang="en"
           before={
             <details className="mb-6 rounded-2xl bg-surface-2 px-4 py-3">
-              <summary className="cursor-pointer text-sm font-medium text-primary-text">
-                {t("story.readAgain")}
-              </summary>
+              <summary className="cursor-pointer text-sm font-medium text-primary-text">{t("story.readAgain")}</summary>
               <div className="mt-3">
                 <StoryText story={story} />
               </div>
@@ -135,22 +132,28 @@ function StoryRun({ story, unitNumber }: { story: Story; unitNumber: number }) {
             <StoryText story={story} />
           </div>
           <div className="sticky bottom-0 z-10 -mx-5 mt-8 flex justify-center bg-gradient-to-t from-bg via-bg/90 to-transparent px-5 pt-6 pb-5 sm:-mx-8">
-            <Button size="lg" iconEnd={ArrowRight} className="min-w-48 shadow-raised" onClick={() => setPhase("questions")}>
+            <Button
+              size="lg"
+              iconEnd={ArrowRight}
+              className="min-w-48 shadow-raised"
+              onClick={() => setPhase("questions")}
+            >
               {t("story.start")}
             </Button>
           </div>
         </article>
       ) : (
         <section className="animate-fade-up pt-4 text-center" aria-labelledby="story-done">
-          <span className="mx-auto grid size-20 place-items-center rounded-full bg-success-soft text-success" aria-hidden>
+          <span
+            className="mx-auto grid size-20 place-items-center rounded-full bg-success-soft text-success"
+            aria-hidden
+          >
             <Check className="size-9" strokeWidth={2.6} />
           </span>
           <h1 id="story-done" className="mt-6 text-[2rem] font-semibold tracking-[-0.02em]">
             {t("story.done")}
           </h1>
-          <p className="mt-2 text-lg text-muted">
-            {t("lesson.score", { correct: score.correct, total: score.total })}
-          </p>
+          <p className="mt-2 text-lg text-muted">{t("lesson.score", { correct: score.correct, total: score.total })}</p>
           <div className="mt-8 flex flex-col items-stretch gap-2 sm:flex-row sm:justify-center">
             <ButtonLink to={`/learn/${story.unitId}/checkpoint`} size="lg" iconEnd={ArrowRight}>
               {t("today.nextLine", { title: t("learn.checkpoint") })}

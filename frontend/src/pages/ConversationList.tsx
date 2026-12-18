@@ -28,18 +28,10 @@ export function ConversationList() {
   const { prefs } = usePreferences();
   usePageMeta({ ...sitePages["/conversation"], path: "/conversation" });
   const [category, setCategory] = React.useState("all");
-  const chats = useStoredValue(
-    learnerDatabase.stores.conversations,
-    scenarioChats,
-    undefined,
-  );
-  const practised = new Set(
-    (chats ?? []).filter((chat) => chat.report).map((chat) => chat.scenarioId),
-  );
+  const chats = useStoredValue(learnerDatabase.stores.conversations, scenarioChats, undefined);
+  const practised = new Set((chats ?? []).filter((chat) => chat.report).map((chat) => chat.scenarioId));
   const learnerLevel = LEVELS.indexOf(prefs.level);
-  const visibleScenarios = scenarios.filter(
-    (scenario) => category === "all" || scenario.category === category,
-  );
+  const visibleScenarios = scenarios.filter((scenario) => category === "all" || scenario.category === category);
   return (
     <div>
       <h1 className="sr-only">{translate("nav.conversation")}</h1>
@@ -68,8 +60,7 @@ export function ConversationList() {
       <ul className="grid gap-3 sm:grid-cols-2">
         {visibleScenarios.map((scenario) => {
           const Icon = contentIcon(scenario.icon);
-          const challenge =
-            LEVELS.indexOf(scenario.minLevel) > Math.max(learnerLevel, 0) + 1;
+          const challenge = LEVELS.indexOf(scenario.minLevel) > Math.max(learnerLevel, 0) + 1;
           const done = practised.has(scenario.id);
           return (
             <li key={scenario.id}>
@@ -99,9 +90,7 @@ export function ConversationList() {
                     {challenge && (
                       <>
                         <span aria-hidden>·</span>
-                        <span className="text-accent">
-                          {translate("conversation.challenge")}
-                        </span>
+                        <span className="text-accent">{translate("conversation.challenge")}</span>
                       </>
                     )}
                     {done && (

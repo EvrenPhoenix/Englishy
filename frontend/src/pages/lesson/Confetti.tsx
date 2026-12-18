@@ -1,23 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 
-const confettiColours = [
-  "#14b8a6",
-  "#0f766e",
-  "#6366f1",
-  "#a855f7",
-  "#f59e0b",
-  "#f43f5e",
-  "#22c55e",
-];
+const confettiColours = ["#14b8a6", "#0f766e", "#6366f1", "#a855f7", "#f59e0b", "#f43f5e", "#22c55e"];
 
 /** A short burst of confetti for a completed lesson. */
-export function Confetti({
-  pieces = 70,
-  duration = 3200,
-}: {
-  pieces?: number;
-  duration?: number;
-}) {
+export function Confetti({ pieces = 70, duration = 3200 }: { pieces?: number; duration?: number }) {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
     const timer = setTimeout(() => setVisible(false), duration + 1200);
@@ -41,10 +27,7 @@ export function Confetti({
     [pieces, duration],
   );
   return visible ? (
-    <div
-      className="confetti pointer-events-none fixed inset-0 z-50 overflow-hidden"
-      aria-hidden
-    >
+    <div className="confetti pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden>
       {styles.map((style, i) => (
         <span key={i} style={style} />
       ))}

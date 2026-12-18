@@ -18,11 +18,7 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "grammar",
     icon: "Equal",
-    objectives: [
-      "Use am, is and are",
-      "Use short forms like I'm and she's",
-      "Describe people and things",
-    ],
+    objectives: ["Use am, is and are", "Use short forms like I'm and she's", "Describe people and things"],
     explanation: [
       "**I am** · **you are** · **he / she / it is** · **we are** · **they are**",
       "In speaking and informal writing we use short forms: **I'm**, **you're**, **he's**, **she's**, **it's**, **we're**, **they're**.",
@@ -133,11 +129,7 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "grammar",
     icon: "CircleHelp",
-    objectives: [
-      "Make negative sentences with be",
-      "Ask yes/no questions with be",
-      "Give short answers",
-    ],
+    objectives: ["Make negative sentences with be", "Ask yes/no questions with be", "Give short answers"],
     explanation: [
       "Negative: add **not** after be: *I'm **not** tired. She **isn't** (is not) here. They **aren't** (are not) late.*",
       "Questions: put **be before the subject**: *You are ready → **Are you** ready? She is a student → **Is she** a student?*",
@@ -194,8 +186,7 @@ export const lessons: Lesson[] = [
         prompt: '"Is it your bag?" — "Yes, ___"',
         options: ["it is.", "it's.", "it are."],
         answer: 0,
-        explanation:
-          "In positive short answers we use the full form: Yes, it is.",
+        explanation: "In positive short answers we use the full form: Yes, it is.",
         hint: undefined,
         id: "a1-be-negative:6",
       },
@@ -203,8 +194,7 @@ export const lessons: Lesson[] = [
         type: "correct",
         sentence: "You are a student?",
         answers: ["Are you a student?"],
-        explanation:
-          "In questions, the verb goes before the subject: Are you …?",
+        explanation: "In questions, the verb goes before the subject: Are you …?",
         caseSensitive: undefined,
         id: "a1-be-negative:7",
       },
@@ -230,7 +220,7 @@ export const lessons: Lesson[] = [
       {
         explain: [
           "A country has a **nationality** word: *Brazil → Brazilian*, *India → Indian*, *Egypt → Egyptian*, *China → Chinese*, *Spain → Spanish*, *France → French*, *Portugal → Portuguese*, *Bangladesh → Bangladeshi*.",
-          "Nationalities start with a **capital letter**: *She's Brazilian.* (not \"brazilian\").",
+          'Nationalities start with a **capital letter**: *She\'s Brazilian.* (not "brazilian").',
         ],
         examples: [{ en: "I'm from Brazil. I'm Brazilian." }, { en: "Ravi is from India. He's Indian." }],
         ask: [
@@ -244,7 +234,12 @@ export const lessons: Lesson[] = [
             "Match the country to the nationality.",
           ),
           blank("Ravi is from India. He's ___.", "Indian"),
-          fix("She is from Spain. She is spanish.", ["She is from Spain. She is Spanish.", "She's from Spain. She's Spanish."], "Nationalities start with a capital letter: Spanish.", true),
+          fix(
+            "She is from Spain. She is spanish.",
+            ["She is from Spain. She is Spanish.", "She's from Spain. She's Spanish."],
+            "Nationalities start with a capital letter: Spanish.",
+            true,
+          ),
         ],
       },
       {
@@ -252,9 +247,17 @@ export const lessons: Lesson[] = [
           "Many nationality words are also **languages**: *Spanish*, *French*, *Portuguese*, *Chinese*. Other languages have their own names: people in India speak **Hindi** and many other languages, people in Bangladesh speak **Bengali**, and people in Egypt speak **Arabic**.",
           "Ask: **What languages do you speak?** Answer: **I speak Arabic and a little English.**",
         ],
-        examples: [{ en: "What languages do you speak? — Hindi, Bengali and English." }, { en: "In Brazil, people speak Portuguese." }],
+        examples: [
+          { en: "What languages do you speak? — Hindi, Bengali and English." },
+          { en: "In Brazil, people speak Portuguese." },
+        ],
         ask: [
-          mc("People in Brazil speak …", ["Brazilian", "Portuguese", "Spanish"], 1, "The language of Brazil is Portuguese."),
+          mc(
+            "People in Brazil speak …",
+            ["Brazilian", "Portuguese", "Spanish"],
+            1,
+            "The language of Brazil is Portuguese.",
+          ),
           mc("Which one is a language?", ["Arabic", "Egypt", "India"], 0),
           order("What languages do you speak ?"),
         ],
@@ -286,7 +289,18 @@ export const lessons: Lesson[] = [
       "Nationalities and languages start with a capital letter.",
       "I'm from Egypt. I'm Egyptian. I speak Arabic.",
     ],
-    vocab: ["nationality", "language", "speak", "spanish", "french", "portuguese", "arabic", "chinese", "hindi", "bengali"],
+    vocab: [
+      "nationality",
+      "language",
+      "speak",
+      "spanish",
+      "french",
+      "portuguese",
+      "arabic",
+      "chinese",
+      "hindi",
+      "bengali",
+    ],
   }),
   {
     id: "a1-articles",
@@ -303,11 +317,7 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "grammar",
     icon: "Type",
-    objectives: [
-      "Choose a or an",
-      "Use the for things we both know",
-      "Know when we use no article",
-    ],
+    objectives: ["Choose a or an", "Use the for things we both know", "Know when we use no article"],
     explanation: [
       "Use **a / an** for one thing, when we talk about it for the first time: *I have **a** dog.*",
       '**an** goes before a vowel *sound*: **an** apple, **an** hour (the *h* is silent). **a** goes before a consonant sound: **a** university (it sounds like "you").',
@@ -343,8 +353,7 @@ export const lessons: Lesson[] = [
         prompt: "___ hour",
         options: ["a", "an"],
         answer: 1,
-        explanation:
-          "The h in hour is silent, so it starts with a vowel sound.",
+        explanation: "The h in hour is silent, so it starts with a vowel sound.",
         hint: undefined,
         id: "a1-articles:3",
       },
@@ -415,11 +424,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "grammar",
     icon: "Copy",
-    objectives: [
-      "Make regular plurals",
-      "Learn common irregular plurals",
-      "Use this/these and that/those",
-    ],
+    objectives: ["Make regular plurals", "Learn common irregular plurals", "Use this/these and that/those"],
     explanation: [
       "Most nouns add **-s**: book → book**s**, car → car**s**.",
       "Add **-es** after s, ss, sh, ch, x: bus → bus**es**, box → box**es**, watch → watch**es**.",
@@ -526,11 +531,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "grammar",
     icon: "Gift",
-    objectives: [
-      "Use have and has",
-      "Make negatives and questions with do/does",
-      'Know "have got" in British English',
-    ],
+    objectives: ["Use have and has", "Make negatives and questions with do/does", 'Know "have got" in British English'],
     explanation: [
       "**I / you / we / they have** · **he / she / it has**: *She **has** two cats. We **have** a big kitchen.*",
       "Negatives use **don't / doesn't + have**: *I **don't have** a car. He **doesn't have** a laptop.* (not \"He doesn't has\").",
@@ -605,12 +606,7 @@ export const lessons: Lesson[] = [
           zh: "我没有车。",
         },
         fallback: "Say that you don't have a car.",
-        answers: [
-          "i don't have a car",
-          "i do not have a car",
-          "i haven't got a car",
-          "i have not got a car",
-        ],
+        answers: ["i don't have a car", "i do not have a car", "i haven't got a car", "i have not got a car"],
         explanation: undefined,
         id: "a1-have:7",
       },
@@ -639,7 +635,10 @@ export const lessons: Lesson[] = [
           "Ask who has something with **Whose**: **Whose bag is this?** / **Whose keys are these?**",
           "Answer with a name and **'s**: *It's Tom's.* / *They're Anna's.*",
         ],
-        examples: [{ en: "Whose phone is this? — It's Maria's." }, { en: "Whose shoes are these? — They're my brother's." }],
+        examples: [
+          { en: "Whose phone is this? — It's Maria's." },
+          { en: "Whose shoes are these? — They're my brother's." },
+        ],
         ask: [
           order("Whose bag is this ?"),
           blank("Whose keys ___ these? — They're Ali's.", "are"),
@@ -710,11 +709,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "Sparkles",
-    objectives: [
-      "Use common adjectives and opposites",
-      "Put adjectives in the right place",
-      "Use very and really",
-    ],
+    objectives: ["Use common adjectives and opposites", "Put adjectives in the right place", "Use very and really"],
     explanation: [
       "Adjectives describe nouns: **big / small**, **old / new**, **old / young**, **hot / cold**, **happy / sad**, **cheap / expensive**, **easy / difficult**, **fast / slow**.",
       "Adjectives go **before a noun** (*a **new** phone*) or **after be** (*The phone is **new***).",
@@ -741,11 +736,7 @@ export const lessons: Lesson[] = [
       {
         type: "mc",
         prompt: "Choose the correct sentence.",
-        options: [
-          "She has a car fast.",
-          "She has a fast car.",
-          "She has fast a car.",
-        ],
+        options: ["She has a car fast.", "She has a fast car.", "She has fast a car."],
         answer: 1,
         explanation: undefined,
         hint: undefined,
@@ -785,11 +776,9 @@ export const lessons: Lesson[] = [
       },
       {
         type: "write",
-        prompt:
-          "Describe your home in two or three sentences. Use at least two adjectives.",
+        prompt: "Describe your home in two or three sentences. Use at least two adjectives.",
         minWords: 10,
-        sample:
-          "My flat is small but very bright. The kitchen is new and the living room is quiet.",
+        sample: "My flat is small but very bright. The kitchen is new and the living room is quiet.",
         id: "a1-adjectives:7",
       },
     ],
@@ -821,7 +810,11 @@ export const story = unitStory({
     mc("Where is Mina from?", ["Egypt", "Japan", "India"], 0),
     mc("Ravi isn't at school today. He's …", ["ill", "late", "tired"], 0),
     mc("Whose bag is on Mr Clarke's chair?", ["Kenji's", "Mina's", "Ravi's"], 0),
-    mc("What languages does Kenji speak?", ["Japanese and a little Spanish", "Arabic and English", "Hindi and Bengali"], 0),
+    mc(
+      "What languages does Kenji speak?",
+      ["Japanese and a little Spanish", "Arabic and English", "Hindi and Bengali"],
+      0,
+    ),
     mc("How old are Mina's sisters?", ["nine and eleven", "nineteen and twenty", "eight and ten"], 0),
     mc("What does Kenji have?", ["a very fast bike", "a sister", "an old cat"], 0),
   ],

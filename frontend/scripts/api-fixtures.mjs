@@ -11,9 +11,8 @@ export const statusOk = {
 
 export function sse(chunks) {
   return (
-    chunks
-      .map((t) => `event: delta\ndata: ${JSON.stringify({ text: t })}\n\n`)
-      .join("") + `event: done\ndata: {"finishReason":"stop"}\n\n`
+    chunks.map((t) => `event: delta\ndata: ${JSON.stringify({ text: t })}\n\n`).join("") +
+    `event: done\ndata: {"finishReason":"stop"}\n\n`
   );
 }
 
@@ -23,8 +22,7 @@ export async function mockApi(page, log, overrides = {}) {
     const url = new URL(req.url());
     const name = url.pathname.replace(/^\/api\/(ai\/)?/, "");
     log.push([req.method(), url.pathname + url.search, req.postData()]);
-    const o =
-      overrides[name] ?? (name === "status" ? { json: statusOk } : null);
+    const o = overrides[name] ?? (name === "status" ? { json: statusOk } : null);
     if (!o)
       return route.fulfill({
         status: 503,

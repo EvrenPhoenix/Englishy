@@ -4,23 +4,11 @@ import { LEVEL_LABELS } from "../../../../shared/constants";
 import { usePreferences } from "../../components/PreferencesProvider";
 import { useIntlLocale, useTranslate } from "../../i18n/provider";
 import { EmptyState, Button, Dialog, classes } from "../../components/ui";
-import {
-  isDue,
-  removeWord,
-  wordStage,
-  type SavedWord,
-  type WordStage,
-} from "../../lib/vocab";
+import { isDue, removeWord, wordStage, type SavedWord, type WordStage } from "../../lib/vocab";
 import { AddWordDialog } from "./AddWordDialog";
 import { stageColours, WordStageBar } from "../../components/WordStages";
 
-export function Notebook({
-  words,
-  onBrowse,
-}: {
-  words: SavedWord[] | undefined;
-  onBrowse: () => void;
-}) {
+export function Notebook({ words, onBrowse }: { words: SavedWord[] | undefined; onBrowse: () => void }) {
   const [query, setQuery] = useState("");
   const search = useDeferredValue(query.toLowerCase().trim());
   const [adding, setAdding] = useState(false);
@@ -32,11 +20,7 @@ export function Notebook({
   const shown = words
     .filter(
       (word) =>
-        !search ||
-        [word.word, word.definition, word.translation ?? ""]
-          .join(" ")
-          .toLowerCase()
-          .includes(search),
+        !search || [word.word, word.definition, word.translation ?? ""].join(" ").toLowerCase().includes(search),
     )
     .sort((a, b) => a.word.localeCompare(b.word));
   const counts = words.reduce(
@@ -44,10 +28,7 @@ export function Notebook({
       totals[wordStage(word.srs)] += 1;
       return totals;
     },
-    { new: 0, learning: 0, reviewing: 0, mastered: 0 } as Record<
-      WordStage,
-      number
-    >,
+    { new: 0, learning: 0, reviewing: 0, mastered: 0 } as Record<WordStage, number>,
   );
   return (
     <div className="space-y-5">
@@ -63,11 +44,7 @@ export function Notebook({
           action={
             <div className="flex flex-wrap justify-center gap-2">
               <Button onClick={onBrowse}>{t("vocab.browseTopics")}</Button>
-              <Button
-                icon={Plus}
-                variant="secondary"
-                onClick={() => setAdding(true)}
-              >
+              <Button icon={Plus} variant="secondary" onClick={() => setAdding(true)}>
                 {t("vocab.addWord")}
               </Button>
             </div>
@@ -92,11 +69,7 @@ export function Notebook({
               className="field h-11 w-full ps-10 pe-3"
             />
           </label>
-          <Button
-            icon={Plus}
-            variant="secondary"
-            onClick={() => setAdding(true)}
-          >
+          <Button icon={Plus} variant="secondary" onClick={() => setAdding(true)}>
             {t("vocab.addWord")}
           </Button>
         </div>
@@ -110,16 +83,10 @@ export function Notebook({
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-lg font-semibold" lang="en">
-                      {word.word}{" "}
-                      <span className="text-sm font-normal text-muted">
-                        {word.pos}
-                      </span>
+                      {word.word} <span className="text-sm font-normal text-muted">{word.pos}</span>
                     </p>
                     {word.ipa && (
-                      <p
-                        className="text-sm text-muted"
-                        title={t("vocab.ipa")}
-                      >
+                      <p className="text-sm text-muted" title={t("vocab.ipa")}>
                         {word.ipa}
                       </p>
                     )}
@@ -139,10 +106,7 @@ export function Notebook({
                   {word.definition}
                 </p>
                 {word.translation && (
-                  <p
-                    className="mt-1 text-sm text-muted"
-                    lang={prefs.nativeLanguage}
-                  >
+                  <p className="mt-1 text-sm text-muted" lang={prefs.nativeLanguage}>
                     {word.translation}
                   </p>
                 )}
@@ -153,9 +117,7 @@ export function Notebook({
                     {"”"}
                   </p>
                 )}
-                {(word.collocations?.length ||
-                  word.synonyms?.length ||
-                  word.antonyms?.length) && (
+                {(word.collocations?.length || word.synonyms?.length || word.antonyms?.length) && (
                   <p className="mt-2 text-sm text-muted">
                     {[
                       word.collocations?.length &&
@@ -177,13 +139,7 @@ export function Notebook({
                 )}
                 <p className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-4 text-sm text-muted">
                   <span className="inline-flex items-center gap-1.5 text-text">
-                    <span
-                      className={classes(
-                        "size-2 rounded-full",
-                        stageColours[stage],
-                      )}
-                      aria-hidden
-                    />
+                    <span className={classes("size-2 rounded-full", stageColours[stage])} aria-hidden />
                     {t(`wordStage.${stage}` as const)}
                   </span>
                   {/* A word saved without a level (an older or hand-made record) still shows, without one. */}
@@ -200,11 +156,7 @@ export function Notebook({
                     </>
                   )}
                   <span aria-hidden>·</span>
-                  <span
-                    className={
-                      isDue(word.srs) ? "font-medium text-primary-text" : ""
-                    }
-                  >
+                  <span className={isDue(word.srs) ? "font-medium text-primary-text" : ""}>
                     {isDue(word.srs)
                       ? t("vocab.dueNow")
                       : t("vocab.nextReview", {

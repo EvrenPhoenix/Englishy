@@ -15,12 +15,7 @@ import { generatedExerciseSchema } from "../../../shared/schemas";
 import { grammar } from "../data/grammar";
 import type { Exercise, Lesson } from "../data/types";
 import { useTranslate } from "../i18n/provider";
-import {
-  Section,
-  Button,
-  ButtonLink,
-  Notice,
-} from "../components/ui";
+import { Section, Button, ButtonLink, Notice } from "../components/ui";
 import { PracticeSession } from "../components/PracticeSession";
 import { LoadFailed } from "../components/LoadFailed";
 import { usePageMeta } from "../lib/use-page-meta";
@@ -36,10 +31,7 @@ import { seedFromId, seededShuffle } from "../lib/validate";
 import { aiErrorMessage, postJson } from "../lib/ai";
 
 /** Every grammar exercise by id, with the "lesson" its results belong to. */
-const grammarExercises = new Map<
-  string,
-  { exercise: Exercise; lessonId: string }
->();
+const grammarExercises = new Map<string, { exercise: Exercise; lessonId: string }>();
 for (const topic of grammar)
   for (const exercise of topic.exercises)
     grammarExercises.set(exercise.id, {
@@ -66,10 +58,7 @@ interface Session {
   ai?: boolean;
 }
 
-const stores = [
-  learnerDatabase.stores.results,
-  learnerDatabase.stores.lessons,
-] as const;
+const stores = [learnerDatabase.stores.results, learnerDatabase.stores.lessons] as const;
 
 async function read() {
   const { results, lessons: progress } = await readProgressRecords();
@@ -110,8 +99,7 @@ export function PractisePage() {
   const exerciseIndex = useMemo(() => {
     const index = new Map(grammarExercises);
     for (const lesson of lessons)
-      for (const exercise of lesson.exercises)
-        index.set(exercise.id, { exercise, lessonId: lesson.id });
+      for (const exercise of lesson.exercises) index.set(exercise.id, { exercise, lessonId: lesson.id });
     return index;
   }, [lessons]);
 
@@ -120,15 +108,11 @@ export function PractisePage() {
     if (!records) return [];
     const latest = new Map<string, boolean>();
     for (const result of records.results)
-      if (!latest.has(result.exerciseId))
-        latest.set(result.exerciseId, result.correct);
+      if (!latest.has(result.exerciseId)) latest.set(result.exerciseId, result.correct);
     return [...latest.entries()]
       .filter(([, correct]) => !correct)
       .map(([id]) => exerciseIndex.get(id)?.exercise)
-      .filter(
-        (exercise): exercise is Exercise =>
-          !!exercise && reviewable.has(exercise.type),
-      )
+      .filter((exercise): exercise is Exercise => !!exercise && reviewable.has(exercise.type))
       .slice(0, 10);
   }, [records, exerciseIndex]);
   // Ten questions from started lessons (or the first lessons), reshuffled daily.
@@ -137,22 +121,15 @@ export function PractisePage() {
     const started = new Set(records.lessons.map((row) => row.lessonId));
     const fromStarted = lessons
       .filter((lesson) => started.has(lesson.id))
-      .flatMap((lesson) =>
-        lesson.exercises.filter((e) => reviewable.has(e.type)),
-      );
+      .flatMap((lesson) => lesson.exercises.filter((e) => reviewable.has(e.type)));
     const first = new Set(courseLessons.slice(0, 4).map((lesson) => lesson.id));
     const pool =
       fromStarted.length >= 5
         ? fromStarted
         : lessons
             .filter((lesson) => first.has(lesson.id))
-            .flatMap((lesson) =>
-              lesson.exercises.filter((e) => reviewable.has(e.type)),
-            );
-    return seededShuffle(pool, seedFromId(new Date().toDateString())).slice(
-      0,
-      10,
-    );
+            .flatMap((lesson) => lesson.exercises.filter((e) => reviewable.has(e.type)));
+    return seededShuffle(pool, seedFromId(new Date().toDateString())).slice(0, 10);
   }, [records, lessons]);
   const topics = records ? revisionTopics(records.results) : [];
 
@@ -179,9 +156,7 @@ export function PractisePage() {
           title={session.title}
           activityType={session.type}
           refId={session.ai ? "ai-practice" : "practice"}
-          lessonIdFor={(exercise) =>
-            exerciseIndex.get(exercise.id)?.lessonId ?? "ai-practice"
-          }
+          lessonIdFor={(exercise) => exerciseIndex.get(exercise.id)?.lessonId ?? "ai-practice"}
           skill="review"
           onDone={() => {}}
         />
@@ -192,10 +167,7 @@ export function PractisePage() {
   return (
     <div>
       <h1 className="sr-only">{t("nav.practise")}</h1>
-      <section
-        aria-labelledby="practise-mixed"
-        className="rounded-[1.5rem] bg-primary-soft p-6 sm:p-7"
-      >
+      <section aria-labelledby="practise-mixed" className="rounded-[1.5rem] bg-primary-soft p-6 sm:p-7">
         <div className="flex items-start gap-4">
           <span
             className="grid size-13 shrink-0 place-items-center rounded-2xl bg-surface text-primary-text shadow-card"
@@ -204,10 +176,7 @@ export function PractisePage() {
             <Shuffle className="size-6" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2
-              id="practise-mixed"
-              className="text-[1.45rem] leading-snug font-semibold tracking-[-0.01em]"
-            >
+            <h2 id="practise-mixed" className="text-[1.45rem] leading-snug font-semibold tracking-[-0.01em]">
               {t("practise.mixed")}
             </h2>
             <p className="mt-0.5 text-muted">{t("practise.mixedBody")}</p>
@@ -238,12 +207,7 @@ export function PractisePage() {
           <ReviewRow
             icon={RotateCcw}
             title={t("practise.mistakes")}
-            body={t(
-              mistakes.length > 1
-                ? "practise.mistakesMany"
-                : "practise.mistakesOne",
-              { n: mistakes.length },
-            )}
+            body={t(mistakes.length > 1 ? "practise.mistakesMany" : "practise.mistakesOne", { n: mistakes.length })}
             badge={String(mistakes.length)}
             onClick={() =>
               setSession({
@@ -286,10 +250,7 @@ export function PractisePage() {
                       })}
                     </span>
                   </span>
-                  <ChevronRight
-                    className="size-4.5 shrink-0 text-muted rtl:-scale-x-100"
-                    aria-hidden
-                  />
+                  <ChevronRight className="size-4.5 shrink-0 text-muted rtl:-scale-x-100" aria-hidden />
                 </Link>
               </li>
             ))}
@@ -340,8 +301,7 @@ function ReviewRow({
       />
     </>
   );
-  const row =
-    "group flex w-full items-center gap-4 px-5 py-4 text-start hover:bg-surface-2/60";
+  const row = "group flex w-full items-center gap-4 px-5 py-4 text-start hover:bg-surface-2/60";
   return (
     <li>
       {to ? (
@@ -396,8 +356,7 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
       });
     } catch (err) {
       setError(
-        err instanceof Error &&
-          (err.message === "invalid" || err.message === "empty")
+        err instanceof Error && (err.message === "invalid" || err.message === "empty")
           ? t("practise.aiInvalid")
           : aiErrorMessage(err),
       );
@@ -409,11 +368,7 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
     <Section
       title={t("practise.custom")}
       id="practise-custom"
-      action={
-        !online && (
-          <span className="text-sm text-muted">{t("common.needsInternet")}</span>
-        )
-      }
+      action={!online && <span className="text-sm text-muted">{t("common.needsInternet")}</span>}
     >
       <div className="card p-5 sm:p-6">
         <p className="text-muted">{t("practise.customBody")}</p>
@@ -434,11 +389,7 @@ function CustomPractice({ onStart }: { onStart: (session: Session) => void }) {
               className="field h-11 w-full px-3.5"
             />
           </label>
-          <Button
-            type="submit"
-            icon={Sparkles}
-            disabled={creating || topic.trim().length < 2 || !online}
-          >
+          <Button type="submit" icon={Sparkles} disabled={creating || topic.trim().length < 2 || !online}>
             {creating ? t("practise.creating") : t("practise.create")}
           </Button>
         </form>

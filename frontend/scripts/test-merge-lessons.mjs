@@ -14,8 +14,7 @@ const row = (o) => ({
   updatedAt: "2026-11-20T09:00:00.000Z",
   ...o,
 });
-const merge = (incoming, local) =>
-  mergeLessons([incoming], new Map(local ? [[local.lessonId, local]] : []))[0];
+const merge = (incoming, local) => mergeLessons([incoming], new Map(local ? [[local.lessonId, local]] : []))[0];
 
 test("backup older than local: keep higher best, keep newer local attempt", () => {
   const out = merge(
@@ -49,10 +48,7 @@ test("backup newer than local: take backup attempt", () => {
 });
 
 test("equal dates: backup attempt wins (unchanged behaviour)", () => {
-  const out = merge(
-    row({ lastScore: 1 }),
-    row({ bestScore: 0.5, lastScore: 0.4 }),
-  );
+  const out = merge(row({ lastScore: 1 }), row({ bestScore: 0.5, lastScore: 0.4 }));
   assert.equal(out.lastScore, 1);
   assert.equal(out.updatedAt, "2026-11-20T09:00:00.000Z");
 });
@@ -79,20 +75,11 @@ test("new lesson is added unchanged", () => {
 });
 
 test("lower-scoring, not-newly-completed backup row is skipped", () => {
-  assert.deepEqual(
-    mergeLessons(
-      [row({ bestScore: 0.4 })],
-      new Map([["pa1-alphabet", row({ bestScore: 0.9 })]]),
-    ),
-    [],
-  );
+  assert.deepEqual(mergeLessons([row({ bestScore: 0.4 })], new Map([["pa1-alphabet", row({ bestScore: 0.9 })]])), []);
 });
 
 test("newly completed with lower best keeps the higher local best", () => {
-  const out = merge(
-    row({ bestScore: 0.6 }),
-    row({ status: "started", bestScore: 0.8, completedAt: null }),
-  );
+  const out = merge(row({ bestScore: 0.6 }), row({ status: "started", bestScore: 0.8, completedAt: null }));
   assert.equal(out.status, "completed");
   assert.equal(out.bestScore, 0.8);
 });

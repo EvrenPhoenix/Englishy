@@ -1,11 +1,5 @@
 import { learnerDatabase } from "../lib/storage-keys";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { BRAND } from "../../../shared/brand";
 import { loadPreferences, subscribe, updatePreferences } from "../lib/database";
 import { defaultPreferences, type Preferences } from "../lib/preferences";
@@ -26,9 +20,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     return { prefs, persistent: true };
   });
   const [ready, setReady] = useState(false);
-  const [systemDark, setSystemDark] = useState(
-    () => matchMedia("(prefers-color-scheme: dark)").matches,
-  );
+  const [systemDark, setSystemDark] = useState(() => matchMedia("(prefers-color-scheme: dark)").matches);
   useEffect(() => {
     let revision = 0;
     async function refresh() {
@@ -61,16 +53,10 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     root.dataset.textSize = textSize;
     if (reducedMotion) root.dataset.motion = "reduce";
     else delete root.dataset.motion;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", BRAND.themeColor[mode]);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BRAND.themeColor[mode]);
     if (ready) writeString(storageKeys.theme, theme);
   }, [theme, systemDark, textSize, reducedMotion, ready]);
-  return (
-    <Context.Provider value={{ ...state, ready, update: updatePreferences }}>
-      {children}
-    </Context.Provider>
-  );
+  return <Context.Provider value={{ ...state, ready, update: updatePreferences }}>{children}</Context.Provider>;
 }
 export function usePreferences() {
   const state = useContext(Context);

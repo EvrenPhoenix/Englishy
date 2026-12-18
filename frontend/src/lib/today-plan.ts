@@ -6,15 +6,7 @@ import type { Level } from "../../../shared/constants";
 import type { Unit } from "../data/types";
 import { scenarios } from "../data/scenarios";
 import { localDay } from "./activity";
-import {
-  findLesson,
-  findUnit,
-  nextOnRoad,
-  stopPath,
-  storyTitle,
-  unitNumber,
-  type RoadStop,
-} from "./course";
+import { findLesson, findUnit, nextOnRoad, stopPath, storyTitle, unitNumber, type RoadStop } from "./course";
 
 export interface PlanStep {
   kind: "review" | "learn" | "use";
@@ -42,11 +34,7 @@ export interface TodayPlan {
 }
 
 export function todayPlan(
-  {
-    activities,
-    lessons,
-    vocab,
-  }: { activities: Activity[]; lessons: LessonProgress[]; vocab: SavedWord[] },
+  { activities, lessons, vocab }: { activities: Activity[]; lessons: LessonProgress[]; vocab: SavedWord[] },
   level: Level,
   canRolePlay: boolean,
   now = new Date(),

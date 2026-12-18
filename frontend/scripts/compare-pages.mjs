@@ -28,9 +28,7 @@ const variants = [
 
 // VARIANTS=0,2 limits captures to those variant indexes (default: all five).
 const only = process.env.VARIANTS?.split(",").map(Number);
-const activeVariants = only
-  ? variants.filter((_, i) => only.includes(i))
-  : variants;
+const activeVariants = only ? variants.filter((_, i) => only.includes(i)) : variants;
 
 const NO_MOTION = `*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}`;
 
@@ -62,10 +60,7 @@ async function captureOnce(browser, base, page, v) {
   // CSP violation reports (blocked inline handlers) only appear on the reference.
   tab.on(
     "console",
-    (m) =>
-      m.type() === "error" &&
-      !m.text().includes("Content Security Policy") &&
-      errors.push(m.text()),
+    (m) => m.type() === "error" && !m.text().includes("Content Security Policy") && errors.push(m.text()),
   );
   await mockApi(tab, api, page.api ?? {});
   if (page.init) await tab.addInitScript(page.init);
@@ -110,12 +105,7 @@ async function diff(browser, a, b) {
       const db = c.getImageData(0, 0, x.width, x.height).data;
       let n = 0;
       for (let i = 0; i < da.length; i += 4)
-        if (
-          da[i] !== db[i] ||
-          da[i + 1] !== db[i + 1] ||
-          da[i + 2] !== db[i + 2]
-        )
-          n++;
+        if (da[i] !== db[i] || da[i + 1] !== db[i + 1] || da[i + 2] !== db[i + 2]) n++;
       return { size: [x.width, x.height], pixels: n };
     },
     [a.toString("base64"), b.toString("base64")],
@@ -124,26 +114,18 @@ async function diff(browser, a, b) {
   return res;
 }
 
-const browser = await chromium.launch(
-  process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
-);
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let failed = 0;
 for (const name of names) {
   const page = pages[name];
   if (!page) throw new Error("Unknown page " + name);
   for (const v of activeVariants) {
     const tag = `${name}-${v.w}-${v.color}-${v.locale}`;
-    let [ref, neu] = await Promise.all([
-      capture(browser, REF, page, v),
-      capture(browser, NEW, page, v),
-    ]);
+    let [ref, neu] = await Promise.all([capture(browser, REF, page, v), capture(browser, NEW, page, v)]);
     let d = await diff(browser, ref.png, neu.png);
     if (d.pixels !== 0) {
       // Backdrop blur is rasterised non-deterministically; recapture once before failing.
-      [ref, neu] = await Promise.all([
-        capture(browser, REF, page, v),
-        capture(browser, NEW, page, v),
-      ]);
+      [ref, neu] = await Promise.all([capture(browser, REF, page, v), capture(browser, NEW, page, v)]);
       d = await diff(browser, ref.png, neu.png);
     }
     const sameText = ref.text === neu.text;
@@ -173,15 +155,8 @@ for (const name of names) {
         `${neu.errors.length ? " ERR:" + neu.errors.join("|").slice(0, 200) : ""}` +
         `${ref.errors.length ? " REFERR:" + ref.errors.join("|").slice(0, 200) : ""}`,
     );
-    if (!ok && process.env.SHOW_API)
-      console.log("  api", JSON.stringify(neu.api).slice(0, 800));
-    if (!sameApi)
-      console.log(
-        "  ref api",
-        JSON.stringify(ref.api),
-        "\n  new api",
-        JSON.stringify(neu.api),
-      );
+    if (!ok && process.env.SHOW_API) console.log("  api", JSON.stringify(neu.api).slice(0, 800));
+    if (!sameApi) console.log("  ref api", JSON.stringify(ref.api), "\n  new api", JSON.stringify(neu.api));
   }
 }
 await browser.close();

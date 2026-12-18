@@ -36,9 +36,7 @@ export function defaultPreferences(): Preferences {
   const language =
     (navigator.languages ?? [navigator.language])
       .map((code) => code.toLowerCase().split("-")[0])
-      .find((code): code is UiLanguage =>
-        UI_LANGUAGES.some((lang) => lang === code),
-      ) ?? "en";
+      .find((code): code is UiLanguage => UI_LANGUAGES.some((lang) => lang === code)) ?? "en";
   return {
     uiLanguage: language,
     nativeLanguage: language,

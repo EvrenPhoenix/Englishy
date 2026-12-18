@@ -10,13 +10,13 @@
  * existing learners never lose their progress after a rename.
  */
 export const BRAND = {
-  name: 'Englishy',
-  tagline: 'Learn English. Build confidence. Speak naturally.',
+  name: "Englishy",
+  tagline: "Learn English. Build confidence. Speak naturally.",
   description:
-    'Englishy is a free English learning app with structured lessons from absolute beginner to A1, interactive practice and an AI tutor powered by NVIDIA.',
+    "Englishy is a free English learning app with structured lessons from absolute beginner to A1, interactive practice and an AI tutor powered by NVIDIA.",
   /** Name the AI tutor uses for itself in the interface and in prompts. */
-  tutorName: 'Englishy',
+  tutorName: "Englishy",
   /** Used for canonical URLs and the sitemap when VITE_SITE_URL is not set at build time. */
-  defaultSiteUrl: 'https://englishy.assistant-service.workers.dev',
-  themeColor: { light: '#f8f7f4', dark: '#121313', brand: '#0f766e' },
+  defaultSiteUrl: "https://englishy.assistant-service.workers.dev",
+  themeColor: { light: "#f8f7f4", dark: "#121313", brand: "#0f766e" },
 } as const;

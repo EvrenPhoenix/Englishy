@@ -22,8 +22,7 @@ export const units: Unit[] = [
     id: "pa1-u3",
     level: "pre-a1",
     title: "People and things",
-    description:
-      "Family, days, months, food, clothes, the body and asking for help.",
+    description: "Family, days, months, food, clothes, the body and asking for help.",
     canDo: "Talk about family, days and everyday things",
     scenario: "groceries",
   },

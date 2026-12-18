@@ -16,15 +16,11 @@ function Article({ guide }: { guide: GuideArticle }) {
         <h1 className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]">
           {guide.title}
         </h1>
-        <p className="mt-4 text-[1.125rem] leading-[1.7] text-muted">
-          {guide.intro}
-        </p>
+        <p className="mt-4 text-[1.125rem] leading-[1.7] text-muted">{guide.intro}</p>
       </header>
       {guide.sections.map((section) => (
         <section className="mt-12" key={section.heading}>
-          <h2 className="text-[1.3rem] font-semibold tracking-[-0.01em]">
-            {section.heading}
-          </h2>
+          <h2 className="text-[1.3rem] font-semibold tracking-[-0.01em]">{section.heading}</h2>
           <div className="mt-3 space-y-4 text-[1.0625rem] leading-[1.75]">
             {section.paragraphs?.map((text) => (
               <p key={text}>{text}</p>
@@ -49,10 +45,7 @@ function Article({ guide }: { guide: GuideArticle }) {
         </ButtonLink>
       </div>
       <nav aria-labelledby="more-guides" className="mt-14">
-        <h2
-          id="more-guides"
-          className="text-[1.3rem] font-semibold tracking-[-0.01em]"
-        >
+        <h2 id="more-guides" className="text-[1.3rem] font-semibold tracking-[-0.01em]">
           More guides
         </h2>
         <ul className="card mt-4 divide-y divide-border overflow-hidden">
@@ -69,9 +62,7 @@ function Article({ guide }: { guide: GuideArticle }) {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium">{item.title}</span>
-                    <span className="line-clamp-1 text-sm text-muted">
-                      {item.description}
-                    </span>
+                    <span className="line-clamp-1 text-sm text-muted">{item.description}</span>
                   </span>
                   <ChevronRight
                     className="size-5 shrink-0 text-muted group-hover:text-text rtl:-scale-x-100"
@@ -107,10 +98,7 @@ export function Guide() {
           </ButtonLink>
         </div>
       </header>
-      <main
-        id="main"
-        className="mx-auto max-w-2xl px-5 pt-8 pb-20 sm:px-8 sm:pt-12"
-      >
+      <main id="main" className="mx-auto max-w-2xl px-5 pt-8 pb-20 sm:px-8 sm:pt-12">
         <Link
           to="/"
           className="-ms-1 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-[0.95rem] text-muted hover:text-text"
@@ -122,12 +110,8 @@ export function Guide() {
           <Article guide={guide} />
         ) : (
           <div className="mt-8">
-            <h1 className="text-[2rem] leading-tight font-semibold tracking-[-0.02em]">
-              This guide does not exist
-            </h1>
-            <p className="mt-3 text-[1.0625rem] text-muted">
-              It may have moved. These are the guides we have:
-            </p>
+            <h1 className="text-[2rem] leading-tight font-semibold tracking-[-0.02em]">This guide does not exist</h1>
+            <p className="mt-3 text-[1.0625rem] text-muted">It may have moved. These are the guides we have:</p>
             <ul className="mt-6 space-y-1">
               {guides.map((item) => (
                 <li key={item.slug}>

@@ -45,12 +45,10 @@ export function readString(key: keyof LocalStorageValues) {
   }
 }
 
-export function writeString<
-  K extends Exclude<
-    keyof LocalStorageValues,
-    ReturnType<typeof storageKeys.lessonDraft>
-  >,
->(key: K, value: LocalStorageValues[K]) {
+export function writeString<K extends Exclude<keyof LocalStorageValues, ReturnType<typeof storageKeys.lessonDraft>>>(
+  key: K,
+  value: LocalStorageValues[K],
+) {
   try {
     localStorage.setItem(key, value);
   } catch {

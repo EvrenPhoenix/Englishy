@@ -1,13 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
-import {
-  ArrowLeft,
-  Bot,
-  ChevronDown,
-  CircleCheck,
-  CircleX,
-  Dumbbell,
-} from "lucide-react";
+import { ArrowLeft, Bot, ChevronDown, CircleCheck, CircleX, Dumbbell } from "lucide-react";
 import { LEVEL_LABELS } from "../../../shared/constants";
 import { grammar } from "../data/grammar";
 import { grammarCategoryLabel } from "../data/grammar-categories";
@@ -19,8 +12,7 @@ import { usePageMeta } from "../lib/use-page-meta";
 import { pageMeta } from "../data/page-meta";
 import { NotFound } from "./NotFound";
 
-export const findGrammarTopic = (id: string) =>
-  grammar.find((topic) => topic.id === id);
+export const findGrammarTopic = (id: string) => grammar.find((topic) => topic.id === id);
 
 export function GrammarTopicPage() {
   const t = useTranslate();
@@ -47,9 +39,7 @@ export function GrammarTopicPage() {
       </Link>
       <header className="mt-4">
         <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
-          <span className="font-medium text-primary-text">
-            {LEVEL_LABELS[topic.level].code}
-          </span>
+          <span className="font-medium text-primary-text">{LEVEL_LABELS[topic.level].code}</span>
           <span aria-hidden>·</span>
           <span>{category ? t(category) : topic.category}</span>
         </p>
@@ -81,10 +71,7 @@ export function GrammarTopicPage() {
           className="-ms-2 mt-3 inline-flex h-11 items-center gap-1 rounded-full px-2 font-medium text-primary-text hover:bg-primary-soft/60"
         >
           {details ? t("grammar.hideDetails") : t("grammar.moreDetail")}{" "}
-          <ChevronDown
-            className={`size-4 transition-transform ${details ? "rotate-180" : ""}`}
-            aria-hidden
-          />
+          <ChevronDown className={`size-4 transition-transform ${details ? "rotate-180" : ""}`} aria-hidden />
         </button>
         {details && (
           <div className="tint mt-3 space-y-3 p-5 leading-relaxed" lang="en">
@@ -102,10 +89,7 @@ export function GrammarTopicPage() {
         </h2>
         <ul className="mt-4 space-y-3" lang="en">
           {topic.examples.map((example) => (
-            <li
-              key={example}
-              className="border-s-2 border-primary/40 ps-4 text-[1.0625rem]"
-            >
+            <li key={example} className="border-s-2 border-primary/40 ps-4 text-[1.0625rem]">
               <RichText text={example} />
             </li>
           ))}
@@ -119,19 +103,13 @@ export function GrammarTopicPage() {
           {topic.mistakes.map((mistake) => (
             <li key={mistake.wrong} className="card p-5">
               <p className="flex items-start gap-2.5 text-muted">
-                <CircleX
-                  className="mt-0.5 size-5 shrink-0 text-danger"
-                  aria-label={t("grammar.incorrect")}
-                />
+                <CircleX className="mt-0.5 size-5 shrink-0 text-danger" aria-label={t("grammar.incorrect")} />
                 <span className="line-through decoration-danger/60" lang="en">
                   {mistake.wrong}
                 </span>
               </p>
               <p className="mt-1.5 flex items-start gap-2.5 text-[1.0625rem] font-medium">
-                <CircleCheck
-                  className="mt-0.5 size-5 shrink-0 text-success"
-                  aria-label={t("grammar.correct")}
-                />
+                <CircleCheck className="mt-0.5 size-5 shrink-0 text-success" aria-label={t("grammar.correct")} />
                 <span lang="en">{mistake.right}</span>
               </p>
               <p className="mt-2 ps-7.5 text-muted" lang="en">
@@ -146,10 +124,7 @@ export function GrammarTopicPage() {
           <h2 id="grammar-notes" className={heading}>
             {t("grammar.notes")}
           </h2>
-          <ul
-            className="mt-4 list-disc space-y-2 ps-5 text-[1.0625rem] leading-relaxed marker:text-primary"
-            lang="en"
-          >
+          <ul className="mt-4 list-disc space-y-2 ps-5 text-[1.0625rem] leading-relaxed marker:text-primary" lang="en">
             {topic.notes?.map((note) => (
               <li key={note}>{note}</li>
             ))}
@@ -171,9 +146,7 @@ export function GrammarTopicPage() {
           </div>
         ) : (
           <div className="tint mt-4 flex flex-wrap items-center justify-between gap-4 p-5">
-            <p className="text-muted">
-              {t("grammar.questions", { n: topic.exercises.length })}
-            </p>
+            <p className="text-muted">{t("grammar.questions", { n: topic.exercises.length })}</p>
             <Button icon={Dumbbell} onClick={() => setPractising(true)}>
               {t("grammar.practise")}
             </Button>

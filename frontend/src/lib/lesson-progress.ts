@@ -2,11 +2,7 @@
 // (ln-lesson-draft:<lessonId>). Both formats are read by existing installs.
 import type { CourseLevel, Exercise, Lesson } from "../data/types";
 import { learnerDb, notifyStore, readLessonProgress, updatePreferences } from "./database";
-import {
-  learnerDatabase,
-  storageKeys,
-  type LessonOutcome,
-} from "./storage-keys";
+import { learnerDatabase, storageKeys, type LessonOutcome } from "./storage-keys";
 
 const { stores } = learnerDatabase;
 
@@ -47,21 +43,13 @@ export async function markLessonStarted(lessonId: string) {
  * `completed` says so, or else with a score of at least PASS_SCORE. Completion is permanent once reached. Units'
  * stories and checkpoints are recorded the same way, under storyKey and checkpointKey (lib/course.ts).
  */
-export async function recordLessonAttempt(
-  lessonId: string,
-  score: number,
-  completed = score >= PASS_SCORE,
-) {
+export async function recordLessonAttempt(lessonId: string, score: number, completed = score >= PASS_SCORE) {
   const db = await learnerDb();
   const now = new Date().toISOString();
-  const previous: LessonRecord | undefined = await db?.get(
-    stores.lessons,
-    lessonId,
-  );
+  const previous: LessonRecord | undefined = await db?.get(stores.lessons, lessonId);
   const row: LessonRecord = {
     lessonId,
-    status:
-      completed || previous?.status === "completed" ? "completed" : "started",
+    status: completed || previous?.status === "completed" ? "completed" : "started",
     attempts: (previous?.attempts ?? 0) + 1,
     bestScore: Math.max(previous?.bestScore ?? 0, score),
     lastScore: score,
@@ -98,9 +86,7 @@ export async function completeLesson(lessonId: string) {
 
 /** The ids of the completed lessons, stories and checkpoints. */
 export async function completedIds() {
-  return new Set(
-    (await readLessonProgress()).filter((row) => row.status === "completed").map((row) => row.lessonId),
-  );
+  return new Set((await readLessonProgress()).filter((row) => row.status === "completed").map((row) => row.lessonId));
 }
 
 /**
@@ -118,8 +104,7 @@ export async function moveUpAfter(level: CourseLevel): Promise<boolean> {
   return moved;
 }
 
-const exerciseKey = (lesson: Lesson) =>
-  lesson.exercises.map(({ id }) => id).join("|");
+const exerciseKey = (lesson: Lesson) => lesson.exercises.map(({ id }) => id).join("|");
 
 /**
  * Read a saved draft. It is used only if it belongs to this exact version of the
@@ -129,9 +114,7 @@ const exerciseKey = (lesson: Lesson) =>
  */
 export function loadLessonDraft(lesson: Lesson) {
   try {
-    const draft = JSON.parse(
-      localStorage.getItem(storageKeys.lessonDraft(lesson.id)) ?? "null",
-    );
+    const draft = JSON.parse(localStorage.getItem(storageKeys.lessonDraft(lesson.id)) ?? "null");
     if (
       draft?.version !== 1 ||
       !Number.isInteger(draft.index) ||
@@ -150,8 +133,7 @@ export function loadLessonDraft(lesson: Lesson) {
           correct: result.correct,
           skipped: result.skipped === true,
           given: typeof result.given === "string" ? result.given : undefined,
-          expected:
-            typeof result.expected === "string" ? result.expected : undefined,
+          expected: typeof result.expected === "string" ? result.expected : undefined,
         };
     }
     return { index: draft.index as number, outcomes };
@@ -160,11 +142,7 @@ export function loadLessonDraft(lesson: Lesson) {
   }
 }
 
-export function saveLessonDraft(
-  lesson: Lesson,
-  index: number,
-  outcomes: Record<string, LessonOutcome>,
-) {
+export function saveLessonDraft(lesson: Lesson, index: number, outcomes: Record<string, LessonOutcome>) {
   try {
     localStorage.setItem(
       storageKeys.lessonDraft(lesson.id),

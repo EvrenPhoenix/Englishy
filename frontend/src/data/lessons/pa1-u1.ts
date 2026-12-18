@@ -117,11 +117,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "pronunciation",
     icon: "AudioLines",
-    objectives: [
-      "Hear short vowel sounds",
-      "Notice that spelling and sound are different",
-      "Say simple words clearly",
-    ],
+    objectives: ["Hear short vowel sounds", "Notice that spelling and sound are different", "Say simple words clearly"],
     explanation: [
       "Each vowel letter has a common **short sound**: **a** in *cat*, **e** in *bed*, **i** in *sit*, **o** in *hot*, **u** in *cup*.",
       "English spelling does not always match the sound. The letters **ee** in *see* and **ea** in *tea* make the same long sound.",
@@ -193,11 +189,7 @@ export const lessons: Lesson[] = [
     minutes: 7,
     skill: "conversation",
     icon: "Hand",
-    objectives: [
-      "Say hello and goodbye",
-      "Use greetings for different times of day",
-      'Ask and answer "How are you?"',
-    ],
+    objectives: ["Say hello and goodbye", "Use greetings for different times of day", 'Ask and answer "How are you?"'],
     explanation: [
       "Use **Hello** or **Hi** when you meet someone. *Hi* is more informal, for friends.",
       "Greetings for the time of day: **Good morning** (before 12:00), **Good afternoon** (12:00 to about 18:00), **Good evening** (after about 18:00).",
@@ -224,8 +216,7 @@ export const lessons: Lesson[] = [
     exercises: [
       {
         type: "mc",
-        prompt:
-          "It is 9 o'clock in the morning. You meet your teacher. What do you say?",
+        prompt: "It is 9 o'clock in the morning. You meet your teacher. What do you say?",
         options: ["Good night", "Good morning", "Good evening"],
         answer: 1,
         explanation: 'Before 12:00 we say "Good morning".',
@@ -237,8 +228,7 @@ export const lessons: Lesson[] = [
         prompt: "You are leaving a party at 11 p.m. What can you say?",
         options: ["Good night!", "Good morning!", "Good afternoon!"],
         answer: 0,
-        explanation:
-          '"Good night" is for leaving in the evening or going to bed.',
+        explanation: '"Good night" is for leaving in the evening or going to bed.',
         hint: undefined,
         id: "pa1-greetings:2",
       },
@@ -306,11 +296,7 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "conversation",
     icon: "IdCard",
-    objectives: [
-      "Say your name",
-      "Say where you are from",
-      "Ask someone their name",
-    ],
+    objectives: ["Say your name", "Say where you are from", "Ask someone their name"],
     explanation: [
       "To say your name: **My name is Leila.** or **I'm Leila.** (*I'm* = *I am*).",
       "To say your country or city: **I'm from Egypt.** / **I'm from Cairo.**",
@@ -346,8 +332,7 @@ export const lessons: Lesson[] = [
         type: "blank",
         prompt: "I'm ___ Brazil.",
         answers: ["from"],
-        explanation:
-          'We use "from" for countries and cities: I\'m from Brazil.',
+        explanation: 'We use "from" for countries and cities: I\'m from Brazil.',
         hint: undefined,
         id: "pa1-introductions:2",
       },
@@ -414,11 +399,7 @@ export const lessons: Lesson[] = [
     minutes: 7,
     skill: "vocabulary",
     icon: "Contact",
-    objectives: [
-      "Say your first name and surname",
-      "Use Mr, Mrs, Ms and Dr",
-      "Know when to use a first name",
-    ],
+    objectives: ["Say your first name and surname", "Use Mr, Mrs, Ms and Dr", "Know when to use a first name"],
     canDo: "Say your full name and use Mr, Mrs and Ms",
     nativeTip: {
       hi: "First name आपका अपना नाम है और surname परिवार का नाम। Mr, Mrs, Ms और Dr हमेशा surname के साथ आते हैं: Mr Khan, न कि Mr Ali।",
@@ -438,7 +419,12 @@ export const lessons: Lesson[] = [
           { en: "What's your surname? — It's Lopez.", note: "American English also says last name." },
         ],
         ask: [
-          mc("Sara Lopez: what is her surname?", ["Sara", "Lopez", "Sara Lopez"], 1, "Lopez is her family name, so it is her surname."),
+          mc(
+            "Sara Lopez: what is her surname?",
+            ["Sara", "Lopez", "Sara Lopez"],
+            1,
+            "Lopez is her family name, so it is her surname.",
+          ),
           blank("My first ___ is Wei.", "name"),
           recall("Your family name, for example Smith or Khan", ["surname", "last name", "family name"]),
         ],
@@ -459,7 +445,12 @@ export const lessons: Lesson[] = [
             ],
             "Match the title to the person.",
           ),
-          mc("Your teacher is Ali Khan. What do you say?", ["Good morning, Mr Ali.", "Good morning, Mr Khan.", "Good morning, Khan."], 1, "Mr goes with the surname: Mr Khan."),
+          mc(
+            "Your teacher is Ali Khan. What do you say?",
+            ["Good morning, Mr Ali.", "Good morning, Mr Khan.", "Good morning, Khan."],
+            1,
+            "Mr goes with the surname: Mr Khan.",
+          ),
         ],
       },
       {
@@ -469,8 +460,18 @@ export const lessons: Lesson[] = [
         ],
         examples: [{ en: "Hello, I'm Sara Lopez. Please call me Sara." }],
         ask: [
-          mc('Your new teacher says: "Please call me Sara." What can you say?', ["Hello, Sara!", "Hello, Mrs!", "Hello, Ms Sara!"], 0, "She asks you to use her first name."),
-          mc("You meet a new doctor, Dr Ahmed. What do you say?", ["Hello, Dr Ahmed.", "Hello, Dr.", "Hi, Ahmed!"], 0, "Dr goes with the name: Dr Ahmed."),
+          mc(
+            'Your new teacher says: "Please call me Sara." What can you say?',
+            ["Hello, Sara!", "Hello, Mrs!", "Hello, Ms Sara!"],
+            0,
+            "She asks you to use her first name.",
+          ),
+          mc(
+            "You meet a new doctor, Dr Ahmed. What do you say?",
+            ["Hello, Dr Ahmed.", "Hello, Dr.", "Hi, Ahmed!"],
+            0,
+            "Dr goes with the name: Dr Ahmed.",
+          ),
           order("My surname is Lopez ."),
           translate(
             {
@@ -503,11 +504,7 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "pronunciation",
     icon: "AtSign",
-    objectives: [
-      "Ask how to spell a word",
-      "Spell a name letter by letter",
-      "Say an email address",
-    ],
+    objectives: ["Ask how to spell a word", "Spell a name letter by letter", "Say an email address"],
     canDo: "Spell your name and say your email address",
     nativeTip: {
       hi: "स्पेलिंग में हर अक्षर अलग-अलग बोलें। एक जैसे दो अक्षर साथ हों तो double कहें: A, double N, A (Anna)। ईमेल में @ को at और . को dot कहते हैं।",
@@ -534,7 +531,12 @@ export const lessons: Lesson[] = [
         ask: [
           mc('Someone spells "J-A-M-E-S". What is the name?', ["Games", "James", "Jams"], 1),
           mc('Which letter sounds like the word "eye"?', ["A", "E", "I"], 2, 'The letter I sounds like "eye".'),
-          mc('Spell the name "Ross".', ["R, O, double S", "R, O, S", "R, double O, S"], 0, "Ross has two S letters together: double S."),
+          mc(
+            'Spell the name "Ross".',
+            ["R, O, double S", "R, O, S", "R, double O, S"],
+            0,
+            "Ross has two S letters together: double S.",
+          ),
         ],
       },
       {
@@ -589,11 +591,7 @@ export const lessons: Lesson[] = [
     minutes: 7,
     skill: "conversation",
     icon: "HeartHandshake",
-    objectives: [
-      "Use please and thank you",
-      "Say sorry and excuse me",
-      "Answer politely",
-    ],
+    objectives: ["Use please and thank you", "Say sorry and excuse me", "Answer politely"],
     explanation: [
       "Add **please** when you ask for something: **A coffee, please.** / **Can I have water, please?**",
       "Say **Thank you** or **Thanks** when someone helps you. The answer is **You're welcome.** In British English people also say **No problem** or **That's OK**.",
@@ -722,7 +720,11 @@ export const lessons: Lesson[] = [
           "To introduce a person, say **This is** and the name: *Ana, this is Tom. Tom, this is Ana.* Then they both say **Nice to meet you.**",
         examples: [{ en: "Sam, this is Lina. Lina, this is Sam." }],
         ask: [
-          mc("You want Ana to meet Tom. What do you say?", ["Ana, this is Tom.", "Ana, I'm Tom.", "Ana, who is Tom?"], 0),
+          mc(
+            "You want Ana to meet Tom. What do you say?",
+            ["Ana, this is Tom.", "Ana, I'm Tom.", "Ana, who is Tom?"],
+            0,
+          ),
           order("This is my friend Lina ."),
         ],
       },
@@ -756,7 +758,11 @@ export const lessons: Lesson[] = [
           "Answer a question with **Yes** or **No**: *Is that your teacher?* — **Yes.** / **No, that's my neighbour.**",
         examples: [{ en: "Is that Tom? — No, that's Sam." }, { en: "Is this your wife? — Yes. This is Mei." }],
         ask: [
-          mc('"Is that your husband?" It is your friend Ben. You say:', ["Yes, that's my husband.", "No, that's my friend Ben.", "Yes, that's Ben."], 1),
+          mc(
+            '"Is that your husband?" It is your friend Ben. You say:',
+            ["Yes, that's my husband.", "No, that's my friend Ben.", "Yes, that's Ben."],
+            1,
+          ),
           translate(
             {
               hi: "यह मेरी दोस्त Ana है।",

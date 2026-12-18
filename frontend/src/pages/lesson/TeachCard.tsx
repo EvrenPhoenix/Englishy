@@ -25,16 +25,11 @@ export function TeachCard({
   const t = useTranslate();
   const uiLang = useUiLang();
   const { prefs } = usePreferences();
-  const native =
-    prefs.nativeLanguage !== "en" && prefs.nativeLanguage !== "other"
-      ? prefs.nativeLanguage
-      : undefined;
+  const native = prefs.nativeLanguage !== "en" && prefs.nativeLanguage !== "other" ? prefs.nativeLanguage : undefined;
   // Tips in the learner's language: on the first card of beginner lessons, or of every lesson if they asked.
   const showNative =
-    prefs.showTranslations === "always" ||
-    (prefs.showTranslations === "auto" && lesson.level === "pre-a1");
-  const tip =
-    number === 1 && showNative && native ? lesson.nativeTip?.[native] : undefined;
+    prefs.showTranslations === "always" || (prefs.showTranslations === "auto" && lesson.level === "pre-a1");
+  const tip = number === 1 && showNative && native ? lesson.nativeTip?.[native] : undefined;
   const paragraphs = card.explain.map((i) => lesson.explanation[i]);
   const examples = (card.examples ?? []).map((i) => lesson.examples[i]);
   return (
@@ -44,9 +39,7 @@ export function TeachCard({
           {t("lesson.new")}
         </span>
         {cards > 1 && (
-          <span className="text-muted tabular-nums">
-            {t("lesson.cardOf", { current: number, total: cards })}
-          </span>
+          <span className="text-muted tabular-nums">{t("lesson.cardOf", { current: number, total: cards })}</span>
         )}
       </p>
       <h1
@@ -69,19 +62,13 @@ export function TeachCard({
               <p className="text-[1.0625rem] font-medium" lang="en">
                 {example.en}
               </p>
-              {example.note && (
-                <p className="mt-0.5 text-sm text-muted">{example.note}</p>
-              )}
+              {example.note && <p className="mt-0.5 text-sm text-muted">{example.note}</p>}
             </li>
           ))}
         </ul>
       )}
       {tip && (
-        <div
-          className="tint mt-6 p-5"
-          lang={native}
-          dir={native === "ar" ? "rtl" : undefined}
-        >
+        <div className="tint mt-6 p-5" lang={native} dir={native === "ar" ? "rtl" : undefined}>
           <p className="mb-1 text-xs font-semibold text-muted" lang={uiLang}>
             {t("common.translation")}
           </p>
@@ -90,12 +77,7 @@ export function TeachCard({
       )}
       <Explain subject={lesson.title} paragraphs={paragraphs} />
       <div className="sticky bottom-0 z-10 -mx-5 mt-8 flex justify-center bg-gradient-to-t from-bg via-bg/90 to-transparent px-5 pt-6 pb-5 sm:-mx-8">
-        <Button
-          size="lg"
-          onClick={onNext}
-          iconEnd={ChevronRight}
-          className="min-w-48 px-8 shadow-raised"
-        >
+        <Button size="lg" onClick={onNext} iconEnd={ChevronRight} className="min-w-48 px-8 shadow-raised">
           {t("lesson.gotIt")}
         </Button>
       </div>
@@ -104,13 +86,7 @@ export function TeachCard({
 }
 
 /** "Explain in my language": the AI tutor explains this card again. */
-function Explain({
-  subject,
-  paragraphs,
-}: {
-  subject: string;
-  paragraphs: string[];
-}) {
+function Explain({ subject, paragraphs }: { subject: string; paragraphs: string[] }) {
   const t = useTranslate();
   const profile = useAiProfile();
   const [explanation, setExplanation] = useState<string | null>(null);
@@ -148,18 +124,10 @@ function Explain({
             <Sparkles className="size-3.5" aria-hidden />
             {t("lesson.aiExplanation")}
           </p>
-          <p className="text-[1rem] leading-relaxed whitespace-pre-wrap">
-            {explanation}
-          </p>
+          <p className="text-[1rem] leading-relaxed whitespace-pre-wrap">{explanation}</p>
         </div>
       ) : (
-        <Button
-          variant="ghost"
-          size="sm"
-          icon={Sparkles}
-          onClick={explain}
-          disabled={asking}
-        >
+        <Button variant="ghost" size="sm" icon={Sparkles} onClick={explain} disabled={asking}>
           {asking ? t("exercise.asking") : t("lesson.explainAi")}
         </Button>
       )}

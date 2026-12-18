@@ -15,11 +15,8 @@ const names = process.argv[2].split(",");
 const uuid = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
 const normalise = (snapshot) =>
   JSON.parse(JSON.stringify(snapshot).replace(uuid, "<id>"), (key, value) =>
-    Array.isArray(value) &&
-    value.every((row) => row && typeof row === "object" && "key" in row)
-      ? [...value].sort((a, b) =>
-          JSON.stringify(a.value).localeCompare(JSON.stringify(b.value)),
-        )
+    Array.isArray(value) && value.every((row) => row && typeof row === "object" && "key" in row)
+      ? [...value].sort((a, b) => JSON.stringify(a.value).localeCompare(JSON.stringify(b.value)))
       : value,
   );
 
@@ -48,15 +45,10 @@ async function run(browser, base, page) {
   return { snap, url, errors };
 }
 
-const browser = await chromium.launch(
-  process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
-);
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let failed = 0;
 for (const name of names) {
-  const [ref, neu] = await Promise.all([
-    run(browser, REF, pages[name]),
-    run(browser, NEW, pages[name]),
-  ]);
+  const [ref, neu] = await Promise.all([run(browser, REF, pages[name]), run(browser, NEW, pages[name])]);
   try {
     assert.deepEqual(neu.snap, ref.snap);
     assert.equal(neu.url, ref.url);

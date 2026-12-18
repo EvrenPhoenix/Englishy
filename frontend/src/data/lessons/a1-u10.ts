@@ -1,4 +1,17 @@
-import { blank, fix, lesson, match, mc, order, reading, recall, spot, story as unitStory, translate, write } from "../lesson-kit.ts";
+import {
+  blank,
+  fix,
+  lesson,
+  match,
+  mc,
+  order,
+  reading,
+  recall,
+  spot,
+  story as unitStory,
+  translate,
+  write,
+} from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 export const lessons: Lesson[] = [
@@ -18,7 +31,10 @@ export const lessons: Lesson[] = [
           "Jobs: a **nurse**, a doctor, a teacher, a **farmer**, a **driver**, a **pilot**, a **police officer**, a **shop assistant**, a **receptionist** and a **manager**.",
           "Use **a** or **an** with a **job**: *She's **a** nurse. He's **an** engineer.*",
         ],
-        examples: [{ en: "My mother is a nurse, and my father is a bus driver." }, { en: "I'm a receptionist at a big hotel." }],
+        examples: [
+          { en: "My mother is a nurse, and my father is a bus driver." },
+          { en: "I'm a receptionist at a big hotel." },
+        ],
         ask: [
           match(
             [
@@ -30,7 +46,12 @@ export const lessons: Lesson[] = [
             "Who does what?",
           ),
           mc("He's ___ engineer.", ["an", "a", "the"], 0),
-          recall("👮 A person who works for the police", ["police officer", "a police officer", "policeman", "policewoman"]),
+          recall("👮 A person who works for the police", [
+            "police officer",
+            "a police officer",
+            "policeman",
+            "policewoman",
+          ]),
         ],
       },
       {
@@ -82,7 +103,10 @@ export const lessons: Lesson[] = [
           "People at work: your **boss** (the person who tells you what to do) and your **colleagues** (the people you work with).",
           "Places: an **office**, a **factory** (where people make things), a shop, a hospital. You can work **for** a **company**: *I work for a car company.*",
         ],
-        examples: [{ en: "I work in an office with ten colleagues." }, { en: "My boss is friendly, but she's very busy." }],
+        examples: [
+          { en: "I work in an office with ten colleagues." },
+          { en: "My boss is friendly, but she's very busy." },
+        ],
         ask: [
           match(
             [
@@ -101,7 +125,10 @@ export const lessons: Lesson[] = [
           "Your working day: *I start at nine and finish at five. I have a lunch **break** at one. On Mondays we have a **meeting**.*",
           "A **full-time** job is about 35 to 40 hours a week. A **part-time** job is fewer hours.",
         ],
-        examples: [{ en: "We have a team meeting every Monday morning." }, { en: "She has a part-time job in a café." }],
+        examples: [
+          { en: "We have a team meeting every Monday morning." },
+          { en: "She has a part-time job in a café." },
+        ],
         ask: [
           blank("I only work three days a week. I have a ___ job.", ["part-time", "part time"]),
           mc("When do you have a break?", ["At eleven, for fifteen minutes.", "In the office.", "With my boss."], 0),
@@ -124,7 +151,13 @@ export const lessons: Lesson[] = [
               zh: "我十点有个会。",
             },
             "Say that you have a meeting at ten.",
-            ["i have a meeting at ten", "i have a meeting at ten o'clock", "i have a meeting at 10", "i've got a meeting at ten", "i've got a meeting at ten o'clock"],
+            [
+              "i have a meeting at ten",
+              "i have a meeting at ten o'clock",
+              "i have a meeting at 10",
+              "i've got a meeting at ten",
+              "i've got a meeting at ten o'clock",
+            ],
           ),
         ],
       },
@@ -172,7 +205,10 @@ export const lessons: Lesson[] = [
           "You **study** in a **class** with other students, and after school you do **homework**.",
           "An **exam** is an important test. If you do well, you **pass**.",
         ],
-        examples: [{ en: "I study English at a language school. There are twelve students in my class." }, { en: "I have a maths exam on Friday. I want to pass!" }],
+        examples: [
+          { en: "I study English at a language school. There are twelve students in my class." },
+          { en: "I have a maths exam on Friday. I want to pass!" },
+        ],
         ask: [
           mc("I do my ___ after dinner.", ["homework", "exam", "subject"], 0),
           recall("An important test at school", ["exam", "an exam", "examination"]),
@@ -188,7 +224,11 @@ export const lessons: Lesson[] = [
               zh: "我在大学学历史。",
             },
             "Say that you study history at university.",
-            ["i study history at university", "i study history at the university", "i'm studying history at university"],
+            [
+              "i study history at university",
+              "i study history at the university",
+              "i'm studying history at university",
+            ],
           ),
         ],
       },
@@ -215,22 +255,14 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "grammar",
     icon: "Ban",
-    objectives: [
-      "Make negatives with be, do and can",
-      "Avoid double negatives",
-      "Use short negative forms",
-    ],
+    objectives: ["Make negatives with be, do and can", "Avoid double negatives", "Use short negative forms"],
     explanation: [
       "**be**: *I'm not · she isn't · they aren't* (also *she's not, they're not*).",
       "**other verbs (present simple)**: *I don't work · he doesn't work*.",
       "**can**: *I can't swim* (= cannot). **present continuous**: *I'm not working.*",
       "In standard English, use only one negative: *I don't have **any** money.* (not \"I don't have no money\"). You can also say *I have **no** money.*",
     ],
-    examples: [
-      { en: "I'm not ready yet." },
-      { en: "He doesn't eat meat." },
-      { en: "We can't come tomorrow." },
-    ],
+    examples: [{ en: "I'm not ready yet." }, { en: "He doesn't eat meat." }, { en: "We can't come tomorrow." }],
     exercises: [
       {
         type: "blank",
@@ -259,11 +291,7 @@ export const lessons: Lesson[] = [
       {
         type: "mc",
         prompt: "Choose the standard English sentence.",
-        options: [
-          "I don't have no time.",
-          "I don't have any time.",
-          "I not have time.",
-        ],
+        options: ["I don't have no time.", "I don't have any time.", "I not have time."],
         answer: 1,
         explanation: undefined,
         hint: undefined,
@@ -328,7 +356,12 @@ export const lessons: Lesson[] = [
             ],
             "Match the word on the form to the answer.",
           ),
-          recall("The letters and numbers at the end of an address", ["postcode", "a postcode", "post code", "zip code"]),
+          recall("The letters and numbers at the end of an address", [
+            "postcode",
+            "a postcode",
+            "post code",
+            "zip code",
+          ]),
           translate(
             {
               hi: "आपकी जन्म तिथि क्या है?",
@@ -351,7 +384,12 @@ export const lessons: Lesson[] = [
         ],
         examples: [{ en: "Please write in capital letters and sign at the bottom." }],
         ask: [
-          fix("my name is ana and i live in rome.", "My name is Ana and I live in Rome.", "Capital letters for the first word, I, names and places.", true),
+          fix(
+            "my name is ana and i live in rome.",
+            "My name is Ana and I live in Rome.",
+            "Capital letters for the first word, I, names and places.",
+            true,
+          ),
           blank("Please ___ here. — OK, here's my signature.", "sign"),
           reading(
             "LANGUAGE SCHOOL · REGISTRATION FORM\nFirst name: Kenji\nSurname: TANAKA\nDate of birth: 02/10/1999\nNationality: Japanese\nAddress: 12 Hill Road, Leeds\nPostcode: LS6 2QT\nSignature: K. Tanaka",
@@ -454,21 +492,14 @@ export const lessons: Lesson[] = [
       "Then read again for **details**: names, places, times and numbers.",
       "You do not need to understand every word. Look at the words around a new word to **guess its meaning**.",
     ],
-    examples: [
-      { en: "Main idea: What is the text about?" },
-      { en: "Details: Who? Where? When? How many?" },
-    ],
+    examples: [{ en: "Main idea: What is the text about?" }, { en: "Details: Who? Where? When? How many?" }],
     exercises: [
       {
         type: "reading",
         passage:
           "My name is Thandi and I'm from Durban, in South Africa. Six months ago, I moved to Manchester for a new job. I work in a hospital as a nurse. The city is very different from my home. It rains a lot, and in winter it gets dark at four o'clock! But the people are friendly and there are lots of parks. At the weekend, I usually go to a market near my flat and buy fresh vegetables. I miss my family, but we talk on the phone every Sunday.",
         prompt: "What is the main idea of the text?",
-        options: [
-          "Thandi's new life in Manchester",
-          "How to become a nurse",
-          "The weather in South Africa",
-        ],
+        options: ["Thandi's new life in Manchester", "How to become a nurse", "The weather in South Africa"],
         answer: 0,
         explanation: undefined,
         title: "A new life",
@@ -490,11 +521,7 @@ export const lessons: Lesson[] = [
         passage:
           "My name is Thandi and I'm from Durban, in South Africa. Six months ago, I moved to Manchester for a new job. I work in a hospital as a nurse. The city is very different from my home. It rains a lot, and in winter it gets dark at four o'clock! But the people are friendly and there are lots of parks. At the weekend, I usually go to a market near my flat and buy fresh vegetables. I miss my family, but we talk on the phone every Sunday.",
         prompt: "What does Thandi do at the weekend?",
-        options: [
-          "She works at the hospital.",
-          "She goes to a market.",
-          "She visits her family.",
-        ],
+        options: ["She works at the hospital.", "She goes to a market.", "She visits her family."],
         answer: 1,
         explanation: undefined,
         title: "A new life",
@@ -505,25 +532,16 @@ export const lessons: Lesson[] = [
         passage:
           "My name is Thandi and I'm from Durban, in South Africa. Six months ago, I moved to Manchester for a new job. I work in a hospital as a nurse. The city is very different from my home. It rains a lot, and in winter it gets dark at four o'clock! But the people are friendly and there are lots of parks. At the weekend, I usually go to a market near my flat and buy fresh vegetables. I miss my family, but we talk on the phone every Sunday.",
         prompt: '"I miss my family" means…',
-        options: [
-          "I feel sad because my family is far away.",
-          "I lost my family.",
-          "My family is with me.",
-        ],
+        options: ["I feel sad because my family is far away.", "I lost my family.", "My family is with me."],
         answer: 0,
-        explanation:
-          "To miss someone = to feel sad because they are not with you.",
+        explanation: "To miss someone = to feel sad because they are not with you.",
         title: "A new life",
         id: "a1-reading:4",
       },
       {
         type: "mc",
         prompt: "Which sentence is TRUE?",
-        options: [
-          "Thandi is a teacher.",
-          "It rains a lot in Manchester.",
-          "Thandi never talks to her family.",
-        ],
+        options: ["Thandi is a teacher.", "It rains a lot in Manchester.", "Thandi never talks to her family."],
         answer: 1,
         explanation: undefined,
         hint: undefined,
@@ -531,8 +549,7 @@ export const lessons: Lesson[] = [
       },
       {
         type: "write",
-        prompt:
-          "Imagine you moved to a new city. Write 3–4 sentences about your new life.",
+        prompt: "Imagine you moved to a new city. Write 3–4 sentences about your new life.",
         minWords: 20,
         sample: undefined,
         id: "a1-reading:6",
@@ -552,7 +569,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "conversation",
     icon: "PhoneCall",
-    objectives: ["Start a phone call: Hello, it's …", "Ask for someone and leave a message", "Ask someone to call you back"],
+    objectives: [
+      "Start a phone call: Hello, it's …",
+      "Ask for someone and leave a message",
+      "Ask someone to call you back",
+    ],
     canDo: "Make a simple phone call and leave a message",
     cards: [
       {
@@ -562,7 +583,11 @@ export const lessons: Lesson[] = [
         ],
         examples: [{ en: "Hello, it's Kenji. Can I speak to Emma, please? — Hold on, please." }],
         ask: [
-          mc("On the phone, you say:", ["Hello, it's Maria.", "Hello, here is speaking Maria.", "Hello, my name Maria."], 0),
+          mc(
+            "On the phone, you say:",
+            ["Hello, it's Maria.", "Hello, here is speaking Maria.", "Hello, my name Maria."],
+            0,
+          ),
           order("Can I speak to Mr Lee , please ?"),
           mc('"Hold on, please" means …', ["Wait a moment.", "Call again tomorrow.", "Goodbye."], 0),
         ],
@@ -572,7 +597,11 @@ export const lessons: Lesson[] = [
           "If the person isn't there, ask: **Can I leave a message?** · **Can you ask her to call me back?** · *My number is 07700 900123.*",
           "The other person may say: **Can I take a message?** End the call with *Thanks. Bye!*",
         ],
-        examples: [{ en: "She's not here at the moment. Can I take a message? — Yes, please. Can you ask her to call me back later?" }],
+        examples: [
+          {
+            en: "She's not here at the moment. Can I take a message? — Yes, please. Can you ask her to call me back later?",
+          },
+        ],
         ask: [
           blank("Can I leave a ___? — Of course.", "message"),
           match(
@@ -639,8 +668,16 @@ export const story = unitStory({
     mc("What is Priya's new job?", ["receptionist", "waiter", "chef"], 0),
     mc("What does Mrs Brown ask Priya to do first?", ["fill in a form", "make a phone call", "write an email"], 0),
     mc("Who is Rosa?", ["the hotel chef", "Priya's boss", "a receptionist"], 0),
-    mc("Why can't David Green speak to the manager?", ["She's in a meeting.", "She's at lunch.", "She's on the phone."], 0),
-    mc("What does David Green want?", ["The manager to call him back.", "A room for two nights.", "The hotel's postcode."], 0),
+    mc(
+      "Why can't David Green speak to the manager?",
+      ["She's in a meeting.", "She's at lunch.", "She's on the phone."],
+      0,
+    ),
+    mc(
+      "What does David Green want?",
+      ["The manager to call him back.", "A room for two nights.", "The hotel's postcode."],
+      0,
+    ),
     mc("How does Priya feel at the end of the day?", ["tired but very happy", "sad and bored", "ill"], 0),
   ],
 });

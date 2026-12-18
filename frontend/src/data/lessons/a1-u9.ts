@@ -1,4 +1,16 @@
-import { blank, fix, lesson, match, mc, order, reading, recall, spot, story as unitStory, translate } from "../lesson-kit.ts";
+import {
+  blank,
+  fix,
+  lesson,
+  match,
+  mc,
+  order,
+  reading,
+  recall,
+  spot,
+  story as unitStory,
+  translate,
+} from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 export const lessons: Lesson[] = [
@@ -10,7 +22,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "Puzzle",
-    objectives: ["Name hobbies: dancing, singing, drawing", "Ask what people do in their free time", "Say what your hobby is"],
+    objectives: [
+      "Name hobbies: dancing, singing, drawing",
+      "Ask what people do in their free time",
+      "Say what your hobby is",
+    ],
     canDo: "Talk about your hobbies and free time",
     cards: [
       {
@@ -18,7 +34,10 @@ export const lessons: Lesson[] = [
           "Your **free time** is the time when you don't work or study. A **hobby** is something you like doing in your free time.",
           "Hobbies: **dance**, **sing**, **draw** (with a pencil), **paint** (with colours), read, cook, take photos, and play **games** or **computer** games.",
         ],
-        examples: [{ en: "My hobby is drawing. I draw every evening." }, { en: "We play computer games at the weekend." }],
+        examples: [
+          { en: "My hobby is drawing. I draw every evening." },
+          { en: "We play computer games at the weekend." },
+        ],
         ask: [
           match(
             [
@@ -54,7 +73,13 @@ export const lessons: Lesson[] = [
               zh: "我空闲时间画画。",
             },
             "Say that you paint in your free time.",
-            ["i paint in my free time", "in my free time i paint", "i draw in my free time", "in my free time i draw", "i paint in my spare time"],
+            [
+              "i paint in my free time",
+              "in my free time i paint",
+              "i draw in my free time",
+              "in my free time i draw",
+              "i paint in my spare time",
+            ],
           ),
         ],
       },
@@ -75,7 +100,11 @@ export const lessons: Lesson[] = [
     skill: "conversation",
     icon: "ThumbsUp",
     grammarTopic: "verbs",
-    objectives: ["Use like, love, enjoy and hate + -ing", "Say why: it's fun, it's boring", "Agree with Me too and Me neither"],
+    objectives: [
+      "Use like, love, enjoy and hate + -ing",
+      "Say why: it's fun, it's boring",
+      "Agree with Me too and Me neither",
+    ],
     canDo: "Say what you like doing and agree or disagree",
     cards: [
       {
@@ -83,7 +112,10 @@ export const lessons: Lesson[] = [
           "After **like**, **love**, **enjoy** and **hate**, use the *-ing* form: *I **enjoy** cooking. She loves swimming. I hate running.*",
           "Say why: it's **fun** · it's **interesting** · it's **exciting** (≠ it's **boring**) · it helps me **relax**.",
         ],
-        examples: [{ en: "I enjoy reading. It helps me relax." }, { en: "I don't like computer games. They're boring." }],
+        examples: [
+          { en: "I enjoy reading. It helps me relax." },
+          { en: "I don't like computer games. They're boring." },
+        ],
         ask: [
           mc("I enjoy ___ to music.", ["listening", "listen", "to listen"], 0),
           match(
@@ -105,7 +137,11 @@ export const lessons: Lesson[] = [
         ],
         examples: [{ en: "I love dancing! — Me too!" }, { en: "I don't like running. — Me neither." }],
         ask: [
-          mc('"I don\'t enjoy shopping." You don\'t enjoy it either. You say:', ["Me neither.", "Me too.", "Oh, I do!"], 0),
+          mc(
+            "\"I don't enjoy shopping.\" You don't enjoy it either. You say:",
+            ["Me neither.", "Me too.", "Oh, I do!"],
+            0,
+          ),
           mc('"I really like singing." You like it too. You say:', ["Me too!", "Me neither.", "Really? I don't."], 0),
           translate(
             {
@@ -211,7 +247,10 @@ export const lessons: Lesson[] = [
           "Use **play** with ball games: **play football** (US: *soccer*), **play tennis**, **play basketball**.",
           "Use **go** with *-ing* activities: **go swimming**, **go running**, **go skiing**. Use **do** with **yoga** and exercise. You can do exercise at the **gym**.",
         ],
-        examples: [{ en: "I play tennis on Mondays and go swimming on Fridays." }, { en: "My mum does yoga every morning." }],
+        examples: [
+          { en: "I play tennis on Mondays and go swimming on Fridays." },
+          { en: "My mum does yoga every morning." },
+        ],
         ask: [
           mc("I ___ football with my friends.", ["play", "go", "do"], 0),
           mc("We ___ swimming every Saturday.", ["go", "play", "do"], 0),
@@ -227,7 +266,8 @@ export const lessons: Lesson[] = [
         ],
       },
       {
-        explain: "In a **sport** like football, one **team** plays against another team. The best team **wins**: *Who usually **wins**? — Our team!*",
+        explain:
+          "In a **sport** like football, one **team** plays against another team. The best team **wins**: *Who usually **wins**? — Our team!*",
         examples: [{ en: "What's your favourite sport? — Basketball. I play in a team." }],
         ask: [
           recall("⚽ A group of people who play a sport together", ["team", "a team"]),
@@ -250,7 +290,13 @@ export const lessons: Lesson[] = [
               zh: "我每个星期天踢足球。",
             },
             "Say that you play football every Sunday.",
-            ["i play football every sunday", "every sunday i play football", "i play football on sundays", "i play soccer every sunday", "every sunday i play soccer"],
+            [
+              "i play football every sunday",
+              "every sunday i play football",
+              "i play football on sundays",
+              "i play soccer every sunday",
+              "every sunday i play soccer",
+            ],
           ),
         ],
       },
@@ -322,11 +368,7 @@ export const lessons: Lesson[] = [
       {
         type: "mc",
         prompt: "Choose the correct sentence for NOW.",
-        options: [
-          "He cooks dinner now.",
-          "He is cooking dinner now.",
-          "He cooking dinner now.",
-        ],
+        options: ["He cooks dinner now.", "He is cooking dinner now.", "He cooking dinner now."],
         answer: 1,
         explanation: undefined,
         hint: undefined,
@@ -358,11 +400,9 @@ export const lessons: Lesson[] = [
       },
       {
         type: "write",
-        prompt:
-          "Look around you. Write three sentences about what people are doing now.",
+        prompt: "Look around you. Write three sentences about what people are doing now.",
         minWords: 12,
-        sample:
-          "My brother is watching TV. My mother is cooking. I'm learning English.",
+        sample: "My brother is watching TV. My mother is cooking. I'm learning English.",
         id: "a1-present-continuous:9",
       },
     ],
@@ -388,11 +428,7 @@ export const lessons: Lesson[] = [
     minutes: 10,
     skill: "grammar",
     icon: "MessagesSquare",
-    objectives: [
-      "Use question words",
-      "Put words in the right order in questions",
-      "Ask follow-up questions",
-    ],
+    objectives: ["Use question words", "Put words in the right order in questions", "Ask follow-up questions"],
     explanation: [
       "Question words: **What** (thing) · **Where** (place) · **When** (time) · **Who** (person) · **Why** (reason) · **How** (way) · **Which** (choice) · **How old / How many / How much / How often**.",
       "With **be**: question word + be + subject: ***Where is** the station?*",
@@ -460,8 +496,7 @@ export const lessons: Lesson[] = [
         type: "correct",
         sentence: "Where you work?",
         answers: ["Where do you work?"],
-        explanation:
-          "With most verbs we need do/does in questions: Where do you work?",
+        explanation: "With most verbs we need do/does in questions: Where do you work?",
         caseSensitive: undefined,
         id: "a1-questions:7",
       },
@@ -489,7 +524,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "conversation",
     icon: "Guitar",
-    objectives: ["Talk about music: songs, singers and bands", "Say what instrument you play: play the guitar", "Talk about films and actors"],
+    objectives: [
+      "Talk about music: songs, singers and bands",
+      "Say what instrument you play: play the guitar",
+      "Talk about films and actors",
+    ],
     canDo: "Talk about the music and films you like",
     cards: [
       {
@@ -515,7 +554,10 @@ export const lessons: Lesson[] = [
       {
         explain:
           "**Films** (US: *movies*): you watch them at the cinema or at home. An **actor** plays a part in a film. Ask: **What's your favourite film?** · **Who's your favourite actor?**",
-        examples: [{ en: "Let's watch a film at home tonight." }, { en: "She's my favourite actor. I love her films." }],
+        examples: [
+          { en: "Let's watch a film at home tonight." },
+          { en: "She's my favourite actor. I love her films." },
+        ],
         ask: [
           blank("An ___ plays a part in a film.", "actor"),
           reading(
@@ -557,7 +599,11 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "conversation",
     icon: "PartyPopper",
-    objectives: ["Invite someone with Would you like to …?", "Say yes or no politely", "Suggest things with Let's … and Why don't we …?"],
+    objectives: [
+      "Invite someone with Would you like to …?",
+      "Say yes or no politely",
+      "Suggest things with Let's … and Why don't we …?",
+    ],
     canDo: "Invite a friend out and answer an invitation",
     cards: [
       {
@@ -577,7 +623,10 @@ export const lessons: Lesson[] = [
           "Say yes: **I'd love to!** · **Yes, good idea!** Say no politely, with a reason: **Sorry, I can't. I'm busy tonight.**",
           "Suggest things to do **together**: **Let's** go to the cinema! · **Why don't we** have dinner first?",
         ],
-        examples: [{ en: "Would you like to come to a concert tonight? — I'd love to!" }, { en: "Sorry, I can't. I'm busy on Saturday." }],
+        examples: [
+          { en: "Would you like to come to a concert tonight? — I'd love to!" },
+          { en: "Sorry, I can't. I'm busy on Saturday." },
+        ],
         ask: [
           mc("Would you like to come to my party? — ___", ["I'd love to!", "Yes, I would like.", "No, I don't."], 0),
           fix("Let's to go to the cinema.", "Let's go to the cinema.", "Let's + base verb, with no to."),
@@ -635,8 +684,16 @@ export const story = unitStory({
     "That night, Leila and her grandmother dance together in the park. Her grandmother can dance really well!",
   ],
   questions: [
-    mc("What does Leila have?", ["two tickets for a concert", "two tickets for a film", "two tickets for a football game"], 0),
-    mc("What is Max doing when Leila calls?", ["He's playing basketball.", "He's working.", "He's watching a film."], 0),
+    mc(
+      "What does Leila have?",
+      ["two tickets for a concert", "two tickets for a film", "two tickets for a football game"],
+      0,
+    ),
+    mc(
+      "What is Max doing when Leila calls?",
+      ["He's playing basketball.", "He's working.", "He's watching a film."],
+      0,
+    ),
     mc("Why can't Max go?", ["He has a game tonight.", "He hates music.", "He's ill."], 0),
     mc("Why can't Sara go?", ["She's working tonight.", "She's at the cinema.", "She doesn't like the band."], 0),
     mc("Who goes to the concert with Leila?", ["her grandmother", "her brother", "Max"], 0),

@@ -1,4 +1,16 @@
-import { blank, fix, lesson, match, mc, order, reading, recall, spot, story as unitStory, translate } from "../lesson-kit.ts";
+import {
+  blank,
+  fix,
+  lesson,
+  match,
+  mc,
+  order,
+  reading,
+  recall,
+  spot,
+  story as unitStory,
+  translate,
+} from "../lesson-kit.ts";
 import type { Lesson } from "../types";
 
 export const lessons: Lesson[] = [
@@ -10,7 +22,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "vocabulary",
     icon: "Salad",
-    objectives: ["Name more food: vegetables, meat, pasta and soup", "Use have for meals: have breakfast", "Say what you eat for each meal"],
+    objectives: [
+      "Name more food: vegetables, meat, pasta and soup",
+      "Use have for meals: have breakfast",
+      "Say what you eat for each meal",
+    ],
     canDo: "Say what you eat for breakfast, lunch and dinner",
     cards: [
       {
@@ -18,7 +34,10 @@ export const lessons: Lesson[] = [
           "**Vegetables**: **potatoes**, **tomatoes**, **carrots** and **onions**. Fruit: **bananas**, apples and oranges.",
           "More food: **meat** (like chicken), fish, **cheese**, **pasta**, rice, bread and **soup**.",
         ],
-        examples: [{ en: "I love potatoes, but I don't like onions." }, { en: "Is there meat in this soup? — No, only vegetables." }],
+        examples: [
+          { en: "I love potatoes, but I don't like onions." },
+          { en: "Is there meat in this soup? — No, only vegetables." },
+        ],
         ask: [
           match(
             [
@@ -38,11 +57,18 @@ export const lessons: Lesson[] = [
           "Use **have** for meals: **have breakfast**, **have lunch**, **have dinner**, with no *a* or *the*: *I have breakfast at seven.*",
           "Say what you eat: **For breakfast I have** bread and a banana. **For lunch I usually have** soup. **We have** pasta **for dinner**.",
         ],
-        examples: [{ en: "What do you have for breakfast? — Usually bread and tea." }, { en: "We have dinner at eight." }],
+        examples: [
+          { en: "What do you have for breakfast? — Usually bread and tea." },
+          { en: "We have dinner at eight." },
+        ],
         ask: [
           blank("I ___ lunch at one o'clock.", ["have", "eat"]),
           mc("What do you have ___ dinner?", ["for", "at", "in"], 0),
-          fix("I have a breakfast at seven.", "I have breakfast at seven.", "No a or the before meals: have breakfast."),
+          fix(
+            "I have a breakfast at seven.",
+            "I have breakfast at seven.",
+            "No a or the before meals: have breakfast.",
+          ),
           translate(
             {
               hi: "मैं दोपहर के खाने में सूप लेता हूँ।",
@@ -54,7 +80,14 @@ export const lessons: Lesson[] = [
               zh: "我午饭喝汤。",
             },
             "Say that you have soup for lunch.",
-            ["i have soup for lunch", "i eat soup for lunch", "for lunch i have soup", "for lunch i eat soup", "i have soup at lunch", "i have soup at lunchtime"],
+            [
+              "i have soup for lunch",
+              "i eat soup for lunch",
+              "for lunch i have soup",
+              "for lunch i eat soup",
+              "i have soup at lunch",
+              "i have soup at lunchtime",
+            ],
           ),
         ],
       },
@@ -75,7 +108,11 @@ export const lessons: Lesson[] = [
     skill: "grammar",
     icon: "Refrigerator",
     grammarTopic: "nouns",
-    objectives: ["Know countable and uncountable food", "Use some in positive sentences", "Use any in questions and negatives"],
+    objectives: [
+      "Know countable and uncountable food",
+      "Use some in positive sentences",
+      "Use any in questions and negatives",
+    ],
     canDo: "Say what food there is and isn't at home",
     cards: [
       {
@@ -94,7 +131,10 @@ export const lessons: Lesson[] = [
           "Use **some** in positive sentences, with plurals and uncountable nouns: *There are **some** tomatoes. There's **some** butter.*",
           "Use **any** in negatives and questions: *There isn't **any** salt. Are there **any** onions? Is there **any** oil?*",
         ],
-        examples: [{ en: "There's some cheese, but there isn't any bread." }, { en: "Are there any carrots? — Yes, there are some in the fridge." }],
+        examples: [
+          { en: "There's some cheese, but there isn't any bread." },
+          { en: "Are there any carrots? — Yes, there are some in the fridge." },
+        ],
         ask: [
           blank("There's ___ milk in the fridge.", "some"),
           blank("Is there ___ sugar?", "any"),
@@ -119,7 +159,13 @@ export const lessons: Lesson[] = [
               zh: "没有牛奶。",
             },
             "Say that there isn't any milk.",
-            ["there isn't any milk", "there is no milk", "we don't have any milk", "we haven't got any milk", "we have no milk"],
+            [
+              "there isn't any milk",
+              "there is no milk",
+              "we don't have any milk",
+              "we haven't got any milk",
+              "we have no milk",
+            ],
           ),
         ],
       },
@@ -139,7 +185,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "conversation",
     icon: "IceCreamCone",
-    objectives: ["Say what food you like and don't like", "Talk about your favourite food", "Describe taste: sweet, spicy, delicious"],
+    objectives: [
+      "Say what food you like and don't like",
+      "Talk about your favourite food",
+      "Describe taste: sweet, spicy, delicious",
+    ],
     canDo: "Say what food you like and don't like",
     cards: [
       {
@@ -147,7 +197,10 @@ export const lessons: Lesson[] = [
           "From love to hate: **I love** chocolate. **I really like** cake. **I like** pasta. **I don't like** onions. **I hate** spicy food.",
           "Ask: **Do you like ice cream?** — **Yes, I do.** / **No, I don't.** **What's your favourite food?** — **My favourite food is** pizza. (US: *favorite*)",
         ],
-        examples: [{ en: "Do you like spicy food? — Yes, I love it!" }, { en: "What's your favourite fruit? — Bananas." }],
+        examples: [
+          { en: "Do you like spicy food? — Yes, I love it!" },
+          { en: "What's your favourite fruit? — Bananas." },
+        ],
         ask: [
           mc("Do you like chocolate? — Yes, I ___.", ["do", "like", "am"], 0),
           order("What's your favourite food ?"),
@@ -170,7 +223,11 @@ export const lessons: Lesson[] = [
             ],
             "Match the word to its meaning.",
           ),
-          mc("Anna is vegetarian. What can she eat?", ["cheese and tomato pasta", "chicken soup", "fish and potatoes"], 0),
+          mc(
+            "Anna is vegetarian. What can she eat?",
+            ["cheese and tomato pasta", "chicken soup", "fish and potatoes"],
+            0,
+          ),
           translate(
             {
               hi: "मुझे तीखा खाना पसंद नहीं है।",
@@ -210,9 +267,16 @@ export const lessons: Lesson[] = [
           "Look at the **menu** and **order**: **I'd like** a cheese **sandwich**, please. **Can I have** a green **salad**, please? (*I'd like* = *I would like*.)",
           "**I want …** is OK with friends, but to a **waiter** in a **café**, **I'd like …** and **Can I have …?** are more polite.",
         ],
-        examples: [{ en: "Can I see the menu, please?" }, { en: "I'd like a tomato soup and a glass of water, please." }],
+        examples: [
+          { en: "Can I see the menu, please?" },
+          { en: "I'd like a tomato soup and a glass of water, please." },
+        ],
         ask: [
-          mc("Which one is the most polite?", ["I'd like a coffee, please.", "I want a coffee.", "Give me a coffee."], 0),
+          mc(
+            "Which one is the most polite?",
+            ["I'd like a coffee, please.", "I want a coffee.", "Give me a coffee."],
+            0,
+          ),
           order("I'd like a cheese sandwich , please ."),
           blank("Can I ___ a green salad, please?", "have"),
         ],
@@ -222,7 +286,10 @@ export const lessons: Lesson[] = [
           "The waiter asks: **Are you ready to order?** · **What would you like?** · **Anything else?** · **Eat in or take away?** (US: *For here or to go?*)",
           "You answer: **Yes, a coffee, please.** · **No, that's all, thanks.** · **Eat in, please.**",
         ],
-        examples: [{ en: "Anything else? — No, that's all, thank you." }, { en: "Eat in or take away? — Take away, please." }],
+        examples: [
+          { en: "Anything else? — No, that's all, thank you." },
+          { en: "Eat in or take away? — Take away, please." },
+        ],
         ask: [
           match(
             [
@@ -232,7 +299,11 @@ export const lessons: Lesson[] = [
             ],
             "Match the question to the answer.",
           ),
-          mc('The waiter asks: "Anything else?" You don\'t want more. You say:', ["No, that's all, thanks.", "Yes, I would.", "Take away, please."], 0),
+          mc(
+            'The waiter asks: "Anything else?" You don\'t want more. You say:',
+            ["No, that's all, thanks.", "Yes, I would.", "Take away, please."],
+            0,
+          ),
         ],
       },
       {
@@ -290,13 +361,20 @@ export const lessons: Lesson[] = [
     skill: "vocabulary",
     icon: "Scale",
     grammarTopic: "nouns",
-    objectives: ["Name containers: a bottle, a packet, a tin, a jar", "Ask for amounts: a kilo, a litre, a slice", "Use a … of … with food"],
+    objectives: [
+      "Name containers: a bottle, a packet, a tin, a jar",
+      "Ask for amounts: a kilo, a litre, a slice",
+      "Use a … of … with food",
+    ],
     canDo: "Ask for the amount of food you want",
     cards: [
       {
         explain:
           "To count uncountable food, use **a … of …**: *a bottle of water, a **packet** of rice, a **tin** of tomatoes* (US: *a can*), *a **jar** of honey, a **glass** of milk, a cup of tea*.",
-        examples: [{ en: "Can I have a glass of water, please?" }, { en: "We need a packet of pasta and a tin of tomatoes." }],
+        examples: [
+          { en: "Can I have a glass of water, please?" },
+          { en: "We need a packet of pasta and a tin of tomatoes." },
+        ],
         ask: [
           match(
             [
@@ -315,7 +393,10 @@ export const lessons: Lesson[] = [
           "Amounts: **a kilo** of apples (1,000 grams), **half a kilo** of cheese, **a litre** of milk (US: *liter*).",
           "**A slice** is thin and flat: *a slice of bread, a slice of cake*. **A piece** is a part of something: *a piece of chocolate*.",
         ],
-        examples: [{ en: "A kilo of potatoes and half a kilo of onions, please." }, { en: "Would you like a piece of cake?" }],
+        examples: [
+          { en: "A kilo of potatoes and half a kilo of onions, please." },
+          { en: "Would you like a piece of cake?" },
+        ],
         ask: [
           blank("Two ___ of milk, please. (2 l)", ["litres", "liters"]),
           mc("a ___ of bread", ["slice", "bottle", "litre"], 0),
@@ -365,11 +446,7 @@ export const lessons: Lesson[] = [
     minutes: 9,
     skill: "conversation",
     icon: "ShoppingBag",
-    objectives: [
-      "Ask for things in a shop",
-      "Ask about prices and sizes",
-      "Use how much and how many",
-    ],
+    objectives: ["Ask for things in a shop", "Ask about prices and sizes", "Use how much and how many"],
     explanation: [
       "Shop assistant: **Can I help you?** You: **Yes, I'm looking for a jacket.** / **No thanks, I'm just looking.**",
       "Prices: **How much is this shirt?** (one) · **How much are these shoes?** (more than one). Answer: **It's £20.** / **They're $45.**",
@@ -384,13 +461,8 @@ export const lessons: Lesson[] = [
     exercises: [
       {
         type: "mc",
-        prompt:
-          'Shop assistant: "Can I help you?" You only want to look. You say:',
-        options: [
-          "No thanks, I'm just looking.",
-          "Yes, I take it.",
-          "How many?",
-        ],
+        prompt: 'Shop assistant: "Can I help you?" You only want to look. You say:',
+        options: ["No thanks, I'm just looking.", "Yes, I take it.", "How many?"],
         answer: 0,
         explanation: undefined,
         hint: undefined,
@@ -471,7 +543,10 @@ export const lessons: Lesson[] = [
           "**Money** comes in **coins** and **notes** (US: *bills*). Say prices like this: £3.50 = *three pounds fifty* · €2.20 = *two euros twenty* · $9.99 = *nine ninety-nine*.",
           "When you **buy** something, ask the price: **How much is it?** = **How much does it cost?** — *It **costs** £5.*",
         ],
-        examples: [{ en: "How much does this bag cost? — It's twelve pounds fifty." }, { en: "I've only got a twenty-pound note." }],
+        examples: [
+          { en: "How much does this bag cost? — It's twelve pounds fifty." },
+          { en: "I've only got a twenty-pound note." },
+        ],
         ask: [
           mc("£6.50 is …", ["six pounds fifty", "six pound and fifty", "sixty-five pounds"], 0),
           blank("How much does the cake ___? — £3.", "cost"),
@@ -483,7 +558,10 @@ export const lessons: Lesson[] = [
           "**Pay** like this: **Can I pay by card?** · **I'll pay in cash.** You can often pay **by phone**, too.",
           "The **customer** pays, and the shop gives back the **change**: *It's £7.20. You give £10. Your change is £2.80.* Ask for a **receipt** to see what you paid.",
         ],
-        examples: [{ en: "That's £7.20, please. — Here's ten pounds. — Thanks, and here's your change." }, { en: "Can I have a receipt, please?" }],
+        examples: [
+          { en: "That's £7.20, please. — Here's ten pounds. — Thanks, and here's your change." },
+          { en: "Can I have a receipt, please?" },
+        ],
         ask: [
           mc("Can I pay ___ card?", ["by", "in", "on"], 0),
           blank("I don't have a card. I'll pay in ___.", "cash"),
@@ -506,7 +584,14 @@ export const lessons: Lesson[] = [
               zh: "我可以刷卡吗？",
             },
             "Ask if you can pay by card.",
-            ["can i pay by card", "could i pay by card", "can i pay with a card", "can i pay with card", "can i pay by card please", "could i pay by card please"],
+            [
+              "can i pay by card",
+              "could i pay by card",
+              "can i pay with a card",
+              "can i pay with card",
+              "can i pay by card please",
+              "could i pay by card please",
+            ],
           ),
         ],
       },
@@ -526,7 +611,11 @@ export const lessons: Lesson[] = [
     minutes: 8,
     skill: "reading",
     icon: "CookingPot",
-    objectives: ["Understand recipe verbs: cut, mix, add, boil", "Name things in the kitchen: a pan, a bowl, a spoon, a plate", "Follow the steps of a recipe"],
+    objectives: [
+      "Understand recipe verbs: cut, mix, add, boil",
+      "Name things in the kitchen: a pan, a bowl, a spoon, a plate",
+      "Follow the steps of a recipe",
+    ],
     canDo: "Follow a simple recipe",
     cards: [
       {
@@ -549,7 +638,8 @@ export const lessons: Lesson[] = [
         ],
       },
       {
-        explain: "In the kitchen: you cook in a **pan**, mix in a **bowl**, eat soup with a **spoon** and put food on a **plate**.",
+        explain:
+          "In the kitchen: you cook in a **pan**, mix in a **bowl**, eat soup with a **spoon** and put food on a **plate**.",
         examples: [{ en: "Mix the eggs and the sugar in a big bowl." }, { en: "Put the pasta on four plates." }],
         ask: [
           mc("You eat soup from a …", ["bowl", "pan", "plate"], 0),

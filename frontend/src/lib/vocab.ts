@@ -49,10 +49,7 @@ export const newSrs = (now = new Date()): Srs => ({
  * returns in ten minutes; intervals are capped at a year.
  */
 export function scheduleReview(srs: Srs, grade: number, now = new Date()): Srs {
-  const ease = Math.max(
-    1.3,
-    +(srs.ease + (0.1 - (5 - grade) * (0.08 + (5 - grade) * 0.02))).toFixed(3),
-  );
+  const ease = Math.max(1.3, +(srs.ease + (0.1 - (5 - grade) * (0.08 + (5 - grade) * 0.02))).toFixed(3));
   if (grade < 3)
     return {
       ease,
@@ -72,9 +69,7 @@ export function scheduleReview(srs: Srs, grade: number, now = new Date()): Srs {
         ? grade === 3
           ? 3
           : 6
-        : Math.round(
-            srs.interval * (grade === 3 ? 1.2 : ease) * (grade === 5 ? 1.3 : 1),
-          );
+        : Math.round(srs.interval * (grade === 3 ? 1.2 : ease) * (grade === 5 ? 1.3 : 1));
   interval = Math.max(1, Math.min(interval, 365));
   return {
     ease,
@@ -89,14 +84,9 @@ export function scheduleReview(srs: Srs, grade: number, now = new Date()): Srs {
 export type WordStage = "new" | "learning" | "reviewing" | "mastered";
 export function wordStage(srs: Srs): WordStage {
   if (!srs.lastReviewed) return "new";
-  return srs.interval >= 21
-    ? "mastered"
-    : srs.interval >= 7
-      ? "reviewing"
-      : "learning";
+  return srs.interval >= 21 ? "mastered" : srs.interval >= 7 ? "reviewing" : "learning";
 }
-export const isDue = (srs: Srs, now = new Date()) =>
-  new Date(srs.due).getTime() <= now.getTime();
+export const isDue = (srs: Srs, now = new Date()) => new Date(srs.due).getTime() <= now.getTime();
 
 /** "10 min", "1 day" or "N days", in the learner's language: when a card comes back after this grade. */
 export function nextReviewLabel(srs: Srs, grade: number, now = new Date()) {
@@ -129,10 +119,7 @@ export async function removeWord(id: string) {
 }
 
 /** A word bank entry as a notebook record, translated into the learner's language. */
-export function wordFromBank(
-  entry: VocabularyWord,
-  nativeLanguage: string,
-): SavedWord {
+export function wordFromBank(entry: VocabularyWord, nativeLanguage: string): SavedWord {
   return {
     id: `bank:${entry.id}`,
     word: entry.word,
@@ -177,8 +164,7 @@ export async function addWordsToReview(
   const added: VocabularyWord[] = [];
   for (const entry of entries) {
     const id = `bank:${entry.id}`;
-    if (added.some((word) => word.id === entry.id) || (await tx.store.getKey(id)))
-      continue;
+    if (added.some((word) => word.id === entry.id) || (await tx.store.getKey(id))) continue;
     const day = spread ? added.length % (spread + 1) : 0;
     const word = wordFromBank(entry, nativeLanguage);
     word.srs.due = new Date(due.getTime() + day * DAY_MS).toISOString();
