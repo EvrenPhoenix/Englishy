@@ -1,5 +1,9 @@
 # Englishy
 
+> **Proprietary software — All rights reserved**  
+> You may view and study Englishy here. Reuse of new code, documentation, lessons and other course materials requires written permission unless applicable law, GitHub’s terms or another licence permits it. Earlier MIT grants remain valid. See the [full terms](LICENSE).  
+> For licensing and partnerships, contact [Evren Phoenix](https://github.com/EvrenPhoenix).
+
 **Live site:** https://englishy.assistant-service.workers.dev (Cloudflare Worker `englishy`)
 
 Englishy is an English-learning web app for absolute beginners through A1. It offers a course of 13 units from Pre-A1 to A1 (104 short lessons, with a story and a checkpoint in each unit), a daily plan, grammar, vocabulary review, writing feedback, conversation practice and an NVIDIA-powered AI tutor. Learners can use the core lessons as guests and keep their progress in their browser.
@@ -120,4 +124,4 @@ The rebuilt frontend matches the compiled release except for these intentional c
 
 ## Licence
 
-The code written for Englishy is under the MIT licence (see `LICENSE`). Third-party parts, such as the Lexend font (`frontend/src/styles/fonts/OFL.txt`) and the npm packages bundled into the Worker, keep their own licences; they are listed in `THIRD_PARTY_NOTICES.md`.
+See the [proprietary terms](LICENSE) for Englishy’s code and course content. Existing MIT grants remain valid. Third-party parts, such as the Lexend font (`frontend/src/styles/fonts/OFL.txt`) and the npm packages bundled into the Worker, keep their own licences; they are listed in `THIRD_PARTY_NOTICES.md`.
