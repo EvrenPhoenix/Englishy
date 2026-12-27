@@ -3,6 +3,7 @@
 // use), so opening Home or one lesson never downloads the whole course.
 import type { Lesson, Story, VocabularyWord } from "../data/types";
 import { findLesson, findUnit } from "./course";
+import { withListening } from "./listening";
 
 const lessonFiles = import.meta.glob<{ lessons: Lesson[]; story?: Story }>([
   "../data/lessons/*.ts",
@@ -36,7 +37,7 @@ async function read(unitId: string): Promise<UnitContent> {
     const word = bank.get(id);
     if (word) words.set(id, word);
   }
-  const content = { lessons, story, words };
+  const content = { lessons: lessons.map(withListening), story, words };
   ready.set(unitId, content);
   return content;
 }

@@ -5,9 +5,12 @@ import type { Exercise } from "../data/types";
 import { useTranslate, type MessageKey } from "../i18n/provider";
 import { aiErrorMessage, postJson, streamText } from "../lib/ai";
 import { useAiProfile } from "../lib/use-ai-profile";
-import { checkOrder, checkText, seedFromId, seededShuffle, type CheckResult } from "../lib/validate";
+import { modelAnswer } from "../lib/model-answer";
+import { isRecorded, stopSound, useAutoSound } from "../lib/sound";
+import { checkOrder, checkText, optionOrder, seedFromId, seededShuffle, type CheckResult } from "../lib/validate";
 import { Button, classes } from "./ui";
 import { Interpolate } from "./Interpolate";
+import { ListenButton, ListenPanel, useSay } from "./Listen";
 import { usePreferences } from "./PreferencesProvider";
 
 const instructions: Record<Exercise["type"], MessageKey> = {
@@ -21,6 +24,8 @@ const instructions: Record<Exercise["type"], MessageKey> = {
   recall: "exercise.recall",
   reading: "exercise.reading",
   write: "exercise.write",
+  listen: "exercise.hear",
+  dictation: "exercise.typeHeard",
 };
 
 /** The model answer shown after a mistake and stored with results. */
@@ -28,11 +33,13 @@ export function expectedAnswer(exercise: Exercise): string {
   switch (exercise.type) {
     case "mc":
     case "reading":
+    case "listen":
       return exercise.options[exercise.answer];
     case "blank":
     case "recall":
     case "translate":
     case "correct":
+    case "dictation":
       return exercise.answers[0];
     case "order":
       return exercise.words.join(" ").replace(/ ([,.?!])/g, "$1");
@@ -154,7 +161,10 @@ export function ExerciseView({
               ref={continueButton}
               size="lg"
               className="flex-1 sm:flex-none sm:min-w-40"
-              onClick={onContinue}
+              onClick={() => {
+                stopSound();
+                onContinue();
+              }}
               iconEnd={Check}
             >
               {t(isLast ? "common.done" : "common.continue")}
@@ -169,7 +179,14 @@ export function ExerciseView({
       )}
       {!answered && (
         <div className="mt-8 flex justify-center border-t border-border pt-4 sm:justify-start">
-          <Button variant="ghost" size="sm" onClick={onSkip}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              stopSound();
+              onSkip();
+            }}
+          >
             {t("lesson.skipQuestion")}
           </Button>
         </div>
@@ -185,6 +202,10 @@ function Feedback({ correct, exercise, children }: { correct: boolean; exercise:
   const [explanation, setExplanation] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
   const showAnswer = !correct && exercise.type !== "write";
+  // The whole sentence, to read and hear: "The cat is in the box.", not only "in".
+  const sentence = isRecorded(exercise) ? modelAnswer(exercise) : "";
+  const heard = exercise.type === "listen" || exercise.type === "dictation";
+  useSayOnce(heard ? "" : sentence);
   return (
     <div
       className={classes(
@@ -198,10 +219,18 @@ function Feedback({ correct, exercise, children }: { correct: boolean; exercise:
         {correct ? <CircleCheck className="size-6" aria-hidden /> : <CircleX className="size-6" aria-hidden />}
         {t(correct ? "lesson.correct" : "lesson.incorrect")}
       </p>
-      {showAnswer && (
+      {showAnswer && expected !== sentence && (
         <p className="mt-1">
           <Interpolate text={t("lesson.answer")} values={{ answer: <span lang="en">{expected}</span> }} />
         </p>
+      )}
+      {sentence && (
+        <div className="mt-2.5 flex items-center gap-3">
+          <ListenButton text={sentence} size="sm" className="bg-surface" />
+          <p className="min-w-0 flex-1 text-[1.0625rem] font-medium" lang="en">
+            {sentence}
+          </p>
+        </div>
       )}
       {exercise.explanation && (
         <p className="mt-1 text-sm text-text/85" lang="en">
@@ -258,6 +287,43 @@ function Feedback({ correct, exercise, children }: { correct: boolean; exercise:
   );
 }
 
+/** Says a sentence once when it appears, if the learner lets lessons do that. */
+function useSayOnce(text: string) {
+  const sayIt = useSay();
+  const auto = useAutoSound();
+  const wanted = useRef(auto && text !== "");
+  useEffect(() => {
+    if (!wanted.current) return;
+    wanted.current = false;
+    void sayIt(text);
+  }, [sayIt, text]);
+}
+
+/** The recording of a listening question, with its words for a learner who can't listen now. */
+function Recording({ text, answered }: { text: string; answered: boolean }) {
+  const t = useTranslate();
+  const [shown, setShown] = useState(false);
+  useSayOnce(answered ? "" : text);
+  return (
+    <div className="mb-5">
+      <ListenPanel text={text} />
+      {shown && !answered ? (
+        <p className="mt-3 text-center text-lg font-medium" lang="en">
+          {text}
+        </p>
+      ) : (
+        !answered && (
+          <div className="mt-1.5 text-center">
+            <Button variant="ghost" size="sm" onClick={() => setShown(true)}>
+              {t("sound.cantListen")}
+            </Button>
+          </div>
+        )
+      )}
+    </div>
+  );
+}
+
 interface AnswerProps {
   exercise: Exercise;
   prompt: string | null;
@@ -284,6 +350,20 @@ function Answer(props: AnswerProps) {
           passage={exercise.passage}
           title={exercise.title}
         />
+      );
+    case "listen":
+      return (
+        <>
+          <Recording text={exercise.audio} answered={props.answered} />
+          <Choice {...props} question={exercise.prompt} options={exercise.options} answer={exercise.answer} />
+        </>
+      );
+    case "dictation":
+      return (
+        <>
+          <Recording text={exercise.audio} answered={props.answered} />
+          <TypedAnswer {...props} question="" accepted={exercise.answers} />
+        </>
       );
     case "blank":
       return (
@@ -329,6 +409,7 @@ function Question({ children, id, lang }: { children: ReactNode; id?: string; la
 }
 
 function Choice({
+  exercise,
   question,
   options,
   answer,
@@ -350,6 +431,8 @@ function Choice({
     const index = savedAnswer?.given === undefined ? -1 : options.indexOf(savedAnswer.given);
     return index < 0 ? null : index;
   });
+  // `selected` and `answer` are positions in the question's own list; `order` is how the page shows it.
+  const order = useMemo(() => optionOrder(exercise.id, options.length), [exercise.id, options.length]);
   const submit = (choice = selected) => choice !== null && onFinish(choice === answer, options[choice]);
   // Number keys pick an option and Enter checks, except while typing elsewhere.
   useEffect(() => {
@@ -358,7 +441,7 @@ function Choice({
       const tag = (event.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       const n = Number(event.key);
-      if (n >= 1 && n <= options.length) setSelected(n - 1);
+      if (n >= 1 && n <= options.length) setSelected(order[n - 1]);
       if (event.key === "Enter" && selected !== null) {
         event.preventDefault();
         submit();
@@ -383,7 +466,8 @@ function Choice({
         {question}
       </Question>
       <div role="radiogroup" aria-labelledby={questionId} className="mt-5 grid gap-2.5 sm:grid-cols-2">
-        {options.map((option, i) => {
+        {order.map((i, place) => {
+          const option = options[i];
           const isAnswer = answered && i === answer;
           const isWrongPick = answered && selected === i && i !== answer;
           return (
@@ -410,7 +494,7 @@ function Choice({
                 className="grid size-6 shrink-0 place-items-center rounded-lg border border-border-strong text-xs text-muted"
                 aria-hidden
               >
-                {i + 1}
+                {place + 1}
               </span>
               <span className="flex-1">
                 <span lang="en">{option}</span>

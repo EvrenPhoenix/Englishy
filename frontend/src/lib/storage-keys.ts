@@ -12,6 +12,7 @@ export const storageKeys = {
   ownKeyLastUse: "ln-own-key-last", // sessionStorage, JSON: what answered the last AI request
   // "Real life" (lib/real-life.ts): the last few texts explained and replies written, as JSON. Never in backups.
   realLife: "ln-real-life",
+  sound: "ln-sound", // "off" when lessons should not play sentences by themselves (lib/sound.ts)
   // React Router owns this sessionStorage entry and its JSON encoding.
   routerTransitions: "remix-router-transitions",
 } as const;
@@ -35,6 +36,7 @@ export type LocalStorageValues = {
   [storageKeys.theme]: Theme;
   [storageKeys.sidebar]: SidebarState;
   [storageKeys.writingDraft]: string; // Verbatim editor text, including whitespace.
+  [storageKeys.sound]: "on" | "off";
 } & Record<ReturnType<typeof storageKeys.lessonDraft>, LessonDraft>; // JSON encoded, version 1.
 
 export function readString(key: keyof LocalStorageValues) {

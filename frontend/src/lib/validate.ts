@@ -210,3 +210,24 @@ export function seedFromId(id: string) {
   for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) | 0;
   return Math.abs(hash) + 1;
 }
+
+/**
+ * The order to show a question's options in, as positions in its list: the right one can be anywhere, and each
+ * question looks the same every time it comes back.
+ */
+export function optionOrder(id: string, count: number) {
+  let state = seedFromId(id) + count;
+  // mulberry32: unlike seededShuffle's simple generator, it spreads the right answers evenly.
+  const next = () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
+  const order = Array.from({ length: count }, (_, i) => i);
+  for (let i = count - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}

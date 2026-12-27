@@ -35,7 +35,15 @@ export type Exercise = { id: string; explanation?: string; hint?: string } & (
     }
   | { type: "recall"; clue: string; answers: string[] }
   | { type: "write"; prompt: string; minWords: number; sample?: string }
+  // Listening: `audio` is the text of the recording to play (lib/clip-name.ts finds it).
+  | ({ type: "listen"; audio: string } & Choice)
+  | { type: "dictation"; audio: string; answers: string[] }
 );
+/** A listening question, and the lesson card (1, 2, …) whose questions it follows. */
+export interface ListeningQuestion {
+  card: number;
+  exercise: Exercise;
+}
 /**
  * One teaching card of a lesson: explanation paragraphs and examples to read, then the questions that practise them.
  * The numbers are positions in the lesson's explanation, examples and exercises.
