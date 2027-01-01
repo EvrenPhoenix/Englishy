@@ -9,7 +9,7 @@
   "account_id": "43f672781197cf875864f0ec7e414d98",
   // The Worker's only entry: it serves the built site (embedded in the Worker) and hands /api/ to worker/index.ts.
   "main": "deploy/embedded-worker.ts",
-  // Both Workers run 2026-11-19: englishy since it was deployed, Wind's assistant-api since Wind's pull request #3.
+  // Both Workers run 2026-11-19: englishy since it was deployed, Wind's wind since Wind's pull request #3.
   // Keep them on the same date. From 2026-11-17 on, request.signal reports a visitor who leaves (the AI routes then
   // stop calling NVIDIA) and the new module registry is used. Check the live site after any change of date.
   "compatibility_date": "2026-11-19",
@@ -27,7 +27,7 @@
   // the operating system the deploy runs on, so deploys are made from Windows (as all deploys so far). The Worker's
   // code (embedded-worker.js) is the same from any system; only the map's bytes would differ.
   "upload_source_maps": true,
-  // Observability, the same in both Workers (englishy and Wind's assistant-api). Workers Logs record every request
+  // Observability, the same in both Workers (englishy and Wind's wind). Workers Logs record every request
   // (logs.head_sampling_rate 1): the "Worker errors (logged)" and "Worker crashes" Monitors count those logs, so
   // keep them on at 1. Traces record 5% of requests. From 1 Dec 2026 a Free account gets 0.5 GB a day for logs and
   // traces together; at a few thousand requests a day both stay far below it.
